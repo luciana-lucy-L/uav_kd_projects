@@ -215,6 +215,25 @@
 ### 5.2 CILRS (Codevilla et al. 2019)
 
 [arXiv:1904.08980](https://arxiv.org/abs/1904.08980) —— 用辅助任务（速度预测）改善 BC backbone。与 TCP、Li & Zhao 一起构成"辅助监督改善 BC"这一命题的三重占位。
+🔶 同时也是 **TrajKD 采用 Option B（轨迹作辅助头而非部署输出）的直接范式来源**。
+
+### 5.3 ⭐ CtrlKD 的文献家族：多步动作预测 / Action Chunking
+
+> 2026-09-11 补入。此前 CtrlKD 在本文件中**没有任何文献支撑**，是一个引用缺口。
+
+| 论文 | 出处 | 与 CtrlKD 的关系 |
+|---|---|---|
+| **ACT — Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware** | Zhao, Kumar, Levine, Finn, RSS 2023 · [arXiv:2304.13705](https://arxiv.org/abs/2304.13705) | ⭐ **CtrlKD 的直接理论依据**。原文：*"reduces the effective horizon by simply predicting actions in chunks instead of a single action like standard Behavior Cloning"*。明确论证 action chunking 通过减少有效决策次数来抑制累积误差 |
+| **Diffusion Policy — Visuomotor Policy Learning via Action Diffusion** | Chi et al., RSS 2023 / IJRR 2025 · [arXiv:2303.04137](https://arxiv.org/abs/2303.04137) | 预测动作序列 + **receding horizon 控制**，推理方式与 CtrlKD 一致。🔶 其卖点之一 *"gracefully handling multimodal action distributions"* **直接对应本项目的 M2 多峰机制** —— 是 Q6 多峰问题的第四条技术路线 |
+| **DAgger — A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning** | Ross, Gordon, Bagnell, AISTATS 2011 · [arXiv:1011.0686](https://arxiv.org/abs/1011.0686) | 单步 BC 累积误差的经典分析：单步误差 ε 在 T 步后累积为 O(εT²)。"为什么需要多步预测"的理论根源；同时也是本项目 DAgger 方案的出处 |
+| TCP 的 multi-step control prediction | [arXiv:2206.08129](https://arxiv.org/abs/2206.08129) | 此前唯一被引用的多步预测工作 |
+
+🔶 **写作用途**：TrajKD 与 CtrlKD 在论文中必须各自挂靠不同的文献脉络，否则会被看成"同一件事的两种写法"：
+
+| 臂 | 文献脉络 | 缓解的失败模式 | 作用维度 |
+|---|---|---|---|
+| TrajKD | 轨迹作为监督（Loquercio / LBC / MPNet / CILRS） | 视觉表征不编码几何 | **空间** |
+| CtrlKD | 多步动作预测（ACT / Diffusion Policy / DAgger） | 单步 BC 的累积误差与时间不连贯 | **时间** |
 
 ### 5.3 *Exploring the Limitations of Behavior Cloning for Autonomous Driving*
 

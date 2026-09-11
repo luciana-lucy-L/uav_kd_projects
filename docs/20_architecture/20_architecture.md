@@ -184,7 +184,7 @@ CERLAB 教师                          对应的臂
 |---|---|---|---|---|
 | **BC** | u_t（单步动作） | Ctrl | `L_BC = MSE(u_s, u_t)` | 单步 cmd_vel |
 | **TrajKD** | τ（辅助）+ u_t（主） | Traj + Ctrl | `λ_traj·L_traj + L_ctrl` | 单步 cmd_vel（Traj 头丢弃） |
-| **CtrlKD** | U_{t:t+H}（H 步序列） | CtrlSeq | `L_ctrl_seq = Σ_k w_k·MSE(u_s(t+k), u_T(t+k))` | receding horizon，执行 u_t |
+| **CtrlKD** | U_{t:t+H}（H 步序列） | CtrlSeq | `L_ctrl_seq = Σ_k w_k·MSE(u_s(t+k), u_T(t+k))` | 每帧重新预测，**只执行 u_t**（见 §3.3） |
 | **JointKD** | τ（辅助）+ U（主） | Traj + CtrlSeq | `λ_traj·L_traj + λ_ctrl·L_ctrl_seq` | receding horizon（Traj 头丢弃） |
 | **第 5 臂（感知层）** | 🟡 **待定**，见 §3.2 | — | — | — |
 
@@ -228,6 +228,35 @@ CERLAB 教师                          对应的臂
 ⚠️ **决策时点：R1 结束（W6）之后、R2-W8 之前。** 在此之前不投入实现工时。
 
 ---
+
+### 3.3 ⚠️ CtrlKD 的部署行为（易误解）
+
+"receding horizon" **不是**"连着执行一串指令"。实际行为是：
+
+> **每一帧都重新预测 H 步，但只执行第一步 `u_t`。**
+
+因此 **CtrlKD 部署时的行为与单步控制头完全一致**，H 步预测在推理时并未被使用——它纯粹是**训练期的辅助监督**，地位与 TrajKD 的轨迹头相同。
+
+这是刻意的设计，为的是满足红线 #6「所有臂共用同一部署接口」（`40_experiments/40_experiments.md` §7）。
+⚠️ 若将来改为真正的 open-loop 执行（预测 H 步、执行 H 步再重规划），则部署接口发生变化，**该臂与其他臂不再可比**，必须作为独立变量处理。
+
+### 3.4 TrajKD 与 CtrlKD 的本质区别
+
+| | TrajKD | CtrlKD |
+|---|---|---|
+| 标签来源 | 规划器（B样条优化） | 控制器（跟踪控制器输出） |
+| 物理量 | **位置**（米） | **速度 / 角速度**（m/s, rad/s） |
+| 回答 | "**去哪**"（where） | "**怎么去**"（how） |
+| **作用维度** | **空间** | **时间** |
+| 缓解的失败 | 视觉表征不编码几何 | 单步 BC 的累积误差、时间不连贯 |
+| 文献脉络 | Loquercio / LBC / MPNet / CILRS | **ACT / Diffusion Policy / DAgger** |
+
+**信息不可互推**：
+- 轨迹 → 控制：推不出。需要跟踪控制器 + 动力学模型；**轨迹本身不含动力学**
+- 控制 → 轨迹：积分得到的是"实际会走的路"，不是"规划想走的路"（差在跟踪误差）
+
+→ τ 与 U **不是同一知识的两种表示**，这是 JointKD 有存在理由的前提。
+⚠️ 但"不可互推"≠"不冗余"。冗余度需实测，见 `40_experiments/41_diagnostics.md` **T6**。
 
 ## 4. 部署接口
 
