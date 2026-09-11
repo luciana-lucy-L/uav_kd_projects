@@ -41,6 +41,7 @@
 | 任务 | 产出 | 验收 |
 |---|---|---|
 | 实现 `kd_uav/diagnostics/`，跑 **T1 / T2 / T4** | 三份诊断报告（图 + 数字） | T1 给出训练集 vs 验证集 yr_std 对比；T4 给出近邻标签差异分布 |
+| ⭐ **T6：τ 与 U 冗余度检查**（半天，纯离线分析） | τ–U 残差分布图 + 分层相关系数 | 回答「TrajKD 与 CtrlKD 学的是不是同一件事」 |
 | 启动 `uav_kd_eval_tools`：定义 SR / CR 判据 | 碰撞检测方案 | 单次飞行能自动判定成功/碰撞 |
 | ⭐ **实机确认教师感知层话题**（10 分钟）：起教师后跑 `rostopic list` + `rostopic hz`，核实 `2D_occupancy_map` / `esdf` / `tracked_bboxes` 等的真实命名空间与频率 | 更新 `50_records/52_environment.md` §3.4 的 `<ns>` | 确定第 5 臂候选方案里哪些真的可用 |
 
