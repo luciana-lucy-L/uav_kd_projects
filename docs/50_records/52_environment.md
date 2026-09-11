@@ -109,7 +109,7 @@ u_t = [velocity.x, velocity.y, velocity.z, wrap(yaw[t]-yaw[t-1])/dt]
 
 ### 3.4 教师的其他知识层输出（2026-09-07 源码扫描新增）
 
-**当前未使用，但可作为第 5 臂（感知层）的蒸馏标签** —— 见 `20_architecture/20_architecture.md` §1.2 与 §3.2。
+**本研究不使用这些输出**（A 轴限定在规划层与执行层，见 `20_architecture/20_architecture.md` §3.2）。此处记录是为了 **future work** 与教师可分解性的论证依据（`20_architecture/20_architecture.md` §1.2）。
 
 | 层 | 话题 | 类型 |
 |---|---|---|

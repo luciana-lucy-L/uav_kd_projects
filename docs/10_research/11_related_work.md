@@ -91,7 +91,7 @@
 | 评估 | 80 次仿真 + 20 次真机；Action Error / SR（0.3 m 无碰撞）/ Moving Distance / 板载延迟 |
 | 结果 | **72% SR**（MAE 50%，单视角 RGB 基线 40%） |
 | 基线 | ResNet18/50 各模态、DINOv2 / CLIP / MAE / MultiMAE、RoboSaGA、VISARL |
-| **代码** | [github.com/xiaowei1015/robot-kd](https://github.com/xiaowei1015/robot-kd) —— ⚠️ **仓库基本为空**（README + 1 commit），板载代码"待论文接收后上传"。**FeatKD 按从零实现估工时** |
+| **代码** | [github.com/xiaowei1015/robot-kd](https://github.com/xiaowei1015/robot-kd) —— ⚠️ **仓库基本为空**（README + 1 commit），板载代码"待论文接收后上传"。~~FeatKD 按从零实现估工时~~（该臂已取消） |
 
 #### 关键洞察 🔶
 
@@ -105,7 +105,7 @@
 |---|---|
 | **相对 2D 目标点 + MLP 编码** | 廉价目标指定的存在证明，只需里程计。本项目 `traj_body` 已是机体系相对坐标，改造成本极小 |
 | **LSTM 时序融合** | 补上"单帧无记忆"的缺陷 |
-| **InfoNCE latent 对齐** | 作为 FeatKD 臂（表征层知识）的对照基线 |
+| **InfoNCE latent 对齐** | ~~作为表征层对照基线~~ —— 该臂已于 2026-09-11 取消，本文保留为相关工作引用 |
 
 ⚠️ **动机段落几乎逐字撞车**（"可迁移性/算力/传感器成本三难"）。本研究的 Introduction 必须换一种切入方式。
 

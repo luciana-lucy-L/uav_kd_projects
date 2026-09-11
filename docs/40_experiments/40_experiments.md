@@ -16,14 +16,12 @@
 | **TrajKD** | ③ R2-W9 | ⑥ R3-W12 | ④ R2-W9（探针） |
 | **CtrlKD** | ⑦ R2-W9 | ⑧ R3-W12 | ⑨ R3-W12 |
 | **JointKD** | ⑩ R2-W9 | ⑪ R3-W12 | ⑫ R3-W12 |
-| **第 5 臂（感知层）** | 🟡 待定 | — | — |
 
-- **R2 完成**：4 个 α=1.0 + 2 个压缩探针 = 6 个配置（若第 5 臂启用则 7 个）
+- **R2 完成**：4 个 α=1.0 + 2 个压缩探针 = 6 个配置
 - **R3 补齐**：6 个容量配置
-- 合计 **12 个训练配置**（第 5 臂启用则 13 个）。第 5 臂只在 α=1.0 设一格，不做容量扫描
+- 合计 **12 个训练配置**（4 臂 × 3 容量）
 
-🟡 **第 5 臂（感知层）待定**：原 FeatKD 方案已否决（教师无神经 latent，见 `20_architecture/20_architecture.md` §3.2）。
-候选为 DepthAux / OccAux / DynObsAux / 不设。**决策时点：R1 结束后、R2-W8 之前。** 在此之前不投入工时。
+✖ **不设感知层臂**（2026-09-11 决定）。教师虽暴露感知层输出，但本研究有意将范围限定在规划层与执行层，感知层留作 future work。理由见 `20_architecture/20_architecture.md` §3.2。
 
 ### 1.2 C 轴（评估维度，不增加训练）
 
@@ -51,7 +49,7 @@ runs/<arm>_<capacity>/<YYYYMMDD_HHMMSS>/
 
 | 字段 | 取值 |
 |---|---|
-| `arm` | `bc` / `traj_kd` / `ctrl_kd` / `joint_kd` / `feat_kd` |
+| `arm` | `bc` / `traj_kd` / `ctrl_kd` / `joint_kd` |
 | `capacity` | `l`（α=1.0）/ `m`（α=0.5）/ `s`（α=0.35） |
 
 示例：`runs/traj_kd_s/20261102_143000/`
@@ -84,7 +82,6 @@ configs/
 ├── arms/traj_kd.yaml
 ├── arms/ctrl_kd.yaml
 ├── arms/joint_kd.yaml
-├── arms/feat_kd.yaml
 └── capacity/{l,m,s}.yaml         只描述 width_mult 与是否预训练
 ```
 
@@ -118,7 +115,6 @@ configs/
 |---|---|---|---|
 | TrajKD / JointKD | λ_traj | {0.1, 1.0, 5.0} | R2-W9 |
 | CtrlKD / JointKD | H | {3, 5, 10} | 视 W7 结果定，非必须 |
-| FeatKD | λ₁ 衰减 | 0.9→0.1 线性（跟随 Li & Zhao） | 固定 |
 
 ---
 
@@ -172,12 +168,12 @@ configs/
 | 阶段 | 配置 | 次数 |
 |---|---|---|
 | R1-W6 | BC-L, TrajKD-L | 2 × 10 = 20 |
-| R2-W10 | CtrlKD-L, JointKD-L, FeatKD-L | 3 × 10 = 30 |
+| R2-W10 | CtrlKD-L, JointKD-L | 3 × 10 = 30 |
 | R3-W15 | 3 个容量配置 | 3 × 10 = 30 |
 | R3-W15 | 闭环鲁棒性（选 2 配置 × 2 扰动强度） | ~20 |
 | R4-W19 | 补跑 | ~20 |
 
-⚠️ **全网格 13 配置（第 5 臂未启用则 12）无法全部部署评估。** 论文中必须主动声明：离线覆盖全网格，部署覆盖关键子集。
+⚠️ **全网格 12 配置无法全部部署评估。** 论文中必须主动声明：离线覆盖全网格，部署覆盖关键子集。
 
 ---
 

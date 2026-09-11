@@ -24,7 +24,7 @@
 |---|---|
 | 研究问题、定位、贡献、核心假设 | `docs/10_research/10_research.md` |
 | 文献威胁分析、能声称什么 | `docs/10_research/11_related_work.md` |
-| 教师系统、学生架构、五个实验臂 | `docs/20_architecture/20_architecture.md` |
+| 教师系统、学生架构、四个实验臂 | `docs/20_architecture/20_architecture.md` |
 | 数据 schema、采集协议、坐标系 | `docs/20_architecture/21_data_spec.md` |
 | 四轮螺旋计划、决策门、风险 | `docs/30_plan/30_plan.md` |
 | 逐周排期、周会汇报点 | `docs/30_plan/31_schedule.md` |
