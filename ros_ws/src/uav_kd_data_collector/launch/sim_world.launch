@@ -1,0 +1,114 @@
+<launch>
+  <!-- ===================================================================
+       Gazebo 仿真器启动 —— world 可从命令行指定
+       ===================================================================
+       为什么存在这个文件：
+         uav_simulator 的 start.launch 用 value=（编译期常量）声明 world_name，
+         ROS 禁止命令行覆盖：
+           RLException: Invalid <arg> tag: cannot override arg 'world_name'
+         而 start.launch 属于 uav_simulator，**不得修改**（CLAUDE.md §2）。
+
+       本文件是 start.launch 的等价副本，只把 world_name 改成 default=，
+       其余内容（urdf / spawn / throttle / TF）全部**引用** uav_simulator 的
+       原始资源，不复制、不修改它的任何文件。
+
+       用法：
+         # 默认走廊（与 v002 一致）
+         roslaunch uav_kd_data_collector sim_world.launch
+
+         # 换成带拐角的户型图（转向密集，v2 采集用）
+         roslaunch uav_kd_data_collector sim_world.launch world:=floorplan1_dynamic_16
+         roslaunch uav_kd_data_collector sim_world.launch world:=floorplan2_dynamic_12
+
+         # 任意 world 的完整路径
+         roslaunch uav_kd_data_collector sim_world.launch \
+             world_name:=/path/to/custom.world
+
+       ⚠️ world 换了要同步改采集时的 world 参数（写进 metadata.yaml），
+          否则 episode 的场景标注会错。
+       =================================================================== -->
+
+  <!-- ⚠️ 系统里有两个 uav_simulator 包：
+         /home/l/catkin_ws/src/uav_simulator                        (v002 用的)
+         /home/l/cerlab_ws/src/CERLAB-UAV-Autonomy/uav_simulator
+       worlds / urdf / models 的 md5 相同，但：
+         - corridor_dynamic_9_nohuman.world **只在 catkin_ws 里**（v002 的 world）
+         - 两边的 libquadcopterPlugin.so / libobstaclePathPlugin.so 不同
+       $(find uav_simulator) 的结果取决于 source 顺序（cerlab_ws 在后就赢），
+       不确定。这里显式固定到 catkin_ws，保证可复现。
+       要用另一份就传 sim_root:=/home/l/cerlab_ws/src/CERLAB-UAV-Autonomy/uav_simulator -->
+  <arg name="sim_root" default="/home/l/catkin_ws/src/uav_simulator"/>
+
+  <arg name="paused"       default="false"/>
+  <arg name="verbose"      default="false"/>
+  <arg name="use_sim_time" default="true"/>
+  <arg name="debug"        default="false"/>
+
+  <!-- 快捷名 -> world 文件。想用别的 world 直接传 world_name 全路径。
+       ⚠️ 不要在下面的 $(eval ...) 里写 # 注释：roslaunch 会把多行合成一行，
+          # 之后的内容（包括字典剩余部分）全被注释掉，解析静默失败。
+       corridor_dynamic_9_nohuman 是 v002 用的 world，仅 catkin_ws 有。 -->
+  <arg name="world" default="corridor_dynamic_9"/>
+  <arg name="world_dir" default="$(eval {
+       'corridor_dynamic_9':        'corridor/corridor_dynamic_9',
+       'corridor_dynamic_9_nohuman':'corridor/corridor_dynamic_9_nohuman',
+       'corridor_static':           'corridor/corridor_static',
+       'floorplan1_static':         'floorplan1/floorplan1_static',
+       'floorplan1_dynamic_6':      'floorplan1/floorplan1_dynamic_6',
+       'floorplan1_dynamic_16':     'floorplan1/floorplan1_dynamic_16',
+       'floorplan2_static':         'floorplan2/floorplan2_static',
+       'floorplan2_dynamic_5':      'floorplan2/floorplan2_dynamic_5',
+       'floorplan2_dynamic_12':     'floorplan2/floorplan2_dynamic_12',
+       'floorplan3_static':         'floorplan3/floorplan3_static',
+       'floorplan3_dynamic_8':      'floorplan3/floorplan3_dynamic_8',
+       'floorplan3_box_dynamic_4':  'floorplan3/floorplan3_box_dynamic_4',
+       'floorplan4_static':         'floorplan4/floorplan4_static',
+       'room_empty':                'room/room_empty',
+       'room_static':               'room/room_static',
+       }.get(arg('world'), 'corridor/corridor_dynamic_9'))"/>
+
+  <arg name="world_name"
+       default="$(arg sim_root)/worlds/$(arg world_dir).world"/>
+
+  <!-- UAV 出生点。户型图的原点未必是空地，可按 world 调整。 -->
+  <arg name="spawn_x"   default="0.0"/>
+  <arg name="spawn_y"   default="0.0"/>
+  <arg name="spawn_z"   default="0.1"/>
+  <arg name="spawn_yaw" default="0.0"/>
+
+  <!-- ── Gazebo ─────────────────────────────────────────────────────── -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="paused"       value="$(arg paused)"/>
+    <arg name="world_name"   value="$(arg world_name)"/>
+    <arg name="verbose"      value="$(arg verbose)"/>
+    <arg name="use_sim_time" value="$(arg use_sim_time)"/>
+    <arg name="debug"        value="$(arg debug)"/>
+  </include>
+
+  <!-- ── 机器人模型（引用 uav_simulator 的 urdf，不复制）──────────────── -->
+  <param name="robot_description"
+         command="cat '$(arg sim_root)/urdf/quadcopter.urdf'"/>
+
+  <node name="spawn_gazebo_model" pkg="gazebo_ros" type="spawn_model"
+        args="-urdf -param robot_description -model quadcopter
+              -x $(arg spawn_x) -y $(arg spawn_y) -z $(arg spawn_z)
+              -Y $(arg spawn_yaw)"
+        respawn="false"/>
+
+  <!-- ── 话题限频（与 start.launch 一致，30 Hz）────────────────────────── -->
+  <node pkg="topic_tools" type="throttle" name="gt_pose_throttle"
+        args="messages /CERLAB/quadcopter/pose_raw 30 /CERLAB/quadcopter/pose"/>
+  <node pkg="topic_tools" type="throttle" name="gt_vel_throttle"
+        args="messages /CERLAB/quadcopter/vel_raw 30 /CERLAB/quadcopter/vel"/>
+  <node pkg="topic_tools" type="throttle" name="gt_acc_throttle"
+        args="messages /CERLAB/quadcopter/acc_raw 30 /CERLAB/quadcopter/acc"/>
+  <node pkg="topic_tools" type="throttle" name="gt_odom_throttle"
+        args="messages /CERLAB/quadcopter/odom_raw 30 /CERLAB/quadcopter/odom"/>
+
+  <!-- ── TF（引用 uav_simulator 的 launch）───────────────────────────── -->
+  <include file="$(arg sim_root)/launch/setupTF.launch">
+    <arg name="pose_topic" value="/CERLAB/quadcopter/pose"/>
+  </include>
+
+  <node name="keyboard_control" pkg="uav_simulator" type="keyboard_control"/>
+</launch>

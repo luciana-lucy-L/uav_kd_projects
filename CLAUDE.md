@@ -9,9 +9,12 @@
 
 | 项 | 值 |
 |---|---|
-| 阶段 | **R1「诊断 + 地基」W1**（2026-09-07 起） |
-| 下一个动作 | 诊断实验 T1 / T2 / T4（见 `docs/40_experiments/41_diagnostics.md`） |
-| 下一个决策门 | **G0**（W2 末，诊断结论是否明确） |
+| 阶段 | **R1「诊断 + 地基」—— 诊断已闭环，卡在采集前置条件**（最后进展 2026-10-06） |
+| 诊断结论 | **根因 = 输入信息不完备**：前视图像不含决定转向的信息（目标点不可见），`图像 → yaw_rate` 是一对多映射，MSE 必然抹平转向。T1/T4/T7/T8/T9 见 `docs/40_experiments/41_diagnostics.md` §3 |
+| ⚠️ 基线被重写 | v002 的 val 有 13.6% 视觉泄露，**历史指标被抬高 ~2.3 倍**。唯一可信口径是 T-far（泄露 0.00%）：BC 幅值比 0.198、r 0.073、R² −0.402 ⇒ v1 "不具备可迁移的转向能力" |
+| 采集范围 | ⛔ **走廊数据全部弃用**（不删除，见 §3）；v2 改为 **6 个非走廊地图族 + 五个知识层全录**。计划见 `docs/20_architecture/21_data_spec.md` §5 |
+| 下一个动作 | ✅ 话题带宽已实测(T12)、跨 world 采集已跑通(T13)、地图已验收 3 个训练族。**剩余:(b) 转向帧占比 21.5%→≥30%(调 `coverage_turn_sequence` 的 grid/per_cell) → (c) 采集节点加深度 + L1/L2/L4 落盘 + 位移采样 → (d) `uav_kd_eval_tools` 闭环评价工具(空包,长周期,建议尽早开工)**。当日小结见 `docs/50_records/53_daily_2026-10-22.md` |
+| 决策门 | **G0 ✅ 已通过**（2026-10-06，判定见 `docs/30_plan/30_plan.md` §G0）；下一个是 **G1**，但 ⚠️ **原判据 yr_std ≥ 0.20 已失效**，需重标定（`41_diagnostics.md` §5） |
 | 研究定位 | 系统性实证研究：知识层级 × 学生容量 × 扰动鲁棒性 |
 
 ---
@@ -26,12 +29,15 @@
 | 文献威胁分析、能声称什么 | `docs/10_research/11_related_work.md` |
 | 教师系统、学生架构、四个实验臂 | `docs/20_architecture/20_architecture.md` |
 | 数据 schema、采集协议、坐标系 | `docs/20_architecture/21_data_spec.md` |
+| ⭐ **教师全部数据节点（大白话手册）** | `docs/20_architecture/22_teacher_data_nodes.md` |
+| ⭐ **ds1 采集与评价方案（提案，待确认）** | `docs/30_plan/33_ds1_plan.md` |
 | 四轮螺旋计划、决策门、风险 | `docs/30_plan/30_plan.md` |
 | 逐周排期、周会汇报点 | `docs/30_plan/31_schedule.md` |
 | ⭐ **每周汇报材料** | `docs/30_plan/32_weekly_report.md` |
 | 实验矩阵、命名、评估协议 | `docs/40_experiments/40_experiments.md` |
 | R1 诊断实验 T1–T5 | `docs/40_experiments/41_diagnostics.md` |
 | 实验流水账 | `docs/50_records/50_log.md` |
+| ⭐ **当日小结（给第二天接手）** | `docs/50_records/53_daily_2026-10-22.md` |
 | 踩坑记录 | `docs/50_records/51_issues.md` |
 | 环境、ROS 话题、启动命令 | `docs/50_records/52_environment.md` |
 | 框架图规格（出图用，5 张） | `docs/60_outputs/W0组会/`（总览图 / 实验臂对照 / 学生架构 / 实验设计 / 诊断逻辑） |
@@ -46,6 +52,10 @@
 2. **绝不修改 uav_simulator**（`/home/l/catkin_ws/`）
 3. **R1 结束前，绝不删除或移动** `runs/*`、`data/raw/*`、`data/processed/uav_kd_v002`
    —— 诊断实验直接依赖它们（`docs/40_experiments/41_diagnostics.md` §1）
+3b. **绝不删除 `valid_motion=False` 的静止/悬停帧。** 它们是**避障训练的数据来源**
+   （无人机遇障停下 / 到达目标悬停，两种情况可用 `goal.csv` 的 `goal_dist` 区分）。
+   `filter_static` 只能是 `UavKdDataset` **加载时**的开关，绝不在构建期或磁盘上过滤。
+   详见 `docs/20_architecture/21_data_spec.md` §4.5
 
 ### 研究约束
 
@@ -73,6 +83,14 @@
 16. 改完列出**所有变更文件** + **可复现的运行命令** + **预期输出**
 17. 每次实验后追加 `docs/50_records/50_log.md`；踩坑后追加 `docs/50_records/51_issues.md`
 18. **改一件事只改一个文件**：研究方向变 → `10`；进度滑 → `31`；加实验臂 → `40`
+19. **产物按实验名分目录**：一律写到 `results/<类型>/<实验名>/`（如 `results/figures/T1/`），禁止散落在 `results/figures/`、`results/tables/` 顶层；脚本必须支持 `--exp`，不硬编码路径。布局见 `docs/40_experiments/40_experiments.md` §6
+
+### 科研判断
+
+20. 涉及**研究假设、实验结果解释、方向/方法选择、novelty 与贡献声称、下一步实验排序**时，**先调用 `research-red-team` skill，不得直接给建议**。
+    - 该 skill 的硬规则同时适用于本项目的所有研究讨论：默认不接受用户假设、证据标注 `[因果]/[相关]/[轶事]`、结论必须附 update condition、数值必须实算。
+    - 用户的主张站得住时**直接确认**，不得为制造对抗而降级——伪装的批判和迎合一样是失效。
+    - 审查结论写回对应文档：决策门 → `docs/30_plan/30_plan.md`；诊断 → `docs/40_experiments/41_diagnostics.md`；方向变更才动 `docs/10_research/10_research.md`。
 
 ---
 

@@ -1,0 +1,37 @@
+{
+  "run": "runs/bc_v002/20260701_142506",
+  "run_name": "bc_v002",
+  "arch": "bc",
+  "ckpt": "best",
+  "subset": "native",
+  "turn_threshold": 0.15,
+  "filter_static": true,
+  "filter_valid_traj": false,
+  "limit": 0,
+  "splits": {
+    "test": {
+      "n": 7895,
+      "label_yr_std": 0.34968581795692444,
+      "pred_yr_std": 0.22101403772830963,
+      "yr_std_ratio": 0.632036030292511,
+      "slope_origin": 0.043837433194499356,
+      "pearson_r": 0.07271225597028745,
+      "n_turn": 1203,
+      "turn_frac": 0.15237492083597212,
+      "turn_label_absmean": 0.6986347436904907,
+      "turn_pred_absmean": 0.13863719999790192,
+      "turn_amp_ratio": 0.19844017922878265,
+      "turn_sign_acc": 0.600997506234414,
+      "turn_yr_mse": 0.7710183262825012,
+      "straight_pred_yr_std": 0.226589173078537,
+      "straight_pred_yr_absmean": 0.17257371544837952,
+      "straight_yr_mse": 0.06361929327249527,
+      "ctrl_mse_mean": 0.10959672927856445,
+      "mse_vx_b": 0.22806984186172485,
+      "mse_vy_b": 0.03890161216259003,
+      "mse_vz_b": 6.845895313745132e-06,
+      "mse_yaw_rate": 0.17140859365463257,
+      "turn_straight_mse_ratio": 12.119253242566874
+    }
+  }
+}

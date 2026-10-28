@@ -1,0 +1,12 @@
+{
+  "backbone": "imagenet",
+  "topk": 5,
+  "high_sim": 0.95,
+  "n_train": 6722,
+  "n_val": 935,
+  "nn_sim_median_all": 0.9069289565086365,
+  "nn_sim_median_turn": 0.9207866191864014,
+  "val_turn_with_high_sim_neighbor": 0.42196531791907516,
+  "high_sim_turn_neighbor_is_straight": 0.2191780821917808,
+  "high_sim_turn_same_sign": 0.7808219178082192
+}

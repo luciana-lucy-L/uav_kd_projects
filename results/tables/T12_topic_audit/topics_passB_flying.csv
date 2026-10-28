@@ -1,0 +1,9 @@
+topic,type,hz,bw
+/dynamicNavigation/rrt_path,nav_msgs/Path,0(无消息),0
+/dynamicNavigation/pwl_trajectory,nav_msgs/Path,0(无消息),0
+/dynamicNavigation/poly_traj,nav_msgs/Path,0(无消息),0
+/dynamicNavigation/input_trajectory,nav_msgs/Path,30.303,29.64KB/s
+/dynamicNavigation/bspline_trajectory,nav_msgs/Path,30.114,67.51KB/s
+/autonomous_flight/target_state,tracking_controller/Target,200.000,18.50KB/s
+/CERLAB/quadcopter/cmd_vel,geometry_msgs/TwistStamped,0(无消息),0
+/tracking_controller/target_pose,geometry_msgs/PoseStamped,30.303,2.33KB/s

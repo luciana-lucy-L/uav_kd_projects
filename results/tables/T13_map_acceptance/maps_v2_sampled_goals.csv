@@ -1,0 +1,11 @@
+world,takeoff,reached,n_goals,stuck,timeout,collision_replan,traj_gen_fail,path_len_m,mean_speed,turn_ratio,verdict
+floorplan2_static,yes,6,6,0,0,0,0,32.1,0.85,0.598,✅可用
+floorplan2_dyn12,yes,6,6,0,0,3,0,33.9,0.88,0.586,✅可用
+floorplan3_static,yes,6,6,0,0,0,0,73.7,0.88,0.366,✅可用
+floorplan3_dyn8,yes,6,6,0,0,0,0,75.8,0.95,0.454,✅可用
+floorplan4_static,yes,0,6,6,0,3,5,1.1,0.38,0.857,⛔飞不动
+floorplan1_static,yes,2,6,4,0,18,4,21.1,0.79,0.499,⚠️到达率低
+square_dyn7,yes,6,6,0,0,0,0,46.0,1.00,0.576,✅可用
+building_2f_static,yes,2,6,4,0,4,2,16.7,0.74,0.621,⚠️到达率低
+room_static,yes,0,6,6,0,0,0,0.0,0,0,⛔飞不动
+tunnel_s_shape,yes,6,6,0,0,0,0,61.7,0.81,0.269,✅可用

@@ -1,0 +1,2 @@
+split,episode_id,n,label_yr_std,pred_yr_std,yr_std_ratio,n_turn,turn_label_absmean,turn_pred_absmean,turn_sign_acc
+test,ep_tfar_001,7895,0.34968581795692444,0.22101403772830963,0.632036030292511,1203,0.6986347436904907,0.13863719999790192,0.600997506234414

@@ -1,0 +1,89 @@
+{
+  "run": "runs/bc_v002/20260701_142506",
+  "dataset": "data/processed/uav_kd_v002",
+  "sim_threshold": 0.98,
+  "splits": {
+    "train": {
+      "n_frames": 6722,
+      "n_turn": 1183,
+      "adjacent_cos_median": 0.9752895832061768,
+      "adjacent_above_0.99": 0.07265148131606372,
+      "n_kept": 5006,
+      "kept_ratio": 0.7447188336804522,
+      "compression_factor": 1.3427886536156612,
+      "turn_kept": 935,
+      "yaw_unique_values": 40,
+      "episodes": [
+        {
+          "episode_id": "ep_008",
+          "frames": 995,
+          "kept": 804,
+          "turn_frames": 102,
+          "turn_kept": 90,
+          "kept_ratio": 0.808
+        },
+        {
+          "episode_id": "ep_009",
+          "frames": 888,
+          "kept": 615,
+          "turn_frames": 83,
+          "turn_kept": 34,
+          "kept_ratio": 0.6926
+        },
+        {
+          "episode_id": "ep_test_003",
+          "frames": 866,
+          "kept": 641,
+          "turn_frames": 0,
+          "turn_kept": 0,
+          "kept_ratio": 0.7402
+        },
+        {
+          "episode_id": "ep_test_004",
+          "frames": 902,
+          "kept": 697,
+          "turn_frames": 0,
+          "turn_kept": 0,
+          "kept_ratio": 0.7727
+        },
+        {
+          "episode_id": "ep_test_007",
+          "frames": 3071,
+          "kept": 2249,
+          "turn_frames": 998,
+          "turn_kept": 811,
+          "kept_ratio": 0.7323
+        }
+      ]
+    },
+    "val": {
+      "n_frames": 935,
+      "n_turn": 173,
+      "adjacent_cos_median": 0.9695442914962769,
+      "adjacent_above_0.99": 0.0857449088960343,
+      "n_kept": 760,
+      "kept_ratio": 0.8128342245989305,
+      "compression_factor": 1.230263157894737,
+      "turn_kept": 133,
+      "yaw_unique_values": 16,
+      "episodes": [
+        {
+          "episode_id": "ep_test_005",
+          "frames": 569,
+          "kept": 464,
+          "turn_frames": 0,
+          "turn_kept": 0,
+          "kept_ratio": 0.8155
+        },
+        {
+          "episode_id": "ep_test_006",
+          "frames": 366,
+          "kept": 296,
+          "turn_frames": 173,
+          "turn_kept": 133,
+          "kept_ratio": 0.8087
+        }
+      ]
+    }
+  }
+}

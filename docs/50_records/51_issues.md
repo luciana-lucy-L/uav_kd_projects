@@ -115,3 +115,362 @@ RLException: Invalid <arg> tag: cannot override arg 'world_name', which has alre
 **预防**：环境信息以实测为准，写入 `50_records/52_environment.md` 时附核实日期。
 
 <!-- 新条目追加到下方 -->
+
+---
+
+## 2026-10-22 — `VAR=x cmd | bash script` 的 env 前缀不会传给管道后面的命令
+
+**症状**：采集出的 `metadata.yaml` 里 `world` 字段记成默认值 `corridor_dynamic_9_nohuman`，
+而实际跑的是 `floorplan2_static` —— **与 `ep_v2_fp1_001` 当年的标注错误完全同类**。
+
+**根因**：写成了
+```bash
+WORLD=$WORLD_NAME yes y | bash scripts/launch_collector.sh "$EP"
+```
+`VAR=x` 前缀只作用于**紧跟它的那条命令**（这里是 `yes`），管道后面的 `bash` 拿不到。
+
+**修复**：
+```bash
+yes y | WORLD="$WORLD_NAME" bash scripts/launch_collector.sh "$EP"
+```
+
+**预防**：
+- 采集脚本应当**自己回读实际 world**（例如从 `/gazebo` 参数或 world 文件路径推断），
+  而不是依赖调用方传参 —— 同一个错误已经犯了两次
+- 每条 episode 采完跑 `scripts/verify_episode.sh`，把 `world` 字段纳入核对
+
+---
+
+## 2026-10-22 — ⭐ 通用目标模式会让地图验收得出完全错误的结论
+
+**症状**：用绕原点的环形目标（`4,0 0,4 -4,0 0,-4 6,2 -6,-2`）验收 11 张地图，
+得出的排名与真实可飞性**几乎无关**。换成按几何采样的目标后：
+floorplan2 2/6 → **6/6**、floorplan3 4/6 → **6/6**、square_dyn7 0/6 → **6/6**。
+
+**根因**：环形目标隐含假设"自由空间在原点周围"。三类地图直接失效 ——
+细长结构（tunnel：x∈[-71,66] 而 y 仅 [-8,0]）目标落在结构外；
+有内墙的（floorplan1/4）目标落在墙里；空房间（square_static）目标全可达。
+
+**⚠️ 最危险的一种失败是"看起来最好"**：
+`square_static` 只有 4 面外墙、内部空无一物，于是 6/6 到达、41.9 m、
+**0 次 collision replan** —— 被排成最佳训练图。
+**0 次 collision replan 不是优点，是"没有障碍物可撞"的警报。**
+
+**修复**：`kd_uav/eval/t13_map_geometry.py` 解析 world 的 SDF 几何，
+按真实布局采样合法目标（离墙 ≥1.2 m、目标间距 ≥3 m），并算轨迹到墙的距离。
+
+**预防**：
+1. **任何跨地图/跨场景的比较，目标或任务必须按各场景的真实几何生成**，不能用一套通用模式
+2. **"零异常"要当成警报而不是好消息** —— 先问"是不是根本没触发那个机制"
+3. 地图验收必须同时报**离障距离**：>5 m 是空地飞行（没有可学的避障），<1 m 是过紧（教师瘫痪）
+4. 解析 SDF 时注意：link 的 `<pose>` 在 `<visual>` **之后**，要先剔掉 collision/visual 子块；
+   地板是 `sz` 极小的大 box，必须过滤（否则全图距离为 0）
+
+---
+
+## 2026-10-22 — ⛔ 无人机沉到原点后无法热恢复，只能重启整个仿真
+
+**症状**：飞行中无人机位置变成**正好 (0, 0, 0)**（spawn 原点，不是随机位置），
+`/autonomous_flight/target_state` 随即停发，采集静默归零。
+
+**已验证无效的恢复手段**：
+1. `rosservice call /gazebo/set_model_state ... z: 0.5` —— 返回 `success: True`，
+   但插件每个仿真步都覆盖，odom 仍是 (0,0,0)
+2. `rostopic pub /CERLAB/quadcopter/takeoff std_msgs/Empty` —— 无反应
+3. 只重启教师（kill + 重新 roslaunch）—— 仍不起飞
+
+**唯一有效**：**重启整个仿真栈**（Gazebo + 教师），且必须在**全新 ROS master** 上起 ——
+否则会撞上本文件已记录的"master 残留僵尸注册导致新节点静默退出"。
+完整清理：`kill` 所有 `roslaunch`，再 `pkill -9 gzserver gzclient rosmaster`，
+确认 `pgrep -x gzserver` 为空后再起。
+
+**预防**：
+- 每个 episode 开始前用 `scripts/launch_collector.sh` 的预检（odom z<0.5 中止）
+- **长 session 中途也可能沉**（本次是在一次约 11 分钟的话题审计过程中沉的），
+  所以采集脚本应当**周期性检查 z**，而不是只在开始时检查一次
+- 统一用 `scripts/ros_env.sh` 这段 env，不要临时拼
+
+---
+
+## 2026-10-22 — `pkill -f <模式>` 会杀掉自己的 shell
+
+**症状**：`pkill -f fly_goal_sequence` 执行后整条命令返回 exit 144，自身被终止。
+
+**根因**：当前 shell 的命令行里**包含这个模式串本身**（因为 pkill 的参数就在 cmdline 里），
+`-f` 做全命令行匹配，于是把自己也匹配上了。
+
+**修复**：按 PID 精确杀：
+```bash
+for p in $(pgrep -x python3); do
+  tr '\0' ' ' < /proc/$p/cmdline | grep -q fly_goal && kill $p
+done
+```
+
+**预防**：任何 `pkill -f` 都先用 `pgrep -af` 看一眼匹配到了谁。
+
+---
+
+## 2026-10-06 — ⭐⭐ 近邻分析比对了两个有重叠的集合，"一致性"其实是泄露本身
+
+**症状**：T4 第一版比较 v002 **val → train** 的视觉近邻，得出"高相似度对里 78.1% 符号相同、
+仅 21.9% 的近邻是直飞 → 标签基本一致，M2 不成立"。据此一度判为"学习/表征问题"。
+
+**根因**：val 的 `ep_test_006` 与 train 的 `ep_test_007` **走了同一段走廊**。
+两个集合有重叠时，匹配上的帧动作当然一致 —— **这恰恰就是数据泄露本身，不是"标签一致"的证据**。
+换成"训练集内部跨 episode"（排除同 episode）后，同一阈值下结论完全反转：
+
+| | val→train（被污染） | train 内跨 episode（正确，T9） |
+|---|---|---|
+| 近邻符号相同（sim≥0.95） | 78.1% | **0.0%** |
+| 近邻是"直飞" | 21.9% | **100.0%** |
+
+**修复**：`kd_uav/eval/t9_action_ambiguity.py` 强制排除同 episode；
+`t4_neighbor_conflict.py` 改用 `--query-dataset` 指向**独立采集的新测试集**，转为泄露核查工具。
+
+**预防**：**任何近邻 / 相似度 / 一致性分析，先问"这两个集合是否有重叠"。**
+有重叠时，测出的"一致"是重叠的函数，不是规律的函数。
+排除同 episode、同轨迹、同地图是最低要求。已废结论保留在 `results/figures/T4/` 作为记录。
+
+---
+
+## 2026-10-06 — v002 的 val 存在 13.6% 视觉泄露，历史指标被抬高 ~2.3 倍
+
+**症状**：三个 v1 学生在 v002 val 上的转向幅值比 0.25–0.45，看起来"转向幅度不足"；
+换到独立采集的 T-far 测试集后掉到 0.14–0.27，**Pearson r 从 0.455 崩到 0.073，R² 全面为负**。
+
+**根因**：val 的 `ep_test_006` 与 train 的 `ep_test_007` 同走廊，
+**13.6% 的 val 帧（转向帧 32.9%）**在 train 里有余弦相似度 ≥0.98 的近邻。
+模型表现是相似度的阶梯函数（≥0.98 档漏检率 0%，0.85–0.90 档 60%）
+—— 高分来自**检索**，不是推理。
+
+**修复**：新采三级测试集（T-near / T-mid / T-far），**以 T-far（泄露 0.00%）为唯一可信口径**。
+`41_diagnostics.md` §T8 已重写 v1 基线；G1 判据标记失效待重标定。
+
+**预防**：
+1. **按 episode 划分不足以防泄露** —— 必须按**地图 / 走廊段**划分，或显式核查近重复率
+2. 任何新 split 上线前跑一次泄露核查（门槛：≥0.98 近重复率 < 2%），
+   脚本见 `kd_uav/eval/t4_neighbor_conflict.py`
+3. **幅值比不能单独报**：SelfRedWP 在 T-far 幅值比最高（0.273）而 r 最低（0.022）。
+   已写入 `40_experiments.md` §4.1：跨臂比较必须幅值比 + 相关系数同时报
+
+---
+
+## 2026-09-22 — 用训练好的 backbone 量数据冗余，会把冗余低估一倍
+
+**症状**：同一份 v002 train、同一个阈值 0.98，去重后的压缩倍数差一倍：
+训练后 backbone **1.34×**，未微调的 ImageNet backbone **2.28×**。
+
+**根因**：训练后的 backbone 已经背下训练集（T1 实测 last ckpt 训练集 yaw MSE 0.0009），
+会**人为拉开近重复帧的表征距离**，让真正重复的帧看起来不像。用它量冗余是循环论证。
+
+**修复**：T7 / T4 / T9 的所有近邻与相似度分析一律改用**未在本数据集微调的 ImageNet backbone**。
+
+**预防**：**凡是"用模型的特征去评判它自己的训练数据"的分析，都必须用未微调的特征。**
+包括：冗余度、近邻一致性、泄露核查、难样本挖掘。
+
+---
+
+## 2026-09-22 — 跨 world 采集产出 0 帧（`ep_v2_fp1_001`）✅ 根因已确认
+
+**症状**：rosbag 正常落盘 **5.5 G**、`metadata.yaml` 记 `n_goals: 19`，
+但 **7 个 CSV 全部只有表头、`images/` 为空、`total_frames: 0`**。
+
+**根因（2026-10-22 用 rosbag 核实）**：
+无人机在更早一次坠机后沉到地面 (0,0,0)，教师无法规划，所有目标判 STUCK，
+`/autonomous_flight/target_state` 停发 → 采集节点的同步器永远凑不齐一帧 → 零输出。
+
+bag 内容是决定性证据：
+
+| 话题 | 消息数 |
+|---|---|
+| `/camera/color/image_raw` | **6349** ← 相机正常 |
+| `/dynamicNavigation/bspline_trajectory` | 6413 ← 规划器在发 |
+| `/CERLAB/quadcopter/odom` / `pose` | 5658 / 6205 |
+| `/move_base_simple/goal` | 19 ← 目标确实发出去了 |
+| **`/autonomous_flight/target_state`** | **0（整个话题不在包里）** |
+
+⛔ **与 world 切换无关。** 本条目先前推测的"world 参数没传到采集节点"**是错的**：
+相机与规划器都在正常工作，`sim_world.launch` 的 world 切换没有问题。
+`metadata.yaml` 里记成 `corridor_dynamic_9_nohuman` 只是采集脚本的 `WORLD` 变量当时被硬编码，
+**标注错了，不是实际跑错**（实际跑的是 floorplan1）。
+
+**修复**（已在 `scripts/launch_collector.sh` 实装，待端到端验证）：
+1. 采集前检查 `/CERLAB/quadcopter/odom`：`z < 0.5` 或位置恰为 (0,0,0) 即判为未起飞，中止并提示复位
+2. 采集前检查 `rosparam get /autonomous_flight/use_yaw_control`
+3. `WORLD` 改为环境变量传入，不再硬编码
+
+**预防**：
+- **"bag 有数据"不等于"采集成功"**。判断采集是否正常，看的是 `target_state` 这类
+  **教师决策话题**有没有在发，不是看相机
+- 每个 episode 开始前确认无人机**在空中**。坠机后教师不会自动恢复
+- ⚠️ **仍未端到端验证**：跨 world 采集至今没有成功过一次。T13 要补这一步
+
+---
+
+## 2026-09-11 — `is_turning` 字段在 v002 数据集里不存在
+
+**症状**：`41_diagnostics.md` 的 T1/T2/T4 与 `40_experiments.md` 的"转向帧分层指标"都按 `is_turning=True` 描述，
+但 `data/processed/uav_kd_v002/manifest.csv` 只有 `valid / valid_motion / valid_traj`，npz 里也没有该键。
+
+**根因**：`is_turning` 是 `21_data_spec.md` 为 **v2 数据集**规划的新字段（⭐ v2 新增：|yaw_rate| > 0.15），
+v002 是 v1 时期构建的，没有它。文档写作时把"将来会有"当成了"现在就有"。
+
+**修复**：诊断脚本一律离线计算 `|ctrl_body[3]| > 阈值`。
+**顺带结论**：v002 的 `|yaw_rate|` 在 **(0.01, 0.30) 区间内没有任何样本**，
+所以阈值取 0.15（21_data_spec 定义）与取 0.3（dataset_builder 的 yaw_threshold）得到**完全相同**的子集，
+这个超参在 v002 上不需要做敏感性分析。
+
+**预防**：引用数据字段前先 `head -1 manifest.csv`；文档里对"计划字段"标注生效的数据集版本。
+
+---
+
+## 2026-09-11 — 教师的 yaw_rate 是离散信号，不是连续量
+
+**症状**：统计 v002 全部 valid_motion 帧的 `ctrl_body[3]`：
+
+```
+唯一取值只有 40 个；  0.000 出现 6301 次（82.3%）
+分布空洞：|yaw_rate| 落在 [0.01, 0.30) 区间的样本数 = 0
+非零值集中在 ±0.333 / ±0.5 / ±0.75 / ±0.833 / ±1.0 … ±3.0
+```
+
+对照：同一批帧的 `vx_b` 有 **1104 个**不同取值（连续）。
+
+**根因**：CERLAB `target_state` 的偏航分量是离散/bang-bang 输出，不是平滑控制量。
+
+**影响**：
+1. yaw_rate 维度本质是"**要么不转、要么按量化档位硬转**"的决策信号，与其余三维性质不同
+2. 未加权 MSE 在这种 82% 为零的双峰标签上，条件均值即最优解 —— 这是 v1 幅值塌缩现象的直接数学解释之一
+3. "整体 yr_std"是被 82% 零标签稀释的指标，**跨臂比较必须用转向帧分层指标**
+4. R2 若考虑把 yaw 头改成分类 / 离散化输出，本条是依据
+
+**预防**：新增标签维度时先看唯一值个数，再决定回归还是分类。
+
+---
+
+## 2026-09-11 — v002 的 val split 无法测量转向泛化 ⛔
+
+**症状**：T1 中 val 的"方向正确率"在 55%–88% 之间剧烈波动，且与幅值指标不相关。
+
+**根因**：v002 的 val 只有两条 episode：
+- `ep_test_005`（569 帧）：yaw_rate **恒为 0**，一帧转向都没有
+- `ep_test_006`（366 帧）：121 个转向帧，**全部是右转（yaw_rate < 0），左转 0 帧**
+
+因此 val 上的 sign_acc 实际只是在统计"模型输出负数的比例"，没有判别力。
+训练集也偏：880 个转向帧中 772 个（87.7%）来自 `ep_test_007` 一条 episode，
+`ep_test_003 / 004` 完全没有转向帧。
+
+**修复**：val 上只解读幅值比与漏检/误报率，**不解读方向正确率**；T1 结论已注明该 caveat。
+
+**预防（R2 采集必须满足）**：
+1. val / test 的转向帧必须**左右转都有**，且分布在 **≥ 2 条 episode** 上
+2. 单条 episode 不得贡献超过 50% 的转向帧监督
+3. 采集完成后先跑一次分层统计再开训，不要等到诊断阶段才发现
+
+---
+
+## 2026-09-11 — ⭐ 教师从来不会"边飞边转"（`use_yaw_control: false`）
+
+**症状**：v002 的 yaw_rate 只有 40 个取值、82.3% 恰为 0、`[0.01, 0.30)` 区间为空。
+统计转向帧的机体速度：
+
+```
+转向帧 (|yaw_rate|>0.15, n=1356)：speed 中位数 = 0.0000，speed<0.05 的比例 = 100.0%
+直飞帧 (n=6301)                ：speed 中位数 = 0.7061
+```
+
+**100.0%，一帧例外都没有。** 转向与平移在数据里是完全不相交的两个集合。
+
+**根因**：`cerlab_ws/.../autonomous_flight/cfg/dynamic_navigation/flight_base.yaml`
+
+```yaml
+no_yaw_turning: false
+use_yaw_control: false      # ← 这一行
+```
+
+`dynamicNavigation.cpp:489` 的三分支：
+
+```cpp
+if (not this->useYawControl_){ target.yaw = this->facingYaw_; }      // ← 实际走的
+else if (this->noYawTurning_){ target.yaw = <当前朝向>; }
+else { target.yaw = atan2(vel(1), vel(0)); }                          // ← 从未执行
+```
+
+`use_yaw_control: false` 让"偏航跟随速度方向"的分支**一次都没有执行过**。飞行期偏航角冻结在
+`facingYaw_`，转向只来自重规划时 `moveToOrientation()` 的阻塞式原地旋转，角速度恒为
+`desired_angular_velocity: 0.5 rad/s` —— 这解释了 yaw_rate 的全部离散性。
+
+**影响**：
+1. **学生学不会转弯飞行，因为教师从没演示过**（T1 的泛化失败有一半根源在这里）
+2. yaw_rate 本质是三分类（不转 / 左转 / 右转），MSE 回归是错配的
+3. 原地旋转时 `bspline_trajectory` 不重发 → `valid_traj` 退化。实测转向帧被丢弃 **26.2%**，
+   直飞帧只丢 6.9%，差 3.8 倍 —— TrajKD / JointKD 损失了 1/4 的转向监督
+4. 对 A 轴（T6）：原地旋转时 τ 退化而 U 不退化，两层知识的差异建立在教师的这个实现怪癖上，
+   **不是"规划层 vs 执行层"的本质区别**，T6 判读时必须扣掉这一项
+
+**修复（已验证，2026-09-11 pilot A/B 实测）**：
+不改 CERLAB 源码（CLAUDE.md §1），用 `ros_ws/.../launch/teacher_yaw_control.launch`
+在 include 之后覆盖 ROS 参数：
+
+```bash
+roslaunch uav_kd_data_collector teacher_yaw_control.launch use_yaw_control:=true
+# 日志出现 "[AutoFlight]: Yaw control use is set to: 1" 即生效
+```
+
+**5 分钟 A/B（2026-09-22 复测，同 world / 同起点 / 同一 10 目标序列）**，
+取**飞行段口径**（speed > 0.3 m/s 且 |yr| ≤ 3，排除悬停与下方的 atan2 低速抖动）：
+
+| 指标 | A：false（= v002 教师） | B：true |
+|---|---|---|
+| 飞行段帧数 | 10534 | 13238 |
+| yaw_rate 唯一值个数 | **1** | **2545** |
+| 恰为 0 的比例 | **100.0%** | 59.3% |
+| `[0.01,0.30)` 区间帧数 | **0** | **1993** |
+| ⭐ **飞行中的转向帧** | **0 帧** | **4134 帧（31.2%）** |
+| 转向帧 speed 中位数 | —— | 0.6929 |
+| 左 / 右转平衡 | —— | 42.2% / 57.8% |
+
+**A 组飞行段 10534 帧里，转向帧是 0 —— 不是"接近 0"，是精确的零。**
+教师在 `use_yaw_control: false` 下**从不边飞边转**，这是确定性事实而非统计倾向。
+（全帧口径下 A 组有 3776 个转向帧，但其 speed<0.05 的比例为 **100.0%**，全部是原地旋转。）
+
+**稳定性（5 分钟同序列实测，结论：与 yaw 控制无关）**
+
+| | Trajectory generation fails | Replan for collision | optimizer fail |
+|---|---|---|---|
+| A: use_yaw_control=false | 3 | 24 | 6 |
+| B: use_yaw_control=true | 3 | 23 | 8 |
+
+**两组几乎相同** ⇒ 失败来自这条刻意苛刻的 10 目标序列（含 4 次掉头），
+不是 `use_yaw_control` 引入的。开启该参数**不降低教师稳定性**。
+（10 个目标中约 3 个未到达，采集时需逐 episode 质检，别把失败段当有效数据。）
+
+**⚠️ 连带缺陷：`atan2(vel_y, vel_x)` 在低速时剧烈抖动**
+
+B 组开启后，目标偏航由 `atan2(vel(1), vel(0))` 决定。UAV 减速时速度矢量方向被噪声主导：
+
+| 速度区间 | \|yr\|>3 rad/s 的占比 | max \|yr\| |
+|---|---|---|
+| [0.05, 0.20) | **9.97%** | 489 rad/s |
+| [0.20, 0.40) | 2.98% | 28 |
+| [0.80, 2.00) | 0.43% | 5 |
+
+这不是测量伪影（dt 中位数正常 0.006 s），是该参数的真实副作用。
+**采集时必须处理**：按 `speed > 0.3` 分层，或对目标偏航做限幅 / 低通。
+本条也是"飞行段口径"这个过滤标准的由来。
+
+**预防**：新数据集采集前，先跑 `scripts/probe_teacher_yaw.py` 确认教师行为，
+不要假定教师的默认配置就是想要的行为。
+
+---
+
+## 2026-09-11 — source 顺序：ros_ws 放最后会让 CERLAB 节点起不来
+
+**症状**：`roslaunch` 打印完参数后直接 `No processes to monitor`，节点静默退出，无报错。
+
+**根因**：`source ros_ws/devel/setup.bash` 放在 `cerlab_ws` 之后，会把 cerlab_ws 从
+`LD_LIBRARY_PATH` / `PYTHONPATH` / `ROS_PACKAGE_PATH` 里挤掉，节点找不到共享库。
+`scripts/launch_collector.sh` 的注释里记过这件事，但没进 issues。
+
+**修复**：三个 workspace source 完之后手动补回（照抄 `launch_collector.sh` 的五行 export）。
+**预防**：任何同时用到 cerlab_ws 和 ros_ws 的终端，都用同一段 env 片段，不要临时拼。

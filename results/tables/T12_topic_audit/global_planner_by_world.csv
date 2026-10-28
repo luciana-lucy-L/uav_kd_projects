@@ -1,0 +1,6 @@
+world,use_global_planner,takeoff_ok,rrt_path_hz,poly_traj_hz,pwl_hz,bspline_hz,target_state_hz,log_hint
+floorplan2_static,true,yes,30.272,30.303,0,30.271,200.000,
+floorplan2_static,false,yes,0,0,0,30.366,200.000,
+corridor_dynamic_9,true,yes,30.335,30.242,0,30.526,199.399,
+floorplan1_static,true,yes,0,0,0,0,0,;ExceedPathCheck
+room_static,true,no,,,,,,起飞失败

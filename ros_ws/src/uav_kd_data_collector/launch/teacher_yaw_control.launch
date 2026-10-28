@@ -1,0 +1,41 @@
+<launch>
+  <!-- ===================================================================
+       CERLAB 教师 + 偏航控制模式覆盖
+       ===================================================================
+       背景（2026-09-11 发现）：
+         cfg/dynamic_navigation/flight_base.yaml 里 use_yaw_control: false，
+         导致 dynamicNavigation.cpp:489 永远走 target.yaw = facingYaw_ 分支，
+         飞行期偏航角冻结；转向只来自重规划时的 moveToOrientation 原地旋转。
+         实测 v002：100.0% 的转向帧 speed = 0（教师从不边飞边转）。
+
+         use_yaw_control:=true  -> 走 target.yaw = atan2(vel(1), vel(0))
+                                   偏航跟随速度方向，边飞边连续转向。
+
+       ⚠️ 不修改 CERLAB 源码（CLAUDE.md §1）。这里只在 include 之后覆盖
+          ROS 参数 —— roslaunch 按文档顺序设置参数，后设的覆盖先设的。
+
+       用法：
+         roslaunch uav_kd_data_collector teacher_yaw_control.launch
+         roslaunch uav_kd_data_collector teacher_yaw_control.launch use_yaw_control:=false  # 对照组
+       =================================================================== -->
+
+  <arg name="use_yaw_control" default="true"/>
+  <arg name="no_yaw_turning"  default="false"/>
+  <!-- ⚠️ use_global_planner 默认 false（CERLAB 原值）。设为 true 会让教师先用 RRT
+       规划全局路线再跟踪，于是 dynamicNavigation/{rrt_path,poly_traj,pwl_trajectory}
+       三条话题才开始发布（T12 实测：false 时三条恒为空）。
+       ⛔ 但这会**改变教师的飞行策略**，必须在采集前统一决定，训练集与评价集保持一致。
+       见 docs/30_plan/33_ds1_plan.md §1.6 -->
+  <arg name="use_global_planner" default="false"/>
+  <!-- RRT 搜索超时（CERLAB 默认 0.1 s，很紧）。2026-10-23 复核时加入，用于排查
+       use_global_planner=true 时教师瘫痪是否由超时过短导致。 -->
+  <arg name="rrt_timeout" default="0.1"/>
+
+  <include file="$(find autonomous_flight)/launch/dynamic_navigation.launch"/>
+
+  <!-- 覆盖 flight_base.yaml 里的同名参数（ns=autonomous_flight） -->
+  <param name="/autonomous_flight/use_yaw_control" value="$(arg use_yaw_control)" type="bool"/>
+  <param name="/autonomous_flight/no_yaw_turning"  value="$(arg no_yaw_turning)"  type="bool"/>
+  <param name="/autonomous_flight/use_global_planner" value="$(arg use_global_planner)" type="bool"/>
+  <param name="/rrt/timeout" value="$(arg rrt_timeout)" type="double"/>
+</launch>

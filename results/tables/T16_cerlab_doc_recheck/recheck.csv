@@ -1,0 +1,4 @@
+case,use_global_planner,rrt_timeout,esdf_hz,esdf_bw,rrt_path_hz,poly_hz,pwl_hz,bspline_hz,path_len_m,moved
+gp_off_t01,false,0.1,19.958,5.29MB/s,0,0,0,30.494,17.1,是
+gp_on_t05,true,0.5,19.960,7.26MB/s,0,0,0,0,0.0,否
+gp_on_t20,true,2.0,19.958,6.77MB/s,0,0,0,0,11.0,是

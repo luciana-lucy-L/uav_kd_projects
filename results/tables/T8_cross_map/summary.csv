@@ -1,0 +1,10 @@
+model,level,world,n,turn_amp_ratio,pearson_r,slope,turn_sign_acc,yr_std_ratio,mse_yaw_rate,leak_ge098_all,leak_ge098_turn
+BC,tnear,corridor_dynamic_9,9428,0.2193,0.0527,0.0100,0.5544,0.3451,0.2779,0.0375,0.1100
+BC,tmid,corridor_static,10931,0.2822,0.0643,0.0106,0.5056,0.5009,0.1951,0.0376,0.1066
+BC,tfar,floorplan1_dynamic_16,7895,0.1984,0.0727,0.0438,0.6010,0.6320,0.1714,0.0000,0.0000
+TrajKD,tnear,corridor_dynamic_9,8363,0.1325,0.1690,0.0509,0.6964,0.2725,0.1714,0.0375,0.1100
+TrajKD,tmid,corridor_static,10127,0.1867,0.2730,0.1018,0.7523,0.3549,0.1185,0.0376,0.1066
+TrajKD,tfar,floorplan1_dynamic_16,6657,0.1399,0.0333,0.0113,0.5760,0.3449,0.1072,0.0000,0.0000
+SelfRedWP,tnear,corridor_dynamic_9,8363,0.1111,0.2005,0.0497,0.7002,0.2347,0.1683,0.0375,0.1100
+SelfRedWP,tmid,corridor_static,10127,0.1330,0.2368,0.0683,0.6735,0.2946,0.1219,0.0376,0.1066
+SelfRedWP,tfar,floorplan1_dynamic_16,6657,0.2731,0.0216,0.0023,0.5828,0.6620,0.1590,0.0000,0.0000

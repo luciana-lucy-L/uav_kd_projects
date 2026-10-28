@@ -1,0 +1,767 @@
+{
+  "params": {
+    "raw_root": "data/raw",
+    "episodes": null,
+    "xy_res": 0.5,
+    "yaw_res": 30.0,
+    "goal_res": 30.0,
+    "speed_min": 0.3,
+    "yr_max": 3.0,
+    "turn_threshold": 0.15,
+    "exp": "T11_coverage_budget",
+    "results_root": "results"
+  },
+  "episodes": [
+    {
+      "episode": "ep_008",
+      "minutes": 1.74,
+      "distance_m": 24.9,
+      "n_frames": 2457,
+      "n_valid": 757,
+      "n_turn": 0,
+      "turn_ratio": 0.0,
+      "n_cells": 57,
+      "n_turn_cells": 0,
+      "frames_per_cell": 13.28,
+      "has_goal": false,
+      "n_states": 0,
+      "n_turn_states": 0,
+      "frames_per_state": null,
+      "cells_per_min": 32.8,
+      "states_per_min": null,
+      "turn_states_per_min": null,
+      "keep_015": 129,
+      "keep_025": 83,
+      "keep_050": 42
+    },
+    {
+      "episode": "ep_009",
+      "minutes": 0.74,
+      "distance_m": 23.2,
+      "n_frames": 1337,
+      "n_valid": 758,
+      "n_turn": 0,
+      "turn_ratio": 0.0,
+      "n_cells": 57,
+      "n_turn_cells": 0,
+      "frames_per_cell": 13.3,
+      "has_goal": false,
+      "n_states": 0,
+      "n_turn_states": 0,
+      "frames_per_state": null,
+      "cells_per_min": 76.9,
+      "states_per_min": null,
+      "turn_states_per_min": null,
+      "keep_015": 136,
+      "keep_025": 83,
+      "keep_050": 43
+    },
+    {
+      "episode": "ep_test_001",
+      "minutes": 0.48,
+      "distance_m": 24.2,
+      "n_frames": 864,
+      "n_valid": 808,
+      "n_turn": 0,
+      "turn_ratio": 0.0,
+      "n_cells": 52,
+      "n_turn_cells": 0,
+      "frames_per_cell": 15.54,
+      "has_goal": false,
+      "n_states": 0,
+      "n_turn_states": 0,
+      "frames_per_state": null,
+      "cells_per_min": 108.4,
+      "states_per_min": null,
+      "turn_states_per_min": null,
+      "keep_015": 145,
+      "keep_025": 90,
+      "keep_050": 47
+    },
+    {
+      "episode": "ep_test_002",
+      "minutes": 0.49,
+      "distance_m": 26.6,
+      "n_frames": 875,
+      "n_valid": 875,
+      "n_turn": 0,
+      "turn_ratio": 0.0,
+      "n_cells": 61,
+      "n_turn_cells": 0,
+      "frames_per_cell": 14.34,
+      "has_goal": false,
+      "n_states": 0,
+      "n_turn_states": 0,
+      "frames_per_state": null,
+      "cells_per_min": 125.7,
+      "states_per_min": null,
+      "turn_states_per_min": null,
+      "keep_015": 158,
+      "keep_025": 100,
+      "keep_050": 52
+    },
+    {
+      "episode": "ep_test_003",
+      "minutes": 0.56,
+      "distance_m": 25.5,
+      "n_frames": 1013,
+      "n_valid": 835,
+      "n_turn": 0,
+      "turn_ratio": 0.0,
+      "n_cells": 60,
+      "n_turn_cells": 0,
+      "frames_per_cell": 13.92,
+      "has_goal": false,
+      "n_states": 0,
+      "n_turn_states": 0,
+      "frames_per_state": null,
+      "cells_per_min": 106.6,
+      "states_per_min": null,
+      "turn_states_per_min": null,
+      "keep_015": 151,
+      "keep_025": 94,
+      "keep_050": 49
+    },
+    {
+      "episode": "ep_test_004",
+      "minutes": 0.53,
+      "distance_m": 27.3,
+      "n_frames": 958,
+      "n_valid": 895,
+      "n_turn": 0,
+      "turn_ratio": 0.0,
+      "n_cells": 60,
+      "n_turn_cells": 0,
+      "frames_per_cell": 14.92,
+      "has_goal": false,
+      "n_states": 0,
+      "n_turn_states": 0,
+      "frames_per_state": null,
+      "cells_per_min": 112.9,
+      "states_per_min": null,
+      "turn_states_per_min": null,
+      "keep_015": 160,
+      "keep_025": 101,
+      "keep_050": 53
+    },
+    {
+      "episode": "ep_test_005",
+      "minutes": 0.32,
+      "distance_m": 16.7,
+      "n_frames": 569,
+      "n_valid": 569,
+      "n_turn": 0,
+      "turn_ratio": 0.0,
+      "n_cells": 40,
+      "n_turn_cells": 0,
+      "frames_per_cell": 14.22,
+      "has_goal": false,
+      "n_states": 0,
+      "n_turn_states": 0,
+      "frames_per_state": null,
+      "cells_per_min": 126.8,
+      "states_per_min": null,
+      "turn_states_per_min": null,
+      "keep_015": 100,
+      "keep_025": 63,
+      "keep_050": 33
+    },
+    {
+      "episode": "ep_test_006",
+      "minutes": 0.53,
+      "distance_m": 5.6,
+      "n_frames": 962,
+      "n_valid": 178,
+      "n_turn": 0,
+      "turn_ratio": 0.0,
+      "n_cells": 14,
+      "n_turn_cells": 0,
+      "frames_per_cell": 12.71,
+      "has_goal": false,
+      "n_states": 0,
+      "n_turn_states": 0,
+      "frames_per_state": null,
+      "cells_per_min": 26.2,
+      "states_per_min": null,
+      "turn_states_per_min": null,
+      "keep_015": 31,
+      "keep_025": 20,
+      "keep_050": 10
+    },
+    {
+      "episode": "ep_test_007",
+      "minutes": 2.61,
+      "distance_m": 59.8,
+      "n_frames": 4405,
+      "n_valid": 1738,
+      "n_turn": 0,
+      "turn_ratio": 0.0,
+      "n_cells": 141,
+      "n_turn_cells": 0,
+      "frames_per_cell": 12.33,
+      "has_goal": false,
+      "n_states": 0,
+      "n_turn_states": 0,
+      "frames_per_state": null,
+      "cells_per_min": 53.9,
+      "states_per_min": null,
+      "turn_states_per_min": null,
+      "keep_015": 290,
+      "keep_025": 185,
+      "keep_050": 99
+    },
+    {
+      "episode": "ep_tfar_001",
+      "minutes": 5.48,
+      "distance_m": 191.2,
+      "n_frames": 9241,
+      "n_valid": 6402,
+      "n_turn": 0,
+      "turn_ratio": 0.0,
+      "n_cells": 289,
+      "n_turn_cells": 0,
+      "frames_per_cell": 22.15,
+      "has_goal": true,
+      "n_states": 306,
+      "n_turn_states": 0,
+      "frames_per_state": 20.92,
+      "cells_per_min": 52.7,
+      "states_per_min": 55.8,
+      "turn_states_per_min": null,
+      "keep_015": 1029,
+      "keep_025": 643,
+      "keep_050": 335
+    },
+    {
+      "episode": "ep_tfar_002",
+      "minutes": 6.34,
+      "distance_m": 147.1,
+      "n_frames": 10743,
+      "n_valid": 4648,
+      "n_turn": 0,
+      "turn_ratio": 0.0,
+      "n_cells": 270,
+      "n_turn_cells": 0,
+      "frames_per_cell": 17.21,
+      "has_goal": true,
+      "n_states": 280,
+      "n_turn_states": 0,
+      "frames_per_state": 16.6,
+      "cells_per_min": 42.6,
+      "states_per_min": 44.2,
+      "turn_states_per_min": null,
+      "keep_015": 750,
+      "keep_025": 467,
+      "keep_050": 246
+    },
+    {
+      "episode": "ep_tmid_001",
+      "minutes": 2.67,
+      "distance_m": 91.2,
+      "n_frames": 4801,
+      "n_valid": 2282,
+      "n_turn": 0,
+      "turn_ratio": 0.0,
+      "n_cells": 161,
+      "n_turn_cells": 0,
+      "frames_per_cell": 14.17,
+      "has_goal": true,
+      "n_states": 165,
+      "n_turn_states": 0,
+      "frames_per_state": 13.83,
+      "cells_per_min": 60.4,
+      "states_per_min": 61.9,
+      "turn_states_per_min": null,
+      "keep_015": 437,
+      "keep_025": 279,
+      "keep_050": 147
+    },
+    {
+      "episode": "ep_tmid_002",
+      "minutes": 5.66,
+      "distance_m": 150.4,
+      "n_frames": 8722,
+      "n_valid": 5028,
+      "n_turn": 0,
+      "turn_ratio": 0.0,
+      "n_cells": 261,
+      "n_turn_cells": 0,
+      "frames_per_cell": 19.26,
+      "has_goal": true,
+      "n_states": 279,
+      "n_turn_states": 0,
+      "frames_per_state": 18.02,
+      "cells_per_min": 46.1,
+      "states_per_min": 49.3,
+      "turn_states_per_min": null,
+      "keep_015": 824,
+      "keep_025": 514,
+      "keep_050": 269
+    },
+    {
+      "episode": "ep_tnear_001",
+      "minutes": 2.56,
+      "distance_m": 98.9,
+      "n_frames": 4609,
+      "n_valid": 2265,
+      "n_turn": 0,
+      "turn_ratio": 0.0,
+      "n_cells": 149,
+      "n_turn_cells": 0,
+      "frames_per_cell": 15.2,
+      "has_goal": true,
+      "n_states": 162,
+      "n_turn_states": 0,
+      "frames_per_state": 13.98,
+      "cells_per_min": 58.2,
+      "states_per_min": 63.3,
+      "turn_states_per_min": null,
+      "keep_015": 461,
+      "keep_025": 292,
+      "keep_050": 155
+    },
+    {
+      "episode": "ep_tnear_002",
+      "minutes": 5.26,
+      "distance_m": 133.8,
+      "n_frames": 8369,
+      "n_valid": 4053,
+      "n_turn": 0,
+      "turn_ratio": 0.0,
+      "n_cells": 208,
+      "n_turn_cells": 0,
+      "frames_per_cell": 19.49,
+      "has_goal": true,
+      "n_states": 219,
+      "n_turn_states": 0,
+      "frames_per_state": 18.51,
+      "cells_per_min": 39.5,
+      "states_per_min": 41.6,
+      "turn_states_per_min": null,
+      "keep_015": 697,
+      "keep_025": 439,
+      "keep_050": 226
+    },
+    {
+      "episode": "ep_v2_pilot_001",
+      "minutes": 5.34,
+      "distance_m": 50.8,
+      "n_frames": 8247,
+      "n_valid": 1673,
+      "n_turn": 403,
+      "turn_ratio": 0.2409,
+      "n_cells": 166,
+      "n_turn_cells": 121,
+      "frames_per_cell": 10.08,
+      "has_goal": true,
+      "n_states": 223,
+      "n_turn_states": 142,
+      "frames_per_state": 7.5,
+      "cells_per_min": 31.1,
+      "states_per_min": 41.8,
+      "turn_states_per_min": 26.6,
+      "keep_015": 288,
+      "keep_025": 191,
+      "keep_050": 124
+    },
+    {
+      "episode": "ep_v2_pilot_002",
+      "minutes": 1.84,
+      "distance_m": 86.3,
+      "n_frames": 3306,
+      "n_valid": 2454,
+      "n_turn": 592,
+      "turn_ratio": 0.2412,
+      "n_cells": 214,
+      "n_turn_cells": 151,
+      "frames_per_cell": 11.47,
+      "has_goal": true,
+      "n_states": 309,
+      "n_turn_states": 202,
+      "frames_per_state": 7.94,
+      "cells_per_min": 116.6,
+      "states_per_min": 168.3,
+      "turn_states_per_min": 110.0,
+      "keep_015": 508,
+      "keep_025": 330,
+      "keep_050": 238
+    },
+    {
+      "episode": "ep_v2_pilot_003",
+      "minutes": 3.71,
+      "distance_m": 112.0,
+      "n_frames": 3959,
+      "n_valid": 3629,
+      "n_turn": 913,
+      "turn_ratio": 0.2516,
+      "n_cells": 284,
+      "n_turn_cells": 205,
+      "frames_per_cell": 12.78,
+      "has_goal": true,
+      "n_states": 429,
+      "n_turn_states": 275,
+      "frames_per_state": 8.46,
+      "cells_per_min": 76.6,
+      "states_per_min": 115.8,
+      "turn_states_per_min": 74.2,
+      "keep_015": 655,
+      "keep_025": 441,
+      "keep_050": 327
+    }
+  ],
+  "summary": {
+    "v2 协议（yaw_control=true，有转向）": {
+      "n_episodes": 3,
+      "frames_per_state": 7.94,
+      "frames_per_min": 978.167115902965,
+      "states_per_min": 115.8,
+      "turn_ratio": 0.2412,
+      "keep_ratio_025": 0.12152108018737945,
+      "kept_frames_per_min": 118.86792452830188,
+      "turn_states_per_min": 74.2
+    },
+    "测试集协议（yaw_control=false，飞行段无转向）": {
+      "n_episodes": 6,
+      "frames_per_state": 17.310000000000002,
+      "frames_per_min": 869.7236364700375,
+      "states_per_min": 52.55,
+      "turn_ratio": 0.0,
+      "keep_ratio_025": 0.10527117718864662,
+      "kept_frames_per_min": 91.5568310399914,
+      "turn_states_per_min": null
+    }
+  },
+  "curves": [
+    {
+      "episode": "ep_tfar_001",
+      "bucket_s": 30.0,
+      "curve": [
+        [
+          0.5,
+          34
+        ],
+        [
+          1.0,
+          77
+        ],
+        [
+          1.5,
+          122
+        ],
+        [
+          2.0,
+          141
+        ],
+        [
+          2.5,
+          193
+        ],
+        [
+          3.0,
+          238
+        ],
+        [
+          3.5,
+          250
+        ],
+        [
+          4.0,
+          270
+        ],
+        [
+          4.5,
+          271
+        ],
+        [
+          5.0,
+          282
+        ]
+      ],
+      "total": 306
+    },
+    {
+      "episode": "ep_tfar_002",
+      "bucket_s": 30.0,
+      "curve": [
+        [
+          0.5,
+          56
+        ],
+        [
+          1.0,
+          97
+        ],
+        [
+          1.5,
+          126
+        ],
+        [
+          2.0,
+          149
+        ],
+        [
+          2.5,
+          196
+        ],
+        [
+          3.0,
+          239
+        ],
+        [
+          3.5,
+          253
+        ],
+        [
+          4.0,
+          278
+        ]
+      ],
+      "total": 280
+    },
+    {
+      "episode": "ep_tmid_001",
+      "bucket_s": 30.0,
+      "curve": [
+        [
+          0.5,
+          55
+        ],
+        [
+          1.0,
+          101
+        ],
+        [
+          1.5,
+          131
+        ],
+        [
+          2.0,
+          137
+        ],
+        [
+          2.5,
+          154
+        ]
+      ],
+      "total": 165
+    },
+    {
+      "episode": "ep_tmid_002",
+      "bucket_s": 30.0,
+      "curve": [
+        [
+          0.5,
+          39
+        ],
+        [
+          1.0,
+          58
+        ],
+        [
+          1.5,
+          79
+        ],
+        [
+          2.0,
+          113
+        ],
+        [
+          2.5,
+          119
+        ],
+        [
+          3.0,
+          151
+        ],
+        [
+          3.5,
+          159
+        ],
+        [
+          4.0,
+          201
+        ],
+        [
+          4.5,
+          240
+        ],
+        [
+          5.0,
+          258
+        ],
+        [
+          5.5,
+          276
+        ]
+      ],
+      "total": 279
+    },
+    {
+      "episode": "ep_tnear_001",
+      "bucket_s": 30.0,
+      "curve": [
+        [
+          0.5,
+          58
+        ],
+        [
+          1.0,
+          108
+        ],
+        [
+          1.5,
+          141
+        ],
+        [
+          2.0,
+          143
+        ],
+        [
+          2.5,
+          155
+        ]
+      ],
+      "total": 162
+    },
+    {
+      "episode": "ep_tnear_002",
+      "bucket_s": 30.0,
+      "curve": [
+        [
+          0.5,
+          48
+        ],
+        [
+          1.0,
+          64
+        ],
+        [
+          1.5,
+          87
+        ],
+        [
+          2.0,
+          98
+        ],
+        [
+          2.5,
+          121
+        ],
+        [
+          3.0,
+          139
+        ],
+        [
+          3.5,
+          146
+        ],
+        [
+          4.0,
+          182
+        ],
+        [
+          4.5,
+          189
+        ]
+      ],
+      "total": 219
+    },
+    {
+      "episode": "ep_v2_pilot_001",
+      "bucket_s": 30.0,
+      "curve": [
+        [
+          0.5,
+          59
+        ],
+        [
+          1.0,
+          88
+        ],
+        [
+          1.5,
+          88
+        ],
+        [
+          2.0,
+          140
+        ],
+        [
+          2.5,
+          163
+        ],
+        [
+          3.0,
+          180
+        ],
+        [
+          3.5,
+          180
+        ],
+        [
+          4.0,
+          201
+        ],
+        [
+          4.5,
+          201
+        ]
+      ],
+      "total": 223
+    },
+    {
+      "episode": "ep_v2_pilot_002",
+      "bucket_s": 30.0,
+      "curve": [
+        [
+          0.5,
+          81
+        ],
+        [
+          1.0,
+          225
+        ],
+        [
+          1.5,
+          289
+        ]
+      ],
+      "total": 309
+    },
+    {
+      "episode": "ep_v2_pilot_003",
+      "bucket_s": 30.0,
+      "curve": [
+        [
+          0.5,
+          72
+        ],
+        [
+          1.0,
+          207
+        ],
+        [
+          1.5,
+          261
+        ],
+        [
+          2.0,
+          338
+        ],
+        [
+          2.5,
+          362
+        ],
+        [
+          3.0,
+          406
+        ],
+        [
+          3.5,
+          418
+        ]
+      ],
+      "total": 429
+    }
+  ]
+}

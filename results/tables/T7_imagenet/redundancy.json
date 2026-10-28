@@ -1,0 +1,60 @@
+{
+  "run": "runs/bc_v002/20260701_142506",
+  "dataset": "data/processed/uav_kd_v002",
+  "sim_threshold": 0.98,
+  "splits": {
+    "train": {
+      "n_frames": 6722,
+      "n_turn": 1183,
+      "adjacent_cos_median": 0.9869024157524109,
+      "adjacent_above_0.99": 0.3538782194432038,
+      "n_kept": 2942,
+      "kept_ratio": 0.4376673609044927,
+      "compression_factor": 2.284840244731475,
+      "turn_kept": 654,
+      "yaw_unique_values": 40,
+      "episodes": [
+        {
+          "episode_id": "ep_008",
+          "frames": 995,
+          "kept": 461,
+          "turn_frames": 102,
+          "turn_kept": 48,
+          "kept_ratio": 0.4633
+        },
+        {
+          "episode_id": "ep_009",
+          "frames": 888,
+          "kept": 326,
+          "turn_frames": 83,
+          "turn_kept": 23,
+          "kept_ratio": 0.3671
+        },
+        {
+          "episode_id": "ep_test_003",
+          "frames": 866,
+          "kept": 373,
+          "turn_frames": 0,
+          "turn_kept": 0,
+          "kept_ratio": 0.4307
+        },
+        {
+          "episode_id": "ep_test_004",
+          "frames": 902,
+          "kept": 374,
+          "turn_frames": 0,
+          "turn_kept": 0,
+          "kept_ratio": 0.4146
+        },
+        {
+          "episode_id": "ep_test_007",
+          "frames": 3071,
+          "kept": 1408,
+          "turn_frames": 998,
+          "turn_kept": 583,
+          "kept_ratio": 0.4585
+        }
+      ]
+    }
+  }
+}

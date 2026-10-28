@@ -1,0 +1,19 @@
+{
+  "ref_dataset": "data/processed/uav_kd_v002",
+  "ref_split": "train",
+  "query_dataset": "data/processed/testset_tnear",
+  "query_split": "test",
+  "backbone": "imagenet",
+  "topk": 5,
+  "high_sim": 0.95,
+  "n_train": 6722,
+  "n_val": 9428,
+  "nn_sim_median_all": 0.9165573120117188,
+  "nn_sim_median_turn": 0.9229615330696106,
+  "val_turn_with_high_sim_neighbor": 0.23696145124716553,
+  "high_sim_turn_neighbor_is_straight": 0.11642743221690591,
+  "high_sim_turn_same_sign": 0.3508771929824561,
+  "leak_ge_098_all": 0.037547730165464574,
+  "leak_ge_098_turn": 0.10997732426303855,
+  "leak_pass": false
+}

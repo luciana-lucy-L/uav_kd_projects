@@ -198,6 +198,21 @@ roslaunch autonomous_flight dynamic_navigation.launch
 
 收到 odom 后**自动起飞**到 1.0 m（约 2–5 秒）。
 
+#### ⭐ v2 采集用这个（2026-09-11 起）
+
+```bash
+roslaunch uav_kd_data_collector teacher_yaw_control.launch use_yaw_control:=true
+```
+
+CERLAB 默认 `use_yaw_control: false`，教师**只会原地转、不会边飞边转**（实测 v002 转向帧
+100% speed=0，机理见 `51_issues.md` 同日条目）。上面这个 launch 在 include 之后覆盖 ROS 参数，
+**不修改 CERLAB 源码**。生效判据：日志出现 `[AutoFlight]: Yaw control use is set to: 1`。
+
+验证教师行为：
+```bash
+python3 scripts/probe_teacher_yaw.py --duration 100 --out /tmp/probe.csv
+```
+
 ### 终端 3 — RViz（下发目标点）
 
 ```bash

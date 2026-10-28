@@ -14,6 +14,31 @@
        Skips waypoints at or behind the UAV. -->
   <arg name="traj_lookahead"  default="0.15"/>
 
+  <!-- ─── Topics (parameterised so the same collector works with
+       dynamicNavigation, dynamicExploration, or a future namespace) ── -->
+  <arg name="trajectory_topic" default="/dynamicNavigation/bspline_trajectory"/>
+  <arg name="goal_topic"       default="/move_base_simple/goal"/>
+  <arg name="camera_topic"     default="/camera/color/image_raw"/>
+  <arg name="control_topic"    default="/autonomous_flight/target_state"/>
+  <arg name="odom_topic"       default="/CERLAB/quadcopter/odom"/>
+  <arg name="pose_topic"       default="/CERLAB/quadcopter/pose"/>
+
+  <!-- ─── Quality filters (v2) ─────────────────────────────────────── -->
+  <!-- With use_yaw_control:=true the target yaw is atan2(vel_y, vel_x), which
+       jitters badly at low speed (9.97% of frames above 3 rad/s in the
+       0.05-0.20 m/s band). Frames below speed_min are flagged low_speed and
+       never count as turning. See docs/50_records/51_issues.md. -->
+  <arg name="speed_min"        default="0.30"/>
+  <!-- |yaw_rate| above this is physically implausible -> yaw_outlier flag -->
+  <arg name="yaw_rate_max"     default="3.0"/>
+  <!-- is_turning threshold; validated on the 2026-09-22 pilot -->
+  <arg name="turn_threshold"   default="0.15"/>
+  <!-- distance at which goal_reached flips to True -->
+  <arg name="goal_reach_dist"  default="0.5"/>
+  <!-- Hold off saving until the first 2D Nav Goal arrives. Frames with no goal
+       carry no student input and only dilute episode statistics. -->
+  <arg name="require_goal"     default="true"/>
+
   <!-- ─── Sync and sampling ────────────────────────────────────────── -->
   <!-- Wall-clock freshness threshold (seconds): skip frame if any topic
        has not been heard within this window -->
@@ -22,6 +47,12 @@
   <arg name="downsample"      default="false"/>
   <!-- Save every N-th image when downsample is true -->
   <arg name="downsample_step" default="3"/>
+
+  <!-- ─── Rosbag ───────────────────────────────────────────────────── -->
+  <!-- rosbag 录的是原始 30 Hz 话题流，训练完全用不到（训练只吃 processed
+       下的 npz），但体积是有用数据的 4-5 倍：实测 4 条 pilot 共 27 G，
+       其中 24 G 是 bag。默认关闭；只在需要重放复现时开。 -->
+  <arg name="record_bag" default="false"/>
 
   <!-- ─── Data collector node ──────────────────────────────────────── -->
   <node pkg="uav_kd_data_collector"
@@ -38,6 +69,17 @@
     <param name="sync_tolerance"  value="$(arg sync_tolerance)"  type="double"/>
     <param name="downsample"      value="$(arg downsample)"      type="bool"/>
     <param name="downsample_step" value="$(arg downsample_step)" type="int"/>
+    <param name="trajectory_topic" value="$(arg trajectory_topic)"/>
+    <param name="goal_topic"       value="$(arg goal_topic)"/>
+    <param name="camera_topic"     value="$(arg camera_topic)"/>
+    <param name="control_topic"    value="$(arg control_topic)"/>
+    <param name="odom_topic"       value="$(arg odom_topic)"/>
+    <param name="pose_topic"       value="$(arg pose_topic)"/>
+    <param name="speed_min"       value="$(arg speed_min)"       type="double"/>
+    <param name="yaw_rate_max"    value="$(arg yaw_rate_max)"    type="double"/>
+    <param name="turn_threshold"  value="$(arg turn_threshold)"  type="double"/>
+    <param name="goal_reach_dist" value="$(arg goal_reach_dist)" type="double"/>
+    <param name="require_goal"    value="$(arg require_goal)"    type="bool"/>
   </node>
 
   <!-- ─── Rosbag recorder ──────────────────────────────────────────── -->
@@ -45,12 +87,14 @@
        The output directory is created by launch_collector.sh before roslaunch.
        required=false so a bag write error does not kill the collector node. -->
   <node pkg="rosbag" type="record" name="rosbag_record"
+        if="$(arg record_bag)"
         args="-O $(arg output_dir)/$(arg episode_id)/rosbag/flight
-              /camera/color/image_raw
-              /autonomous_flight/target_state
-              /dynamicNavigation/bspline_trajectory
-              /CERLAB/quadcopter/odom
-              /CERLAB/quadcopter/pose"
+              $(arg camera_topic)
+              $(arg control_topic)
+              $(arg trajectory_topic)
+              $(arg goal_topic)
+              $(arg odom_topic)
+              $(arg pose_topic)"
         output="screen"
         required="false"/>
 </launch>

@@ -127,6 +127,10 @@ configs/
 | Val loss | 各臂自身的验证损失（**跨臂不可直接比较**，损失定义不同） |
 | **Ctrl MSE（分维）** | vx / vy / vz / yaw_rate —— **跨臂可比的主指标** |
 | **yaw_rate std** | 预测的 yaw_rate 标准差，对照教师 0.340 |
+| **⭐ 转向幅值比** | 转向帧上 `mean|pred| / mean|label|`，1.0 = 完全复现教师。**必须与下一行同时报** |
+| **⭐ Pearson r（yaw_rate）** | 预测与标签的相关系数。**单独看幅值比会误导** |
+| R²（分维） | 对照"永远输出训练集均值"。**为负 = 比常数预测还差** |
+| 符号正确率 | 转向方向正确率，**必须同时报多数类基线**（标签左右不均衡时它可以虚高） |
 | **转向帧分层指标** | 在 `is_turning=True` 子集上的 Ctrl MSE（避免直飞样本稀释） |
 | Trajectory ATE | 仅 TrajKD / JointKD |
 | Smoothness | 相邻帧控制指令差分的 L2 |
@@ -134,6 +138,15 @@ configs/
 | 推理 FPS | 在部署硬件上实测 |
 
 ⚠️ **跨臂比较一律用 Ctrl MSE 和分层指标，不用 val loss。** 不同臂的 loss 定义不同，数值不可比——这是 v1 犯过的错（v001/v002 loss 被误比较）。
+
+⚠️ **转向幅值比必须与相关系数成对出现**（2026-10-06 新增，T8 的教训）。
+实例：SelfRedWP 在 T-far 上转向幅值比最高（**0.273**，三臂第一）但 Pearson r 最低（**0.022**）
+—— 输出噪声大也能把幅值比做高。只报幅值比会得出与事实相反的排序。
+**违反此条的对比表一律作废重做**，见 `41_diagnostics.md` §T8。
+
+⚠️ **报告任何泛化指标前，先声明口径。** v002 的 val 有 13.6% 视觉泄露，
+该口径下的数字比无泄露口径高约 2.3 倍，**不得与 T-far 口径的数字放进同一张表比较**。
+新 split 上线前必须跑泄露核查（`kd_uav/eval/t4_neighbor_conflict.py`，门槛 ≥0.98 近重复率 < 2%）。
 
 ### 4.2 部署指标（约 8 个关键配置）
 
@@ -182,9 +195,35 @@ configs/
 | 记录 | 位置 |
 |---|---|
 | 每次训练/部署的流水 | `50_records/50_log.md`（追加，倒序） |
-| 汇总表格 | `results/tables/` |
-| 图表 | `results/figures/` |
+| 汇总表格 | `results/tables/<实验名>/` |
+| 图表 | `results/figures/<实验名>/` |
+| 轨迹 / 视频 | `results/trajectories/<实验名>/`、`results/videos/<实验名>/` |
 | 部署原始 CSV | `results/deployment/<arm>_<capacity>/` |
+
+### ⭐ 产物目录约定（2026-09-11 确立）
+
+**每次实验的产物，一律在对应类型目录下新建一个以实验名命名的子目录**，不得直接散落在
+`results/figures/`、`results/tables/` 顶层：
+
+```
+results/
+├── figures/
+│   └── T1/                     ← 实验名做目录，文件名里不再重复 "T1_"
+│       ├── bc_v002_best_common.png
+│       └── traj_kd_last_common.png
+├── tables/
+│   └── T1/
+│       ├── bc_v002_best_common_metrics.json
+│       ├── bc_v002_best_common_samples.csv
+│       ├── bc_v002_best_common_episodes.csv
+│       └── T1_summary.csv      ← 跨 run 汇总表也放在实验目录内
+└── trajectories/ , videos/ , deployment/   ← 同样的规则
+```
+
+**实验名**：诊断实验用 `T1`…`T6`；训练/评估网格用 `40_experiments.md` §2.1 的臂名（如 `BC-L`）。
+
+**脚本必须支持** `--exp <实验名>`，并按 `results/<类型>/<exp>/` 自行建目录，
+不要在脚本里硬编码路径。参考实现：`kd_uav/eval/t1_train_reconstruction.py`。
 
 ### 每条实验记录必须包含
 

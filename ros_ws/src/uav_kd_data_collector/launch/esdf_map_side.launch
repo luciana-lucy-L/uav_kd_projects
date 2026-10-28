@@ -1,0 +1,24 @@
+<launch>
+  <!-- ===================================================================
+       额外起一个**独立的 ESDF 地图节点**
+       ===================================================================
+       背景（2026-10-23 对照 CERLAB 原始文档复核）：
+         map_manager/README.md 明确提供 `roslaunch map_manager esdf_map.launch`，
+         "The ESDF map is built upon on the occupancy map"。
+         而 dynamic_navigation 用的是 dynamicMap（与 ESDFMap 同为 occMap 的兄弟类），
+         本身不含 ESDF —— 所以教师不发布 /esdf。
+         但这不等于"拿不到"：ESDF 可以作为**旁路节点**单独运行。
+
+       ⚠️ 本文件不修改 CERLAB 源码，也不改变教师的飞行决策：
+          esdf_map_node 只订阅 depth + odom 自建一份地图，是**只读旁路**。
+
+       参数直接复用教师的 mapping_param.yaml（已含仿真正确的内外参与话题），
+       避免 map_manager 自带 cfg 里 mavros 话题名的不匹配。
+
+       用法：
+         roslaunch uav_kd_data_collector esdf_map_side.launch
+       产出话题：/esdf_map/esdf (sensor_msgs/PointCloud2)
+       =================================================================== -->
+  <rosparam file="$(find autonomous_flight)/cfg/dynamic_navigation/mapping_param.yaml" ns="/esdf_map"/>
+  <node pkg="map_manager" type="esdf_map_node" name="esdf_map_node" output="screen"/>
+</launch>

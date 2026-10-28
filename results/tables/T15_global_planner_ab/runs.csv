@@ -1,0 +1,7 @@
+cfg,run,reached,n_goals,stuck,timeout,collision_replan,traj_gen_fail,global_plan_fail,goal_unknown,minsnap_notfound,path_len_m,duration_s
+false,1,5,6,1,0,8,0,0,0,0,20.8,40
+false,2,5,6,1,0,9,1,0,0,0,20.8,40
+false,3,5,6,1,0,3,1,0,0,0,20.4,38
+true,1,0,6,6,0,0,0,0,0,1,0.0,78
+true,2,0,6,6,0,0,0,0,0,1,0.0,78
+true,3,0,6,6,0,0,0,0,0,1,0.0,78
