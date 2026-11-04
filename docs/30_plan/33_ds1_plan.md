@@ -687,4 +687,4 @@ A 路线最大的风险是 **z1 坍缩**。解法恰好能把项目原来的贡�
 | ③ 对整体实验的影响（中 / 英两个 tab） | https://claude.ai/artifact/MwyK4S8MEnHX5kfyiVkijD | 完成，汇报用（11-04 按 T26 更正） |
 
 ② 是 §11 的修订版：L1 增 1 Hz 全图快照、L3 离线重算、全帧落盘 + `kept` 标记、训练图改为 floorplan2 / square_dyn7 / building_4f、
-验证 floorplan3、测试走廊前 3 段。用户确认后把 ② 的内容回写 §11，再建 `data/raw/ds1/`。
+验证 floorplan3、测试走廊冻结的 6 段任务（`configs/eval/corridor_test_tasks.yaml`，11-04 用户确认用 6 段）。用户确认后把 ② 的内容回写 §11，再建 `data/raw/ds1/`。
