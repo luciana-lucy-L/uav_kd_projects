@@ -5,6 +5,52 @@
 
 ---
 
+## 2026-11-04 — 真值地图整体平移：Gazebo world 的 `<state>` 位姿覆盖模型定义
+
+**症状**：T26 深度 vs 真值射线，floorplan2 / building_2f / corridor 中位误差 0.36–0.78 m，形状吻合但整体平移；
+连带 T23 误判 building_2f「撞墙 0.00 m」、corridor 目标在地图外仍被当作有效目标。
+
+**根因**：Gazebo 存盘 world 末尾 `<state>` 段的 `<model><pose>` 是加载后的真实位姿，覆盖 `<model>` 定义里的 `<pose>`
+（floorplan2 差 (−0.34, +0.33)，corridor 差 11.26 m）。`<state><insertions>` 里还有运行时插入的完整模型。
+另外 `<collision><pose>` 未计入（corridor 箱子 z=+1）。
+
+**修复**：`parse_world` 用 `<state>`（去掉 `<insertions>`）的模型位姿覆盖定义位姿；合成碰撞体位姿。
+**预防**：任何新 world 先跑 T26（深度 vs 真值射线），中位误差应 <0.05 m 再用其真值地图。
+
+---
+
+## 2026-10-28 — box 系列 world 相机不出图；10-22 square_box 数据是翻机后的画面
+
+**现象**：`square_box_dynamic_8`、`floorplan3_box_static` 仅启动仿真时 `/camera/color/image_raw` 就是 `no new messages`
+（复测 2/2、1/1）；同一时间 room / floorplan2 / square_dynamic_7 正常 30 Hz。教师深度来自同一相机 ⇒ 地图空、A* 反复失败。
+10-22 `ds0_probe__square-box-dynamic-8__v3r01` 有 7390 张图，但第 6000 帧姿态 qx≈-0.47、qy≈0.51（已翻倒），
+图像是地面 / 机身 ⇒ 当时的验收结论作废。
+**原因**：未查明（sim.log 无报错）。
+**处置**：两张 box 图剔除；`t21_cleaning.py` 新增 Q1_tilt（倾角 >30° 删帧）。
+**预防**：每条 episode 采集脚本已记录 `_logs/rgb_hz.log`，验收时先看相机频率。
+
+---
+
+## 2026-10-28 — fly.log 行序是乱的（stderr 与 stdout 缓冲不同）
+
+**现象**：`t21_cleaning.py` 第一版按文件顺序解析 fly.log，C4 失败段全部漏判（23 个到达、0 个 STUCK）。
+**原因**：`rospy.logwarn`（STUCK/TIMEOUT）走 stderr 不缓冲，`loginfo`（goal i/N）走 stdout 有缓冲。
+**处置**：按行内 wall 时间戳重排后再解析（`goal_outcomes`）。任何解析 fly.log 的脚本都要这样做。
+
+---
+
+## 2026-10-28 — 飞行中位姿突然变 (0,0,0)，教师随即 NaN 锁死（与碰撞无关）
+
+**现象**：`ds0_probe__floorplan2-static__t18-g4p4s20-r01` 第 1166 帧起 `/CERLAB/quadcopter/pose` 全为 0（含 z=0），
+`target_state` 仍平滑；教师日志随后 `Ran out of pool` → `Path Search Error ... nan` → `Invalid goal position: nan` 循环，
+余下 47 个目标全部 STUCK。
+**已排除**：碰撞（真值地图离墙 0.9 m，指令无突变）。
+**原因**：未查明（仿真/话题层偶发）。10-22 `floorplan3_box_static` 零帧可能同类。
+**预防**：`t21_cleaning.py` 新增 Q0_state_glitch：位姿恰为 (0,0,0) 或 odom 速度 NaN 之后的帧全部截断；z<0.5 m 的低空帧另按 Q1 单帧删除。损坏前一帧 target_state 完全正常 ⇒ NaN 源自仿真器无人机插件；
+episode 级 QC 应据此标记截断。采集时每条 episode 尽量短（多条短 episode，T11 结论），降低单次故障损失。
+
+---
+
 ## 条目模板
 
 ```markdown

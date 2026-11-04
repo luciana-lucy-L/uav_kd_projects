@@ -24,7 +24,7 @@ from pathlib import Path
 WORLD_ROOT = Path('/home/l/catkin_ws/src/uav_simulator/worlds')
 
 
-def parse_world(path: Path):
+def parse_world(path: Path, skip_dynamic=False):
     """返回 [(cx, cy, cz, sx, sy, sz)]：每面墙/障碍的世界系轴对齐包围盒。
 
     SDF 结构（Gazebo 存出来的）：
@@ -39,14 +39,24 @@ def parse_world(path: Path):
     ⇒ 必须先把 collision / visual 子块剔掉，剩下的 <pose> 才是 link 自身的位姿。
     """
     s = path.read_text(errors='ignore')
+    # ⚠️ Gazebo 存盘的 world 末尾有 <state>，加载时**以它的模型位姿为准**（T26 用深度图发现：
+    #    floorplan2/3、building_2f、corridor 等的定义位姿与 state 不一致，corridor 差 11.3 m）。
+    #    <state><insertions> 里是运行时插入的完整模型（square_box 的箱子、room 的障碍），照常解析几何。
+    state = s[s.find('<state'):] if '<state' in s else ''
+    state = re.sub(r'<insertions>.*?</insertions>', '', state, flags=re.S)
     boxes = []
     for mm in re.finditer(r"<model\s+name=['\"]([^'\"]+)['\"]\s*>(.*?)</model>", s, re.S):
         mname, body = mm.group(1), mm.group(2)
         if 'ground' in mname.lower():
             continue
+        # 动态障碍 = 带运动插件的模型，SDF 里位姿是原点占位，不是静态结构（T24 发现）
+        if skip_dynamic and '<plugin' in body:
+            continue
         # 模型自身的世界位姿 = body 里第一个 <pose>（在任何 link 之前）
         head = body[:body.find('<link')] if '<link' in body else body
         hm = re.search(r'<pose[^>]*>([^<]+)</pose>', head)
+        sm = re.search(r"<model\s+name=['\"]%s['\"]\s*>\s*<pose[^>]*>([^<]+)</pose>" % re.escape(mname), state)
+        hm = sm or hm
         mx = my = mz = myaw = 0.0
         if hm:
             v = hm.group(1).split()
@@ -64,6 +74,18 @@ def parse_world(path: Path):
                 sx, sy, sz = float(w[0]), float(w[1]), float(w[2])
             except (ValueError, IndexError):
                 continue
+            # 碰撞体相对 link 的位姿（corridor 的箱子 z=+1：不加则箱子被当成 z∈[-1,1]，T26 发现）
+            cx_ = cy_ = cz_ = cyaw = 0.0
+            cm = re.search(r'<collision[^>]*>(.*?)</collision>', lbody, re.S)
+            if cm:
+                cb = re.sub(r'<geometry>.*?</geometry>', '', cm.group(1), flags=re.S)
+                cp = re.search(r'<pose[^>]*>([^<]+)</pose>', cb)
+                if cp:
+                    v = cp.group(1).split()
+                    try:
+                        cx_, cy_, cz_, cyaw = float(v[0]), float(v[1]), float(v[2]), float(v[5])
+                    except (ValueError, IndexError):
+                        pass
             # 剔掉 collision / visual 后剩下的 <pose> 才是 link 自身的
             stripped = re.sub(r'<collision.*?</collision>', '', lbody, flags=re.S)
             stripped = re.sub(r'<visual.*?</visual>', '', stripped, flags=re.S)
@@ -75,12 +97,15 @@ def parse_world(path: Path):
                     lx, ly, lz, lyaw = float(v[0]), float(v[1]), float(v[2]), float(v[5])
                 except (ValueError, IndexError):
                     pass
-            # link 位姿是相对模型的：绕模型 yaw 旋转后平移
+            # 碰撞体 → link → 模型 → 世界，逐级绕 yaw 旋转后平移
+            cl, sl = math.cos(lyaw), math.sin(lyaw)
+            lx, ly = lx + cx_ * cl - cy_ * sl, ly + cx_ * sl + cy_ * cl
+            lz += cz_
             ca, sa = math.cos(myaw), math.sin(myaw)
             wx = mx + lx * ca - ly * sa
             wy = my + lx * sa + ly * ca
             # 墙绕自身 yaw 旋转 → 轴对齐包围盒按总 yaw 换算
-            tot = myaw + lyaw
+            tot = myaw + lyaw + cyaw
             c, sn = abs(math.cos(tot)), abs(math.sin(tot))
             ax = sx * c + sy * sn
             ay = sx * sn + sy * c

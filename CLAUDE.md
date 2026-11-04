@@ -9,11 +9,11 @@
 
 | 项 | 值 |
 |---|---|
-| 阶段 | **R1「诊断 + 地基」—— 诊断已闭环，卡在采集前置条件**（最后进展 2026-10-06） |
+| 阶段 | **R1「诊断 + 地基」—— 采集前测试 T17–T25 全部完成，ds1 尚未开采**（最后进展 2026-10-28） |
 | 诊断结论 | **根因 = 输入信息不完备**：前视图像不含决定转向的信息（目标点不可见），`图像 → yaw_rate` 是一对多映射，MSE 必然抹平转向。T1/T4/T7/T8/T9 见 `docs/40_experiments/41_diagnostics.md` §3 |
 | ⚠️ 基线被重写 | v002 的 val 有 13.6% 视觉泄露，**历史指标被抬高 ~2.3 倍**。唯一可信口径是 T-far（泄露 0.00%）：BC 幅值比 0.198、r 0.073、R² −0.402 ⇒ v1 "不具备可迁移的转向能力" |
 | 采集范围 | ⛔ **走廊数据全部弃用**（不删除，见 §3）；v2 改为 **6 个非走廊地图族 + 五个知识层全录**。计划见 `docs/20_architecture/21_data_spec.md` §5 |
-| 下一个动作 | ✅ 话题带宽已实测(T12)、跨 world 采集已跑通(T13)、地图已验收 3 个训练族。**剩余:(b) 转向帧占比 21.5%→≥30%(调 `coverage_turn_sequence` 的 grid/per_cell) → (c) 采集节点加深度 + L1/L2/L4 落盘 + 位移采样 → (d) `uav_kd_eval_tools` 闭环评价工具(空包,长周期,建议尽早开工)**。当日小结见 `docs/50_records/53_daily_2026-10-22.md` |
+| 下一个动作 | ✅ 采集前测试 T12–T25 完成（汇总 `docs/30_plan/33_ds1_plan.md` §14.1）。教师定为 `use_global_planner=false`；L3 离线重算；分层采集节点 `record_teacher_layers.py` 定稿。**剩余：用户确认 ds1 采集标准 → 才建 `data/raw/ds1/` 开采；`uav_kd_eval_tools` 闭环工具（指标已实现于 `kd_uav/eval/traj_metrics.py`）** |
 | 决策门 | **G0 ✅ 已通过**（2026-10-06，判定见 `docs/30_plan/30_plan.md` §G0）；下一个是 **G1**，但 ⚠️ **原判据 yr_std ≥ 0.20 已失效**，需重标定（`41_diagnostics.md` §5） |
 | 研究定位 | 系统性实证研究：知识层级 × 学生容量 × 扰动鲁棒性 |
 
@@ -37,7 +37,7 @@
 | 实验矩阵、命名、评估协议 | `docs/40_experiments/40_experiments.md` |
 | R1 诊断实验 T1–T5 | `docs/40_experiments/41_diagnostics.md` |
 | 实验流水账 | `docs/50_records/50_log.md` |
-| ⭐ **当日小结（给第二天接手）** | `docs/50_records/53_daily_2026-10-22.md` |
+| ⭐ **当日小结（给第二天接手）** | `docs/50_records/53_daily_2026-10-22.md`；10-28 的测试结论见 `50_log.md` 顶部两条 |
 | 踩坑记录 | `docs/50_records/51_issues.md` |
 | 环境、ROS 话题、启动命令 | `docs/50_records/52_environment.md` |
 | 框架图规格（出图用，5 张） | `docs/60_outputs/W0组会/`（总览图 / 实验臂对照 / 学生架构 / 实验设计 / 诊断逻辑） |

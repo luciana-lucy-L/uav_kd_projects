@@ -1,0 +1,13 @@
+world,a,b,frechet_m,dtw_m
+floorplan2_dyn12,ds0_probe__floorplan2-dynamic-12__t22-r01,ds0_probe__floorplan2-dynamic-12__t22-r02,0.351,0.078
+floorplan2_dyn12,ds0_probe__floorplan2-dynamic-12__t22-r01,ds0_probe__floorplan2-dynamic-12__t22-r03,0.349,0.065
+floorplan2_dyn12,ds0_probe__floorplan2-dynamic-12__t22-r02,ds0_probe__floorplan2-dynamic-12__t22-r03,0.157,0.08
+floorplan2_static,ds0_probe__floorplan2-static__t19-smoke-r01,ds0_probe__floorplan2-static__t22-r01,0.192,0.076
+floorplan2_static,ds0_probe__floorplan2-static__t19-smoke-r01,ds0_probe__floorplan2-static__t22-r02,0.225,0.092
+floorplan2_static,ds0_probe__floorplan2-static__t19-smoke-r01,ds0_probe__floorplan2-static__t22-r03,0.161,0.083
+floorplan2_static,ds0_probe__floorplan2-static__t22-r01,ds0_probe__floorplan2-static__t22-r02,0.117,0.031
+floorplan2_static,ds0_probe__floorplan2-static__t22-r01,ds0_probe__floorplan2-static__t22-r03,0.137,0.049
+floorplan2_static,ds0_probe__floorplan2-static__t22-r02,ds0_probe__floorplan2-static__t22-r03,0.139,0.047
+square_dyn7,ds0_probe__square-dynamic-7__t22-r01,ds0_probe__square-dynamic-7__t22-r02,13.732,1.583
+square_dyn7,ds0_probe__square-dynamic-7__t22-r01,ds0_probe__square-dynamic-7__t22-r03,13.68,1.268
+square_dyn7,ds0_probe__square-dynamic-7__t22-r02,ds0_probe__square-dynamic-7__t22-r03,2.849,0.691

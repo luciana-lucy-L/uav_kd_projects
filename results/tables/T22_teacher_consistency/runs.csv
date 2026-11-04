@@ -1,0 +1,11 @@
+episode,world,reached,n_goals,path_m,efficiency,min_clear_m,collision
+ds0_probe__floorplan2-dynamic-12__t22-r01,floorplan2_dyn12,6,6,33.6,1.007,0.67,0
+ds0_probe__floorplan2-dynamic-12__t22-r02,floorplan2_dyn12,6,6,33.9,1.017,0.67,0
+ds0_probe__floorplan2-dynamic-12__t22-r03,floorplan2_dyn12,6,6,34.1,1.023,0.58,0
+ds0_probe__floorplan2-static__t19-smoke-r01,floorplan2_static,6,6,32.2,0.965,0.72,0
+ds0_probe__floorplan2-static__t22-r01,floorplan2_static,6,6,32.1,0.962,0.64,0
+ds0_probe__floorplan2-static__t22-r02,floorplan2_static,6,6,32.1,0.962,0.67,0
+ds0_probe__floorplan2-static__t22-r03,floorplan2_static,6,6,32.1,0.963,0.72,0
+ds0_probe__square-dynamic-7__t22-r01,square_dyn7,5,6,46.8,1.003,0.2,1
+ds0_probe__square-dynamic-7__t22-r02,square_dyn7,5,6,46.4,0.994,2.6,0
+ds0_probe__square-dynamic-7__t22-r03,square_dyn7,6,6,60.5,1.298,1.3,0

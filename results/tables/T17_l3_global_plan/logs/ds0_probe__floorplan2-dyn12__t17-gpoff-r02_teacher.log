@@ -1,0 +1,438 @@
+[trackingController]: Body rate control is set to: 0
+[trackingController]: Attitude control is set to: 0
+[trackingController]: Acceleration control is set to: 1
+[trackingController]: Position p is set to: [1.5, 1.5, 1.5].
+[trackingController]: Position i is set to: [0, 0, 0.1].
+[trackingController]: Position d is set to: [0, 0, 0].
+[trackingController]: Velocity p is set to:[1, 1, 1].
+[trackingController]: Velocity i is set to:[0, 0, 0].
+[trackingController]: Velocity d is set to:[0, 0, 0].
+[trackingController]: Attitude control tau is set to: 0.3
+[trackingController]: Hover thrust is set to: 0.7
+[trackingController]: Dsiplay message is set to: 0
+[AutoFlight]: Takeoff Height: 1m.
+[AutoFlight]: Odom and mavros topics are ready.
+[AutoFlight]: Use fake detector is set to: 1.
+[AutoFlight]: Global planner use is set to: 0.
+[AutoFlight]: Yaw turning use is set to: 0.
+[AutoFlight]: Yaw control use is set to: 1.
+[AutoFlight]: Desired velocity is set to: 1.5m/s.
+[AutoFlight]: Desired acceleration is set to: 1.5m/s^2.
+[AutoFlight]: Desired angular velocity is set to: 0.5rad/s.
+[AutoFlight]: Dynamic obstacle replan time is set to: 1s.
+[AutoFlight]: Trajectory info save path is set to: No.
+[dynamicMap]: Sensor input mode: depth image (0)/pointcloud (1). Your option: 0
+[dynamicMap]: Localizaiton mode: pose (0)/odom (1). Your option: 1
+[dynamicMap]: Depth topic: /camera/depth/image_raw
+[dynamicMap]: No poincloud topic name. Use default: /camera/depth/points
+[dynamicMap]: Odom topic: /CERLAB/quadcopter/odom
+[dynamicMap]: robot size: [0.5, 0.5, 0.3]
+[dynamicMap]: fx, fy, cx, cy: [554.255, 554.255, 320.5, 240.5]
+[dynamicMap]: Depth scale factor: 10
+[dynamicMap]: Depth min value: 0.5
+[dynamicMap]: Depth depth max value: 5
+[dynamicMap]: Depth filter margin: 2
+[dynamicMap]: Depth skip pixel: 2
+[dynamicMap]: Depth image columns: 640
+[dynamicMap]: Depth image rows: 480
+[dynamicMap]: Raycast max length: 5
+[dynamicMap]: P hit: 0.7
+[dynamicMap]: P miss: 0.35
+[dynamicMap]: P min: 0.12
+[dynamicMap]: P max: 0.97
+[dynamicMap]: P occ: 0.8
+[dynamicMap]: Map resolution: 0.1
+[dynamicMap]: Ground height: -0.1
+[dynamicMap]: Map size: [80, 40, 3]
+[dynamicMap]: Local update range: [5, 5, 5]
+[dynamicMap]: Local bound inflate: 3
+[dynamicMap]: Clean local map option is set to: 0
+[dynamicMap]: the prebuilt map absolute dir is found: No
+[dynamicMap]: Local map size: [20, 20, 6]
+[dynamicMap]: Max visualization height: 2.5
+[dynamicMap]: Visualize map option. local (0)/global (1): 1
+[dynamicMap]: Not display messages
+[pcl::PCDReader::read] Could not find file 'No'.
+[dynamicMap]: No prebuilt map found/not using the prebuilt map.
+[onboardDetector]: Localizaiton mode: pose (0)/odom (1). Your option: 0
+[onboardDetector]: Depth topic: /camera/depth/image_raw
+[onboardDetector]: Aligned depth topic: /camera/depth/image_raw
+[onboardDetector]: Pose topic: /CERLAB/quadcopter/pose
+[onboardDetector]: fx, fy, cx, cy: [554.255, 554.255, 320.5, 240.5]
+[onboardDetector]: Depth scale factor: 10
+[onboardDetector]: Depth min value: 0.5
+[onboardDetector]: Depth depth max value: 5
+[onboardDetector]: Depth filter margin: 10
+[onboardDetector]: Depth skip pixel: 2
+[onboardDetector]: Depth image columns: 640
+[onboardDetector]: Depth image rows: 480
+[onboardDetector]: fxC, fyC, cxC, cyC: [554.255, 554.255, 320.5, 240.5]
+[onboardDetector]: Raycast max length: 5
+[onboardDetector]: min num of points for a voxel to be occupied in voxel filter is set to be: 15
+[onboardDetector]: Ground height is set to: 0.1
+[onboardDetector]: DBSCAN Minimum point in each cluster is set to: 20
+[onboardDetector]: DBSCAN epsilon is set to: 0.1
+[onboardDetector]: The threshold for boununding box IOU filtering is set to: 0.05
+[onboardDetector]: The YOLO overwrite distance is set to: 3
+[onboardDetector]: The history for tracking is set to: 100
+[onboardDetector]: The time difference for the system is set to: 0.033
+[onboardDetector]: The similarity threshold for data association is set to: 0.02
+[onboardDetector]: The frames skiped in classification when comparing two point cloud is set to: 5
+[onboardDetector]: The velocity threshold for dynamic classification is set to: 0.15
+[onboardDetector]: The voting threshold for dynamic classification is set to: 0.8
+[onboardDetector]: The the upper limit of points skipping in classification is set to: 0.5
+[onboardDetector]: History threshold for fixing size parameter is set to: 10
+[onboardDetector]: Dimension threshold for fixing size parameter is set to: 0.4
+[onboardDetector]: The covariance for kalman filter is set to: 0.25
+[onboardDetector]: The noise for prediction for position in Kalman Filter is set to: 0.01
+[onboardDetector]: The noise for prediction for velocity in Kalman Filter is set to: 0.05
+[onboardDetector]: The noise for prediction for acceleration in Kalman Filter is set to: 0.05
+[onboardDetector]: The noise for measurement for position in Kalman Filter is set to: 0.04
+[onboardDetector]: The noise for measurement for velocity in Kalman Filter is set to: 0.3
+[onboardDetector]: The noise for measuremnt for acceleration in Kalman Filter is set to: 0.6
+[onboardDetector]: Number of frames used in KF for observation is set to: 10
+[onboardDetector]: Range of searching dynamic obstacles in box history is set to: 10
+[onboardDetector]: Threshold for forcing dynamic obstacles is set to: 30
+[onboardDetector]: Threshold for dynamic consistency check is set to: 5
+[onboardDetector]: Target object constrain is set to: 1
+[onboardDetector]: target object size is set to: [0.5, 0.5, 1.7].
+[RRTPlanner]: Map resolution: 0.1.
+[RRTPlanner]: Time out is set to: 0.1.
+[RRTPlanner]: RRT Incremental Distance: 0.5 m.
+[RRTPlanner]: RRT Goal Reach Distance: 0.4 m.
+[RRTPlanner]: Goal Connect Ratio: 0.2.
+[RRTPlanner]: Max Shortcut Distance: 5 m.
+[RRTPlanner]: Ignore unknown: 1.
+[RRTPlanner]: Pass goal check: 1.
+[minSnapTraj]: Polynomial Degree: 7
+[minSnapTraj]: Differential Degree: 4
+[minSnapTraj]: Continuity Degree: 3
+[minSnapTraj]: Desired Velocity: 1 m/s.
+[minSnapTraj]: No Desired Acceleration Parameter. Use default: 1.0 m/s^2.
+[minSnapTraj]: Corridor Radius: 0.5 m.
+[minSnapTraj]: Time out is set to: 0.1 s.
+[minSnapTraj]: Corridor Resolution: 5
+[minSnapTraj]: Shrinking Factor: 0.5
+[minSnapTraj]: Sample Time: 0.1
+[minSnapTraj]: Maximum Iteration Number: 10
+[BsplineTraj]: timestep: 0.1 s.
+[BsplineTraj]: Distance threshold: 0.5 m.
+[BsplineTraj]: Maximum velocity: 1 m.
+[BsplineTraj]: Max acc: 1 m/s^2.
+[BsplineTraj]: Weight distance: 1
+[BsplineTraj]: Weight smoothness: 1
+[BsplineTraj]: Weight feasibility: 1
+[BsplineTraj]: Weight dynamic obstacle: 1
+[BsplineTraj]: Plan in z axis: 0
+[BsplineTraj]: Min height: 0.7
+[BsplineTraj]: Max Height: 1.3
+[BsplineTraj]: Uncertain aware factor: 1
+[BsplineTraj]: Prediction horizon: 2
+[BsplineTraj]: Dynamic obstacle distance: 0.5
+[BsplineTraj]: Maximum path length: 7 m.
+[BsplineTraj]: Maximum obstacle size: [5, 5, 3]m.
+[BsplineTraj]: Max velocity is updated to: 1.5m/s.
+[BsplineTraj]: Max acceleration is updated to: 1.5m/s^2
+[AutoFlight]: Replan for new goal position.
+[BsplineTraj]: Total time: 0.002
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0.001
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Replan for new goal position.
+[BsplineTraj]: Total time: 0
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0.001
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Replan for new goal position.
+[BsplineTraj]: Total time: 0.013
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0.01
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0.006
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Replan for collision.
+[BsplineTraj]: Total time: 0.006
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Replan for collision.
+[BsplineTraj]: Total time: 0.005
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0.004
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0.001
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0.001
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Replan for new goal position.
+[BsplineTraj]: Total time: 0.002
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0.001
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Replan for new goal position.
+[BsplineTraj]: Total time: 0.001
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0.001
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Replan for new goal position.
+[BsplineTraj]: Total time: 0.001
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0.001
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+[AutoFlight]: Regular replan for dynamic obstacles.
+[BsplineTraj]: Total time: 0
+[1;32m[AutoFlight]: Trajectory generated successfully.[0m 
+... logging to /home/l/.ros/log/08344c4c-d28d-11f1-b0c3-69c6177b5e9a/roslaunch-l-Thirdwave-PC-58628.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/l/uav_kd_project/ros_ws/src/uav_kd_data_collector/launch/teacher_yaw_control.launch
+[1mstarted roslaunch server http://l-Thirdwave-PC:38701/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /autonomous_flight/desired_acceleration: 1.5
+ * /autonomous_flight/desired_angular_velocity: 0.5
+ * /autonomous_flight/desired_velocity: 1.5
+ * /autonomous_flight/no_yaw_turning: False
+ * /autonomous_flight/replan_time_for_dynamic_obstacles: 1.0
+ * /autonomous_flight/takeoff_height: 1.0
+ * /autonomous_flight/trajectory_info_save_path: No
+ * /autonomous_flight/use_fake_detector: True
+ * /autonomous_flight/use_global_planner: False
+ * /autonomous_flight/use_yaw_control: True
+ * /bspline_traj/distance_threshold: 0.5
+ * /bspline_traj/distance_threshold_dynamic: 0.5
+ * /bspline_traj/max_acc: 1.0
+ * /bspline_traj/max_height: 1.3
+ * /bspline_traj/max_obstacle_size: [5, 5, 3]
+ * /bspline_traj/max_path_length: 7
+ * /bspline_traj/max_vel: 1.0
+ * /bspline_traj/min_height: 0.7
+ * /bspline_traj/plan_in_z_axis: False
+ * /bspline_traj/prediction_horizon: 2.0
+ * /bspline_traj/timestep: 0.1
+ * /bspline_traj/uncertain_aware_factor: 1.0
+ * /bspline_traj/weight_distance: 1.0
+ * /bspline_traj/weight_dynamic_obstacle: 1.0
+ * /bspline_traj/weight_feasibility: 1.0
+ * /bspline_traj/weight_smoothness: 1.0
+ * /color_distance: 7.0
+ * /controller/acceleration_control: True
+ * /controller/attitude_control: False
+ * /controller/attitude_control_tau: 0.3
+ * /controller/body_rate_control: False
+ * /controller/hover_thrust: 0.7
+ * /controller/position_d: [0.0, 0.0, 0.0]
+ * /controller/position_i: [0.0, 0.0, 0.1]
+ * /controller/position_p: [1.5, 1.5, 1.5]
+ * /controller/velocity_d: [0.0, 0.0, 0.0]
+ * /controller/velocity_i: [0.0, 0.0, 0.0]
+ * /controller/velocity_p: [1.0, 1.0, 1.0]
+ * /controller/verbose: False
+ * /dynamic_map/body_to_camera: [0.0, 0.0, 1.0, 0...
+ * /dynamic_map/clean_local_map: False
+ * /dynamic_map/depth_filter_margin: 2
+ * /dynamic_map/depth_image_topic: /camera/depth/ima...
+ * /dynamic_map/depth_intrinsics: [554.254691191187...
+ * /dynamic_map/depth_max_value: 5.0
+ * /dynamic_map/depth_min_value: 0.5
+ * /dynamic_map/depth_scale_factor: 10
+ * /dynamic_map/depth_skip_pixel: 2
+ * /dynamic_map/ground_height: -0.1
+ * /dynamic_map/image_cols: 640
+ * /dynamic_map/image_rows: 480
+ * /dynamic_map/local_bound_inflation: 3.0
+ * /dynamic_map/local_map_size: [20, 20, 6]
+ * /dynamic_map/local_update_range: [5, 5, 5]
+ * /dynamic_map/localization_mode: 1
+ * /dynamic_map/map_resolution: 0.1
+ * /dynamic_map/map_size: [80, 40, 3]
+ * /dynamic_map/max_height_visualization: 2.5
+ * /dynamic_map/odom_topic: /CERLAB/quadcopte...
+ * /dynamic_map/p_hit: 0.7
+ * /dynamic_map/p_max: 0.97
+ * /dynamic_map/p_min: 0.12
+ * /dynamic_map/p_miss: 0.35
+ * /dynamic_map/p_occ: 0.8
+ * /dynamic_map/pose_topic: /CERLAB/quadcopte...
+ * /dynamic_map/prebuilt_map_directory: No
+ * /dynamic_map/raycast_max_length: 5.0
+ * /dynamic_map/robot_size: [0.5, 0.5, 0.3]
+ * /dynamic_map/sensor_input_mode: 0
+ * /dynamic_map/verbose: False
+ * /dynamic_map/visualize_global_map: True
+ * /odom_topic: CERLAB/quadcopter...
+ * /onboard_detector/aligned_depth_image_topic: /camera/depth/ima...
+ * /onboard_detector/body_to_camera: [0.0, 0.0, 1.0, 0...
+ * /onboard_detector/body_to_camera_color: [0.0, 0.0, 1.0, 0...
+ * /onboard_detector/color_intrinsics: [554.254691191187...
+ * /onboard_detector/constrain_size: True
+ * /onboard_detector/dbscan_min_points_cluster: 20
+ * /onboard_detector/dbscan_search_range_epsilon: 0.1
+ * /onboard_detector/depth_filter_margin: 10
+ * /onboard_detector/depth_image_topic: /camera/depth/ima...
+ * /onboard_detector/depth_intrinsics: [554.254691191187...
+ * /onboard_detector/depth_max_value: 5.0
+ * /onboard_detector/depth_min_value: 0.5
+ * /onboard_detector/depth_scale_factor: 10
+ * /onboard_detector/depth_skip_pixel: 2
+ * /onboard_detector/dynamic_consistency_threshold: 5
+ * /onboard_detector/dynamic_velocity_threshold: 0.15
+ * /onboard_detector/dynamic_voting_threshold: 0.8
+ * /onboard_detector/e_p: 0.25
+ * /onboard_detector/e_q_acc: 0.05
+ * /onboard_detector/e_q_pos: 0.01
+ * /onboard_detector/e_q_vel: 0.05
+ * /onboard_detector/e_r_acc: 0.6
+ * /onboard_detector/e_r_pos: 0.04
+ * /onboard_detector/e_r_vel: 0.3
+ * /onboard_detector/filtering_BBox_IOU_threshold: 0.05
+ * /onboard_detector/fix_size_dimension_threshold: 0.4
+ * /onboard_detector/fix_size_history_threshold: 10
+ * /onboard_detector/frame_skip: 5
+ * /onboard_detector/frames_force_dynamic: 10
+ * /onboard_detector/frames_force_dynamic_check_range: 30
+ * /onboard_detector/ground_height: 0.1
+ * /onboard_detector/history_size: 100
+ * /onboard_detector/image_cols: 640
+ * /onboard_detector/image_rows: 480
+ * /onboard_detector/kalman_filter_averaging_frames: 10
+ * /onboard_detector/localization_mode: 0
+ * /onboard_detector/maximum_skip_ratio: 0.5
+ * /onboard_detector/odom_topic: /CERLAB/quadcopte...
+ * /onboard_detector/pose_topic: /CERLAB/quadcopte...
+ * /onboard_detector/raycast_max_length: 5.0
+ * /onboard_detector/similarity_threshold: 0.02
+ * /onboard_detector/target_object_size: [0.5, 0.5, 1.7]
+ * /onboard_detector/time_difference: 0.033
+ * /onboard_detector/voxel_occupied_thresh: 15
+ * /onboard_detector/yolo_overwrite_distance: 3
+ * /poly_traj/constraint_radius: 0.5
+ * /poly_traj/continuity_degree: 3
+ * /poly_traj/corridor_res: 5.0
+ * /poly_traj/desired_velocity: 1.0
+ * /poly_traj/differential_degree: 4
+ * /poly_traj/initial_radius: 0.5
+ * /poly_traj/maximum_iteration_num: 10
+ * /poly_traj/polynomial_degree: 7
+ * /poly_traj/sample_delta_time: 0.1
+ * /poly_traj/shrinking_factor: 0.5
+ * /poly_traj/soft_constraint: False
+ * /poly_traj/timeout: 0.1
+ * /poly_traj/use_pwl_failsafe: True
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+ * /rrt/connect_goal_ratio: 0.2
+ * /rrt/env_box: [-100, 100, -100,...
+ * /rrt/goal_reach_distance: 0.4
+ * /rrt/ignore_unknown: True
+ * /rrt/incremental_distance: 0.5
+ * /rrt/map_resolution: 0.1
+ * /rrt/max_shortcut_dist: 5
+ * /rrt/pass_goal_check: True
+ * /rrt/timeout: 0.1
+ * /target_obstacle: ['person', 'obsta...
+
+NODES
+  /
+    dynamic_navigation_node (autonomous_flight/dynamic_navigation_node)
+    tracking_controller_node (tracking_controller/tracking_controller_node)
+
+[1mROS_MASTER_URI=http://localhost:11311[0m
+]2;/home/l/uav_kd_project/ros_ws/src/uav_kd_data_collector/launch/teacher_yaw_control.launch http://localhost:11311
+[1mprocess[tracking_controller_node-1]: started with pid [58680][0m
+[1mprocess[dynamic_navigation_node-2]: started with pid [58681][0m
+[dynamic_navigation_node-2] killing on exit
+[tracking_controller_node-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

@@ -1,0 +1,76 @@
+[0m[INFO] [1793163299.894974467]: Finished loading Gazebo ROS API Plugin.[0m
+[0m[INFO] [1793163299.896138910]: waitForService: Service [/gazebo/set_physics_properties] has not been advertised, waiting...[0m
+[0m[INFO] [1793163301.359496279, 0.004000000]: waitForService: Service [/gazebo/set_physics_properties] is now available.[0m
+[0m[INFO] [1793163301.372234085, 0.016000000]: Physics dynamic reconfigure ready.[0m
+[0m[INFO] [1793163303.301488330, 0.364000000]: Camera Plugin: Using the 'robotNamespace' param: '/'[0m
+[0m[INFO] [1793163303.303122315, 0.364000000]: Camera Plugin (ns = /)  <tf_prefix_>, set to ""[0m
+[0m[INFO] [1793163303.344117643, 0.364000000]: The drone plugin is loading![0m
+[0m[INFO] [1793163303.346949098, 0.364000000]: Using cmd_topic /CERLAB/quadcopter/cmd_vel.[0m
+[0m[INFO] [1793163303.348838193, 0.364000000]: Using cmd_acc_topic /CERLAB/quadcopter/cmd_acc.[0m
+[0m[INFO] [1793163303.350845084, 0.364000000]: Using target pose topic /CERLAB/quadcopter/setpoint_pose.[0m
+[0m[INFO] [1793163303.353149402, 0.364000000]: find the position control topic![0m
+[0m[INFO] [1793163303.355206084, 0.364000000]: find the takeoff topic[0m
+[31m[keyboard_control-11] escalating to SIGTERM[0m
+... logging to /home/l/.ros/log/ba2ad81e-d28b-11f1-b0c3-69c6177b5e9a/roslaunch-l-Thirdwave-PC-48557.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/l/uav_kd_project/ros_ws/src/uav_kd_data_collector/launch/sim_world.launch
+[1mstarted roslaunch server http://l-Thirdwave-PC:45619/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /gazebo/enable_ros_network: True
+ * /robot_description: <?xml version="1....
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+ * /use_sim_time: True
+
+NODES
+  /
+    baselink_cameralink (tf/static_transform_publisher)
+    gazebo (gazebo_ros/gzserver)
+    gazebo_gui (gazebo_ros/gzclient)
+    gt_acc_throttle (topic_tools/throttle)
+    gt_odom_throttle (topic_tools/throttle)
+    gt_pose_throttle (topic_tools/throttle)
+    gt_vel_throttle (topic_tools/throttle)
+    keyboard_control (uav_simulator/keyboard_control)
+    quadcopterTF (uav_simulator/quadcopterTFBroadcaster)
+    spawn_gazebo_model (gazebo_ros/spawn_model)
+
+auto-starting new master
+[1mprocess[master]: started with pid [48593][0m
+[1mROS_MASTER_URI=http://localhost:11311[0m
+]2;/home/l/uav_kd_project/ros_ws/src/uav_kd_data_collector/launch/sim_world.launch http://localhost:11311
+[1msetting /run_id to ba2ad81e-d28b-11f1-b0c3-69c6177b5e9a[0m
+[1mprocess[rosout-1]: started with pid [48603][0m
+started core service [/rosout]
+[1mprocess[gazebo-2]: started with pid [48609][0m
+[1mprocess[gazebo_gui-3]: started with pid [48615][0m
+[1mprocess[spawn_gazebo_model-4]: started with pid [48620][0m
+[1mprocess[gt_pose_throttle-5]: started with pid [48621][0m
+[1mprocess[gt_vel_throttle-6]: started with pid [48622][0m
+[1mprocess[gt_acc_throttle-7]: started with pid [48627][0m
+[1mprocess[gt_odom_throttle-8]: started with pid [48633][0m
+[1mprocess[quadcopterTF-9]: started with pid [48639][0m
+[1mprocess[baselink_cameralink-10]: started with pid [48644][0m
+[1mprocess[keyboard_control-11]: started with pid [48650][0m
+[1m[spawn_gazebo_model-4] process has finished cleanly
+log file: /home/l/.ros/log/ba2ad81e-d28b-11f1-b0c3-69c6177b5e9a/spawn_gazebo_model-4*.log[0m
+[keyboard_control-11] killing on exit
+[baselink_cameralink-10] killing on exit
+[quadcopterTF-9] killing on exit
+[gt_vel_throttle-6] killing on exit
+[gt_odom_throttle-8] killing on exit
+[gt_acc_throttle-7] killing on exit
+[gt_pose_throttle-5] killing on exit
+[gazebo_gui-3] killing on exit
+[gazebo-2] killing on exit
+[rosout-1] killing on exit
+[master] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

@@ -44,6 +44,92 @@
 
 # 日志正文
 
+## 2026-11-04 — T26 深度图内容检查：深度可信；查出真值地图偏移并更正 T18/T21–T25
+
+**轮次**：R1 / 采集前测试
+**目的**：分层采集的深度图（L0_sensor/depth）内容是否可信：几何、0 值含义、与位姿的时间对齐
+
+**命令**：
+```bash
+EPS=$(ls results/tables/T21_cleaning/frames_*.csv | sed 's#.*/frames_##; s#\.csv##')
+python kd_uav/eval/t26_depth_check.py --exp T26_depth_check --episodes $EPS
+```
+
+**结果**（18 条 episode，3329 帧；详见 `results/tables/T26_depth_check/README.zh.md`）：
+| 指标 | 值 |
+|---|---|
+| 静态图中心行深度误差中位 | 0.015–0.036 m（<0.2 m 占 94–100%） |
+| 0 值含义 | 超出 ≈5 m 量程（真值 <4.8 m 处 98–100% 有读数） |
+| 深度–位姿时延 | ≈1.5 ms（无） |
+| 动态图「比真值近」 | 5–7%（= 移动障碍） |
+
+**观察**：首轮 floorplan2 / corridor / building_2f 误差 0.36–0.78 m，形状吻合但整体平移 ⇒
+`parse_world` 没读 Gazebo `<state>` 段的模型位姿（corridor 偏 11.26 m），也漏了碰撞体位姿。已修 `kd_uav/eval/t13_map_geometry.py`，重跑 T21/T22/T24/T25。
+
+**结论 / 下一步**：
+- 深度可直接作训练期监督 / 辅助信号（部署仍不可用，规则 4）
+- 更正：C8 456 → 56 帧；保留 3209 → 3255；**building_2f 未撞墙**（教师原地 STUCK，原因未明）；**corridor 目标 4/5 本身不可达**，ds1 测试只用前 3 段的结论不变，但需重新采样 corridor 目标
+- 已发布的三份交付文件中相关数字待同步
+
+---
+
+## 2026-10-28 — T18–T25 采集前测试收尾：体积、清洗、教师基线、地图、L3 离线
+
+**轮次**：R1 / ds1 采集前测试（`33_ds1_plan.md` §14）。全部用分层采集节点、gp=off，18 条 episode / 34 161 原始帧
+**命令**：
+```bash
+bash scripts/collect_layers_episode.sh <world> <world_path> <episode> "<goals>" false 0.1 1   # 单条
+bash scripts/run_pre_ds1_batch.sh results/tables/T22_teacher_consistency/batch_spec.txt      # 批量 ~1.5 h
+conda activate dbc241
+python kd_uav/eval/t18_turn_sweep.py --exp T18_turn_ratio
+python kd_uav/eval/t21_cleaning.py --exp T21_cleaning --episodes <ep...>
+python kd_uav/eval/t22_teacher_consistency.py --exp T22_teacher_consistency --episodes <ep...>
+python kd_uav/eval/t24_truth_route.py --exp T24_truth_route
+python kd_uav/eval/t25_l3_offline.py --exp T25_l3_offline --episodes <ep...>
+```
+
+| 测试 | 结论 | README |
+|---|---|---|
+| T18 | 转向帧占比在 21–23% 饱和；加密目标增加锁死 ⇒ 30% 不再作门槛 | `T18_turn_ratio/` |
+| T19 | 零丢帧；各层年龄 p95 <0.1 s；≈120 KB/帧（深度实测 57 KB） | `T21_cleaning/` |
+| T21 | 保留 9.4%（健康 episode 11%，≈200 帧/飞行分钟）；C8 必须用真值地图 | `T21_cleaning/` |
+| T22 | 教师自身 Fréchet：静态 0.12–0.23 m、稀疏动态 0.16–0.35 m、密集动态 2.9–13.7 m | `T22_teacher_consistency/` |
+| T23 | building_4f ✅；building_2f 撞墙、两张 box 图相机不出图、room 起飞失败 ⇒ 剔除；10-22 square_box 验收作废（翻机） | `T23_map_recheck/` |
+| T24 | 10 张图目标全部可达；教师路径 = 最优 0.95–1.01× | `T24_truth_route/` |
+| T25 | 离线 L3 与实际飞行偏差中位 0.08–0.11 m（floorplan2） | `T25_l3_offline/` |
+
+**下一步**：写交付文件（测试报告 / ds1 标准 / 影响文件中英版），等用户确认后才建 `data/raw/ds1/`
+
+---
+
+## 2026-10-28 — T17 L3 可用性：gp=on 15% 成功，失败全因 min-snap 锁死 ⇒ L3 改离线重算
+
+**轮次**：R1 / ds1 采集前测试（`33_ds1_plan.md` §14）
+**目的**：用户判断 L3 需要；按红队审查先做判别实验
+**脚本**：`scripts/run_t17_l3.sh`、`scripts/t17_l3_recorder.py`、`kd_uav/eval/t17_l3_analysis.py`
+**命令**：
+```bash
+bash scripts/run_t17_l3.sh --exp T17_l3_global_plan --rounds 2      # ~2.5 h，24 轮
+conda activate dbc241 && python kd_uav/eval/t17_l3_analysis.py --exp T17_l3_global_plan
+```
+
+| | gp 关 | gp 开（timeout 0.1–5.0 合计） |
+|---|---|---|
+| 到达 ≥5/6 | 4/4 | 3/20（动态图 0/10） |
+| 失败轮含 min-snap Not found | — | 17/17 |
+| rrt_path 全程消息 | 0 | 270–1609 / 轮 |
+| 成功轮离 rrt_path 中位 | — | 0.02–0.06 m |
+
+**判定**（§14 预写的 update condition）：前半条不满足 ⇒ ds1 教师 `use_global_planner=false`；
+L3 保留，改为离线重算（教师地图路线 + T24 真值路线）。采集节点已加 1 Hz 占据全图快照。
+
+**更正**：T16 的 `rrt_path` 0 Hz 是窗口漏采；T15a「rrt_path 从未被执行」错误。详见
+`results/tables/T17_l3_global_plan/README.zh.md`。
+
+**下一步**：T18/T22/T23 批量（分层采集节点，gp=off）
+
+---
+
 ## 2026-10-23 — T16 对照 CERLAB 官方文档复核：5 条「不可用」结论中 2 条需更正
 
 **轮次**：R1 / ds1 采集前测试
