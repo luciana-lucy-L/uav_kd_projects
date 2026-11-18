@@ -119,7 +119,9 @@ def main():
         K = sum(1 for k in next(iter(bsp.values())) if k.startswith('dx')) if bsp else 0
         world = yaml.safe_load(open(E / 'meta.yaml')).get('world', '')
         world = {'floorplan2_dynamic_12': 'floorplan2_dyn12', 'square_dynamic_7': 'square_dyn7',
-                 'square_box_dynamic_8': 'square_box_dyn8', 'corridor_dynamic_9': 'corridor_dyn9'}.get(world, world)
+                 'square_box_dynamic_8': 'square_box_dyn8', 'corridor_dynamic_9': 'corridor_dyn9',
+                 # 静态结构与 floorplan3_static 完全相同（parse_world 逐盒比对，ds1 val 用）
+                 'floorplan3_dynamic_8': 'floorplan3_static'}.get(world, world)
         tm = TruthMap(WORLD_ROOT / MAPS[world][0]) if world in MAPS else None
         truth_min = {}
         flown_clear = []

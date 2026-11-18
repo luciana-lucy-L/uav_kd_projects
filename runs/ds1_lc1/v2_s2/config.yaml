@@ -1,0 +1,26 @@
+exp: ds1_lc1
+processed: data/processed/ds1
+runs_root: runs
+near_dup: results/tables/ds1_batch1_c3/nn_val.csv
+per_variant: 2
+seed: 2
+steps: 3000
+batch_size: 64
+lr: 0.0003
+weight_decay: 0.0001
+device: cuda
+train_episodes:
+- train__building-4f__r06
+- train__building-4f__r05
+- train__floorplan2-dyn12__r05
+- train__floorplan2-dyn12__r07
+- train__floorplan2-static__r05
+- train__floorplan2-static__r04
+- train__square-dyn7__r08
+- train__square-dyn7__r05
+n_train_frames: 1465
+n_val_frames: 1078
+model: GoalTrajPolicy(MobileNetV2 ImageNet + goal MLP 64 → TrajectoryHead K=10)
+loss: SmoothL1 on K×3 waypoints (m)
+optimizer: AdamW + cosine
+amp: true

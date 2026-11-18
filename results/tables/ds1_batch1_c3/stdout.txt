@@ -1,0 +1,9 @@
+train: 4370 frames
+val: 1078 frames
+test: 1623 frames
+query=val reference=train n_query=1078 n_ref=4370 nn_sim_median=0.902 nn_sim_p95=0.9882 nn_sim_max=0.9967 near_dup_rate=0.1373 near_dup_rate_turning=0.1096 gate=0.02 verdict=FAIL
+query=test reference=train+val n_query=1623 n_ref=5448 nn_sim_median=0.9128 nn_sim_p95=0.9719 nn_sim_max=0.9959 near_dup_rate=0.0197 near_dup_rate_turning=0.0186 gate=0.02 verdict=PASS
+query=train:building reference=train:not-building n_query=1214 n_ref=3156 nn_sim_median=0.9141 nn_sim_p95=0.9348 nn_sim_max=0.9682 near_dup_rate=0.0 near_dup_rate_turning=0.0 gate= verdict=reference
+query=train:floorplan2 reference=train:not-floorplan2 n_query=1981 n_ref=2389 nn_sim_median=0.9335 nn_sim_p95=0.9759 nn_sim_max=0.9932 near_dup_rate=0.0262 near_dup_rate_turning=0.0281 gate= verdict=reference
+query=train:square reference=train:not-square n_query=1175 n_ref=3195 nn_sim_median=0.954 nn_sim_p95=0.9776 nn_sim_max=0.9932 near_dup_rate=0.0323 near_dup_rate_turning=0.0504 gate= verdict=reference
+→ results/tables/ds1_batch1_c3/summary.csv

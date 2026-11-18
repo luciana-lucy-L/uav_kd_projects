@@ -35,7 +35,8 @@ from traj_metrics import dist_to_polyline  # noqa: E402
 
 K, STEP, LOOK = 10, 0.5, 5.0
 ALIAS = {'floorplan2_dynamic_12': 'floorplan2_dyn12', 'square_dynamic_7': 'square_dyn7',
-         'square_box_dynamic_8': 'square_box_dyn8', 'corridor_dynamic_9': 'corridor_dyn9'}
+         'square_box_dynamic_8': 'square_box_dyn8', 'corridor_dynamic_9': 'corridor_dyn9',
+         'floorplan3_dynamic_8': 'floorplan3_static'}
 
 
 def plan_on_grid(free, x0, y0, res, a, b):

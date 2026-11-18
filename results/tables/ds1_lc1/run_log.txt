@@ -1,0 +1,70 @@
+##### v1_s0 12:37:19
+runs/ds1_lc1/v1_s0: train 4 eps / 683 frames, val 1078 frames
+{'step': 3000, 'loss': 0.00268, 'sec': 168.7}
+  "ADE": 0.45625126361846924,
+  "turn_ADE": 1.0860084295272827,
+##### v1_s1 12:40:12
+runs/ds1_lc1/v1_s1: train 4 eps / 683 frames, val 1078 frames
+{'step': 3000, 'loss': 0.0042, 'sec': 147.3}
+  "ADE": 0.4103038012981415,
+  "turn_ADE": 1.0124380588531494,
+##### v1_s2 12:42:43
+runs/ds1_lc1/v1_s2: train 4 eps / 683 frames, val 1078 frames
+{'step': 3000, 'loss': 0.00471, 'sec': 148.8}
+  "ADE": 0.4316442012786865,
+  "turn_ADE": 1.0347421169281006,
+##### v2_s0 12:45:15
+runs/ds1_lc1/v2_s0: train 8 eps / 1465 frames, val 1078 frames
+{'step': 3000, 'loss': 0.00669, 'sec': 149.7}
+  "ADE": 0.4034251570701599,
+  "turn_ADE": 0.9324291944503784,
+##### v2_s1 12:47:49
+runs/ds1_lc1/v2_s1: train 8 eps / 1465 frames, val 1078 frames
+{'step': 3000, 'loss': 0.00884, 'sec': 154.7}
+  "ADE": 0.3814965784549713,
+  "turn_ADE": 0.8779027462005615,
+##### v2_s2 12:50:28
+runs/ds1_lc1/v2_s2: train 8 eps / 1465 frames, val 1078 frames
+{'step': 3000, 'loss': 0.00984, 'sec': 150.5}
+  "ADE": 0.39043909311294556,
+  "turn_ADE": 0.885172963142395,
+##### v4_s0 12:53:02
+runs/ds1_lc1/v4_s0: train 16 eps / 2899 frames, val 1078 frames
+{'step': 3000, 'loss': 0.01346, 'sec': 150.0}
+  "ADE": 0.3691064119338989,
+  "turn_ADE": 0.8186802268028259,
+##### v4_s1 12:55:36
+runs/ds1_lc1/v4_s1: train 16 eps / 2899 frames, val 1078 frames
+{'step': 3000, 'loss': 0.00769, 'sec': 150.5}
+  "ADE": 0.3786889612674713,
+  "turn_ADE": 0.8063775300979614,
+##### v4_s2 12:58:10
+runs/ds1_lc1/v4_s2: train 16 eps / 2899 frames, val 1078 frames
+{'step': 3000, 'loss': 0.00831, 'sec': 154.0}
+  "ADE": 0.36269718408584595,
+  "turn_ADE": 0.775687038898468,
+##### v6_s0 13:00:48
+runs/ds1_lc1/v6_s0: train 24 eps / 4370 frames, val 1078 frames
+{'step': 3000, 'loss': 0.01801, 'sec': 150.6}
+  "ADE": 0.35760003328323364,
+  "turn_ADE": 0.7466462850570679,
+##### v6_s1 13:03:23
+runs/ds1_lc1/v6_s1: train 24 eps / 4370 frames, val 1078 frames
+{'step': 3000, 'loss': 0.01259, 'sec': 150.4}
+  "ADE": 0.38066813349723816,
+  "turn_ADE": 0.7438462972640991,
+##### v6_s2 13:05:58
+runs/ds1_lc1/v6_s2: train 24 eps / 4370 frames, val 1078 frames
+{'step': 3000, 'loss': 0.00793, 'sec': 150.4}
+  "ADE": 0.35525983572006226,
+  "turn_ADE": 0.7335615158081055,
+/home/l/miniconda3/envs/dbc241/lib/python3.8/site-packages/numpy/lib/function_base.py:2854: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/home/l/miniconda3/envs/dbc241/lib/python3.8/site-packages/numpy/lib/function_base.py:2855: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+val_clean: ΔADE(67→100%)=+0.0057 m, σ_ADE=0.0114; Δr=-0.0049, σ_r=0.0017; ADE gain 17→100%=+0.0682 m ⇒ NO_VERDICT
+val_all: ΔADE(67→100%)=+0.0088 m, σ_ADE=0.0097; Δr=-0.0029, σ_r=0.0207; ADE gain 17→100%=+0.0702 m ⇒ FLAT
+主判定（val-clean，需与 val-all 一致）: VOID（val-clean NO_VERDICT ≠ val-all FLAT）
+⚠️ heading_r 判据退化（直线基线 r≈1）；detour 帧（标签偏离目标射线 >0.3 m）val-clean 仅 22 帧，该判定只覆盖「速度剖面 + 朝目标飞」，不覆盖避障决策
+
+→ results/tables/ds1_lc1, results/figures/ds1_lc1/curve.png

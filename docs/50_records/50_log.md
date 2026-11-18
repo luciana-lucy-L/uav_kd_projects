@@ -44,6 +44,148 @@
 
 # 日志正文
 
+## 2026-11-18 — Omni-View 学生结构（IL + LSTM 时序，B 路线）在 ds1 第一批上：时序对 ω 有用，对 L4 路点没用
+
+**轮次**：R1
+**目的**：用户要求按 Omni-View（arXiv:2603.20679）学生的「IL + 时间序列」结构，用现有 ds1 第一批先训一个小模型；并与单帧对比。
+
+**配置**：`runs/ds1_seq_il/<target>_T<T>_s<seed>/config.yaml`。共享 ResNet18（ImageNet）⊕ 目标 MLP(128) 逐步拼接 → LSTM(512) → MLP；
+L2；编码器 lr 1e-5、其余 1e-4、batch 32、3000 步；T=5、步长 0.2 s（论文未写步长）。13.8 M 参数。无 InfoNCE（无教师 z1）、无 DAgger（无闭环工具）。
+动作标签 = L5 `vx_b, vy_b` + **无人机实际偏航的 ±0.1 s 差分**（L5 `yaw_rate` 列不可用，见 51_issues 同日）。评价只用 val-clean（floorplan3），走廊不碰。
+**命令**（conda dbc241）：
+```bash
+bash scripts/run_ds1_seq.sh ds1_seq_il                    # {action, traj} × T{5,1} × 种子{0,1}，T5 ≈4 min / run，T1 ≈1 min
+python kd_uav/eval/ds1_seq_figures.py --exp ds1_seq_il    # results/figures/ds1_seq_il/fig1–4 + report.html
+```
+
+**结果**（val-clean，2 种子均值 ± 标准差）：
+
+| | ω MAE | ω r | ω 幅值比 | vx MAE | 路点 ADE | 转向帧 ADE |
+|---|---|---|---|---|---|---|
+| T=5 | **0.334 ± 0.007** | **0.707 ± 0.025** | 0.714 ± 0.072 | **0.181 ± 0.017** | 0.407 ± 0.001 | 0.830 ± 0.004 |
+| T=1 | 0.412 ± 0.000 | 0.574 ± 0.011 | 0.807 ± 0.005 | 0.217 ± 0.018 | 0.390 ± 0.017 | 0.798 ± 0.012 |
+| 基线 | 均值 0.404 | — | 0 | 均值 0.239 | 直飞 0.473 | 直飞 0.993 |
+
+**观察**：
+1. 动作头上时序收益稳定（r 差 0.13 ≈ 种子差 5 倍）；单帧版 ω MAE 不比恒输出均值好。两者散点拟合斜率都只有 0.46：转向幅度仍被压缩。
+2. 路点头上时序无收益（T1 略好，约 1σ）。与 LC1 的观察一致：L4 ≈ 朝目标直飞，历史帧可补的信息少。
+3. ⚠️ copycat 自查：标签 ω 自相关强，用位姿「照抄过去 0.2 s」r = 0.988。在 |ω(t+0.5) − ω(过去 0.2 s)| >0.3 的 179 帧上，
+   T5 对 0.5 s 后 ω 的 MAE 0.37 / 0.37（两种子），照抄基线 0.48，T1 0.48 / 0.47 ⇒ [相关] 不像单纯照抄；但与「运动视差提供几何信息」区分不了。
+4. 与 LC1 路点模型（MobileNetV2、lr 3e-4，ADE 0.365）超参不同，不可比。
+
+**结论 / 下一步**：[相关] 离线证据支持「时序对 ω 有用」，依赖假设「离线 ω 误差能反映闭环表现」——未验证。
+**Update condition**：闭环飞行中 T5 的成功率 / 碰撞不优于 T1，或 T5 在转弯起始处滞后于教师 ⇒ 视为 copycat，收益作废。
+汇报页：https://claude.ai/artifact/UGVdTu7gEFzC5TTG917L58
+
+---
+
+## 2026-11-18 — ds1 第一批 processed / 离线 L3 / C3 泄露核查 / 学习曲线 LC1：判定作废，L4 标签几乎不含避障
+
+**轮次**：R1
+**目的**：用户选「先用这批画学习曲线」（不加长 episode）。按 ② 清单做 processed 保留帧列表 → 离线 L3 → C3 → 第一条学习曲线，判定是否采第二批。
+
+**LC1 设计（红队决策门，跑之前定）**：学生 = MobileNetV2(ImageNet) + 目标向量 MLP → Trajectory Head（K=10，M=1）；
+标签 = L4 `bspline_body`（与实际飞过路径中位偏差 1.6–2.4 cm，标签选 L4 还是实际位姿无差别）；
+训练子集按变体分层取 1/2/4/6 条 episode（4/8/16/24 条，嵌套），3 个种子，固定 3000 步，取最后一步；
+**只用 val（floorplan3）评价，走廊不进任何判定**；主口径 val-clean（去掉 C3 近重复帧），主指标 ADE；
+判据：67→100% ADE 改善 >2σ = 上升（采第二批），ADE 与 r 都 ≤1σ = 持平（不采），所有档 r<0.2 = 贴地，val-clean 与 val-all 不一致 = 作废。
+
+**命令**（conda dbc241）：
+```bash
+python kd_uav/datasets/build_ds1_processed.py --exp ds1_batch1                  # data/processed/ds1/<ep>/kept_frames.csv + manifest.csv
+python kd_uav/eval/t25_l3_offline.py --exp ds1_batch1_l3 --raw-root data/raw/ds1 --episodes <36 条通过验收的 episode>
+python kd_uav/eval/ds1_leakage.py --exp ds1_batch1_c3
+bash scripts/run_ds1_lc1.sh ds1_lc1                                              # 12 个 run → runs/ds1_lc1/v<n>_s<seed>/，最后调 ds1_learning_curve.py
+```
+
+**结果 1：processed**：train 24 条 / 4370 帧，val 4 / 1078，test 6 / 1623（另 2 条走廊 dyn9 补飞前的 r02/r03 标 `in_batch1_slots=0`）。图像缓存 224×224 `rgb224.npy`。
+
+**结果 2：离线 L3**（`results/tables/ds1_batch1_l3/`）：教师地图规划成功 99.2–99.8%；离线路线与教师之后实际飞行偏差中位 0.14 m（train）/ 0.14（val）/ 0.22（走廊），与 T25（≈0.1 m）同量级。
+
+**结果 3：C3**（`results/tables/ds1_batch1_c3/`，ImageNet 特征，≥0.98 门槛 2%）：
+
+| 查询 → 参考 | 近重复率 | 判定 |
+|---|---|---|
+| val → train | **13.7%**（148 帧，138 帧的近邻在 floorplan2-static） | ❌ 字面不过 |
+| 走廊 test → train ∪ val | 1.97% | ✅（贴线） |
+| 参照：训练族 → 其他训练族 | building 0% / floorplan2 2.6% / square 3.2% | — |
+
+近重复帧是**白墙 + 地面**（画面下方红色为机体自身），灰度 std 中位 17 vs 其余 47；近重复对的标签距离（L4 ADE 中位 0.41 m）不比普通近邻对（0.36 m）更近 ⇒
+[相关] 不是 T8 那种「同一地点、背标签」的泄露，是 ImageNet 0.98 门槛在无纹理画面上失效。门槛不改，LC1 主口径用去掉这 148 帧的 val-clean（近重复 0%）。
+
+**结果 4：LC1**（`results/tables/ds1_lc1/`、`results/figures/ds1_lc1/curve.png`；val-clean，3 种子均值 ± 标准差）：
+
+| 每变体条数 | 训练帧 | ADE (m) | turn_ADE (m) | heading r | detour_ADE (m, n=22) |
+|---|---|---|---|---|---|
+| 1 | 683 | 0.433 ± 0.023 | 1.044 ± 0.038 | 0.947 | 0.349 ± 0.047 |
+| 2 | 1465 | 0.392 ± 0.011 | 0.899 ± 0.030 | 0.954 | 0.351 ± 0.011 |
+| 4 | 2899 | 0.370 ± 0.008 | 0.800 ± 0.022 | 0.986 | 0.425 ± 0.027 |
+| 6 | 4370 | 0.365 ± 0.014 | 0.741 ± 0.007 | 0.982 | 0.466 ± 0.044 |
+| 基线：直飞目标 | — | 0.473 | 0.993 | 0.998 | 0.422 |
+| 基线：平均轨迹 | — | 0.793 | 1.713 | — | 0.593 |
+
+67→100%：ADE 改善 0.006 m = **0.5σ**（持平）；turn_ADE 改善 0.059 m = **3.6σ**（仍在上升）；detour_ADE 变差 1.1σ。
+**预先定的判定：VOID**（val-clean NO_VERDICT ≠ val-all FLAT；val-clean 的 NO_VERDICT 来自 r 那一项）。
+
+**观察**：
+1. ⚠️ **heading r 判据退化**：「直飞目标」基线 r = 0.998、FDE 0.338 m（学生 0.52 m，更差）。L4 只看 ≈1.5 m（中位），末点方位几乎就是目标方向——
+   r 只反映学生读没读目标向量，「贴地 r<0.2」这条永远触发不了。这是看到基线和前 4 个 run 之后发现的，判据没改，作废照记。
+2. ⚠️ **L4 标签几乎不含避障**：偏离目标射线 >0.3 m 的帧 train 10.3%、**val 仅 2.0%（22 帧）**；同一批帧的离线 L3（5 m）为 42% / 37%。
+   ⇒ LC1 测到的是「速度剖面 + 朝目标飞」，测不到绕障。detour 那 22 帧随数据增多变差，n 太小，不解读。
+3. 学生 ADE 只比直飞基线好 0.11 m，FDE 比它差——末点距离（速度）学得不如直接用训练集平均弧长。
+4. turn_ADE 在 100% 处仍以 3.6σ 下降：转弯帧（val-clean 28%）上数据还有用。
+5. 子集固定（种子只改初始化），σ 不含「抽到哪几条 episode」的方差，偏乐观。
+6. 训练 3000 步 ≈170 s / run（2080 Ti，图像全在内存）；12 个 run 共 36 min。
+
+**结论 / 下一步**：LC1 **不能**回答「是否采第二批」。依据：预先判定作废；整体 ADE 持平但转弯帧 ADE 仍上升；val 的 L4 避障帧太少。
+[相关] 证据更支持「在 L4 尺度上数据量已不是瓶颈，转弯段除外」，但这依赖假设「val 的 floorplan3 代表避障需求」，而数据显示它不代表（2% vs train 10%）。
+待用户定：LC2 改用离线 L3（5 m）路线作标签重画（val 37% 绕行帧，约 36 min GPU，不需采集），还是直接按 turn_ADE 仍上升采第二批。
+**Update condition**：若 LC2 上 67→100% 的绕行帧 ADE 改善 >2σ ⇒ 采第二批；若 ≤1σ 且整体持平 ⇒ 不采，瓶颈转向架构 / 标签层级。
+
+---
+
+## 2026-11-11 — ds1 第一批采集：34 条全部过验收（共飞 43 条）
+
+**轮次**：R1 / ds1
+**目的**：按 ds1 标准（文档 ②，用户 11-11 确认 5 条决定）采第一批 train 24 / val 4 / test 6。
+
+**命令**（采集用系统 Python，验收用 conda dbc241）：
+```bash
+python kd_uav/eval/make_ds1_goal_sequences.py                       # batch1（34 条）
+python kd_uav/eval/make_ds1_goal_sequences.py --first-los 0.5 \
+  --spec configs/data/ds1_batch1b_full_spec.txt --detail configs/data/ds1_batch1b.yaml   # 重采用（再挑行改编号 → ds1_batch1b_spec.txt）
+bash scripts/run_ds1_batch.sh configs/data/ds1_batch1_spec.txt      # 同法跑 batch1b（8 条）、batch1c（1 条）
+EPS=$(cat configs/data/ds1_batch1{,b,c}_spec.txt | cut -d'|' -f1)
+python kd_uav/eval/t21_cleaning.py --exp ds1_batch1 --raw-root data/raw/ds1 --episodes $EPS
+python kd_uav/eval/ds1_acceptance.py --exp ds1_batch1 --episodes $EPS
+```
+
+**结果**（`results/tables/ds1_batch1/{acceptance,funnel}.csv`）：
+| split | 飞了 | 过验收 | 过验收 episode 的保留帧 | 转向占比 |
+|---|---|---|---|---|
+| train | 30 | 24 | 4 370 | 24.3% |
+| val | 5 | 4 | 1 078 | 20.3% |
+| test（走廊冻结 6 段，教师基线） | 8 | 8 | 1 874 | 30.0% |
+| 合计 | 43 | 36 | 7 322 | 25.2% |
+
+原始 88 193 帧 ≈ 49 飞行分钟，16 GB；机时 12:40–14:29。
+
+**观察**：
+1. **单条只飞约 1 分钟**，不是标准预估的 3 分钟：12 个目标路线 40–110 m，教师约 0.8–1 m/s。train 保留帧 4 370，标准预估 14 400 ⇒ 第一批约为预估的 30%。
+2. **仿真器 NaN 10/43 = 23%**（标准按 17%）。3 条起飞即损坏（0 保留帧），其余截断前的帧照常用。
+3. **出生点第一条腿是教师失败的主因** [相关]：154 条已知起点的腿里，直线被墙挡（直线最小离墙 <0.35 m）的 9/16 STUCK，不挡的 1/138；
+   失败 7/10 是第一条腿（第一条腿失败率 7/20）。机制推测：起飞时教师地图为空，局部规划（gp=off）直冲墙后锁死——未验证。
+   ⇒ 重采起 `--first-los 0.5`：第一个目标必须与出生点直线通视。后续被挡腿 3/6 成功，是仅有的绕墙示范，不过滤。
+   floorplan2-dyn12 r06（7/12）→ r07 12/12；building-4f r01（6/12）→ r07 9/12。
+4. **square-dyn7 r06 被动态障碍撞到**：0.5 s 内速度 1→4 m/s、横移 1.5 m、离墙 0.20 m、倾角 29°，随后降到 0.3 m ⇒ 按「撞墙整条作废」。[轶事，1 例]
+5. 验收脚本两处修正：存帧率只算飞行段（教师 STUCK 时 B 样条过期、采集端按设计不存帧，>1 s 空档不计）；起飞即 NaN 的 episode 离墙为 NaN，不再误判撞墙。
+6. corridor-dyn9 r02/r03 在 NaN 前只飞了 3/6，虽过验收但教师基线不完整，补飞 r04/r05（冻结任务不变）。教师在走廊冻结任务上：静态 5/6、6/6、5/6；动态 5/6、5/6、4/6（不含 NaN 截断的两条）。
+
+**结论 / 下一步**：第一批采集完成。待用户定：每条是否加长到约 36 个目标（≈3 分钟）以达到预估量；之后按清单做 processed 侧保留帧列表、离线 L3、C3 泄露核查、学习曲线。
+⛔ 不过验收的 7 条（r02、r06 等）按标准保留在盘上，不进训练。
+
+---
+
 ## 2026-11-04 — T26 深度图内容检查：深度可信；查出真值地图偏移并更正 T18/T21–T25
 
 **轮次**：R1 / 采集前测试

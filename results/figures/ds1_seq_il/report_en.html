@@ -1,0 +1,231 @@
+<title>Omni-View IL Student on ds1 (EN)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+/* Layout: one reading column of numbered talking points; figures break out to full column width on a fixed light "plot paper" card. */
+:root {
+  --bg: #f6f6f3;
+  --paper: #fcfcfb;
+  --ink: #16181d;
+  --ink-2: #4c4f57;
+  --muted: #7b7e86;
+  --rule: #dcdcd6;
+  --t5: #2a78d6;
+  --t1: #d9581f;
+  --good-bg: #e5f4e4;
+  --warn-bg: #f9eeda;
+  --sans: "IBM Plex Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171b; --paper: #fcfcfb; --ink: #eceae4; --ink-2: #c3c2b9; --muted: #92939a; --rule: #2f3238;
+    --t5: #5a9be8; --t1: #ec7a45; --good-bg: #1f3a24; --warn-bg: #3d3220; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171b; --paper: #fcfcfb; --ink: #eceae4; --ink-2: #c3c2b9; --muted: #92939a; --rule: #2f3238;
+  --t5: #5a9be8; --t1: #ec7a45; --good-bg: #1f3a24; --warn-bg: #3d3220; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15.5px; line-height: 1.7; }
+main { max-width: 1040px; margin: 0 auto; padding-block: 40px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 44px; }
+.prose { max-width: 70ch; }
+h1 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.25; margin: 0; font-weight: 600; text-wrap: balance; }
+h2 { font-size: 1.25rem; margin: 0 0 10px; font-weight: 600; text-wrap: balance; display: flex; gap: 12px; align-items: baseline; }
+h2 .n { font-family: var(--mono); font-size: .85rem; color: var(--muted); font-weight: 500; }
+p { margin: 0 0 10px; }
+.eyebrow { font-family: var(--mono); font-size: .78rem; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.lede { font-size: 1.05rem; color: var(--ink-2); margin-top: 14px; }
+.chip { display: inline-block; font-family: var(--mono); font-size: .8rem; padding: 0 7px; border-radius: 4px; border: 1px solid var(--rule); white-space: nowrap; }
+.k5 { color: var(--t5); font-weight: 600; } .k1 { color: var(--t1); font-weight: 600; }
+.takeaways { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.tk { border-top: 2px solid var(--ink); padding-top: 10px; min-width: 0; }
+.tk .big { font-family: var(--mono); font-size: 1.55rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.tk .big small { font-size: .9rem; color: var(--muted); }
+.tk p { font-size: .92rem; color: var(--ink-2); margin: 4px 0 0; }
+.tablewrap { overflow-x: auto; border-top: 1px solid var(--rule); }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; min-width: 560px; }
+th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; white-space: normal; }
+th { font-weight: 500; color: var(--ink-2); font-size: .85rem; }
+td.mono, th.mono { font-family: var(--mono); }
+tr.better td.win { background: var(--good-bg); }
+.note { font-size: .86rem; color: var(--muted); margin-top: 8px; }
+figure { margin: 0; display: grid; gap: 10px; }
+figure .plot { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 8px; overflow-x: auto; }
+figure img { display: block; width: 100%; height: auto; min-width: 640px; }
+figcaption { font-size: .92rem; color: var(--ink-2); max-width: 78ch; }
+figcaption b { color: var(--ink); }
+.say { border-left: 3px solid var(--ink); padding: 2px 0 2px 14px; margin-top: 8px; font-size: .95rem; }
+.say::before { content: "Talking points"; display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; color: var(--muted); }
+.arch { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.arch > div { min-width: 0; }
+.flow { font-family: var(--mono); font-size: .86rem; background: var(--paper); color: #16181d; border: 1px solid var(--rule); border-radius: 6px; padding: 14px; line-height: 1.8; overflow-x: auto; white-space: pre; }
+.caveats { display: grid; gap: 10px; padding: 0; margin: 0; list-style: none; }
+.caveats li { padding: 10px 14px; background: var(--warn-bg); border-radius: 6px; font-size: .94rem; }
+.caveats li b { display: block; }
+ol.next { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+code { font-family: var(--mono); font-size: .86em; }
+.files { font-family: var(--mono); font-size: .82rem; color: var(--ink-2); line-height: 1.9; overflow-x: auto; white-space: pre; }
+</style>
+
+<main>
+  <header class="prose">
+    <div class="eyebrow">UAV KD · R1 · 2026-11-18 · ds1 batch 1 · offline evaluation (val = floorplan3)</div>
+    <h1>A first small model with the Omni-View student structure (IL + temporal) on ds1</h1>
+    <p class="lede">Following the paper's student, we built a small model: RGB sequence + goal vector → LSTM → action (ResNet18, 13.8 M parameters), trained on ds1 batch 1 (24 flights, 4,370 frames).
+      Against the same architecture with a single frame (T=1), the <span class="k5">sequence model</span> is clearly better on yaw rate and gives no gain on 1.5 m local waypoints.</p>
+  </header>
+
+  <section class="takeaways" aria-label="Key results">
+    <div class="tk"><div class="big"><span class="k5">0.707</span> <small>vs</small> <span class="k1">0.574</span></div>
+      <p>Yaw-rate Pearson r, T=5 vs T=1 (val-clean, mean of 2 seeds)</p></div>
+    <div class="tk"><div class="big"><span class="k5">0.334</span> <small>vs</small> <span class="k1">0.412</span></div>
+      <p>Yaw-rate MAE (rad/s). The single-frame model is no better than always predicting the mean (0.404)</p></div>
+    <div class="tk"><div class="big"><span class="k5">0.407</span> <small>vs</small> <span class="k1">0.390</span></div>
+      <p>Waypoint ADE (m): the sequence does not help 1.5 m local waypoints; single frame is slightly better</p></div>
+    <div class="tk"><div class="big"><span class="k5">0.37</span> <small>vs</small> <span class="k1">0.47</span></div>
+      <p>On frames where the turn is changing: MAE against the yaw rate 0.5 s later. Copying the last 0.2 s scores 0.48</p></div>
+  </section>
+
+  <section>
+    <h2><span class="n">01</span>Architecture: the paper's student vs this implementation</h2>
+    <div class="arch">
+      <div>
+        <div class="eyebrow">Paper (arXiv:2603.20679 §III-D)</div>
+        <div class="flow">RGB sequence (T=5) ─ shared ResNet ─┐
+                                    ├ concat per step ─ LSTM ─ z₂ ─ MLP ─ [vx, vy, ω]
+goal point (2D) ─── MLP ────────────┘
+loss λ₀·L_act(L2) + λ₁·InfoNCE(z₁, z₂)
+DAgger · 50k samples · 4×4 m arena</div>
+      </div>
+      <div>
+        <div class="eyebrow">This work (route B, 33_ds1_plan §13.3)</div>
+        <div class="flow">RGB sequence (T=5, 0.2 s step) ─ shared ResNet18 ─┐
+                                              ├ concat ─ LSTM(512) ─ MLP ─ [vx_b, vy_b, ω]
+goal vector [dx/d, dy/d, d/20] ─ MLP(128) ─────┘
+loss L_act(L2) only
+offline BC · 4,370 samples · 3 maps (~2,400 m²)</div>
+      </div>
+    </div>
+    <div class="tablewrap" style="margin-top:14px">
+      <table>
+        <thead><tr><th>Item</th><th>Same as paper</th><th>Different / why</th></tr></thead>
+        <tbody>
+          <tr><td>Encoder / fusion / LSTM / regression head</td><td>✓ Shared ImageNet ResNet, per-step concat, end-to-end, nothing frozen</td><td>—</td></tr>
+          <tr><td>Learning rate / batch / sequence length</td><td>✓ Encoder 1e-5, rest 1e-4, batch 32, T=5</td><td>The paper gives no time step; we use 0.2 s (sequence spans 0.8 s)</td></tr>
+          <tr><td>InfoNCE feature distillation</td><td>—</td><td>✗ CERLAB is a classical planner: there is no teacher embedding z₁</td></tr>
+          <tr><td>DAgger</td><td>—</td><td>✗ The closed-loop evaluation / online labelling tool is not built yet</td></tr>
+          <tr><td>Action label</td><td>vx, vy from the teacher's L5 target_state</td><td>ω from the drone's measured yaw (±0.1 s difference): the L5 yaw_rate column jumps (up to 183 rad/s)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>Main result: sequence vs single frame</h2>
+    <figure>
+      <div class="plot"><img src="fig1_metrics.png" alt="Bar chart of six metrics comparing T=5 and T=1, two seeds per setting"></div>
+      <figcaption><b>Figure 1</b> val-clean (floorplan3 with the blank-wall frames that near-duplicate training removed; 930 frames). Bars = mean of 2 seeds, black dots = individual seeds. The left four are the action head; the right two use the same model with a 10-point waypoint head.</figcaption>
+    </figure>
+    <div class="tablewrap" style="margin-top:16px">
+      <table>
+        <thead><tr><th>Action head (val-clean)</th><th class="mono">vx MAE</th><th class="mono">vy MAE</th><th class="mono">ω MAE</th><th class="mono">ω r</th><th class="mono">ω amplitude ratio</th><th class="mono">turning-frame ω MAE</th></tr></thead>
+        <tbody>
+          <tr class="better"><td><span class="k5">T=5 sequence</span></td><td class="win">0.181 ± 0.017</td><td>0.120 ± 0.002</td><td class="win">0.334 ± 0.007</td><td class="win">0.707 ± 0.025</td><td>0.714 ± 0.072</td><td class="win">0.450 ± 0.028</td></tr>
+          <tr><td><span class="k1">T=1 single frame</span></td><td>0.217 ± 0.018</td><td>0.120 ± 0.004</td><td>0.412 ± 0.000</td><td>0.574 ± 0.011</td><td>0.807 ± 0.005</td><td>0.543 ± 0.002</td></tr>
+          <tr><td>Baseline: always output the training mean</td><td>0.239</td><td>0.171</td><td>0.404</td><td>—</td><td>0</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tablewrap" style="margin-top:12px">
+      <table>
+        <thead><tr><th>Waypoint head (val-clean, m)</th><th class="mono">ADE</th><th class="mono">FDE</th><th class="mono">turning-frame ADE</th></tr></thead>
+        <tbody>
+          <tr><td><span class="k5">T=5 sequence</span></td><td>0.407 ± 0.001</td><td>0.557 ± 0.021</td><td>0.830 ± 0.004</td></tr>
+          <tr><td><span class="k1">T=1 single frame</span></td><td>0.390 ± 0.017</td><td>0.529 ± 0.037</td><td>0.798 ± 0.012</td></tr>
+          <tr><td>Baseline: fly straight at the goal</td><td>0.473</td><td>0.338</td><td>0.993</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Units: speed m/s, ω rad/s. Amplitude ratio = std(student) / std(teacher); 1 means the same amplitude as the teacher. T=1 has a higher ω amplitude ratio but a lower r: it outputs turns in both the right and the wrong places (see Figure 3).</p>
+    <div class="say prose">On the action head the gain from the sequence is stable across both seeds (the r difference of 0.13 is about 5× the seed spread). On the waypoint head there is no gain: ds1's L4 waypoints only look about 1.5 m ahead and are almost always "fly straight at the goal" (the straight-line baseline's endpoint heading correlates 0.998 with the teacher's), so past frames have little to add.</div>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>Yaw rate over one validation flight</h2>
+    <figure>
+      <div class="plot"><img src="fig2_yaw_series.png" alt="Yaw rate over the whole val floorplan3-dyn8 r01 flight: teacher, T=5 and T=1"></div>
+      <figcaption><b>Figure 2</b> <code>val__floorplan3-dyn8__r01</code> (81 s, 278 kept frames), seed 0. Grey = the drone's measured yaw rate, blue = sequence student, orange = single-frame student.</figcaption>
+    </figure>
+    <div class="say prose">On the straight stretch (15–35 s) the teacher barely turns: the single-frame model jitters back and forth (±0.4 rad/s) while the sequence model stays steady. In the turning segments both follow the direction, but both undershoot the peaks (40–56 s, 72–75 s).</div>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span>Turns are still too weak</h2>
+    <figure>
+      <div class="plot" style="max-width:760px"><img src="fig3_yaw_scatter.png" alt="Scatter of student vs teacher yaw rate, one panel each for T=5 and T=1"></div>
+      <figcaption><b>Figure 3</b> All val-clean frames, seed 0. Dotted = perfect prediction, solid = fitted line. Both fits have a slope of only 0.46.</figcaption>
+    </figure>
+    <div class="say prose">The old R1 problem (turn amplitude gets flattened) is still there, just milder: v1 BC on the T-far split had amplitude ratio 0.198 and r 0.073; this model reaches r 0.71. ⚠️ Data, maps and labels all differ, so treat this only as an order-of-magnitude reference, not as an improvement figure.</div>
+  </section>
+
+  <section>
+    <h2><span class="n">05</span>Top view: predicted local path vs teacher</h2>
+    <figure>
+      <div class="plot"><img src="fig4_topdown.png" alt="Floorplan3 top view: flown path, goals, teacher L4 and the student's predicted 10-point path"></div>
+      <figcaption><b>Figure 4</b> The same validation flight, drawn every 6th kept frame: dark grey = teacher's L4 local path (~1.5 m), colour = the student's 10 predicted waypoints (body frame rotated back to world frame), ★ = goals, thick grey lines = walls.</figcaption>
+    </figure>
+    <div class="say prose">Both students mostly head for the next goal. The errors cluster at the sharp turns right after a goal switch (x≈14, x≈27) and around take-off. T=1 veers off noticeably a few times after take-off (x≈1–3) and on the straight at x≈20–22; T=5 stays closer but wobbles slightly in many places. This is an offline, open-loop plot and does not show that the model can fly.</div>
+  </section>
+
+  <section>
+    <h2><span class="n">06</span>Self-check: is the sequence gain just copying its own motion?</h2>
+    <div class="prose">
+      <p>The ω label comes from the drone's measured yaw and is strongly autocorrelated: simply copying the yaw rate of the last 0.2 s from the pose reaches r = 0.988. A sequence model can see from consecutive frames that it is already turning, so the T=5 gain might just be copying (the "copycat" problem in imitation learning), which would not help in closed loop.</p>
+      <p>The test: look only at frames where the next 0.5 s clearly differs from the last 0.2 s (a turn starting or ending), and compare who is closer to the yaw rate <b>0.5 s later</b>. A copying model falls behind on these frames.</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>MAE vs ω 0.5 s later (rad/s)</th><th class="mono">change frames &gt;0.3 (n=179)</th><th class="mono">change frames &gt;0.5 (n=73)</th><th class="mono">steady frames &lt;0.1</th></tr></thead>
+        <tbody>
+          <tr><td><span class="k5">T=5</span> (seed 0 / 1)</td><td>0.380 / 0.367</td><td>0.418 / 0.444</td><td>0.238 / 0.245 *</td></tr>
+          <tr><td><span class="k1">T=1</span> (seed 0 / 1)</td><td>0.483 / 0.465</td><td>0.540 / 0.528</td><td>0.301 / 0.305 *</td></tr>
+          <tr><td>Copy the last 0.2 s (uses pose, which the student never sees)</td><td>0.480</td><td>0.618</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">* The steady-frame column is MAE against the current ω. Change-frame threshold = |ω(t+0.5 s) − ω(last 0.2 s)|.</p>
+    <div class="say prose">Where the turn is changing, T=5 is closer to the future yaw rate than copying is, which doesn't look like pure copying. But the evidence is correlational and offline: the gain could also come from extra geometry read off motion parallax (the paper's own explanation), and we can't separate the two yet. The decisive test is closed-loop flight.</div>
+  </section>
+
+  <section>
+    <h2><span class="n">07</span>What these numbers cannot show</h2>
+    <ul class="caveats">
+      <li><b>Everything is offline and open-loop.</b> There is no closed-loop success rate, so these can't be compared with the paper's SR (31% / 72%). How offline error relates to closed-loop performance has no data in this project yet.</li>
+      <li><b>Evaluated only on the floorplan3 validation set; the corridor test set was not touched.</b> T=5 vs T=1 and action vs waypoint head are still being chosen; looking at the corridor now would let test results feed back into the design (corridor zero-risk rule).</li>
+      <li><b>The validation set is small.</b> 4 flights, really 2 route sets (the static and dynamic variants share the same goals); 2 seeds per setting.</li>
+      <li><b>Not comparable with the LC1 waypoint model.</b> LC1 (MobileNetV2, whole-network lr 3e-4) reached ADE 0.365; this ResNet18 uses the paper's encoder lr of 1e-5, so the hyperparameters differ.</li>
+      <li><b>An order of magnitude less data.</b> 4,370 vs the paper's 50k, over an area more than 100× larger: an 872× gap in samples per square metre (§13.7).</li>
+    </ul>
+  </section>
+
+  <section class="prose">
+    <h2><span class="n">08</span>Next steps (to be decided)</h2>
+    <ol class="next">
+      <li>Closed loop: plug the T=5 action model into Gazebo, fly the validation goal sequences, and see whether it finishes them without hitting walls. This is the decisive test for the copycat question and needs <code>uav_kd_eval_tools</code> first.</li>
+      <li>Label: switch the waypoint head to the offline L3 route (5 m ahead; 37% of val frames contain a detour). The value of the sequence may only show at a longer planning horizon.</li>
+      <li>Capacity axis: the same model with MobileNetV2 (already supported via <code>--encoder mobilenet_v2</code>), to line up with the compression axis of the research.</li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="eyebrow">Reproduce</div>
+    <div class="files">bash scripts/run_ds1_seq.sh ds1_seq_il                     # 8 runs: {action, traj} × T{5,1} × seed{0,1}
+python kd_uav/eval/ds1_seq_figures.py --exp ds1_seq_il     # figures 1–4
+runs/ds1_seq_il/&lt;target&gt;_T&lt;T&gt;_s&lt;seed&gt;/    results/tables/ds1_seq_il/    results/figures/ds1_seq_il/</div>
+  </section>
+</main>

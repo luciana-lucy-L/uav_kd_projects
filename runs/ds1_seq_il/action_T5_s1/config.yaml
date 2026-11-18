@@ -1,0 +1,54 @@
+exp: ds1_seq_il
+processed: data/processed/ds1
+runs_root: runs
+near_dup: results/tables/ds1_batch1_c3/nn_val.csv
+target: action
+encoder: resnet18
+T: 5
+stride: 0.2
+seed: 1
+steps: 3000
+batch_size: 32
+lr_enc: 1.0e-05
+lr: 0.0001
+hidden: 512
+device: cuda
+train_episodes:
+- train__building-4f__r06
+- train__building-4f__r05
+- train__building-4f__r08
+- train__building-4f__r07
+- train__building-4f__r02
+- train__building-4f__r03
+- train__floorplan2-dyn12__r05
+- train__floorplan2-dyn12__r07
+- train__floorplan2-dyn12__r02
+- train__floorplan2-dyn12__r03
+- train__floorplan2-dyn12__r01
+- train__floorplan2-dyn12__r04
+- train__floorplan2-static__r05
+- train__floorplan2-static__r04
+- train__floorplan2-static__r01
+- train__floorplan2-static__r07
+- train__floorplan2-static__r06
+- train__floorplan2-static__r03
+- train__square-dyn7__r08
+- train__square-dyn7__r05
+- train__square-dyn7__r03
+- train__square-dyn7__r02
+- train__square-dyn7__r04
+- train__square-dyn7__r01
+n_train: 4370
+n_val: 1078
+n_params: 13821123
+target_mean:
+- 0.6324535608291626
+- -0.004007931333035231
+- -0.016910701990127563
+target_std:
+- 0.37994736433029175
+- 0.3468921184539795
+- 0.7694973945617676
+model: 'OmniILPolicy: shared encoder ⊕ goal MLP per step → LSTM → MLP'
+loss: MSE (L2)
+not_from_paper: no InfoNCE (no teacher z1), no DAgger, stride 0.2 s

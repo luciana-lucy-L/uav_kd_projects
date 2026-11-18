@@ -1,0 +1,5 @@
+baseline,set,ADE,FDE,turn_ADE,heading_amp_ratio,heading_r,n_detour,detour_ADE,detour_ADE_straight,detour_skill
+straight,val_clean,0.4729,0.338,0.9931,0.9979,0.9976,22,0.4215,0.4215,0.0
+straight,val_all,0.4831,0.347,1.0237,0.9981,0.9978,22,0.4215,0.4215,0.0
+mean,val_clean,0.7934,1.0543,1.7129,0.0,nan,22,0.5925,0.4215,-0.4057
+mean,val_all,0.7961,1.0548,1.751,0.0,nan,22,0.5925,0.4215,-0.4057

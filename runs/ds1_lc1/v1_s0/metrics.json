@@ -1,0 +1,27 @@
+{
+  "per_variant": 1,
+  "seed": 0,
+  "n_train_eps": 4,
+  "n_train_frames": 683,
+  "train_sec": 169.0,
+  "val_clean": {
+    "n": 930,
+    "ADE": 0.45625126361846924,
+    "FDE": 0.5996168851852417,
+    "turn_ADE": 1.0860084295272827,
+    "n_turn": 260,
+    "heading_amp_ratio": 0.9139893651008606,
+    "heading_r": 0.8940362447461198,
+    "n_heading": 912
+  },
+  "val_all": {
+    "n": 1078,
+    "ADE": 0.4574694037437439,
+    "FDE": 0.5966800451278687,
+    "turn_ADE": 1.116902232170105,
+    "n_turn": 297,
+    "heading_amp_ratio": 0.8959113955497742,
+    "heading_r": 0.899598965236888,
+    "n_heading": 1056
+  }
+}
