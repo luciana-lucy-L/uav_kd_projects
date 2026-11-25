@@ -27,10 +27,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from kd_uav.models.student_backbone import StudentBackbone  # noqa: E402
 
 
-def load_split(root, manifest, split):
+def load_split(root, manifest, split, batches='1'):
     items = []
     for m in manifest:
-        if m['split'] != split or m['in_batch1_slots'] != '1':
+        if m['split'] != split or (batches == '1' and m['in_batch1_slots'] != '1'):
             continue
         with open(Path(root) / m['episode'] / 'kept_frames.csv') as f:
             for r in csv.DictReader(f):
@@ -69,6 +69,7 @@ def main():
     ap.add_argument('--results-root', default='results')
     ap.add_argument('--high-sim', type=float, default=0.98)
     ap.add_argument('--gate', type=float, default=0.02)
+    ap.add_argument('--batches', choices=['1', 'all'], default='1', help="'all' = 第二批起全部过验收 episode")
     ap.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu')
     args = ap.parse_args()
     tdir = Path(args.results_root) / 'tables' / args.exp
@@ -77,7 +78,7 @@ def main():
         manifest = list(csv.DictReader(f))
 
     model = StudentBackbone(pretrained=True).to(args.device).eval()
-    D = {s: load_split(args.processed, manifest, s) for s in ('train', 'val', 'test')}
+    D = {s: load_split(args.processed, manifest, s, args.batches) for s in ('train', 'val', 'test')}
     F = {s: features(model, D[s], args.device) for s in D}
     for s in D:
         print(f'{s}: {len(D[s])} frames')

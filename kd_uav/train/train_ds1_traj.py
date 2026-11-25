@@ -39,10 +39,15 @@ from kd_uav.models.goal_traj_policy import GoalTrajPolicy  # noqa: E402
 MIN_LEN, TURN_DEG = 0.3, 20.0
 
 
-def train_subset(processed, per_variant):
+def in_batches(m, batches):
+    # '1' = 第一批 34 个名额（LC1 / Omni-View IL 11-18 的口径）；'all' = 所有过验收的 episode（第二批起）
+    return m['in_batch1_slots'] == '1' if batches == '1' else True
+
+
+def train_subset(processed, per_variant, batches='1'):
     by_var = defaultdict(list)
     for m in read_manifest(processed):
-        if m['split'] == 'train' and m['in_batch1_slots'] == '1':
+        if m['split'] == 'train' and in_batches(m, batches):
             by_var[m['variant']].append(m['episode'])
     rng = np.random.default_rng(0)
     eps = []
@@ -52,8 +57,9 @@ def train_subset(processed, per_variant):
     return eps
 
 
-def val_episodes(processed):
-    return [m['episode'] for m in read_manifest(processed) if m['split'] == 'val']
+def val_episodes(processed, batches='1'):
+    # 默认只取第一批：LC1 / Omni-View IL（11-18）都在第一批上跑，加了第二批后保持可复现
+    return [m['episode'] for m in read_manifest(processed) if m['split'] == 'val' and in_batches(m, batches)]
 
 
 def metrics(pred, true, mask):
@@ -94,6 +100,7 @@ def main():
     ap.add_argument('--runs-root', default='runs')
     ap.add_argument('--near-dup', default='results/tables/ds1_batch1_c3/nn_val.csv')
     ap.add_argument('--per-variant', type=int, required=True)
+    ap.add_argument('--batches', choices=['1', 'all'], default='1')
     ap.add_argument('--seed', type=int, default=0)
     ap.add_argument('--steps', type=int, default=2000)
     ap.add_argument('--batch-size', type=int, default=64)
@@ -108,8 +115,8 @@ def main():
     np.random.seed(args.seed)
     device = torch.device(args.device)
 
-    tr_eps = train_subset(args.processed, args.per_variant)
-    tr, va = Ds1Dataset(args.processed, tr_eps), Ds1Dataset(args.processed, val_episodes(args.processed))
+    tr_eps = train_subset(args.processed, args.per_variant, args.batches)
+    tr, va = Ds1Dataset(args.processed, tr_eps), Ds1Dataset(args.processed, val_episodes(args.processed, args.batches))
     cfg = dict(vars(args), train_episodes=tr_eps, n_train_frames=len(tr), n_val_frames=len(va),
                model='GoalTrajPolicy(MobileNetV2 ImageNet + goal MLP 64 → TrajectoryHead K=10)',
                loss='SmoothL1 on K×3 waypoints (m)', optimizer='AdamW + cosine', amp=True)

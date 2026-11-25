@@ -1,0 +1,5 @@
+episode,raw,Q0_incomplete,Q0_state_glitch,Q1_low_alt,Q1_tilt,C4_failed_leg,C8_infeasible,C1_redundant,SP_spin,kept,kept_ratio,kept_turning,kept_low_speed,raw_low_speed,c8_source,flown_min_clear_m,esdf_lt_0.1,esdf_lt_0.25,esdf_lt_0.35,truth_lt_0.1,truth_lt_0.25,truth_lt_0.35
+test__corridor-static__r07,2396,0,498,0,0,115,33,1564,0,186,0.0776,66,1,345,truth,0.4,189,552,741,0,33,33
+test__corridor-static__r08,3123,0,498,0,0,842,0,1596,0,187,0.0599,62,1,237,truth,0.4,211,525,741,0,0,39
+test__corridor-static__r09,3518,0,0,0,0,0,39,3114,0,365,0.1038,98,3,78,truth,0.4,289,1091,1518,39,39,39
+test__corridor-static__r10,3521,0,0,0,0,0,42,3113,0,366,0.1039,118,2,74,truth,0.4,221,797,1237,42,42,42

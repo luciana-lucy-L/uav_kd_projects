@@ -1,0 +1,5 @@
+episode=test__corridor-static__r07 frames=2396 kept=186 rgb_hz=30.02 save_fps=29.99 cov_min=1.0 reached=3/6 flown_min_clear_m=0.4 max_tilt_run=0 save_gaps=0 q0_glitch_frames=498 pass=1 fail=
+episode=test__corridor-static__r08 frames=3123 kept=187 rgb_hz=30.01 save_fps=30.01 cov_min=1.0 reached=3/6 flown_min_clear_m=0.4 max_tilt_run=0 save_gaps=0 q0_glitch_frames=498 pass=1 fail=
+episode=test__corridor-static__r09 frames=3518 kept=365 rgb_hz=30.01 save_fps=30.0 cov_min=1.0 reached=6/6 flown_min_clear_m=0.4 max_tilt_run=0 save_gaps=0 q0_glitch_frames=0 pass=1 fail=
+episode=test__corridor-static__r10 frames=3521 kept=366 rgb_hz=30.04 save_fps=30.02 cov_min=1.0 reached=6/6 flown_min_clear_m=0.4 max_tilt_run=0 save_gaps=0 q0_glitch_frames=0 pass=1 fail=
+pass 4/4 → results/tables/ds1_batch2b/acceptance.csv

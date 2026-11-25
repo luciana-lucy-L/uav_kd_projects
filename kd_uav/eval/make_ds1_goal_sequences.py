@@ -11,6 +11,8 @@ test：走廊两变体 × 3 条，全部用冻结任务 configs/eval/corridor_te
 
 用法（conda dbc241）：
   python kd_uav/eval/make_ds1_goal_sequences.py
+  python kd_uav/eval/make_ds1_goal_sequences.py --batch 2 --first-los 0.5 \
+    --spec configs/data/ds1_batch2_spec.txt --detail configs/data/ds1_batch2.yaml
 输出：configs/data/ds1_batch1_spec.txt（run_ds1_batch.sh 读）、configs/data/ds1_batch1.yaml（逐段明细）
 """
 import argparse
@@ -25,17 +27,30 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from t13_map_geometry import WORLD_ROOT, coverage_turn_sequence, parse_world  # noqa: E402
 from t24_truth_route import TruthMap  # noqa: E402
 
-# (split, 族-变体, world 文件, 条数, seed 起点)
+# (split, 族-变体, world 文件, 条数, seed 起点, 起始编号 r)
 # floorplan2 两变体同一族：dyn12 换 seed 增加训练覆盖；val 两变体用同一组序列，便于静态 / 动态对照
 PLAN = [
-    ('train', 'floorplan2-static', 'floorplan2/floorplan2_static.world', 6, 0),
-    ('train', 'floorplan2-dyn12', 'floorplan2/floorplan2_dynamic_12.world', 6, 6),
-    ('train', 'square-dyn7', 'square/square_dynamic_7.world', 6, 0),
-    ('train', 'building-4f', 'building/building_4f_static.world', 6, 0),
-    ('val', 'floorplan3-static', 'floorplan3/floorplan3_static.world', 2, 0),
-    ('val', 'floorplan3-dyn8', 'floorplan3/floorplan3_dynamic_8.world', 2, 0),
-    ('test', 'corridor-static', 'corridor/corridor_static.world', 3, 0),
-    ('test', 'corridor-dyn9', 'corridor/corridor_dynamic_9.world', 3, 0),
+    ('train', 'floorplan2-static', 'floorplan2/floorplan2_static.world', 6, 0, 1),
+    ('train', 'floorplan2-dyn12', 'floorplan2/floorplan2_dynamic_12.world', 6, 6, 1),
+    ('train', 'square-dyn7', 'square/square_dynamic_7.world', 6, 0, 1),
+    ('train', 'building-4f', 'building/building_4f_static.world', 6, 0, 1),
+    ('val', 'floorplan3-static', 'floorplan3/floorplan3_static.world', 2, 0, 1),
+    ('val', 'floorplan3-dyn8', 'floorplan3/floorplan3_dynamic_8.world', 2, 0, 1),
+    ('test', 'corridor-static', 'corridor/corridor_static.world', 3, 0, 1),
+    ('test', 'corridor-dyn9', 'corridor/corridor_dynamic_9.world', 3, 0, 1),
+]
+# 第二批（11-18 用户：采到 ② 的原定量 train ≈14 400 / val ≈2 400 / test ≈3 600 保留帧）。
+# 条数 = 缺口 ÷ 第一批每条过验收 episode 的保留帧 ÷ 0.85 过验收率；编号接第一批（含重采）之后。
+# floorplan2 两变体 seed 起点改 200 / 100：沿用 0 / 6 会撞上第一批或彼此（实测 static 0 起点的 r12 = 第一批 dyn12 r07）。
+PLAN_BATCH2 = [
+    ('train', 'floorplan2-static', 'floorplan2/floorplan2_static.world', 18, 200, 9),
+    ('train', 'floorplan2-dyn12', 'floorplan2/floorplan2_dynamic_12.world', 20, 100, 9),
+    ('train', 'square-dyn7', 'square/square_dynamic_7.world', 15, 0, 9),
+    ('train', 'building-4f', 'building/building_4f_static.world', 14, 0, 9),
+    ('val', 'floorplan3-static', 'floorplan3/floorplan3_static.world', 3, 0, 4),
+    ('val', 'floorplan3-dyn8', 'floorplan3/floorplan3_dynamic_8.world', 3, 0, 4),
+    ('test', 'corridor-static', 'corridor/corridor_static.world', 3, 0, 4),
+    ('test', 'corridor-dyn9', 'corridor/corridor_dynamic_9.world', 5, 0, 6),
 ]
 CORRIDOR_TASKS = Path('configs/eval/corridor_test_tasks.yaml')
 CORRIDOR_SHA = '9331e31e4bbca0e3cda06370e463189dee2f4fd4e383b13e36824f3443a16c69'
@@ -73,6 +88,7 @@ def main():
     ap.add_argument('--spec', default='configs/data/ds1_batch1_spec.txt')
     ap.add_argument('--detail', default='configs/data/ds1_batch1.yaml')
     ap.add_argument('--first-los', type=float, default=None, help='batch1b 起用 0.5')
+    ap.add_argument('--batch', type=int, default=1, choices=[1, 2])
     args = ap.parse_args()
     global FIRST_LOS
     FIRST_LOS = args.first_los
@@ -82,10 +98,10 @@ def main():
     frozen = yaml.safe_load(CORRIDOR_TASKS.read_text())['goals_arg']
 
     lines, detail = [], []
-    for split, fam, rel, n, s0 in PLAN:
+    for split, fam, rel, n, s0, r0 in (PLAN_BATCH2 if args.batch == 2 else PLAN):
         wpath = WORLD_ROOT / rel
         tm = TruthMap(wpath)
-        for r in range(1, n + 1):
+        for r in range(r0, r0 + n):
             ep = f'{split}__{fam}__r{r:02d}'
             if split == 'test':
                 gs = frozen

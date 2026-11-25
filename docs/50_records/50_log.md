@@ -44,6 +44,86 @@
 
 # 日志正文
 
+## 2026-11-25 — 全量 ds1（两批）：离线 L3、C3、学习曲线 LC-full、Omni-View IL 全量（⏸ 进行中，11-25 13:2x 因重启电脑中断）
+
+**轮次**：R1
+**目的**：用户（11-25「开始」）：第二批做离线 L3 + C3，之后在全量（train 14 495 帧）上重跑学习曲线与 Omni-View IL；跑完出结果说明页 + 本周周报。
+
+**代码**：`--batches 1|all`（`train_ds1_traj` / `train_ds1_seq` / `ds1_learning_curve` / `ds1_leakage`，默认 `1` = 第一批，已核对 LC1 子集逐条复现）；
+`run_ds1_lc1.sh [exp] [batches] ["档位"]`、`run_ds1_seq.sh [exp] [batches]`，`all` 时自动用 `ds1_all_c3/nn_val.csv`。
+**⛔ 跑之前定的判据**：LC-full 用 `--criterion ade`：持平 = |ΔADE| ≤ σ（去掉 LC1 已证实退化的 heading r 条件）；上升 >2σ、val-clean ≠ val-all ⇒ 作废、无信息，均不变。
+档位 = 每变体 1/2/4/8/15/全部（99）× 3 种子；判定比较最后两档（15 vs 全部）。
+
+**命令**（conda dbc241）：
+```bash
+python kd_uav/eval/t25_l3_offline.py --exp ds1_batch2_l3 --raw-root data/raw/ds1 --episodes <manifest batch==2 的 69 条>
+python kd_uav/eval/ds1_leakage.py --exp ds1_all_c3 --batches all
+bash scripts/run_ds1_lc1.sh ds1_lc_full all "1 2 4 8 15 99"     # ⏸ 17/18 完成，v99_s2 未完成；重跑同一命令即续跑（有 metrics.json 的跳过）
+bash scripts/run_ds1_seq.sh ds1_seq_il_full all                   # ⏸ 未开始
+```
+
+**结果 1：离线 L3**（`results/tables/ds1_batch2_l3/`）：教师地图规划成功 train 99.4% / val 99.7% / 走廊 99.8%；离线路线与教师之后实际飞行偏差中位 0.12 / 0.14 / 0.20 m（第一批 0.14 / 0.14 / 0.22）。
+
+**结果 2：C3 全量**（`results/tables/ds1_all_c3/`）：
+
+| 查询 → 参考 | 近重复率 | 第一批 | 判定 |
+|---|---|---|---|
+| val → train | 13.9%（346 帧，337 帧近邻在 floorplan2-static） | 13.7% | ❌ 字面不过 |
+| 走廊 test → train ∪ val | **2.83%**（125 帧） | 1.97% | ❌ 字面不过 |
+| 参照：训练族 → 其他训练族 | building 0.9% / floorplan2 6.3% / square 5.7% | 0% / 2.6% / 3.2% | — |
+
+近重复帧上 2/3 画面灰度 std 中位：val **0.0**（纯色墙）vs 其余 36.8；走廊 9.2 vs 51.2。近重复对的 L4 标签距离中位 val 0.40 m = 普通近邻 0.40 m，走廊 0.86 m > 普通 0.55 m
+⇒ [相关] 与第一批同一机制：0.98 门槛在无纹理画面上失效，不是同地点泄露。门槛不改；主口径 val-clean（去掉这 346 帧）。走廊这次不进任何判定，日后评测同样去掉近重复帧。
+参考集变大（4 370 → 14 495 帧）本身会抬高近重复率，族间参照也同步上升。
+
+**结果 3 / 4**：LC-full、Omni-View IL 全量——待跑完补。
+
+---
+
+## 2026-11-18 — ds1 第二批采集：三个 split 均达到 ② 原定保留帧数（共飞 85 条）
+
+**轮次**：R1 / ds1
+**目的**：用户（11-18）：汇报完后回到 ds1 继续采集，直到采够原定数量。原定 = 文档 ②「第一批规模」表的保留帧：train ≈14 400 / val ≈2 400 / test ≈3 600。
+第一批只到 4 370 / 1 078 / 1 874（单条约 1 min 而非 3 min）。不加长 episode，按 12 目标的短 episode 补条数（21_data_spec §5.5：多条短 episode 优于少数长 episode）。
+
+**命令**（生成 / 验收用 conda dbc241；采集前 `conda deactivate`）：
+```bash
+python kd_uav/eval/make_ds1_goal_sequences.py --batch 2 --first-los 0.5 \
+  --spec configs/data/ds1_batch2_spec.txt --detail configs/data/ds1_batch2.yaml       # 81 条
+bash scripts/run_ds1_batch.sh configs/data/ds1_batch2_spec.txt                        # 15:05–18:10
+bash scripts/run_ds1_batch.sh configs/data/ds1_batch2b_spec.txt                       # 走廊静态补 r07/r08
+bash scripts/run_ds1_batch.sh configs/data/ds1_batch2c_spec.txt                       # 走廊静态补 r09/r10（到 18:22）
+python kd_uav/eval/t21_cleaning.py --exp ds1_batch2 --raw-root data/raw/ds1 --episodes <batch2 81 条>
+python kd_uav/eval/ds1_acceptance.py --exp ds1_batch2 --episodes <同上>               # batch2b/c 的 4 条另记 --exp ds1_batch2b
+python kd_uav/datasets/build_ds1_processed.py --exp ds1_batch1 ds1_batch2 ds1_batch2b
+```
+
+**条数怎么定**：缺口 ÷ 第一批每条过验收 episode 的保留帧 ÷ 0.85 过验收率 ⇒ train 67（floorplan2-static 18 / dyn12 20 / square-dyn7 15 / building-4f 14），
+val 6（floorplan3 两变体各 3，同序列），test 8（走廊冻结任务，静态 3 / 动态 5）。编号接第一批之后。
+floorplan2 两变体 seed 起点改 200 / 100：沿用旧起点时，static r12 与第一批 dyn12 r07 序列完全相同。第二批 train 序列与第一批、彼此均无重复。
+
+**结果**（`results/tables/ds1_batch2{,b}/acceptance.csv`，`data/processed/ds1/manifest.csv` 新增 `batch` 列）：
+
+| split | 第二批飞 | 过验收 | 第二批保留帧 | 两批合计 | 原定 | 转向占比 |
+|---|---|---|---|---|---|---|
+| train | 67 | 55 | 10 125 | **14 495** | 14 400 | 23.7% |
+| val | 6 | 5 | 1 406 | **2 484** | 2 400 | 19.6% |
+| test（走廊冻结任务） | 12 | 9 | 2 512 | **4 386** | 3 600 | 30.1% |
+
+train 各变体合计：floorplan2-static 3 381 / floorplan2-dyn12 3 942 / square-dyn7 3 750 / building-4f 3 422（只按总量定，不按变体补平）。
+第二批原始 173 100 帧 ≈ 96 飞行分钟；`data/raw/ds1` 共 42 GB。机时 15:05–18:22，单条约 2.2 min，无重试、无脚本报错。
+
+**观察**：
+1. 过验收率 train 82%（55/67），按变体 square-dyn7 15/15、floorplan2-dyn12 17/20、floorplan2-static 14/18、building-4f **9/14**。
+   不过验收的 12 条几乎都是前几个目标就停（到达 1–6/12，`q0_kept<100` 或 `reach<2/3`）。building-4f 路线最长（71–105 m），失败集中——原因未查（是否仍是第一条腿 / 出生点问题，需看失败腿位置）。
+2. 走廊静态冻结任务的教师到达数在两批里为 5,6,5 | 6,6,0,3,3,6,6：同一任务上教师自身方差大。验收规则对 6 目标任务 3/6 即过，r07/r08 因此过验收，测试帧因而超出原定（4 386）。
+3. 第一批的行在 manifest 中逐字段不变（`in_batch1_slots` 语义不变）。`train_ds1_traj.val_episodes` 加了第一批过滤 ⇒ LC1 与 Omni-View IL（11-18）重跑仍只用第一批，可复现。
+
+**结论 / 下一步**：采集量达到 ② 原定，**停止采集**。⛔ 不过验收的 16 条（train 12 + val 1 + 走廊 3）按标准留盘、不进训练。
+待做：第二批的离线 L3 与 C3 泄露核查（含 batch2 val 对 train 的近重复）；之后在全量上重跑学习曲线 / Omni-View IL。
+
+---
+
 ## 2026-11-18 — Omni-View 学生结构（IL + LSTM 时序，B 路线）在 ds1 第一批上：时序对 ω 有用，对 L4 路点没用
 
 **轮次**：R1

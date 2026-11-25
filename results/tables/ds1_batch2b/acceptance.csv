@@ -1,0 +1,5 @@
+episode,frames,kept,rgb_hz,save_fps,cov_min,reached,flown_min_clear_m,max_tilt_run,save_gaps,q0_glitch_frames,pass,fail
+test__corridor-static__r07,2396,186,30.02,29.99,1.0,3/6,0.4,0,0,498,1,
+test__corridor-static__r08,3123,187,30.01,30.01,1.0,3/6,0.4,0,0,498,1,
+test__corridor-static__r09,3518,365,30.01,30.0,1.0,6/6,0.4,0,0,0,1,
+test__corridor-static__r10,3521,366,30.04,30.02,1.0,6/6,0.4,0,0,0,1,

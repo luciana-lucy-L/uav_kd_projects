@@ -73,6 +73,7 @@ def main():
     ap.add_argument('--near-dup', default='results/tables/ds1_batch1_c3/nn_val.csv')
     ap.add_argument('--target', choices=['action', 'traj'], default='action')
     ap.add_argument('--encoder', choices=['resnet18', 'mobilenet_v2'], default='resnet18')
+    ap.add_argument('--batches', choices=['1', 'all'], default='1')
     ap.add_argument('--T', type=int, default=5)
     ap.add_argument('--stride', type=float, default=0.2)
     ap.add_argument('--seed', type=int, default=0)
@@ -90,9 +91,9 @@ def main():
     np.random.seed(args.seed)
     device = torch.device(args.device)
 
-    tr_eps = train_subset(args.processed, 99)
+    tr_eps = train_subset(args.processed, 99, args.batches)
     tr = Ds1SeqDataset(args.processed, tr_eps, args.T, args.stride)
-    va = Ds1SeqDataset(args.processed, val_episodes(args.processed), args.T, args.stride)
+    va = Ds1SeqDataset(args.processed, val_episodes(args.processed, args.batches), args.T, args.stride)
     K = tr.traj.shape[1]
     Y = tr.action if args.target == 'action' else tr.traj.reshape(len(tr), -1)
     mu, sd = Y.mean(0), Y.std(0) + 1e-6

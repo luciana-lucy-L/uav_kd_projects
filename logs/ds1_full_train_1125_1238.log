@@ -1,0 +1,86 @@
+##### v1_s0 12:38:55
+runs/ds1_lc_full/v1_s0: train 4 eps / 748 frames, val 2484 frames
+{'step': 3000, 'loss': 0.00823, 'sec': 144.8}
+  "ADE": 0.5343215465545654,
+  "turn_ADE": 1.396786093711853,
+##### v1_s1 12:41:31
+runs/ds1_lc_full/v1_s1: train 4 eps / 748 frames, val 2484 frames
+{'step': 3000, 'loss': 0.00711, 'sec': 149.9}
+  "ADE": 0.512270450592041,
+  "turn_ADE": 1.3052606582641602,
+##### v1_s2 12:44:05
+runs/ds1_lc_full/v1_s2: train 4 eps / 748 frames, val 2484 frames
+{'step': 3000, 'loss': 0.0049, 'sec': 151.9}
+  "ADE": 0.49086010456085205,
+  "turn_ADE": 1.2848764657974243,
+##### v2_s0 12:46:41
+runs/ds1_lc_full/v2_s0: train 8 eps / 1714 frames, val 2484 frames
+{'step': 3000, 'loss': 0.00856, 'sec': 151.0}
+  "ADE": 0.5009276866912842,
+  "turn_ADE": 1.2383712530136108,
+##### v2_s1 12:49:19
+runs/ds1_lc_full/v2_s1: train 8 eps / 1714 frames, val 2484 frames
+{'step': 3000, 'loss': 0.00822, 'sec': 153.0}
+  "ADE": 0.4544737935066223,
+  "turn_ADE": 1.0864639282226562,
+##### v2_s2 12:51:57
+runs/ds1_lc_full/v2_s2: train 8 eps / 1714 frames, val 2484 frames
+{'step': 3000, 'loss': 0.011, 'sec': 156.4}
+  "ADE": 0.4448429048061371,
+  "turn_ADE": 1.0652164220809937,
+##### v4_s0 12:54:37
+runs/ds1_lc_full/v4_s0: train 16 eps / 3244 frames, val 2484 frames
+{'step': 3000, 'loss': 0.00845, 'sec': 155.0}
+  "ADE": 0.4332965016365051,
+  "turn_ADE": 1.03288996219635,
+##### v4_s1 12:57:20
+runs/ds1_lc_full/v4_s1: train 16 eps / 3244 frames, val 2484 frames
+{'step': 3000, 'loss': 0.00904, 'sec': 152.9}
+  "ADE": 0.41952869296073914,
+  "turn_ADE": 0.987531840801239,
+##### v4_s2 12:59:57
+runs/ds1_lc_full/v4_s2: train 16 eps / 3244 frames, val 2484 frames
+{'step': 3000, 'loss': 0.00615, 'sec': 148.6}
+  "ADE": 0.42742833495140076,
+  "turn_ADE": 1.0126283168792725,
+##### v8_s0 13:02:30
+runs/ds1_lc_full/v8_s0: train 32 eps / 6235 frames, val 2484 frames
+{'step': 3000, 'loss': 0.01093, 'sec': 145.6}
+  "ADE": 0.3919702172279358,
+  "turn_ADE": 0.8914372324943542,
+##### v8_s1 13:05:04
+runs/ds1_lc_full/v8_s1: train 32 eps / 6235 frames, val 2484 frames
+{'step': 3000, 'loss': 0.01019, 'sec': 146.0}
+  "ADE": 0.4034617841243744,
+  "turn_ADE": 0.9699149131774902,
+##### v8_s2 13:07:35
+runs/ds1_lc_full/v8_s2: train 32 eps / 6235 frames, val 2484 frames
+{'step': 3000, 'loss': 0.00722, 'sec': 149.6}
+  "ADE": 0.4047882556915283,
+  "turn_ADE": 0.9299205541610718,
+##### v15_s0 13:10:09
+runs/ds1_lc_full/v15_s0: train 60 eps / 11118 frames, val 2484 frames
+{'step': 3000, 'loss': 0.02791, 'sec': 149.1}
+  "ADE": 0.38757720589637756,
+  "turn_ADE": 0.885469377040863,
+##### v15_s1 13:12:56
+runs/ds1_lc_full/v15_s1: train 60 eps / 11118 frames, val 2484 frames
+{'step': 3000, 'loss': 0.01391, 'sec': 149.1}
+  "ADE": 0.38117697834968567,
+  "turn_ADE": 0.8896948099136353,
+##### v15_s2 13:15:30
+runs/ds1_lc_full/v15_s2: train 60 eps / 11118 frames, val 2484 frames
+{'step': 3000, 'loss': 0.01515, 'sec': 149.3}
+  "ADE": 0.40640580654144287,
+  "turn_ADE": 0.9321510791778564,
+##### v99_s0 13:18:05
+runs/ds1_lc_full/v99_s0: train 79 eps / 14495 frames, val 2484 frames
+{'step': 3000, 'loss': 0.02096, 'sec': 151.1}
+  "ADE": 0.40520474314689636,
+  "turn_ADE": 0.9386064410209656,
+##### v99_s1 13:20:49
+runs/ds1_lc_full/v99_s1: train 79 eps / 14495 frames, val 2484 frames
+{'step': 3000, 'loss': 0.02935, 'sec': 149.1}
+  "ADE": 0.4053690433502197,
+  "turn_ADE": 0.9343084692955017,
+##### v99_s2 13:23:24

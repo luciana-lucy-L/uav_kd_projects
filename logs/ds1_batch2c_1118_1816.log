@@ -1,0 +1,7 @@
+[1/2] ########## test__corridor-static__r09 (try 1) 18:16:46
+  reached=6
+  [INFO] [1794993557.638112, 132.736000]: [Layers] shutdown: 3518 frames, coverage={'kept': 0.104, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[2/2] ########## test__corridor-static__r10 (try 1) 18:19:30
+  reached=6
+  [INFO] [1794993721.602069, 132.710000]: [Layers] shutdown: 3521 frames, coverage={'kept': 0.1045, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+===== ds1 batch 完成 18:22:14 =====

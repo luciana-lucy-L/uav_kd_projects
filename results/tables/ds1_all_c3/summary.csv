@@ -1,0 +1,6 @@
+query,reference,n_query,n_ref,nn_sim_median,nn_sim_p95,nn_sim_max,near_dup_rate,near_dup_rate_turning,gate,verdict
+val,train,2484,14495,0.9044,0.9936,0.9997,0.1393,0.115,0.02,FAIL
+test,train+val,4386,16979,0.9171,0.9745,0.997,0.0283,0.0333,0.02,FAIL
+train:building,train:not-building,3422,11073,0.9179,0.9449,0.9925,0.0088,0.0109,,reference
+train:floorplan2,train:not-floorplan2,7323,7172,0.9357,0.9817,0.9938,0.0632,0.076,,reference
+train:square,train:not-square,3750,10745,0.9566,0.9805,0.9938,0.0573,0.0578,,reference

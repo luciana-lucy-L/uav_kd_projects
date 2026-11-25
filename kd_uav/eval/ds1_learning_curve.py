@@ -13,6 +13,7 @@ ds1_learning_curve.py — 汇总 LC1（train_ds1_traj.py 各档 × 各种子）�
   其余：不下结论
   ⚠️ 事后发现（汇总前，基线已算、4 个 run 已出）：L4 末点方位与目标方向 r=0.998（直线基线），heading_r 判据与「贴地」退化，
      只保留 ADE 判据；另报描述性指标 detour（不进判定）：教师标签偏离目标射线 >DETOUR_M 的帧上 ADE 与直线基线之比
+  --criterion ade（11-25 全量曲线起，跑之前定）：持平只看 |ΔADE| ≤ σ_ADE，去掉已证实退化的 r 条件；其余判据不变
   无信息：σ_ADE ≥ ADE(17%) − ADE(100%)               ⇒ 曲线被种子噪声淹没，先补 val，不是补 train
   val-clean 与 val-all 判定不同 ⇒ 结论作废
 
@@ -54,9 +55,9 @@ def detour(pred, straight, va, mask):
     return dict(n_detour=int(m.sum()), detour_ADE=a, detour_ADE_straight=b, detour_skill=1 - a / b)
 
 
-def baselines(processed, near_dup):
-    tr = Ds1Dataset(processed, train_subset(processed, 99))
-    va = Ds1Dataset(processed, val_episodes(processed))
+def baselines(processed, near_dup, batches='1'):
+    tr = Ds1Dataset(processed, train_subset(processed, 99, batches))
+    va = Ds1Dataset(processed, val_episodes(processed, batches))
     arc = np.linalg.norm(tr.traj[..., :2], axis=-1).mean(0)                     # (K,)
     gdir = va.goal[:, :2] / np.linalg.norm(va.goal[:, :2], axis=1, keepdims=True)
     dist = np.minimum(arc[None, :], va.goal_dist[:, None])
@@ -73,7 +74,7 @@ def baselines(processed, near_dup):
     return out, straight, va, masks
 
 
-def judge(rows, s):
+def judge(rows, s, criterion='v1'):
     get = lambda pv, k: np.array([r[f'{s}.{k}'] for r in rows if r['per_variant'] == pv])
     pvs = sorted({r['per_variant'] for r in rows})
     lo, mid, top = pvs[0], pvs[-2], pvs[-1]
@@ -88,7 +89,7 @@ def judge(rows, s):
         v = 'FLOOR'
     elif dA > 2 * sig['ADE']:
         v = 'RISING'
-    elif abs(dA) <= sig['ADE'] and abs(dr) <= sig['heading_r']:
+    elif abs(dA) <= sig['ADE'] and (criterion == 'ade' or abs(dr) <= sig['heading_r']):
         v = 'FLAT'
     else:
         v = 'NO_VERDICT'
@@ -103,13 +104,15 @@ def main():
     ap.add_argument('--processed', default='data/processed/ds1')
     ap.add_argument('--near-dup', default='results/tables/ds1_batch1_c3/nn_val.csv')
     ap.add_argument('--results-root', default='results')
+    ap.add_argument('--batches', choices=['1', 'all'], default='1')
+    ap.add_argument('--criterion', choices=['v1', 'ade'], default='v1')
     args = ap.parse_args()
     tdir = Path(args.results_root) / 'tables' / args.exp
     fdir = Path(args.results_root) / 'figures' / args.exp
     tdir.mkdir(parents=True, exist_ok=True)
     fdir.mkdir(parents=True, exist_ok=True)
 
-    base, straight, va, masks = baselines(args.processed, args.near_dup)
+    base, straight, va, masks = baselines(args.processed, args.near_dup, args.batches)
     rows = []
     for p in sorted((Path(args.runs_root) / args.exp).glob('v*_s*/metrics.json')):
         m = json.load(open(p))
@@ -141,7 +144,7 @@ def main():
         w = csv.DictWriter(f, fieldnames=list(base[0]))
         w.writeheader(); w.writerows([{k: (round(v, 4) if isinstance(v, float) else v) for k, v in b.items()} for b in base])
 
-    (vc, tc), (va, ta) = judge(rows, 'val_clean'), judge(rows, 'val_all')
+    (vc, tc), (va, ta) = judge(rows, 'val_clean', args.criterion), judge(rows, 'val_all', args.criterion)
     final = vc if vc == va else f'VOID（val-clean {vc} ≠ val-all {va}）'
     nd = rows[0]['val_clean.n_detour']
     text = (f'{tc}\n{ta}\n主判定（val-clean，需与 val-all 一致）: {final}\n'

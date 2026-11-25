@@ -13,6 +13,7 @@ build_ds1_processed.py — ds1 processed 侧：每条 episode 的保留帧列表
 
 用法（conda dbc241）：
   python kd_uav/datasets/build_ds1_processed.py --exp ds1_batch1
+  python kd_uav/datasets/build_ds1_processed.py --exp ds1_batch1 ds1_batch2 ds1_batch2b   # 第二批起（manifest 重写，含全部批次）
 输出：data/processed/ds1/<ep>/kept_frames.csv、data/processed/ds1/manifest.csv
 """
 import argparse
@@ -31,19 +32,22 @@ def rows(p):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--exp', default='ds1_batch1', help='t21 / 验收结果所在 results/tables/<exp>')
+    ap.add_argument('--exp', nargs='+', default=['ds1_batch1'],
+                    help='t21 / 验收结果所在 results/tables/<exp>；第一个是第一批，其余算第二批')
     ap.add_argument('--raw-root', default='data/raw/ds1')
     ap.add_argument('--out-root', default='data/processed/ds1')
     ap.add_argument('--results-root', default='results')
     args = ap.parse_args()
-    tdir = Path(args.results_root) / 'tables' / args.exp
-    with open(tdir / 'acceptance.csv') as f:
-        eps = [r['episode'] for r in csv.DictReader(f) if r['pass'] == '1']
+    eps = []  # (episode, 结果目录, 批次)
+    for i, exp in enumerate(args.exp):
+        tdir = Path(args.results_root) / 'tables' / exp
+        with open(tdir / 'acceptance.csv') as f:
+            eps += [(r['episode'], tdir, 1 if i == 0 else 2) for r in csv.DictReader(f) if r['pass'] == '1']
 
     fields = (['frame_id', 'timestamp', 'rgb', 'goal_dx_b', 'goal_dy_b', 'goal_dist']
               + [f'd{a}{j}' for j in range(K) for a in 'xyz'] + ['yaw_rate', 'is_turning'])
     manifest = []
-    for ep in eps:
+    for ep, tdir, batch in eps:
         E = Path(args.raw_root) / ep
         frames = rows(tdir / f'frames_{ep}.csv')
         idx, goal = rows(E / 'index.csv'), rows(E / 'M_mission/goal.csv')
@@ -67,8 +71,8 @@ def main():
             w.writeheader(); w.writerows(out)
         split, famvar, rr = ep.split('__')
         manifest.append(dict(episode=ep, split=split, family=famvar.split('-')[0], variant=famvar, run=rr,
-                             kept=len(out), turning=sum(r['is_turning'] == '1' for r in out),
-                             in_batch1_slots=int(ep not in EXTRA), raw=str(E)))
+                             kept=len(out), turning=sum(r['is_turning'] == '1' for r in out), batch=batch,
+                             in_batch1_slots=int(batch == 1 and ep not in EXTRA), raw=str(E)))
         print(f'{ep:40s} kept={len(out)}')
 
     with open(Path(args.out_root) / 'manifest.csv', 'w', newline='') as f:
@@ -76,7 +80,8 @@ def main():
         w.writeheader(); w.writerows(manifest)
     for s in ('train', 'val', 'test'):
         m = [r for r in manifest if r['split'] == s and r['in_batch1_slots']]
-        print(f'{s}: {len(m)} eps, {sum(r["kept"] for r in m)} kept frames')
+        a = [r for r in manifest if r['split'] == s]
+        print(f'{s}: 第一批名额 {len(m)} eps / {sum(r["kept"] for r in m)} 帧；全部 {len(a)} eps / {sum(r["kept"] for r in a)} 帧')
 
 
 if __name__ == '__main__':

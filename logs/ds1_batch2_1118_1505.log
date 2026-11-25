@@ -1,0 +1,244 @@
+[1/81] ########## train__floorplan2-static__r09 (try 1) 15:05:08
+  reached=12
+  [INFO] [1794981988.548243, 61.109000]: [Layers] shutdown: 1378 frames, coverage={'kept': 0.1197, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[2/81] ########## train__floorplan2-static__r10 (try 1) 15:06:41
+  reached=12
+  [INFO] [1794982087.329946, 67.149000]: [Layers] shutdown: 1562 frames, coverage={'kept': 0.114, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[3/81] ########## train__floorplan2-static__r11 (try 1) 15:08:20
+  reached=12
+  [INFO] [1794982180.724440, 62.148000]: [Layers] shutdown: 1401 frames, coverage={'kept': 0.1149, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[4/81] ########## train__floorplan2-static__r12 (try 1) 15:09:53
+  reached=11
+  [INFO] [1794982286.583745, 74.456000]: [Layers] shutdown: 1773 frames, coverage={'kept': 0.0835, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[5/81] ########## train__floorplan2-static__r13 (try 1) 15:11:39
+  reached=12
+  [INFO] [1794982381.072434, 63.155000]: [Layers] shutdown: 1431 frames, coverage={'kept': 0.1167, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[6/81] ########## train__floorplan2-static__r14 (try 1) 15:13:14
+  reached=6
+  [INFO] [1794982546.451684, 133.965000]: [Layers] shutdown: 3093 frames, coverage={'kept': 0.0278, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[7/81] ########## train__floorplan2-static__r15 (try 1) 15:15:59
+  reached=12
+  [INFO] [1794982641.852727, 63.927000]: [Layers] shutdown: 1454 frames, coverage={'kept': 0.1162, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[8/81] ########## train__floorplan2-static__r16 (try 1) 15:17:34
+  reached=12
+  [INFO] [1794982739.173063, 65.620000]: [Layers] shutdown: 1515 frames, coverage={'kept': 0.1122, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[9/81] ########## train__floorplan2-static__r17 (try 1) 15:19:12
+  reached=12
+  [INFO] [1794982838.641321, 68.016000]: [Layers] shutdown: 1576 frames, coverage={'kept': 0.1136, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[10/81] ########## train__floorplan2-static__r18 (try 1) 15:20:51
+  reached=5
+  [INFO] [1794983022.585938, 152.261000]: [Layers] shutdown: 971 frames, coverage={'kept': 0.0958, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[11/81] ########## train__floorplan2-static__r19 (try 1) 15:23:55
+  reached=12
+  [INFO] [1794983117.998640, 63.848000]: [Layers] shutdown: 1462 frames, coverage={'kept': 0.1142, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[12/81] ########## train__floorplan2-static__r20 (try 1) 15:25:31
+  reached=3
+  [INFO] [1794983318.120935, 168.263000]: [Layers] shutdown: 856 frames, coverage={'kept': 0.0397, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[13/81] ########## train__floorplan2-static__r21 (try 1) 15:28:51
+  reached=6
+  [INFO] [1794983479.264558, 129.360000]: [Layers] shutdown: 3416 frames, coverage={'kept': 0.0208, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[14/81] ########## train__floorplan2-static__r22 (try 1) 15:31:32
+  reached=12
+  [INFO] [1794983577.613029, 67.104000]: [Layers] shutdown: 1558 frames, coverage={'kept': 0.1162, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[15/81] ########## train__floorplan2-static__r23 (try 1) 15:33:10
+  reached=12
+  [INFO] [1794983668.630822, 59.926000]: [Layers] shutdown: 1343 frames, coverage={'kept': 0.1124, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[16/81] ########## train__floorplan2-static__r24 (try 1) 15:34:41
+  reached=12
+  [INFO] [1794983762.774695, 62.968000]: [Layers] shutdown: 1433 frames, coverage={'kept': 0.111, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[17/81] ########## train__floorplan2-static__r25 (try 1) 15:36:15
+  reached=12
+  [INFO] [1794983863.755513, 69.905000]: [Layers] shutdown: 1642 frames, coverage={'kept': 0.1157, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[18/81] ########## train__floorplan2-static__r26 (try 1) 15:37:56
+  reached=12
+  [INFO] [1794983961.416361, 66.620000]: [Layers] shutdown: 1540 frames, coverage={'kept': 0.1182, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[19/81] ########## train__floorplan2-dyn12__r09 (try 1) 15:39:34
+  reached=3
+  [INFO] [1794984163.749961, 170.380000]: [Layers] shutdown: 4655 frames, coverage={'kept': 0.0116, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[20/81] ########## train__floorplan2-dyn12__r10 (try 1) 15:42:56
+  reached=5
+  [INFO] [1794984343.878996, 147.883000]: [Layers] shutdown: 3981 frames, coverage={'kept': 0.0219, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[21/81] ########## train__floorplan2-dyn12__r11 (try 1) 15:45:56
+  reached=12
+  [INFO] [1794984442.392987, 67.082000]: [Layers] shutdown: 1550 frames, coverage={'kept': 0.1187, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[22/81] ########## train__floorplan2-dyn12__r12 (try 1) 15:47:35
+  reached=12
+  [INFO] [1794984544.591148, 70.792000]: [Layers] shutdown: 1664 frames, coverage={'kept': 0.1196, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[23/81] ########## train__floorplan2-dyn12__r13 (try 1) 15:49:17
+  reached=10
+  [INFO] [1794984680.643787, 104.196000]: [Layers] shutdown: 2666 frames, coverage={'kept': 0.0765, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[24/81] ########## train__floorplan2-dyn12__r14 (try 1) 15:51:33
+  reached=10
+  [INFO] [1794984816.990724, 104.355000]: [Layers] shutdown: 2673 frames, coverage={'kept': 0.0763, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[25/81] ########## train__floorplan2-dyn12__r15 (try 1) 15:53:50
+  reached=6
+  [INFO] [1794984985.630755, 136.867000]: [Layers] shutdown: 868 frames, coverage={'kept': 0.1141, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[26/81] ########## train__floorplan2-dyn12__r16 (try 1) 15:56:38
+  reached=12
+  [INFO] [1794985074.955988, 58.054000]: [Layers] shutdown: 1281 frames, coverage={'kept': 0.1218, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[27/81] ########## train__floorplan2-dyn12__r17 (try 1) 15:58:08
+  reached=12
+  [INFO] [1794985171.577990, 65.246000]: [Layers] shutdown: 1496 frames, coverage={'kept': 0.1197, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[28/81] ########## train__floorplan2-dyn12__r18 (try 1) 15:59:44
+  reached=12
+  [INFO] [1794985266.291762, 63.362000]: [Layers] shutdown: 1442 frames, coverage={'kept': 0.1193, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[29/81] ########## train__floorplan2-dyn12__r19 (try 1) 16:01:19
+  reached=11
+  [INFO] [1794985379.416164, 81.495000]: [Layers] shutdown: 1992 frames, coverage={'kept': 0.0853, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[30/81] ########## train__floorplan2-dyn12__r20 (try 1) 16:03:12
+  reached=7
+  [INFO] [1794985540.668778, 129.360000]: [Layers] shutdown: 3426 frames, coverage={'kept': 0.0344, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[31/81] ########## train__floorplan2-dyn12__r21 (try 1) 16:05:53
+  reached=8
+  [INFO] [1794985688.620463, 116.106000]: [Layers] shutdown: 3026 frames, coverage={'kept': 0.0456, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[32/81] ########## train__floorplan2-dyn12__r22 (try 1) 16:08:21
+  reached=10
+  [INFO] [1794985819.677229, 99.326000]: [Layers] shutdown: 1633 frames, coverage={'kept': 0.1151, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[33/81] ########## train__floorplan2-dyn12__r23 (try 1) 16:10:32
+  reached=11
+  [INFO] [1794985935.257045, 84.019000]: [Layers] shutdown: 2061 frames, coverage={'kept': 0.0932, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[34/81] ########## train__floorplan2-dyn12__r24 (try 1) 16:12:28
+  reached=12
+  [INFO] [1794986036.565610, 69.854000]: [Layers] shutdown: 1636 frames, coverage={'kept': 0.121, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[35/81] ########## train__floorplan2-dyn12__r25 (try 1) 16:14:09
+  reached=11
+  [INFO] [1794986161.606416, 93.364000]: [Layers] shutdown: 2346 frames, coverage={'kept': 0.0929, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[36/81] ########## train__floorplan2-dyn12__r26 (try 1) 16:16:14
+  reached=11
+  [INFO] [1794986289.463255, 96.201000]: [Layers] shutdown: 2431 frames, coverage={'kept': 0.0958, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[37/81] ########## train__floorplan2-dyn12__r27 (try 1) 16:18:22
+  reached=12
+  [INFO] [1794986379.019207, 58.128000]: [Layers] shutdown: 1280 frames, coverage={'kept': 0.1195, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[38/81] ########## train__floorplan2-dyn12__r28 (try 1) 16:19:52
+  reached=12
+  [INFO] [1794986473.120230, 62.642000]: [Layers] shutdown: 1420 frames, coverage={'kept': 0.1183, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[39/81] ########## train__square-dyn7__r09 (try 1) 16:21:26
+  reached=8
+  [INFO] [1794986611.671943, 107.970000]: [Layers] shutdown: 2745 frames, coverage={'kept': 0.039, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[40/81] ########## train__square-dyn7__r10 (try 1) 16:23:44
+  reached=12
+  [INFO] [1794986712.075646, 69.898000]: [Layers] shutdown: 1625 frames, coverage={'kept': 0.1145, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[41/81] ########## train__square-dyn7__r11 (try 1) 16:25:25
+  reached=12
+  [INFO] [1794986814.388504, 71.968000]: [Layers] shutdown: 1679 frames, coverage={'kept': 0.1245, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[42/81] ########## train__square-dyn7__r12 (try 1) 16:27:07
+  reached=12
+  [INFO] [1794986921.269840, 76.382000]: [Layers] shutdown: 1815 frames, coverage={'kept': 0.1174, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[43/81] ########## train__square-dyn7__r13 (try 1) 16:28:54
+  reached=12
+  [INFO] [1794987012.106817, 60.518000]: [Layers] shutdown: 1335 frames, coverage={'kept': 0.1243, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[44/81] ########## train__square-dyn7__r14 (try 1) 16:30:25
+  reached=9
+  [INFO] [1794987150.709640, 108.050000]: [Layers] shutdown: 2312 frames, coverage={'kept': 0.0709, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[45/81] ########## train__square-dyn7__r15 (try 1) 16:32:43
+  reached=12
+  [INFO] [1794987246.685626, 65.410000]: [Layers] shutdown: 1485 frames, coverage={'kept': 0.1158, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[46/81] ########## train__square-dyn7__r16 (try 1) 16:34:19
+  reached=12
+  [INFO] [1794987351.175496, 74.076000]: [Layers] shutdown: 1744 frames, coverage={'kept': 0.1411, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[47/81] ########## train__square-dyn7__r17 (try 1) 16:36:04
+  reached=10
+  [INFO] [1794987484.166418, 102.616000]: [Layers] shutdown: 1541 frames, coverage={'kept': 0.1265, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[48/81] ########## train__square-dyn7__r18 (try 1) 16:38:17
+  reached=12
+  [INFO] [1794987598.805175, 84.338000]: [Layers] shutdown: 2050 frames, coverage={'kept': 0.1127, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[49/81] ########## train__square-dyn7__r19 (try 1) 16:40:11
+  reached=12
+  [INFO] [1794987693.735438, 64.582000]: [Layers] shutdown: 1460 frames, coverage={'kept': 0.1226, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[50/81] ########## train__square-dyn7__r20 (try 1) 16:41:46
+  reached=12
+  [INFO] [1794987787.782885, 63.598000]: [Layers] shutdown: 1431 frames, coverage={'kept': 0.1188, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[51/81] ########## train__square-dyn7__r21 (try 1) 16:43:20
+  reached=12
+  [INFO] [1794987887.716543, 69.484000]: [Layers] shutdown: 1604 frames, coverage={'kept': 0.1209, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[52/81] ########## train__square-dyn7__r22 (try 1) 16:45:00
+  reached=11
+  [INFO] [1794988000.974471, 82.856000]: [Layers] shutdown: 1685 frames, coverage={'kept': 0.1365, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[53/81] ########## train__square-dyn7__r23 (try 1) 16:46:54
+  reached=7
+  [INFO] [1794988157.074467, 125.688000]: [Layers] shutdown: 3297 frames, coverage={'kept': 0.0334, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[54/81] ########## train__building-4f__r09 (try 1) 16:49:30
+  reached=1
+  [INFO] [1794988391.469966, 203.169000]: [Layers] shutdown: 540 frames, coverage={'kept': 0.0963, 'depth': 1.0, 'l1': 1.0, 'l2': 0.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[55/81] ########## train__building-4f__r10 (try 1) 16:53:24
+  reached=12
+  [INFO] [1794988518.388295, 95.694000]: [Layers] shutdown: 2409 frames, coverage={'kept': 0.1108, 'depth': 1.0, 'l1': 1.0, 'l2': 0.9913, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[56/81] ########## train__building-4f__r11 (try 1) 16:55:31
+  reached=2
+  [INFO] [1794988753.292491, 203.686000]: [Layers] shutdown: 1040 frames, coverage={'kept': 0.0942, 'depth': 1.0, 'l1': 1.0, 'l2': 0.799, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[57/81] ########## train__building-4f__r12 (try 1) 16:59:26
+  reached=10
+  [INFO] [1794988929.807387, 144.913000]: [Layers] shutdown: 3421 frames, coverage={'kept': 0.0997, 'depth': 1.0, 'l1': 1.0, 'l2': 0.9939, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[58/81] ########## train__building-4f__r13 (try 1) 17:02:22
+  reached=8
+  [INFO] [1794989115.707039, 154.573000]: [Layers] shutdown: 2785 frames, coverage={'kept': 0.0847, 'depth': 1.0, 'l1': 1.0, 'l2': 0.5483, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[59/81] ########## train__building-4f__r14 (try 1) 17:05:28
+  reached=3
+  [INFO] [1794989356.013553, 208.867000]: [Layers] shutdown: 2077 frames, coverage={'kept': 0.0833, 'depth': 1.0, 'l1': 1.0, 'l2': 0.7901, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[60/81] ########## train__building-4f__r15 (try 1) 17:09:29
+  reached=3
+  [INFO] [1794989582.071022, 194.737000]: [Layers] shutdown: 1413 frames, coverage={'kept': 0.0842, 'depth': 1.0, 'l1': 1.0, 'l2': 0.2788, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[61/81] ########## train__building-4f__r16 (try 1) 17:13:15
+  reached=9
+  [INFO] [1794989736.178771, 122.955000]: [Layers] shutdown: 1844 frames, coverage={'kept': 0.1063, 'depth': 1.0, 'l1': 1.0, 'l2': 0.9913, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[62/81] ########## train__building-4f__r17 (try 1) 17:15:49
+  reached=12
+  [INFO] [1794989883.443928, 115.902000]: [Layers] shutdown: 3015 frames, coverage={'kept': 0.1075, 'depth': 1.0, 'l1': 1.0, 'l2': 0.79, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[63/81] ########## train__building-4f__r18 (try 1) 17:18:16
+  reached=12
+  [INFO] [1794990035.029011, 120.123000]: [Layers] shutdown: 3143 frames, coverage={'kept': 0.1142, 'depth': 1.0, 'l1': 1.0, 'l2': 0.9927, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[64/81] ########## train__building-4f__r19 (try 1) 17:20:48
+  reached=8
+  [INFO] [1794990219.827612, 153.387000]: [Layers] shutdown: 2315 frames, coverage={'kept': 0.1032, 'depth': 1.0, 'l1': 1.0, 'l2': 0.7011, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[65/81] ########## train__building-4f__r20 (try 1) 17:23:52
+  reached=4
+  [INFO] [1794990450.310462, 199.171000]: [Layers] shutdown: 1907 frames, coverage={'kept': 0.1075, 'depth': 1.0, 'l1': 1.0, 'l2': 0.8652, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[66/81] ########## train__building-4f__r21 (try 1) 17:27:43
+  reached=7
+  [INFO] [1794990641.982255, 160.359000]: [Layers] shutdown: 2038 frames, coverage={'kept': 0.1045, 'depth': 1.0, 'l1': 1.0, 'l2': 0.7483, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[67/81] ########## train__building-4f__r22 (try 1) 17:30:55
+  reached=2
+  [INFO] [1794990864.482300, 191.113000]: [Layers] shutdown: 704 frames, coverage={'kept': 0.0923, 'depth': 1.0, 'l1': 1.0, 'l2': 0.9773, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[68/81] ########## val__floorplan3-static__r04 (try 1) 17:34:37
+  reached=12
+  [INFO] [1794990989.269857, 93.498000]: [Layers] shutdown: 2349 frames, coverage={'kept': 0.1115, 'depth': 1.0, 'l1': 1.0, 'l2': 0.9361, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[69/81] ########## val__floorplan3-static__r05 (try 1) 17:36:42
+  reached=1
+  [INFO] [1794991232.300893, 211.663000]: [Layers] shutdown: 856 frames, coverage={'kept': 0.0888, 'depth': 1.0, 'l1': 1.0, 'l2': 0.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[70/81] ########## val__floorplan3-static__r06 (try 1) 17:40:45
+  reached=12
+  [INFO] [1794991367.243786, 103.807000]: [Layers] shutdown: 2650 frames, coverage={'kept': 0.1083, 'depth': 1.0, 'l1': 1.0, 'l2': 0.9075, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[71/81] ########## val__floorplan3-dyn8__r04 (try 1) 17:43:00
+  reached=12
+  [INFO] [1794991491.957088, 93.232000]: [Layers] shutdown: 2337 frames, coverage={'kept': 0.1181, 'depth': 1.0, 'l1': 1.0, 'l2': 0.9439, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[72/81] ########## val__floorplan3-dyn8__r05 (try 1) 17:45:05
+  reached=12
+  [INFO] [1794991624.975410, 101.429000]: [Layers] shutdown: 2583 frames, coverage={'kept': 0.1134, 'depth': 1.0, 'l1': 1.0, 'l2': 0.9141, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[73/81] ########## val__floorplan3-dyn8__r06 (try 1) 17:47:18
+  reached=12
+  [INFO] [1794991756.303853, 99.773000]: [Layers] shutdown: 2535 frames, coverage={'kept': 0.1136, 'depth': 1.0, 'l1': 1.0, 'l2': 0.9408, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[74/81] ########## test__corridor-static__r04 (try 1) 17:49:29
+  reached=6
+  [INFO] [1794991919.402019, 131.774000]: [Layers] shutdown: 3493 frames, coverage={'kept': 0.1059, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[75/81] ########## test__corridor-static__r05 (try 1) 17:52:12
+  reached=6
+  [INFO] [1794992081.080934, 130.490000]: [Layers] shutdown: 3456 frames, coverage={'kept': 0.1053, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[76/81] ########## test__corridor-static__r06 (try 1) 17:54:54
+  reached=0
+  [INFO] [1794992229.651476, 117.494000]: [Layers] shutdown: 516 frames, coverage={'kept': 0.0484, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[77/81] ########## test__corridor-dyn9__r06 (try 1) 17:57:22
+  reached=2
+  [INFO] [1794992384.545136, 124.184000]: [Layers] shutdown: 1367 frames, coverage={'kept': 0.1127, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[78/81] ########## test__corridor-dyn9__r07 (try 1) 17:59:57
+  reached=5
+  [INFO] [1794992522.961254, 107.772000]: [Layers] shutdown: 2306 frames, coverage={'kept': 0.1101, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[79/81] ########## test__corridor-dyn9__r08 (try 1) 18:02:16
+  reached=5
+  [INFO] [1794992679.986850, 126.280000]: [Layers] shutdown: 2863 frames, coverage={'kept': 0.1111, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[80/81] ########## test__corridor-dyn9__r09 (try 1) 18:04:53
+  reached=4
+  [INFO] [1794992823.591108, 112.984000]: [Layers] shutdown: 2464 frames, coverage={'kept': 0.0901, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[81/81] ########## test__corridor-dyn9__r10 (try 1) 18:07:16
+  reached=2
+  [INFO] [1794992978.614686, 124.346000]: [Layers] shutdown: 1377 frames, coverage={'kept': 0.1118, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+===== ds1 batch 完成 18:09:51 =====
