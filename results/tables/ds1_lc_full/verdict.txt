@@ -1,0 +1,4 @@
+val_clean: ΔADE(67→100%)=-0.0054 m, σ_ADE=0.0136; Δr=-0.0018, σ_r=0.0082; ADE gain 17→100%=+0.1154 m ⇒ FLAT
+val_all: ΔADE(67→100%)=-0.0056 m, σ_ADE=0.0116; Δr=+0.0080, σ_r=0.0117; ADE gain 17→100%=+0.1129 m ⇒ FLAT
+主判定（val-clean，需与 val-all 一致）: FLAT
+⚠️ heading_r 判据退化（直线基线 r≈1）；detour 帧（标签偏离目标射线 >0.3 m）val-clean 仅 66 帧，该判定只覆盖「速度剖面 + 朝目标飞」，不覆盖避障决策

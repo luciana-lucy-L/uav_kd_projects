@@ -1,0 +1,5 @@
+run,target,T,seed,n_params,train_sec,val_clean.ADE,val_clean.FDE,val_clean.turn_ADE,val_clean.heading_r,val_all.ADE,val_all.FDE,val_all.turn_ADE,val_all.heading_r
+traj_T1_s0,traj,1,0,13834974,66.4,0.391,0.5402,0.8311,0.9682,0.3864,0.5335,0.8224,0.9583
+traj_T1_s1,traj,1,1,13834974,74.4,0.4153,0.5698,0.9023,0.9495,0.4043,0.5557,0.8806,0.9555
+traj_T5_s0,traj,5,0,13834974,249.7,0.3647,0.489,0.7736,0.9853,0.3621,0.485,0.7765,0.9706
+traj_T5_s1,traj,5,1,13834974,248.7,0.4108,0.551,0.934,0.9871,0.4056,0.5417,0.9243,0.9882

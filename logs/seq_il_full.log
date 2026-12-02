@@ -1,0 +1,40 @@
+##### action_T5_s0 13:31:48
+runs/ds1_seq_il_full/action_T5_s0: train 14495 / val 2484, 13.82 M params
+{'step': 3000, 'loss': 0.12729, 'sec': 245.2}
+ "n_params": 13821123,
+##### action_T5_s1 13:36:41
+runs/ds1_seq_il_full/action_T5_s1: train 14495 / val 2484, 13.82 M params
+{'step': 3000, 'loss': 0.08109, 'sec': 244.7}
+ "n_params": 13821123,
+##### action_T1_s0 13:41:06
+runs/ds1_seq_il_full/action_T1_s0: train 14495 / val 2484, 13.82 M params
+{'step': 3000, 'loss': 0.20396, 'sec': 65.0}
+ "n_params": 13821123,
+##### action_T1_s1 13:42:26
+runs/ds1_seq_il_full/action_T1_s1: train 14495 / val 2484, 13.82 M params
+{'step': 3000, 'loss': 0.19843, 'sec': 65.4}
+ "n_params": 13821123,
+##### traj_T5_s0 13:43:40
+runs/ds1_seq_il_full/traj_T5_s0: train 14495 / val 2484, 13.83 M params
+{'step': 3000, 'loss': 0.06183, 'sec': 247.3}
+ "n_params": 13834974,
+##### traj_T5_s1 13:48:09
+runs/ds1_seq_il_full/traj_T5_s1: train 14495 / val 2484, 13.83 M params
+{'step': 3000, 'loss': 0.05865, 'sec': 246.3}
+ "n_params": 13834974,
+##### traj_T1_s0 13:52:35
+runs/ds1_seq_il_full/traj_T1_s0: train 14495 / val 2484, 13.83 M params
+{'step': 3000, 'loss': 0.08125, 'sec': 65.9}
+ "n_params": 13834974,
+##### traj_T1_s1 13:53:52
+runs/ds1_seq_il_full/traj_T1_s1: train 14495 / val 2484, 13.83 M params
+{'step': 3000, 'loss': 0.10166, 'sec': 73.9}
+ "n_params": 13834974,
+{'target': 'action', 'T': 1, 'n_seeds': 2, 'vx_MAE': '0.170 ± 0.011', 'vy_MAE': '0.100 ± 0.007', 'yaw_rate_MAE': '0.395 ± 0.026', 'vx_r': '0.789 ± 0.009', 'vy_r': '0.849 ± 0.020', 'yaw_rate_r': '0.610 ± 0.009', 'yaw_amp_ratio': '0.826 ± 0.095', 'turn_yaw_MAE': '0.503 ± 0.012', 'turn_yaw_amp_ratio': '0.728 ± 0.089'}
+{'target': 'action', 'T': 5, 'n_seeds': 2, 'vx_MAE': '0.158 ± 0.009', 'vy_MAE': '0.108 ± 0.005', 'yaw_rate_MAE': '0.314 ± 0.005', 'vx_r': '0.790 ± 0.004', 'vy_r': '0.845 ± 0.002', 'yaw_rate_r': '0.738 ± 0.011', 'yaw_amp_ratio': '0.688 ± 0.086', 'turn_yaw_MAE': '0.425 ± 0.021', 'turn_yaw_amp_ratio': '0.624 ± 0.062'}
+{'target': 'traj', 'T': 1, 'n_seeds': 2, 'ADE': '0.403 ± 0.017', 'FDE': '0.555 ± 0.021', 'turn_ADE': '0.867 ± 0.050', 'heading_r': '0.959 ± 0.013'}
+{'target': 'traj', 'T': 5, 'n_seeds': 2, 'ADE': '0.388 ± 0.033', 'FDE': '0.520 ± 0.044', 'turn_ADE': '0.854 ± 0.113', 'heading_r': '0.986 ± 0.001'}
+mean baseline (val-clean): {'vx_MAE': 0.2536, 'vy_MAE': 0.1705, 'yaw_rate_MAE': 0.3971}
+→ results/tables/ds1_seq_il_full
+===== done 13:55:15
+ALLDONE

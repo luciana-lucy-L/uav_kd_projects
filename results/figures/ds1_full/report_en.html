@@ -1,0 +1,283 @@
+<title>ds1 Full-Data Results (EN)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+/* Layout: one reading column of numbered talking points; figures break out to full column width on a fixed light "plot paper" card. */
+:root {
+  --bg: #f6f6f3;
+  --paper: #fcfcfb;
+  --ink: #16181d;
+  --ink-2: #4c4f57;
+  --muted: #7b7e86;
+  --rule: #dcdcd6;
+  --t5: #2a78d6;
+  --t1: #d9581f;
+  --good-bg: #e5f4e4;
+  --warn-bg: #f9eeda;
+  --sans: "IBM Plex Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171b; --paper: #fcfcfb; --ink: #eceae4; --ink-2: #c3c2b9; --muted: #92939a; --rule: #2f3238;
+    --t5: #5a9be8; --t1: #ec7a45; --good-bg: #1f3a24; --warn-bg: #3d3220; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171b; --paper: #fcfcfb; --ink: #eceae4; --ink-2: #c3c2b9; --muted: #92939a; --rule: #2f3238;
+  --t5: #5a9be8; --t1: #ec7a45; --good-bg: #1f3a24; --warn-bg: #3d3220; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15.5px; line-height: 1.7; }
+main { max-width: 1040px; margin: 0 auto; padding-block: 40px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 44px; }
+.prose { max-width: 70ch; }
+h1 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.25; margin: 0; font-weight: 600; text-wrap: balance; }
+h2 { font-size: 1.25rem; margin: 0 0 10px; font-weight: 600; text-wrap: balance; display: flex; gap: 12px; align-items: baseline; }
+h2 .n { font-family: var(--mono); font-size: .85rem; color: var(--muted); font-weight: 500; }
+p { margin: 0 0 10px; }
+.eyebrow { font-family: var(--mono); font-size: .78rem; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; }
+.lede { font-size: 1.05rem; color: var(--ink-2); margin-top: 14px; }
+.chip { display: inline-block; font-family: var(--mono); font-size: .8rem; padding: 0 7px; border-radius: 4px; border: 1px solid var(--rule); white-space: nowrap; }
+.k5 { color: var(--t5); font-weight: 600; } .k1 { color: var(--t1); font-weight: 600; }
+.takeaways { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.tk { border-top: 2px solid var(--ink); padding-top: 10px; min-width: 0; }
+.tk .big { font-family: var(--mono); font-size: 1.55rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.tk .big small { font-size: .9rem; color: var(--muted); }
+.tk p { font-size: .92rem; color: var(--ink-2); margin: 4px 0 0; }
+.tablewrap { overflow-x: auto; border-top: 1px solid var(--rule); }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; min-width: 560px; }
+th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; white-space: normal; }
+th { font-weight: 500; color: var(--ink-2); font-size: .85rem; }
+td.mono, th.mono { font-family: var(--mono); }
+tr.better td.win { background: var(--good-bg); }
+.note { font-size: .86rem; color: var(--muted); margin-top: 8px; }
+figure { margin: 0; display: grid; gap: 10px; }
+figure .plot { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 8px; overflow-x: auto; }
+figure img { display: block; width: 100%; height: auto; min-width: 640px; }
+figcaption { font-size: .92rem; color: var(--ink-2); max-width: 78ch; }
+figcaption b { color: var(--ink); }
+.say { border-left: 3px solid var(--ink); padding: 2px 0 2px 14px; margin-top: 8px; font-size: .95rem; }
+.say::before { content: "Talking points"; display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; color: var(--muted); }
+.arch { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.arch > div { min-width: 0; }
+.flow { font-family: var(--mono); font-size: .86rem; background: var(--paper); color: #16181d; border: 1px solid var(--rule); border-radius: 6px; padding: 14px; line-height: 1.8; overflow-x: auto; white-space: pre; }
+.caveats { display: grid; gap: 10px; padding: 0; margin: 0; list-style: none; }
+.caveats li { padding: 10px 14px; background: var(--warn-bg); border-radius: 6px; font-size: .94rem; }
+.caveats li b { display: block; }
+ol.next { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+code { font-family: var(--mono); font-size: .86em; }
+.files { font-family: var(--mono); font-size: .82rem; color: var(--ink-2); line-height: 1.9; overflow-x: auto; white-space: pre; }
+</style>
+<style>
+.verdict { display: inline-block; font-family: var(--mono); font-size: .8rem; padding: 1px 8px; border-radius: 4px; background: var(--warn-bg); color: var(--ink); }
+.cmp td:nth-child(n+2) { font-family: var(--mono); }
+h3 { font-size: 1rem; margin: 18px 0 6px; font-weight: 600; }
+ul.plain { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+:root { --bad-bg: #f8e1df; --ref-bg: #eceae4; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bad-bg: #42231f; --ref-bg: #2a2c31; } }
+:root[data-theme="dark"] { --bad-bg: #42231f; --ref-bg: #2a2c31; }
+.v { display: inline-block; font-family: var(--mono); font-size: .74rem; font-weight: 500; padding: 0 6px; border-radius: 4px; margin-right: 6px; white-space: nowrap; color: var(--ink); }
+.v-ok { background: var(--good-bg); } .v-cond { background: var(--warn-bg); } .v-desc, .v-ref { background: var(--ref-bg); } .v-no { background: var(--bad-bg); }
+td.anno, th.anno { text-align: left; white-space: normal; min-width: 17em; max-width: 26em; font-size: .84rem; color: var(--ink-2); line-height: 1.5; }
+.tk .v { margin-top: 8px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .86rem; color: var(--ink-2); }
+</style>
+
+<main>
+  <header class="prose">
+    <div class="eyebrow">UAV KD · R1 · 2026-11-25 · ds1 full data (batch 1 + batch 2) · offline evaluation (val = floorplan3)</div>
+    <h1>ds1 full-data results: the learning curve has flattened, and the temporal gain on yaw replicates</h1>
+    <p class="lede">With batch 2 collected, the training set grew from 4,370 to 14,495 frames (79 episodes). Two things were rerun on the full data:
+      ① the learning curve for L4 waypoints (LC-full), and ② last week's Omni-View IL student (<span class="k5">T=5 sequence</span> vs <span class="k1">T=1 single frame</span>).
+      Waypoint ADE stops improving after 15 episodes per variant. The sequence model's advantage on yaw rate still holds with 3.3× the data.</p>
+  </header>
+
+  <section class="prose" aria-label="Validity labels">
+    <div class="eyebrow">Labels next to each number</div>
+    <div class="legend">
+      <span><span class="v v-ok">Valid</span>usable as evidence for a conclusion</span>
+      <span><span class="v v-cond">Conditional</span>the number is correct, but a confound must be ruled out before concluding</span>
+      <span><span class="v v-desc">Descriptive</span>too few samples or too noisy; describes a pattern, not used in any verdict</span>
+      <span><span class="v v-ref">Reference</span>baseline or context, not an experimental result</span>
+      <span><span class="v v-no">Invalid</span>cannot support any conclusion</span>
+    </div>
+  </section>
+
+  <section class="takeaways" aria-label="Main findings">
+    <div class="tk"><div class="big">−0.005 <small>m</small></div>
+      <p>LC-full: going from 15 episodes per variant to all data changes ADE by −0.005 m, seed std 0.014 m. The pre-registered criterion gives <b>FLAT</b></p>
+      <p><span class="v v-cond">Conditional</span>Answers "does more data still help". Holds only under the 3000-step budget; the full-data tier trained for just 13 epochs</p></div>
+    <div class="tk"><div class="big"><span class="k5">0.738</span> <small>vs</small> <span class="k1">0.610</span></div>
+      <p>Correlation r of yaw rate ω, T=5 vs T=1. The gap of 0.128 is about 12× the seed std (batch 1 alone: 0.707 vs 0.574)</p>
+      <p><span class="v v-ok">Valid</span>Answers "does temporal input help predict turning". Replicated on both batches, but offline only and image count not controlled</p></div>
+    <div class="tk"><div class="big">0.47 <small>→</small> 0.58 <small>m</small></div>
+      <p>ADE on detour frames gets worse as data grows, and the last two tiers are worse than the straight-to-goal baseline (0.49 m). Only 66 frames</p>
+      <p><span class="v v-desc">Descriptive</span>Answers "did the student learn obstacle avoidance". Few frames; seeds differ by 0.12 m</p></div>
+  </section>
+
+  <section class="prose">
+    <h2><span class="n">01</span>Data: ds1 after batch 2</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>split</th><th>batch 1</th><th>both batches</th><th>planned</th><th>turning frames</th><th class="anno">What it means · validity</th></tr></thead>
+        <tbody>
+          <tr><td>train (4 variants)</td><td>4,370</td><td>14,495</td><td>14,400</td><td>23.7%</td><td class="anno"><span class="v v-ref">Reference</span>Upper end of the learning-curve x-axis; meeting the plan means collection is complete</td></tr>
+          <tr><td>val (floorplan3)</td><td>1,078</td><td>2,484</td><td>2,400</td><td>19.6%</td><td class="anno"><span class="v v-ok">Valid</span>The only evaluation set behind every verdict on this page. One unseen map family, so it measures cross-family transfer only</td></tr>
+          <tr><td>test (frozen corridor tasks, not used here)</td><td>1,874</td><td>4,386</td><td>3,600</td><td>30.1%</td><td class="anno"><span class="v v-ref">Reference</span>Held out for final evaluation; not used in any verdict here</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Units: kept frames. Batch 2 flew 85 episodes, 69 passed acceptance; the 16 that failed stay on disk and are not used for training.</p>
+    <h3>Offline L3 and C3 leakage check</h3>
+    <ul class="plain">
+      <li>Offline L3: planning success on the teacher's map is 99.4% (train) / 99.7% (val). The median deviation between the offline route and the teacher's actual flight is 0.12 / 0.14 m, the same scale as batch 1 (0.14 / 0.14 m).
+        <br><span class="v v-ok">Valid</span>The offline-recomputed L3 labels can stand in for teacher labels.</li>
+      <li>C3: 13.9% of val (346 frames) has a near-duplicate in train (batch 1: 13.7%). The median grayscale std of those frames is 0.0, i.e. blank walls,
+        and the L4 label distance between near-duplicate pairs equals that of ordinary neighbours (0.40 m vs 0.40 m). So this is the 0.98 similarity threshold failing on textureless images, not same-location leakage.
+        Everything below uses <b>val-clean</b>, which drops these 346 frames and keeps 2,138.
+        <br><span class="v v-ok">Valid</span>13.9% fails the threshold on paper, but the label distances show it is not leakage, so val remains usable. <span class="v v-ok">Valid</span>val-clean and val-all agree, so dropping these frames does not change any verdict.</li>
+    </ul>
+    <div class="say">val grew from 1,078 to 2,484 frames, and the straight-flight baseline ADE moved from 0.473 m to 0.576 m. So <b>numbers on this page cannot be compared directly with batch-1 numbers</b>; compare only within this page.
+      <br><span class="v v-no">Invalid</span>Any "better / worse" obtained by subtracting a batch-1 LC1 ADE (e.g. 0.365 m) from an ADE on this page.</div>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>LC-full: learning curve for L4 waypoints <span class="verdict">FLAT</span></h2>
+    <figure>
+      <div class="plot"><img src="lc_curve.png" alt="Three learning curves: ADE, turning-frame ADE and detour-frame ADE against training frames, 3 seeds per tier"></div>
+      <figcaption><b>Figure 1</b> Student: MobileNetV2 + goal vector → 10-point L4 waypoints; 3 seeds per tier, fixed 3000 steps. x-axis is training frames (episodes in brackets). Green dotted: fly straight to the goal; red dotted: always output the mean training trajectory.</figcaption>
+    </figure>
+    <div class="tablewrap" style="margin-top:16px">
+      <table>
+        <thead><tr><th>Episodes per variant (val-clean, m)</th><th class="mono">train frames</th><th class="mono">ADE</th><th class="mono">turning ADE</th><th class="mono">detour ADE (n=66)</th><th class="mono">epochs</th><th class="anno">What it means · validity</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>748</td><td>0.513 ± 0.022</td><td>1.329 ± 0.060</td><td>0.466 ± 0.036</td><td>257</td><td class="anno" rowspan="4"><span class="v v-ok">Valid</span>ADE / turning ADE: the early part of the curve shows more data clearly helps at small scale (1→8 episodes, ADE drops 0.11 m, far above seed noise).<br><span class="v v-desc">Descriptive</span>Detour ADE: 66 frames, seed std 0.01–0.06 m</td></tr>
+          <tr><td>2</td><td>1,714</td><td>0.467 ± 0.030</td><td>1.130 ± 0.094</td><td>0.478 ± 0.044</td><td>112</td></tr>
+          <tr><td>4</td><td>3,244</td><td>0.427 ± 0.007</td><td>1.011 ± 0.023</td><td>0.485 ± 0.013</td><td>59</td></tr>
+          <tr><td>8</td><td>6,235</td><td>0.400 ± 0.007</td><td>0.930 ± 0.039</td><td>0.530 ± 0.057</td><td>31</td></tr>
+          <tr><td>15</td><td>11,118</td><td>0.392 ± 0.013</td><td>0.902 ± 0.026</td><td>0.529 ± 0.014</td><td>17</td><td class="anno" rowspan="2"><span class="v v-cond">Conditional</span>The two tiers used for the verdict: "does more data still help". Difference −0.005 m &lt; σ ⇒ flat; but the tiers trained for different epochs (17 vs 13) and neither converged, so the plateau may come from the step cap.<br><span class="v v-desc">Descriptive</span>Detour 0.579: worse than the straight baseline, but seeds range 0.51–0.63</td></tr>
+          <tr><td>all</td><td>14,495</td><td>0.397 ± 0.014</td><td>0.910 ± 0.046</td><td>0.579 ± 0.063</td><td>13</td></tr>
+          <tr><td>Baseline: fly straight to goal</td><td>—</td><td>0.576</td><td>1.325</td><td>0.491</td><td>—</td><td class="anno"><span class="v v-ref">Reference</span>What "head for the goal, never avoid" achieves; a student below it has learned something</td></tr>
+          <tr><td>Baseline: mean trajectory</td><td>—</td><td>0.892</td><td>2.107</td><td>0.614</td><td>—</td><td class="anno"><span class="v v-ref">Reference</span>Floor when the input is ignored entirely</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">The criterion was fixed before the runs: |ΔADE| ≤ σ between the last two tiers counts as flat. Measured ΔADE = −0.005 m, σ = 0.014 m; val-clean and val-all agree ⇒ FLAT. Epochs = 3000 steps × batch 64 ÷ training frames.</p>
+    <div class="say prose">The full-data student's ADE is 31% better than the straight-flight baseline (0.397 vs 0.576 m), and barely moves after 8 episodes per variant.
+      What we can say: <b>with this model and a 3000-step budget</b>, more in-distribution data does not improve L4 waypoints.
+      We cannot yet say "the bottleneck is not data quantity"; see item 1 in section 05.</div>
+    <h3>Detour frames: the student looks more and more like "fly straight to the goal"</h3>
+    <div class="prose">
+      <p>Detour frames are frames where the teacher's L4 label deviates more than 0.3 m from the ray to the goal, i.e. where the teacher is actually avoiding something. val-clean has only 66 of them, spread over 8 of the 9 val episodes in 25 segments; one episode (dyn8 r05) contributes 25.
+        ADE on these frames rises from 0.466 to 0.579 m as data grows, and from the 8-episode tier onward it is worse than the straight baseline (0.491 m).</p>
+      <p>[correlational] This fits the reading that L4 labels are mostly "speed profile + head for the goal": most frames are straight flight, so the more data, the more the student follows the majority. With 66 frames and a 0.12 m seed spread at the last tier, this trend is descriptive only and not used in any verdict.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>Omni-View IL student, rerun on full data</h2>
+    <p class="prose">Same architecture as last week: shared ResNet18 ⊕ goal MLP → LSTM(512) → MLP, 13.8 M parameters, 3000 steps, batch 32; at T=5 the frame stride is 0.2 s. Only the training data (14,495 frames) and val (2,138 val-clean frames) changed.</p>
+    <figure>
+      <div class="plot"><img src="il_fig1_metrics.png" alt="Bar comparison of six metrics: T=5 vs T=1, 2 seeds each"></div>
+      <figcaption><b>Figure 2</b> Bars = mean of 2 seeds, black dots = individual seeds. The left four panels are the action head (vx, vy, ω); the right two are the same architecture with a 10-point waypoint head.</figcaption>
+    </figure>
+    <div class="tablewrap" style="margin-top:16px">
+      <table class="cmp">
+        <thead><tr><th>Action head (val-clean)</th><th>vx MAE</th><th>vy MAE</th><th>ω MAE</th><th>ω r</th><th>ω amplitude ratio</th><th>turning ω MAE</th><th class="anno">What it means · validity</th></tr></thead>
+        <tbody>
+          <tr class="better"><td><span class="k5">T=5 sequence</span></td><td class="win">0.158 ± 0.009</td><td>0.108 ± 0.005</td><td class="win">0.314 ± 0.005</td><td class="win">0.738 ± 0.011</td><td>0.688 ± 0.086</td><td class="win">0.425 ± 0.021</td><td class="anno" rowspan="2"><span class="v v-ok">Valid</span>ω r / ω MAE / turning ω MAE: whether temporal input helps predict turning; the gap far exceeds seed noise (r ≈ 12σ). Caveats: offline metric, image count not controlled (see 05-3).<br><span class="v v-desc">Descriptive</span>ω amplitude ratio: seed std ±0.09, T5 vs T1 differ by ~1.5σ.<br><span class="v v-desc">Descriptive</span>vx / vy: gaps of 1–2σ, no conclusion drawn</td></tr>
+          <tr><td><span class="k1">T=1 single frame</span></td><td>0.170 ± 0.011</td><td>0.100 ± 0.007</td><td>0.395 ± 0.026</td><td>0.610 ± 0.009</td><td>0.826 ± 0.095</td><td>0.503 ± 0.012</td></tr>
+          <tr><td>Baseline: constant training mean</td><td>0.254</td><td>0.171</td><td>0.397</td><td>—</td><td>0</td><td>—</td><td class="anno"><span class="v v-ref">Reference</span>Error without looking at the image. <span class="v v-ok">Valid</span>T=1's ω MAE (0.395) is almost identical: in absolute ω error the single-frame student is no better than ignoring the image</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tablewrap" style="margin-top:12px">
+      <table class="cmp">
+        <thead><tr><th>Waypoint head (val-clean, m)</th><th>ADE</th><th>FDE</th><th>turning ADE</th><th class="anno">What it means · validity</th></tr></thead>
+        <tbody>
+          <tr><td><span class="k5">T=5 sequence</span></td><td>0.388 ± 0.033</td><td>0.520 ± 0.044</td><td>0.854 ± 0.113</td><td class="anno" rowspan="2"><span class="v v-no">Invalid</span>as evidence that "T5 beats T1": gap 0.015 m, only 0.6σ, and the sign flipped between batches.<br><span class="v v-ok">Valid</span>only as "no difference detectable at 2-seed resolution"</td></tr>
+          <tr><td><span class="k1">T=1 single frame</span></td><td>0.403 ± 0.017</td><td>0.555 ± 0.021</td><td>0.867 ± 0.050</td></tr>
+          <tr><td>Baseline: fly straight to goal</td><td>0.576</td><td>0.425</td><td>1.325</td><td class="anno"><span class="v v-ref">Reference</span>Both students beat it on ADE, so both learned more than straight flight. Their FDE is worse than straight, so at the end point they do worse than "head for the goal"</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Units: velocity m/s, ω rad/s. Amplitude ratio = std(student) / std(teacher).</p>
+
+    <h3>Against batch 1: does the conclusion point the same way?</h3>
+    <div class="tablewrap">
+      <table class="cmp">
+        <thead><tr><th>Comparison (each on its own val-clean)</th><th>batch 1, 11-18</th><th>full, 11-25</th><th>same direction?</th><th class="anno">What it means · validity</th></tr></thead>
+        <tbody>
+          <tr><td>ω r: T5 − T1</td><td>+0.133</td><td>+0.128</td><td>✅</td><td class="anno"><span class="v v-ok">Valid</span>Compares within-val differences, not absolute values, so the two batches are comparable; shows the result replicates</td></tr>
+          <tr><td>ω MAE: is T1 ≈ mean baseline?</td><td>0.412 vs 0.404</td><td>0.395 vs 0.397</td><td>✅ single frame still no better than constant mean</td><td class="anno"><span class="v v-ok">Valid</span>A single frame lacks turning information (consistent with the R1 diagnosis "incomplete input information")</td></tr>
+          <tr><td>ω amplitude ratio: T5 &lt; T1</td><td>0.71 vs 0.81</td><td>0.69 vs 0.83</td><td>✅</td><td class="anno"><span class="v v-desc">Descriptive</span>Same direction, but only 1–2σ within each batch</td></tr>
+          <tr><td>Waypoint ADE: T5 − T1</td><td>+0.017 (T1 slightly better)</td><td>−0.015 (T5 slightly better)</td><td>both within 1σ, no difference</td><td class="anno"><span class="v v-no">Invalid</span>as evidence of which is better; only shows no detectable difference</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="say prose">On the action head, the temporal gain replicates on full data: r gap 0.128, pooled seed std 0.010. On the waypoint head, T5 vs T1 flips sign between batches and stays below seed noise, which reads as "no difference".</div>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span>Turning amplitude is still compressed</h2>
+    <figure>
+      <div class="plot"><img src="il_fig3_yaw_scatter.png" alt="Student vs teacher yaw-rate scatter, one panel each for T=5 and T=1"></div>
+      <figcaption><b>Figure 3</b> Seed 0, all val-clean frames. Dotted = perfect agreement, solid = fit. Fitted slope is 0.47 at T=5 and 0.54 at T=1.
+        <br><span class="v v-ok">Valid</span>A slope far below 1 means turning amplitude is compressed, in both configurations. <span class="v v-desc">Descriptive</span>The 0.47 vs 0.54 comparison: only seed 0 is plotted.</figcaption>
+    </figure>
+    <div class="say prose">The sequence model's predictions sit closer to the diagonal (higher r), but the slope is only 0.47: when the teacher turns at 1 rad/s, the student gives about 0.5.
+      The single-frame model's higher amplitude ratio comes from adding amplitude where it should not turn (wider vertical spread around x≈0), not from turning more accurately. The R1 problem "the student turns less than the teacher" is still present on full data.</div>
+  </section>
+
+  <section>
+    <h2><span class="n">05</span>What these numbers cannot show (red-team review)</h2>
+    <ul class="caveats">
+      <li><b>1. The flat learning curve may just be the step cap</b>
+        Every tier trains for a fixed 3000 steps. The smallest tier sees 257 epochs, the full tier only 13. Mean training loss over the last 10 logged points is 0.007 for the 1-episode tier and 0.022–0.030 for the full tier, so the full tier has not fit its training set as well as the small tiers.
+        "More data does not help" and "more data, but not trained long enough" cannot be told apart with the current results.
+        <br>Discriminating test: rerun the 15-episode and full tiers at 3× steps (9000), 3 seeds each, about 45 GPU minutes. If the full tier beats the 15-episode tier by &gt;2σ, FLAT becomes "limited by training budget".</li>
+      <li><b>2. val is a single map family</b>
+        All of val is floorplan3, which is not among the training families. The curve measures transfer to an unseen map family; a plateau may be the ceiling of that transfer, and an in-family val might behave differently.</li>
+      <li><b>3. T5 sees 5× as many images per step as T1</b>
+        Both run 3000 steps at batch 32, but each T5 sample holds 5 frames, so the encoder receives more image gradient. Part of the temporal gain may come from "seeing more", not from temporal information.
+        <br>Discriminating test: train T1 for 5× the steps, or feed T5 the same frame repeated 5 times. If T1 trained this way reaches r ≥ 0.72, the temporal gain is void.</li>
+      <li><b>4. The copycat self-check was not redone on full data</b>
+        Last week ruled out "simply copying the last 0.2 s of motion", but "motion parallax provides geometry" and "exploiting ω autocorrelation" are still indistinguishable. Whether offline ω error predicts closed-loop behaviour is also untested.</li>
+      <li><b>5. Only 2 seeds (IL) / 3 seeds (LC)</b>
+        The ω r gap is about 12× the seed std, so it holds; the waypoint ADE gap is only about 0.6×, so it cannot be judged.</li>
+    </ul>
+    <div class="prose" style="margin-top:14px">
+      <h3>Update conditions (when to drop each conclusion)</h3>
+      <ul class="plain">
+        <li>LC-full is flat: if the full tier beats the 15-episode tier by &gt;2σ after the 9000-step rerun ⇒ change the verdict to "limited by training budget"; "data quantity is not the bottleneck" cannot be claimed.</li>
+        <li>Temporal input helps ω: if T1 with equal image count reaches r ≥ 0.72, or in closed loop T5 is not better than T1 in success / collision, or T5 lags the teacher at turn onset ⇒ the gain is void.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="prose">
+    <h2><span class="n">06</span>Next steps (proposed, to be confirmed)</h2>
+    <ol class="next">
+      <li>Rerun the LC 15-episode and full tiers at 9000 steps (about 45 minutes) to rule out item 1 in section 05 before deciding whether to change labels or students.</li>
+      <li>Equal-image control: train T1 for 15,000 steps (about 6 minutes per run × 2 seeds) to rule out item 3 in section 05.</li>
+      <li>If item 1 is still flat: what the student can learn from L4 waypoints is mostly "speed profile + head for the goal". Teaching avoidance then needs a different supervision signal (e.g. the L3 route) or a higher share of detour frames, not more in-distribution data.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><span class="n">07</span>Files and reproduction</h2>
+    <div class="files">results/tables/ds1_all_c3/            C3, full data
+results/tables/ds1_batch2_l3/          offline L3, batch 2
+results/tables/ds1_lc_full/            curve.csv · runs.csv · baselines.csv · verdict.txt
+results/tables/ds1_seq_il_full/        summary_action.csv · summary_traj.csv · runs_*.csv
+runs/ds1_lc_full/v{1,2,4,8,15,99}_s{0,1,2}/
+runs/ds1_seq_il_full/{action,traj}_T{5,1}_s{0,1}/
+
+bash scripts/run_ds1_lc1.sh ds1_lc_full all "1 2 4 8 15 99"
+bash scripts/run_ds1_seq.sh ds1_seq_il_full all
+python kd_uav/eval/ds1_seq_figures.py --exp ds1_seq_il_full --near-dup results/tables/ds1_all_c3/nn_val.csv</div>
+  </section>
+</main>
