@@ -1,0 +1,51 @@
+##### E1 v15_s0 11:21:30
+runs/ds1_lc_full_9k/v15_s0: train 60 eps / 11118 frames, val 2484 frames
+{'step': 9000, 'loss': 0.00845, 'sec': 448.0}
+  "ADE": 0.34065642952919006,
+  "turn_ADE": 0.7435410022735596,
+  "ADE": 0.33482053875923157,
+  "turn_ADE": 0.7339750528335571,
+##### E1 v15_s1 11:29:03
+runs/ds1_lc_full_9k/v15_s1: train 60 eps / 11118 frames, val 2484 frames
+{'step': 9000, 'loss': 0.01327, 'sec': 462.9}
+  "ADE": 0.3261292278766632,
+  "turn_ADE": 0.7304801940917969,
+  "ADE": 0.3234519958496094,
+  "turn_ADE": 0.7266026735305786,
+##### E1 v15_s2 11:36:51
+runs/ds1_lc_full_9k/v15_s2: train 60 eps / 11118 frames, val 2484 frames
+{'step': 9000, 'loss': 0.0193, 'sec': 458.4}
+  "ADE": 0.3351002335548401,
+  "turn_ADE": 0.7505210041999817,
+  "ADE": 0.32663893699645996,
+  "turn_ADE": 0.7393941879272461,
+##### E1 v99_s0 11:44:35
+runs/ds1_lc_full_9k/v99_s0: train 79 eps / 14495 frames, val 2484 frames
+{'step': 9000, 'loss': 0.01098, 'sec': 460.0}
+  "ADE": 0.33152204751968384,
+  "turn_ADE": 0.6894475221633911,
+  "ADE": 0.32525038719177246,
+  "turn_ADE": 0.6856944561004639,
+##### E1 v99_s1 11:52:20
+runs/ds1_lc_full_9k/v99_s1: train 79 eps / 14495 frames, val 2484 frames
+{'step': 9000, 'loss': 0.00906, 'sec': 460.9}
+  "ADE": 0.317390501499176,
+  "turn_ADE": 0.7024885416030884,
+  "ADE": 0.3111768364906311,
+  "turn_ADE": 0.6923041939735413,
+##### E1 v99_s2 12:00:06
+runs/ds1_lc_full_9k/v99_s2: train 79 eps / 14495 frames, val 2484 frames
+{'step': 9000, 'loss': 0.00731, 'sec': 463.4}
+  "ADE": 0.3013130724430084,
+  "turn_ADE": 0.5766527652740479,
+  "ADE": 0.2968354821205139,
+  "turn_ADE": 0.5802335739135742,
+##### E2 action_T1_s0 12:07:55
+runs/ds1_seq_il_full_eqimg/action_T1_s0: train 14495 / val 2484, 13.82 M params
+{'step': 15000, 'loss': 0.03054, 'sec': 383.6}
+ "n_params": 13821123,
+##### E2 action_T1_s1 12:14:26
+runs/ds1_seq_il_full_eqimg/action_T1_s1: train 14495 / val 2484, 13.82 M params
+{'step': 15000, 'loss': 0.03704, 'sec': 383.2}
+ "n_params": 13821123,
+ALLDONE 12:20:57

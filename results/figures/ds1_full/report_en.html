@@ -88,8 +88,8 @@ td.anno, th.anno { text-align: left; white-space: normal; min-width: 17em; max-w
 
 <main>
   <header class="prose">
-    <div class="eyebrow">UAV KD · R1 · 2026-11-25 · ds1 full data (batch 1 + batch 2) · offline evaluation (val = floorplan3)</div>
-    <h1>ds1 full-data results: the learning curve has flattened, and the temporal gain on yaw replicates</h1>
+    <div class="eyebrow">UAV KD · R1 · 2026-11-25 (updated 12-02) · ds1 full data (batch 1 + batch 2) · offline evaluation (val = floorplan3)</div>
+    <h1>ds1 full-data results: 3000 steps under-trains, and the temporal gain on yaw replicates</h1>
     <p class="lede">With batch 2 collected, the training set grew from 4,370 to 14,495 frames (79 episodes). Two things were rerun on the full data:
       ① the learning curve for L4 waypoints (LC-full), and ② last week's Omni-View IL student (<span class="k5">T=5 sequence</span> vs <span class="k1">T=1 single frame</span>).
       Waypoint ADE stops improving after 15 episodes per variant. The sequence model's advantage on yaw rate still holds with 3.3× the data.</p>
@@ -109,13 +109,49 @@ td.anno, th.anno { text-align: left; white-space: normal; min-width: 17em; max-w
   <section class="takeaways" aria-label="Main findings">
     <div class="tk"><div class="big">−0.005 <small>m</small></div>
       <p>LC-full: going from 15 episodes per variant to all data changes ADE by −0.005 m, seed std 0.014 m. The pre-registered criterion gives <b>FLAT</b></p>
-      <p><span class="v v-cond">Conditional</span>Answers "does more data still help". Holds only under the 3000-step budget; the full-data tier trained for just 13 epochs</p></div>
+      <p><span class="v v-no">Invalid (12-02)</span>Answers "does more data still help". E1 shows 3000 steps under-trains, so this plateau is void; no verdict at 9000 steps, see section 00</p></div>
     <div class="tk"><div class="big"><span class="k5">0.738</span> <small>vs</small> <span class="k1">0.610</span></div>
       <p>Correlation r of yaw rate ω, T=5 vs T=1. The gap of 0.128 is about 12× the seed std (batch 1 alone: 0.707 vs 0.574)</p>
-      <p><span class="v v-ok">Valid</span>Answers "does temporal input help predict turning". Replicated on both batches, but offline only and image count not controlled</p></div>
+      <p><span class="v v-ok">Valid</span>Answers "does temporal input help predict turning". Replicated on both batches; E2 rules out image count (12-02). Still offline only</p></div>
     <div class="tk"><div class="big">0.47 <small>→</small> 0.58 <small>m</small></div>
       <p>ADE on detour frames gets worse as data grows, and the last two tiers are worse than the straight-to-goal baseline (0.49 m). Only 66 frames</p>
       <p><span class="v v-desc">Descriptive</span>Answers "did the student learn obstacle avoidance". Few frames; seeds differ by 0.12 m</p></div>
+  </section>
+
+  <section aria-label="12-02 update">
+    <h2><span class="n">00</span>12-02 update: results of the two discriminating tests</h2>
+    <p class="prose">One test each was run for items 1 and 3 of section 05, with criteria written to the log before the runs. Outcome: <b>the 11-25 "LC-full is flat" verdict is void</b> (3000 steps under-trains); <b>the temporal gain on ω is not caused by image count</b> and stands.</p>
+    <h3>E1: LC rerun at 9000 steps (15-episode and full tiers × 3 seeds)</h3>
+    <figure>
+      <div class="plot"><img src="lc9k_curve.png" alt="ADE, turning ADE and detour ADE for the 15-episode and full tiers at 9000 steps"></div>
+      <figcaption><b>Figure 0</b> 9000 steps, 3 seeds per tier; otherwise identical to Figure 1.</figcaption>
+    </figure>
+    <div class="tablewrap" style="margin-top:12px">
+      <table>
+        <thead><tr><th>val-clean (m)</th><th class="mono">3k ADE</th><th class="mono">9k ADE</th><th class="mono">9k turning ADE</th><th class="mono">9k FDE</th><th class="mono">9k detour ADE</th><th class="mono">9k final train loss</th><th class="anno">What it means · validity</th></tr></thead>
+        <tbody>
+          <tr><td>15 episodes per variant (11,118 frames)</td><td>0.392 ± 0.013</td><td>0.334 ± 0.007</td><td>0.742 ± 0.010</td><td>0.434</td><td>0.585 ± 0.029</td><td>0.008–0.012</td><td class="anno" rowspan="2"><span class="v v-ok">Valid</span>3k → 9k: full-tier ADE drops 0.080 m, about 5.5σ (15-episode tier 0.058 m, 5.4σ) ⇒ <b>3000 steps clearly under-trains</b>. At 9k both tiers reach similar training loss, so their fit is now matched.<br><span class="v v-cond">No verdict</span>15 → all at 9k: ADE drops another 0.017 m, 1.45σ, between "flat (≤1σ)" and "rising (&gt;2σ)"; 3 seeds cannot separate them</td></tr>
+          <tr><td>all (14,495 frames)</td><td>0.397 ± 0.014</td><td>0.317 ± 0.015</td><td>0.656 ± 0.069</td><td>0.425</td><td>0.630 ± 0.058</td><td>0.010–0.011</td></tr>
+          <tr><td>Baseline: fly straight to goal</td><td>0.576</td><td>0.576</td><td>1.325</td><td>0.425</td><td>0.491</td><td>—</td><td class="anno"><span class="v v-ref">Reference</span>The 9k full-data student beats straight flight by 45% on ADE; FDE now matches straight flight (it was worse at 3k)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">val-all agrees: full tier 3k → 9k is 5.9σ; 15 → all at 9k is 1.58σ, also no verdict.</p>
+    <div class="say prose"><span class="v v-no">Invalid</span>The 11-25 "LC-full is flat" verdict: it compared two models that were both under-trained.
+      <br><span class="v v-desc">Descriptive</span>Detour-frame ADE is worse at 9k (0.63 m vs 0.49 m for straight flight): the better trained the student is overall, the further it drifts from the label on the 66 frames where the teacher actually avoids something. This fits "the student learns the majority head-for-the-goal behaviour", but there are too few frames for a verdict.</div>
+
+    <h3>E2: single-frame T=1 trained with equal image count (15,000 steps × 2 seeds)</h3>
+    <div class="tablewrap">
+      <table class="cmp">
+        <thead><tr><th>Action head (val-clean)</th><th>ω r</th><th>ω MAE</th><th>ω amplitude ratio</th><th>turning ω MAE</th><th>vx MAE</th><th class="anno">What it means · validity</th></tr></thead>
+        <tbody>
+          <tr><td><span class="k1">T=1, 3,000 steps</span></td><td>0.610 ± 0.009</td><td>0.395</td><td>0.826</td><td>0.503</td><td>0.170</td><td class="anno" rowspan="2"><span class="v v-ok">Valid</span>After seeing as many images as T5, T1 reaches ω r 0.594 (0.589 / 0.600): no improvement, below the pre-set 0.674 ⇒ <b>the temporal gain is not caused by image count</b>.<br><span class="v v-desc">Descriptive</span>vx MAE gets worse at 15k steps (0.21), which looks like overfitting (about 33 epochs)</td></tr>
+          <tr><td><span class="k1">T=1, 15,000 steps</span></td><td>0.594</td><td>0.402</td><td>0.889</td><td>0.491</td><td>0.214</td></tr>
+          <tr class="better"><td><span class="k5">T=5, 3,000 steps</span></td><td class="win">0.738 ± 0.011</td><td class="win">0.314</td><td>0.688</td><td class="win">0.425</td><td class="win">0.158</td><td class="anno"><span class="v v-ref">Reference</span>The sequence model from last week and 11-25</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Items 1 and 3 of section 05 are answered by E1 and E2; items 2, 4 and 5 still apply.</p>
   </section>
 
   <section class="prose">
@@ -158,7 +194,7 @@ td.anno, th.anno { text-align: left; white-space: normal; min-width: 17em; max-w
           <tr><td>2</td><td>1,714</td><td>0.467 ± 0.030</td><td>1.130 ± 0.094</td><td>0.478 ± 0.044</td><td>112</td></tr>
           <tr><td>4</td><td>3,244</td><td>0.427 ± 0.007</td><td>1.011 ± 0.023</td><td>0.485 ± 0.013</td><td>59</td></tr>
           <tr><td>8</td><td>6,235</td><td>0.400 ± 0.007</td><td>0.930 ± 0.039</td><td>0.530 ± 0.057</td><td>31</td></tr>
-          <tr><td>15</td><td>11,118</td><td>0.392 ± 0.013</td><td>0.902 ± 0.026</td><td>0.529 ± 0.014</td><td>17</td><td class="anno" rowspan="2"><span class="v v-cond">Conditional</span>The two tiers used for the verdict: "does more data still help". Difference −0.005 m &lt; σ ⇒ flat; but the tiers trained for different epochs (17 vs 13) and neither converged, so the plateau may come from the step cap.<br><span class="v v-desc">Descriptive</span>Detour 0.579: worse than the straight baseline, but seeds range 0.51–0.63</td></tr>
+          <tr><td>15</td><td>11,118</td><td>0.392 ± 0.013</td><td>0.902 ± 0.026</td><td>0.529 ± 0.014</td><td>17</td><td class="anno" rowspan="2"><span class="v v-no">Invalid (12-02)</span>The two tiers used for the verdict: "does more data still help". Difference −0.005 m &lt; σ ⇒ flat; but the tiers trained for different epochs (17 vs 13) and neither converged, so the plateau may come from the step cap.<br><span class="v v-desc">Descriptive</span>Detour 0.579: worse than the straight baseline, but seeds range 0.51–0.63</td></tr>
           <tr><td>all</td><td>14,495</td><td>0.397 ± 0.014</td><td>0.910 ± 0.046</td><td>0.579 ± 0.063</td><td>13</td></tr>
           <tr><td>Baseline: fly straight to goal</td><td>—</td><td>0.576</td><td>1.325</td><td>0.491</td><td>—</td><td class="anno"><span class="v v-ref">Reference</span>What "head for the goal, never avoid" achieves; a student below it has learned something</td></tr>
           <tr><td>Baseline: mean trajectory</td><td>—</td><td>0.892</td><td>2.107</td><td>0.614</td><td>—</td><td class="anno"><span class="v v-ref">Reference</span>Floor when the input is ignored entirely</td></tr>
@@ -259,11 +295,11 @@ td.anno, th.anno { text-align: left; white-space: normal; min-width: 17em; max-w
   </section>
 
   <section class="prose">
-    <h2><span class="n">06</span>Next steps (proposed, to be confirmed)</h2>
+    <h2><span class="n">06</span>Next steps</h2>
     <ol class="next">
-      <li>Rerun the LC 15-episode and full tiers at 9000 steps (about 45 minutes) to rule out item 1 in section 05 before deciding whether to change labels or students.</li>
-      <li>Equal-image control: train T1 for 15,000 steps (about 6 minutes per run × 2 seeds) to rule out item 3 in section 05.</li>
-      <li>If item 1 is still flat: what the student can learn from L4 waypoints is mostly "speed profile + head for the goal". Teaching avoidance then needs a different supervision signal (e.g. the L3 route) or a higher share of detour frames, not more in-distribution data.</li>
+      <li>✅ Done (12-02): E1 and E2, results in section 00.</li>
+      <li>No more fixed 3000-step offline training, including the capacity scan: waypoint heads get at least 9000 steps, or a budget set by training-loss convergence. LC1 and LC-full numbers at 3000 steps are kept only as under-trained references.</li>
+      <li>Per the schedule reordered on 12-02, next is the closed-loop evaluation tool <code>uav_kd_eval_tools</code>: item 4 of section 05 (do offline metrics predict closed-loop behaviour) can only be answered with it.</li>
     </ol>
   </section>
 

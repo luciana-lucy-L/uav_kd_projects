@@ -88,8 +88,8 @@ td.anno, th.anno { text-align: left; white-space: normal; min-width: 17em; max-w
 
 <main>
   <header class="prose">
-    <div class="eyebrow">UAV KD · R1 · 2026-11-25 · ds1 全量（第一批 + 第二批）· 离线评价（val = floorplan3）</div>
-    <h1>ds1 全量结果：学习曲线已平，时序对偏航的收益复现</h1>
+    <div class="eyebrow">UAV KD · R1 · 2026-11-25（12-02 更新）· ds1 全量（第一批 + 第二批）· 离线评价（val = floorplan3）</div>
+    <h1>ds1 全量结果：3000 步欠训练，时序对偏航的收益复现</h1>
     <p class="lede">第二批采完后，训练集从 4 370 帧扩到 14 495 帧（79 条 episode）。在全量上重跑了两件事：
       ① L4 路点的学习曲线（LC-full），② 上周的 Omni-View IL 学生（<span class="k5">T=5 时序</span> vs <span class="k1">T=1 单帧</span>）。
       路点 ADE 在每变体 15 条以后不再下降；时序版在偏航角速度上的优势在 3.3 倍数据上依然成立。</p>
@@ -109,13 +109,49 @@ td.anno, th.anno { text-align: left; white-space: normal; min-width: 17em; max-w
   <section class="takeaways" aria-label="主要结论">
     <div class="tk"><div class="big">−0.005 <small>m</small></div>
       <p>LC-full：每变体 15 条 → 全部，ADE 变化 −0.005 m，种子标准差 0.014 m。预先定的判据给出 <b>FLAT</b>（持平）</p>
-      <p><span class="v v-cond">有条件</span>代表「加数据还有没有用」。只在 3000 步预算下成立，全量档只训了 13 轮</p></div>
+      <p><span class="v v-no">无效（12-02）</span>代表「加数据还有没有用」。E1 证实 3000 步欠训练，这个持平作废；9000 步下无判定，见第 00 节</p></div>
     <div class="tk"><div class="big"><span class="k5">0.738</span> <small>vs</small> <span class="k1">0.610</span></div>
       <p>偏航角速度 ω 的相关系数 r，T=5 vs T=1。差 0.128，约为种子标准差的 12 倍（第一批时为 0.707 vs 0.574）</p>
-      <p><span class="v v-ok">有效</span>代表「时序输入是否帮助预测转向」。两批都复现，但只是离线指标，且未控制图像量</p></div>
+      <p><span class="v v-ok">有效</span>代表「时序输入是否帮助预测转向」。两批都复现；E2 已排除图像量解释（12-02）。仍只是离线指标</p></div>
     <div class="tk"><div class="big">0.47 <small>→</small> 0.58 <small>m</small></div>
       <p>「绕行帧」上的 ADE 随数据增加反而变差，最后两档比直飞基线（0.49 m）还差。只有 66 帧，只作描述</p>
       <p><span class="v v-desc">仅描述</span>代表「学生有没有学到避障」。帧数少、种子间相差 0.12 m</p></div>
+  </section>
+
+  <section aria-label="12-02 更新">
+    <h2><span class="n">00</span>12-02 更新：两个判别实验的结果</h2>
+    <p class="prose">针对第 05 节的第 1、3 条各跑了一个判别实验，判据在跑之前写进了日志。结论：<b>11-25 的「LC-full 持平」作废</b>（3000 步欠训练）；<b>时序对 ω 的收益不是图像量造成的</b>，成立。</p>
+    <h3>E1：LC 用 9000 步重跑（15 条档与全量档 × 3 种子）</h3>
+    <figure>
+      <div class="plot"><img src="lc9k_curve.png" alt="9000 步下 15 条档与全量档的 ADE、转向帧 ADE、绕行帧 ADE"></div>
+      <figcaption><b>图 0</b> 9000 步，每档 3 个种子；其余设置同图 1。</figcaption>
+    </figure>
+    <div class="tablewrap" style="margin-top:12px">
+      <table>
+        <thead><tr><th>val-clean（m）</th><th class="mono">3k ADE</th><th class="mono">9k ADE</th><th class="mono">9k 转向帧 ADE</th><th class="mono">9k FDE</th><th class="mono">9k 绕行帧 ADE</th><th class="mono">9k 末段训练 loss</th><th class="anno">代表什么 · 有效性</th></tr></thead>
+        <tbody>
+          <tr><td>每变体 15 条（11 118 帧）</td><td>0.392 ± 0.013</td><td>0.334 ± 0.007</td><td>0.742 ± 0.010</td><td>0.434</td><td>0.585 ± 0.029</td><td>0.008–0.012</td><td class="anno" rowspan="2"><span class="v v-ok">有效</span>3k → 9k：全量档 ADE 降 0.080 m，约 5.5σ（15 条档 0.058 m，5.4σ）⇒ <b>3000 步明显欠训练</b>。9k 时两档训练 loss 相近，拟合程度已对齐。<br><span class="v v-cond">无判定</span>9k 下 15 条 → 全部：ADE 再降 0.017 m，1.45σ，落在「持平（≤1σ）」与「上升（&gt;2σ）」之间，3 个种子分不开</td></tr>
+          <tr><td>全部（14 495 帧）</td><td>0.397 ± 0.014</td><td>0.317 ± 0.015</td><td>0.656 ± 0.069</td><td>0.425</td><td>0.630 ± 0.058</td><td>0.010–0.011</td></tr>
+          <tr><td>基线：沿目标直飞</td><td>0.576</td><td>0.576</td><td>1.325</td><td>0.425</td><td>0.491</td><td>—</td><td class="anno"><span class="v v-ref">参照</span>9k 全量学生 ADE 比直飞好 45%；FDE 已与直飞持平（3k 时更差）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">val-all 结论相同：3k → 9k 全量档 5.9σ；9k 下 15 条 → 全部 1.58σ，同为无判定。</p>
+    <div class="say prose"><span class="v v-no">无效</span>11-25 的「LC-full 持平」：它比较的是两个都没训够的模型。
+      <br><span class="v v-desc">仅描述</span>绕行帧 ADE 在 9k 下更差（0.63 m，直飞 0.49 m）：训练越充分、整体越好，在教师真正避障的 66 帧上反而离标签更远。这和「学生学的是多数的朝目标飞」一致，但帧数太少，不进判定。</div>
+
+    <h3>E2：单帧 T=1 按等图像量训练（15 000 步 × 2 种子）</h3>
+    <div class="tablewrap">
+      <table class="cmp">
+        <thead><tr><th>动作头（val-clean）</th><th>ω r</th><th>ω MAE</th><th>ω 幅值比</th><th>转向帧 ω MAE</th><th>vx MAE</th><th class="anno">代表什么 · 有效性</th></tr></thead>
+        <tbody>
+          <tr><td><span class="k1">T=1，3 000 步</span></td><td>0.610 ± 0.009</td><td>0.395</td><td>0.826</td><td>0.503</td><td>0.170</td><td class="anno" rowspan="2"><span class="v v-ok">有效</span>T1 看了和 T5 一样多的图像后，ω r 是 0.594（0.589 / 0.600），没有变好，低于预先定的 0.674 ⇒ <b>时序收益不是图像量造成的</b>。<br><span class="v v-desc">仅描述</span>15k 步的 vx MAE 变差（0.21），像是过拟合（约 33 轮）</td></tr>
+          <tr><td><span class="k1">T=1，15 000 步</span></td><td>0.594</td><td>0.402</td><td>0.889</td><td>0.491</td><td>0.214</td></tr>
+          <tr class="better"><td><span class="k5">T=5，3 000 步</span></td><td class="win">0.738 ± 0.011</td><td class="win">0.314</td><td>0.688</td><td class="win">0.425</td><td class="win">0.158</td><td class="anno"><span class="v v-ref">参照</span>上周与 11-25 的时序版</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">第 05 节第 1、3 条已由 E1、E2 回答；第 2、4、5 条仍然成立。</p>
   </section>
 
   <section class="prose">
@@ -158,7 +194,7 @@ td.anno, th.anno { text-align: left; white-space: normal; min-width: 17em; max-w
           <tr><td>2</td><td>1 714</td><td>0.467 ± 0.030</td><td>1.130 ± 0.094</td><td>0.478 ± 0.044</td><td>112</td></tr>
           <tr><td>4</td><td>3 244</td><td>0.427 ± 0.007</td><td>1.011 ± 0.023</td><td>0.485 ± 0.013</td><td>59</td></tr>
           <tr><td>8</td><td>6 235</td><td>0.400 ± 0.007</td><td>0.930 ± 0.039</td><td>0.530 ± 0.057</td><td>31</td></tr>
-          <tr><td>15</td><td>11 118</td><td>0.392 ± 0.013</td><td>0.902 ± 0.026</td><td>0.529 ± 0.014</td><td>17</td><td class="anno" rowspan="2"><span class="v v-cond">有条件</span>判定用的两档，代表「再加数据还有没有用」。差 −0.005 m &lt; σ ⇒ 持平；但两档训练轮数不同（17 vs 13）且都没训够，持平可能来自步数封顶。<br><span class="v v-desc">仅描述</span>绕行帧 0.579：比直飞基线差，但种子间 0.51–0.63</td></tr>
+          <tr><td>15</td><td>11 118</td><td>0.392 ± 0.013</td><td>0.902 ± 0.026</td><td>0.529 ± 0.014</td><td>17</td><td class="anno" rowspan="2"><span class="v v-no">无效（12-02）</span>判定用的两档，代表「再加数据还有没有用」。差 −0.005 m &lt; σ ⇒ 持平；但两档训练轮数不同（17 vs 13）且都没训够，持平可能来自步数封顶。<br><span class="v v-desc">仅描述</span>绕行帧 0.579：比直飞基线差，但种子间 0.51–0.63</td></tr>
           <tr><td>全部</td><td>14 495</td><td>0.397 ± 0.014</td><td>0.910 ± 0.046</td><td>0.579 ± 0.063</td><td>13</td></tr>
           <tr><td>基线：沿目标直飞</td><td>—</td><td>0.576</td><td>1.325</td><td>0.491</td><td>—</td><td class="anno"><span class="v v-ref">参照</span>「只会朝目标飞、不避障」能达到的水平；学生低于它才说明学到了东西</td></tr>
           <tr><td>基线：平均轨迹</td><td>—</td><td>0.892</td><td>2.107</td><td>0.614</td><td>—</td><td class="anno"><span class="v v-ref">参照</span>完全不看输入时的下限</td></tr>
@@ -259,11 +295,11 @@ td.anno, th.anno { text-align: left; white-space: normal; min-width: 17em; max-w
   </section>
 
   <section class="prose">
-    <h2><span class="n">06</span>下一步（待定，需确认）</h2>
+    <h2><span class="n">06</span>下一步</h2>
     <ol class="next">
-      <li>9000 步重跑 LC 的 15 条档和全量档（约 45 分钟），先把第 05 节第 1 条排除，再决定要不要换标签或换学生。</li>
-      <li>等图像量对照：T1 训 15 000 步（约 6 分钟/run × 2 种子），把第 05 节第 3 条排除。</li>
-      <li>如果第 1 项仍持平：L4 路点里能学到的东西主要是「速度剖面 + 朝目标飞」，要让学生学会避障，需要换监督信号（如 L3 路线）或提高绕行帧占比，而不是继续加同分布数据。</li>
+      <li>✅ 已做（12-02）：E1、E2，结果见第 00 节。</li>
+      <li>之后所有离线训练（含容量扫描）不再用固定 3000 步；路点头至少 9000 步，或按训练 loss 收敛定步数。3000 步下的 LC1、LC-full 数字只作欠训练参照。</li>
+      <li>按 12-02 重排的排期，下一项是闭环评测工具 <code>uav_kd_eval_tools</code>：第 05 节第 4 条（离线指标能否代表闭环）只能靠它回答。</li>
     </ol>
   </section>
 

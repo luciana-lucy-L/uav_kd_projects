@@ -44,6 +44,54 @@
 
 # 日志正文
 
+## 2026-12-02 — 两个判别实验：E1 证实 3000 步欠训练（LC-full 持平作废）；E2 排除图像量解释（时序收益成立）
+
+**轮次**：R1
+**目的**：用户（12-02「继续」）：排除 11-25 红队提出的两个混淆，再定容量扫描的训练预算与学生结构。
+**⛔ 跑之前定的判据**（val-clean，`ds1_all_c3` 近重复口径）：
+- **E1** `ds1_lc_full_9k`：每变体 15 条与全部 × 种子 0/1/2，9000 步（其余同 LC-full；cosine 按总步数退火）。
+  (a) 全部 vs 15 条：ΔADE >2σ ⇒ 改判「LC-full 持平受训练预算限制」；|ΔADE| ≤ σ ⇒ 持平成立（9000 步下）。σ = 两档 9k 种子标准差的均方根。
+  (b) 同档 9k vs 3k：全部档 9k 比 3k 好 >2σ ⇒ 3000 步对全量欠训练，容量扫描不得用固定 3000 步。
+- **E2** `ds1_seq_il_full_eqimg`：action 头、T=1、种子 0/1，15 000 步（= T5 3000 步 × 5 帧的图像量）。
+  ω r ≥ 0.72 ⇒ 时序收益作废（来自图像量）；ω r < 0.674（T1/T5 中点）⇒ 时序收益成立；介于两者 ⇒ 部分来自图像量，如实报告。
+
+**命令**（conda dbc241）：
+```bash
+for pv in 15 99; do for s in 0 1 2; do python kd_uav/train/train_ds1_traj.py --exp ds1_lc_full_9k --per-variant $pv --seed $s --steps 9000 --batches all --near-dup results/tables/ds1_all_c3/nn_val.csv; done; done
+for s in 0 1; do python kd_uav/train/train_ds1_seq.py --exp ds1_seq_il_full_eqimg --target action --T 1 --seed $s --steps 15000 --batches all --near-dup results/tables/ds1_all_c3/nn_val.csv; done
+```
+
+机时 11:21–12:21（GPU，RTX 2080 Ti）；日志 `logs/disc_1202.log`；判定脚本输出见下。
+```bash
+python kd_uav/eval/ds1_learning_curve.py --exp ds1_lc_full_9k --batches all --near-dup results/tables/ds1_all_c3/nn_val.csv --criterion ade   # → results/{tables,figures}/ds1_lc_full_9k/
+```
+
+**结果 E1**（val-clean，3 种子均值 ± 标准差，m）：
+
+| 档 | 3k ADE | 9k ADE | 9k turn_ADE | 9k FDE | 9k detour_ADE (n=66) | 9k 末 10 次训练 loss |
+|---|---|---|---|---|---|---|
+| 每变体 15 条 | 0.392 ± 0.013 | 0.334 ± 0.007 | 0.742 ± 0.010 | 0.434 | 0.585 ± 0.029 | 0.008–0.012 |
+| 全部 | 0.397 ± 0.014 | **0.317 ± 0.015** | 0.656 ± 0.069 | 0.425 | 0.630 ± 0.058 | 0.010–0.011 |
+| 直飞基线 | 0.576 | 0.576 | 1.325 | 0.425 | 0.491 | — |
+
+- (b) 全部档 3k → 9k：ΔADE +0.080 m，5.5σ（val-all 5.9σ；15 条档 5.4σ）⇒ **3000 步对全量欠训练**（判据成立）。
+- (a) 9k 下 15 条 → 全部：ΔADE +0.017 m，σ 0.012 ⇒ 1.45σ（val-all 1.58σ），介于 ≤1σ 与 >2σ 之间 ⇒ **无判定**。
+- 3k 时全量档训练 loss 是小档的 3 倍；9k 时两档相近 ⇒ 9k 下拟合程度已对齐。9k 是否已收敛未查（未跑 18k）。
+- [相关] detour_ADE 在 9k 更差（全部档 0.630 vs 3k 0.579，直飞 0.491）：训练越充分，在教师避障帧上越偏离标签。n=66，只作描述。
+
+**结果 E2**（val-clean，action 头）：T=1 15 000 步 ω r 0.589 / 0.600（均值 0.594），ω MAE 0.402，幅值比 0.889，转向帧 ω MAE 0.491，vx MAE 0.214；
+对照 T=1 3k r 0.610 / T=5 3k r 0.738 ⇒ r < 0.674 ⇒ **时序收益成立**（判据成立）。vx MAE 变差（0.17 → 0.21），约 33 轮，像过拟合；两种 T1 预算都远低于 T5。
+
+**结论**：
+1. 11-25 的「LC-full 持平」**作废**：比较的是两个都欠训练的模型。9000 步下加数据的效果无判定（1.45σ，3 种子）。不能写「瓶颈不在数据量」，也不能写「加数据有用」。
+2. [相关] 时序对 ω 的离线收益不是图像量造成的；仍未验证闭环。
+3. 之后所有离线训练（含容量扫描）不再用固定 3000 步：路点头 ≥9000 步或按 loss 收敛定。LC1 / LC-full 的 3k 数字只作欠训练参照。
+**Update condition**：若 18k 步下全量档仍比 9k 好 >2σ ⇒ 9k 也不够，预算再上调。若要判定「加数据是否有用」，需每档 ≥5 种子或补 9k 的 4/8 条档。
+**下一步**：按 12-02 重排的排期做闭环评测工具 `uav_kd_eval_tools`。
+汇报页已更新（第 00 节）：中文 https://claude.ai/artifact/Hn11j4E3umyxKAouUMpp2e ；英文 https://claude.ai/artifact/JVnwgRsyLHQYYxshB1vXv4
+
+---
+
 ## 2026-11-25 — 全量 ds1（两批）：离线 L3、C3、学习曲线 LC-full（FLAT）、Omni-View IL 全量（时序对 ω 的收益复现）
 
 **轮次**：R1
