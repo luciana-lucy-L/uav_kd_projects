@@ -1,0 +1,7 @@
+episode,role,sim_glitch,contact_glitch,task,world,policy,reached,n_goals,all_reached,path_m,optimal_m,efficiency,min_clear_m,collision,flight_wall_s,scored
+ea2_fp2_static__r01.glitch1,eval,1,1,ea2_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/c3_ds1c/traj_s4,0,6,0,3.0,46.8,,0.1,1,118,0
+ea2_fp2_static__r01,eval,0,,ea2_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/c3_ds1c/traj_s4,1,6,0,10.9,46.8,,0.14,1,103,1
+ea2_fp2_static__r02,eval,0,,ea2_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/c3_ds1c/traj_s4,4,6,0,29.7,46.8,,0.28,0,90,1
+ea2_fp2_static__r03,eval,0,,ea2_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/c3_ds1c/traj_s4,1,6,0,10.9,46.8,,0.14,1,102,1
+ea2_fp2_static__r04,eval,0,,ea2_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/c3_ds1c/traj_s4,0,6,0,3.0,46.8,,0.1,1,109,1
+ea2_fp2_static__r05,eval,0,,ea2_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/c3_ds1c/traj_s4,0,6,0,2.9,46.8,,0.1,1,110,1

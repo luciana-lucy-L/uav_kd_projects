@@ -1,0 +1,25 @@
+##### probe_ea2_leg1 r01 (try 1) 18:05:48
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r5_arms/ctrl_A_s0 ==========
+reached=0
+===== eval batch smoke_r5x_ctrl_A_s0 完成 18:07:04 =====
+##### probe_ea2_leg1 r01 (try 1) 18:07:04
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r5_arms/bc_A_s0 ==========
+reached=1
+===== eval batch smoke_r5x_bc_A_s0 完成 18:08:08 =====
+##### probe_ea2_leg1 r01 (try 1) 18:08:08
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r5_arms/joint_A_s0 ==========
+reached=1
+===== eval batch smoke_r5x_joint_A_s0 完成 18:09:12 =====
+##### probe_ea2_leg1 r01 (try 1) 18:09:12
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r5_abl/backonly_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/smoke_r5x_backonly_s0/probe_ea2_leg1__r01.glitch1，重跑
+##### probe_ea2_leg1 r01 (try 2) 18:10:16
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r5_abl/backonly_s0 ==========
+reached=1
+===== eval batch smoke_r5x_backonly_s0 完成 18:11:21 =====
+##### probe_ea2_leg1 r01 (try 1) 18:11:21
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r5_abl/turnonly_s0 ==========
+reached=1
+===== eval batch smoke_r5x_turnonly_s0 完成 18:12:24 =====
+===== SMOKE DONE Tue 22 Dec 2026 06:12:24 PM JST =====

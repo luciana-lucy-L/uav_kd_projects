@@ -1,0 +1,11 @@
+episode,role,sim_glitch,contact_glitch,task,world,policy,reached,n_goals,all_reached,path_m,optimal_m,efficiency,min_clear_m,collision,flight_wall_s,scored
+ea2_fp2_static__r01,eval,0,,ea2_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r2_arms_9k/ctrl_s1,1,6,0,10.7,46.8,,0.1,1,105,1
+ea2_fp2_static__r02,eval,0,,ea2_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r2_arms_9k/ctrl_s1,3,6,0,21.5,46.8,,0.22,1,108,1
+ea2_fp2_static__r03.glitch1,eval,1,1,ea2_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r2_arms_9k/ctrl_s1,1,6,0,10.9,46.8,,0.22,1,112,0
+ea2_fp2_static__r03.glitch2,eval,1,0,ea2_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r2_arms_9k/ctrl_s1,0,6,0,3.3,46.8,,0.3,0,106,0
+ea2_fp2_static__r03,eval,0,,ea2_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r2_arms_9k/ctrl_s1,1,6,0,10.3,46.8,,0.14,1,100,1
+ea2_fp2_static__r04,eval,0,,ea2_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r2_arms_9k/ctrl_s1,4,6,0,26.0,46.8,,0.28,0,83,1
+ea2_fp2_static__r05,eval,0,,ea2_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r2_arms_9k/ctrl_s1,1,6,0,10.7,46.8,,0.1,1,106,1
+ea2_fp2_static__r01,ref,0,,ea2_fp2_static,floorplan2_static,teacher,6,6,1,49.6,46.8,1.059,0.51,0,60,1
+ea2_fp2_static__r02,ref,0,,ea2_fp2_static,floorplan2_static,teacher,5,6,0,36.6,46.8,,0.5,0,60,1
+ea2_fp2_static__r03,ref,0,,ea2_fp2_static,floorplan2_static,teacher,6,6,1,48.1,46.8,1.027,0.42,0,68,1

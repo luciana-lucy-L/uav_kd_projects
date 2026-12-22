@@ -1,0 +1,1 @@
+probe_ea2_leg1|floorplan2_static|/home/l/catkin_ws/src/uav_simulator/worlds/floorplan2/floorplan2_static.world|7.2,-2.3|0.0,0.0,-0.309

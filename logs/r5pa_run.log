@@ -1,0 +1,194 @@
+92 episodes, 17869 frames → depth7.npy
+kd_uav/train/train_ds1_arms.py:100: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=device.type == 'cuda')
+runs/r5_depth/traj_dep050_s0: train 92 eps / 17869 frames
+{'step': 100, 'loss': 0.18149, 'L_traj': 0.17691, 'L_depth': 0.00916, 'sec': 5.0}
+{'step': 200, 'loss': 0.15287, 'L_traj': 0.15089, 'L_depth': 0.00397, 'sec': 9.8}
+{'step': 300, 'loss': 0.09172, 'L_traj': 0.0883, 'L_depth': 0.00684, 'sec': 14.5}
+{'step': 400, 'loss': 0.05672, 'L_traj': 0.05441, 'L_depth': 0.00462, 'sec': 19.3}
+{'step': 500, 'loss': 0.07808, 'L_traj': 0.07557, 'L_depth': 0.00502, 'sec': 24.0}
+{'step': 600, 'loss': 0.06247, 'L_traj': 0.06113, 'L_depth': 0.00268, 'sec': 28.7}
+{'step': 700, 'loss': 0.05843, 'L_traj': 0.05676, 'L_depth': 0.00332, 'sec': 33.5}
+{'step': 800, 'loss': 0.04431, 'L_traj': 0.0429, 'L_depth': 0.00281, 'sec': 38.3}
+{'step': 900, 'loss': 0.07268, 'L_traj': 0.07142, 'L_depth': 0.00253, 'sec': 43.0}
+{'step': 1000, 'loss': 0.04906, 'L_traj': 0.04738, 'L_depth': 0.00336, 'sec': 47.7}
+{'step': 1100, 'loss': 0.05591, 'L_traj': 0.05438, 'L_depth': 0.00306, 'sec': 52.5}
+{'step': 1200, 'loss': 0.06045, 'L_traj': 0.05905, 'L_depth': 0.00281, 'sec': 57.2}
+{'step': 1300, 'loss': 0.05165, 'L_traj': 0.04993, 'L_depth': 0.00344, 'sec': 62.0}
+{'step': 1400, 'loss': 0.03156, 'L_traj': 0.03013, 'L_depth': 0.00287, 'sec': 66.8}
+{'step': 1500, 'loss': 0.04966, 'L_traj': 0.04836, 'L_depth': 0.00259, 'sec': 71.5}
+{'step': 1600, 'loss': 0.02613, 'L_traj': 0.02383, 'L_depth': 0.00459, 'sec': 76.3}
+{'step': 1700, 'loss': 0.07075, 'L_traj': 0.06922, 'L_depth': 0.00305, 'sec': 81.1}
+{'step': 1800, 'loss': 0.05155, 'L_traj': 0.04986, 'L_depth': 0.00338, 'sec': 85.8}
+{'step': 1900, 'loss': 0.07734, 'L_traj': 0.07378, 'L_depth': 0.00712, 'sec': 90.6}
+{'step': 2000, 'loss': 0.02654, 'L_traj': 0.0253, 'L_depth': 0.00247, 'sec': 95.4}
+{'step': 2100, 'loss': 0.09037, 'L_traj': 0.08902, 'L_depth': 0.0027, 'sec': 100.2}
+{'step': 2200, 'loss': 0.02029, 'L_traj': 0.01889, 'L_depth': 0.00279, 'sec': 105.0}
+{'step': 2300, 'loss': 0.03816, 'L_traj': 0.03664, 'L_depth': 0.00303, 'sec': 109.7}
+{'step': 2400, 'loss': 0.03257, 'L_traj': 0.0314, 'L_depth': 0.00234, 'sec': 114.5}
+{'step': 2500, 'loss': 0.04269, 'L_traj': 0.04103, 'L_depth': 0.00333, 'sec': 119.3}
+{'step': 2600, 'loss': 0.03684, 'L_traj': 0.03579, 'L_depth': 0.00211, 'sec': 124.1}
+{'step': 2700, 'loss': 0.03335, 'L_traj': 0.03196, 'L_depth': 0.00277, 'sec': 128.9}
+{'step': 2800, 'loss': 0.02386, 'L_traj': 0.02271, 'L_depth': 0.0023, 'sec': 133.7}
+{'step': 2900, 'loss': 0.06347, 'L_traj': 0.06224, 'L_depth': 0.00246, 'sec': 138.5}
+{'step': 3000, 'loss': 0.02664, 'L_traj': 0.02553, 'L_depth': 0.00223, 'sec': 143.4}
+{'step': 3100, 'loss': 0.0222, 'L_traj': 0.02085, 'L_depth': 0.00269, 'sec': 148.2}
+{'step': 3200, 'loss': 0.04041, 'L_traj': 0.03932, 'L_depth': 0.00217, 'sec': 153.0}
+{'step': 3300, 'loss': 0.02271, 'L_traj': 0.02166, 'L_depth': 0.0021, 'sec': 157.8}
+{'step': 3400, 'loss': 0.04454, 'L_traj': 0.04363, 'L_depth': 0.00182, 'sec': 162.6}
+{'step': 3500, 'loss': 0.03353, 'L_traj': 0.03249, 'L_depth': 0.00208, 'sec': 167.4}
+{'step': 3600, 'loss': 0.01969, 'L_traj': 0.0187, 'L_depth': 0.00199, 'sec': 172.1}
+{'step': 3700, 'loss': 0.01559, 'L_traj': 0.01474, 'L_depth': 0.00171, 'sec': 176.9}
+{'step': 3800, 'loss': 0.02849, 'L_traj': 0.02758, 'L_depth': 0.00181, 'sec': 181.6}
+{'step': 3900, 'loss': 0.03434, 'L_traj': 0.03363, 'L_depth': 0.00142, 'sec': 186.4}
+{'step': 4000, 'loss': 0.01772, 'L_traj': 0.0166, 'L_depth': 0.00224, 'sec': 191.2}
+{'step': 4100, 'loss': 0.01417, 'L_traj': 0.01317, 'L_depth': 0.002, 'sec': 196.0}
+{'step': 4200, 'loss': 0.03256, 'L_traj': 0.03156, 'L_depth': 0.00199, 'sec': 200.8}
+{'step': 4300, 'loss': 0.01864, 'L_traj': 0.01792, 'L_depth': 0.00144, 'sec': 205.6}
+{'step': 4400, 'loss': 0.03371, 'L_traj': 0.03271, 'L_depth': 0.00201, 'sec': 210.4}
+{'step': 4500, 'loss': 0.03734, 'L_traj': 0.03636, 'L_depth': 0.00195, 'sec': 215.2}
+{'step': 4600, 'loss': 0.05201, 'L_traj': 0.05113, 'L_depth': 0.00176, 'sec': 220.0}
+{'step': 4700, 'loss': 0.02631, 'L_traj': 0.02536, 'L_depth': 0.0019, 'sec': 224.8}
+{'step': 4800, 'loss': 0.01418, 'L_traj': 0.01344, 'L_depth': 0.00147, 'sec': 229.5}
+{'step': 4900, 'loss': 0.01835, 'L_traj': 0.01723, 'L_depth': 0.00224, 'sec': 234.3}
+{'step': 5000, 'loss': 0.01393, 'L_traj': 0.01301, 'L_depth': 0.00185, 'sec': 239.1}
+{'step': 5100, 'loss': 0.0178, 'L_traj': 0.01688, 'L_depth': 0.00185, 'sec': 243.9}
+{'step': 5200, 'loss': 0.01756, 'L_traj': 0.01664, 'L_depth': 0.00184, 'sec': 248.7}
+{'step': 5300, 'loss': 0.01669, 'L_traj': 0.01602, 'L_depth': 0.00133, 'sec': 253.4}
+{'step': 5400, 'loss': 0.0201, 'L_traj': 0.01935, 'L_depth': 0.00148, 'sec': 258.2}
+{'step': 5500, 'loss': 0.01371, 'L_traj': 0.01283, 'L_depth': 0.00177, 'sec': 263.0}
+{'step': 5600, 'loss': 0.00974, 'L_traj': 0.00919, 'L_depth': 0.0011, 'sec': 267.8}
+{'step': 5700, 'loss': 0.01113, 'L_traj': 0.01053, 'L_depth': 0.0012, 'sec': 272.7}
+{'step': 5800, 'loss': 0.02341, 'L_traj': 0.02283, 'L_depth': 0.00116, 'sec': 277.5}
+{'step': 5900, 'loss': 0.01299, 'L_traj': 0.01228, 'L_depth': 0.00142, 'sec': 282.3}
+{'step': 6000, 'loss': 0.0186, 'L_traj': 0.01791, 'L_depth': 0.00138, 'sec': 287.0}
+{'step': 6100, 'loss': 0.01818, 'L_traj': 0.01733, 'L_depth': 0.00171, 'sec': 291.8}
+{'step': 6200, 'loss': 0.00996, 'L_traj': 0.00917, 'L_depth': 0.00158, 'sec': 296.6}
+{'step': 6300, 'loss': 0.01443, 'L_traj': 0.0136, 'L_depth': 0.00166, 'sec': 301.5}
+{'step': 6400, 'loss': 0.01187, 'L_traj': 0.01047, 'L_depth': 0.0028, 'sec': 306.3}
+{'step': 6500, 'loss': 0.01598, 'L_traj': 0.01537, 'L_depth': 0.00121, 'sec': 311.1}
+{'step': 6600, 'loss': 0.01125, 'L_traj': 0.01065, 'L_depth': 0.00121, 'sec': 315.9}
+{'step': 6700, 'loss': 0.01339, 'L_traj': 0.0127, 'L_depth': 0.00139, 'sec': 320.7}
+{'step': 6800, 'loss': 0.01201, 'L_traj': 0.01001, 'L_depth': 0.004, 'sec': 325.5}
+{'step': 6900, 'loss': 0.01322, 'L_traj': 0.01261, 'L_depth': 0.00122, 'sec': 330.3}
+{'step': 7000, 'loss': 0.01177, 'L_traj': 0.01114, 'L_depth': 0.00127, 'sec': 335.1}
+{'step': 7100, 'loss': 0.01127, 'L_traj': 0.01031, 'L_depth': 0.00193, 'sec': 339.9}
+{'step': 7200, 'loss': 0.00951, 'L_traj': 0.00889, 'L_depth': 0.00123, 'sec': 344.7}
+{'step': 7300, 'loss': 0.01427, 'L_traj': 0.01346, 'L_depth': 0.00161, 'sec': 349.4}
+{'step': 7400, 'loss': 0.01871, 'L_traj': 0.0179, 'L_depth': 0.00162, 'sec': 354.2}
+{'step': 7500, 'loss': 0.0114, 'L_traj': 0.01074, 'L_depth': 0.00132, 'sec': 359.1}
+{'step': 7600, 'loss': 0.01499, 'L_traj': 0.01438, 'L_depth': 0.00122, 'sec': 363.9}
+{'step': 7700, 'loss': 0.01411, 'L_traj': 0.01337, 'L_depth': 0.00148, 'sec': 368.7}
+{'step': 7800, 'loss': 0.01099, 'L_traj': 0.01006, 'L_depth': 0.00186, 'sec': 373.5}
+{'step': 7900, 'loss': 0.01805, 'L_traj': 0.01753, 'L_depth': 0.00104, 'sec': 378.3}
+{'step': 8000, 'loss': 0.0097, 'L_traj': 0.00903, 'L_depth': 0.00135, 'sec': 383.1}
+{'step': 8100, 'loss': 0.01445, 'L_traj': 0.0138, 'L_depth': 0.0013, 'sec': 387.9}
+{'step': 8200, 'loss': 0.01196, 'L_traj': 0.01117, 'L_depth': 0.00158, 'sec': 392.8}
+{'step': 8300, 'loss': 0.01063, 'L_traj': 0.01007, 'L_depth': 0.00113, 'sec': 397.6}
+{'step': 8400, 'loss': 0.01095, 'L_traj': 0.01042, 'L_depth': 0.00105, 'sec': 402.4}
+{'step': 8500, 'loss': 0.00871, 'L_traj': 0.00804, 'L_depth': 0.00134, 'sec': 407.2}
+{'step': 8600, 'loss': 0.01683, 'L_traj': 0.01623, 'L_depth': 0.0012, 'sec': 412.0}
+{'step': 8700, 'loss': 0.017, 'L_traj': 0.01633, 'L_depth': 0.00133, 'sec': 416.8}
+{'step': 8800, 'loss': 0.01078, 'L_traj': 0.01043, 'L_depth': 0.00071, 'sec': 421.6}
+{'step': 8900, 'loss': 0.00633, 'L_traj': 0.00564, 'L_depth': 0.00139, 'sec': 426.4}
+{'step': 9000, 'loss': 0.01277, 'L_traj': 0.01216, 'L_depth': 0.00122, 'sec': 431.2}
+done runs/r5_depth/traj_dep050_s0 431.3 s
+== L_traj 末段对照（同 seed 同取样顺序）：基线 c3 vs 深度辅助
+9000,0.01084,0.01084,421.9
+9000,0.01277,0.01216,0.00122,431.2
+skip /home/l/uav_kd_project/results/deployment/r5p0_traj_s0/probe_ea2_leg1__r01
+skip /home/l/uav_kd_project/results/deployment/r5p0_traj_s0/probe_ea2_leg1__r02
+skip /home/l/uav_kd_project/results/deployment/r5p0_traj_s0/probe_ea2_leg1__r03
+skip /home/l/uav_kd_project/results/deployment/r5p0_traj_s0/probe_ea2_leg1__r04
+skip /home/l/uav_kd_project/results/deployment/r5p0_traj_s0/probe_ea2_leg1__r05
+##### probe_ea2_leg1 r06 (try 1) 19:01:21
+========== 闭环 probe_ea2_leg1__r06 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=0
+##### probe_ea2_leg1 r07 (try 1) 19:02:24
+========== 闭环 probe_ea2_leg1__r07 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=0
+##### probe_ea2_leg1 r08 (try 1) 19:03:27
+========== 闭环 probe_ea2_leg1__r08 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=0
+===== eval batch r5p0_traj_s0 完成 19:04:30 =====
+skip /home/l/uav_kd_project/results/deployment/r5p0b_traj_s0/probe_c1_l12__r01
+skip /home/l/uav_kd_project/results/deployment/r5p0b_traj_s0/probe_c1_l12__r02
+skip /home/l/uav_kd_project/results/deployment/r5p0b_traj_s0/probe_c1_l12__r03
+skip /home/l/uav_kd_project/results/deployment/r5p0b_traj_s0/probe_c1_l12__r04
+skip /home/l/uav_kd_project/results/deployment/r5p0b_traj_s0/probe_c1_l12__r05
+##### probe_c1_l12 r06 (try 1) 19:04:30
+========== 闭环 probe_c1_l12__r06 @ corridor_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=1
+##### probe_c1_l12 r07 (try 1) 19:05:55
+========== 闭环 probe_c1_l12__r07 @ corridor_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=2
+##### probe_c1_l12 r08 (try 1) 19:07:19
+========== 闭环 probe_c1_l12__r08 @ corridor_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r5p0b_traj_s0/probe_c1_l12__r08.glitch1，重跑
+##### probe_c1_l12 r08 (try 2) 19:08:49
+========== 闭环 probe_c1_l12__r08 @ corridor_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=1
+===== eval batch r5p0b_traj_s0 完成 19:10:21 =====
+##### probe_ea2_leg1 r01 (try 1) 19:10:21
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r5_depth/traj_dep050_s0 ==========
+reached=1
+##### probe_ea2_leg1 r02 (try 1) 19:11:23
+========== 闭环 probe_ea2_leg1__r02 @ floorplan2_static policy=runs/r5_depth/traj_dep050_s0 ==========
+reached=1
+##### probe_ea2_leg1 r03 (try 1) 19:12:27
+========== 闭环 probe_ea2_leg1__r03 @ floorplan2_static policy=runs/r5_depth/traj_dep050_s0 ==========
+reached=1
+##### probe_ea2_leg1 r04 (try 1) 19:13:31
+========== 闭环 probe_ea2_leg1__r04 @ floorplan2_static policy=runs/r5_depth/traj_dep050_s0 ==========
+reached=0
+##### probe_ea2_leg1 r05 (try 1) 19:14:33
+========== 闭环 probe_ea2_leg1__r05 @ floorplan2_static policy=runs/r5_depth/traj_dep050_s0 ==========
+reached=1
+##### probe_ea2_leg1 r06 (try 1) 19:15:35
+========== 闭环 probe_ea2_leg1__r06 @ floorplan2_static policy=runs/r5_depth/traj_dep050_s0 ==========
+reached=1
+##### probe_ea2_leg1 r07 (try 1) 19:16:36
+========== 闭环 probe_ea2_leg1__r07 @ floorplan2_static policy=runs/r5_depth/traj_dep050_s0 ==========
+reached=0
+##### probe_ea2_leg1 r08 (try 1) 19:17:39
+========== 闭环 probe_ea2_leg1__r08 @ floorplan2_static policy=runs/r5_depth/traj_dep050_s0 ==========
+reached=0
+##### probe_c1_l12 r01 (try 1) 19:18:42
+========== 闭环 probe_c1_l12__r01 @ corridor_static policy=runs/r5_depth/traj_dep050_s0 ==========
+reached=1
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r5pa_dep_s0/probe_c1_l12__r01.glitch1，重跑
+##### probe_c1_l12 r01 (try 2) 19:20:02
+========== 闭环 probe_c1_l12__r01 @ corridor_static policy=runs/r5_depth/traj_dep050_s0 ==========
+reached=2
+##### probe_c1_l12 r02 (try 1) 19:21:22
+========== 闭环 probe_c1_l12__r02 @ corridor_static policy=runs/r5_depth/traj_dep050_s0 ==========
+reached=2
+##### probe_c1_l12 r03 (try 1) 19:22:43
+========== 闭环 probe_c1_l12__r03 @ corridor_static policy=runs/r5_depth/traj_dep050_s0 ==========
+reached=2
+##### probe_c1_l12 r04 (try 1) 19:24:03
+========== 闭环 probe_c1_l12__r04 @ corridor_static policy=runs/r5_depth/traj_dep050_s0 ==========
+reached=1
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r5pa_dep_s0/probe_c1_l12__r04.glitch1，重跑
+##### probe_c1_l12 r04 (try 2) 19:25:31
+========== 闭环 probe_c1_l12__r04 @ corridor_static policy=runs/r5_depth/traj_dep050_s0 ==========
+reached=1
+##### probe_c1_l12 r05 (try 1) 19:26:53
+========== 闭环 probe_c1_l12__r05 @ corridor_static policy=runs/r5_depth/traj_dep050_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r5pa_dep_s0/probe_c1_l12__r05.glitch1，重跑
+##### probe_c1_l12 r05 (try 2) 19:28:24
+========== 闭环 probe_c1_l12__r05 @ corridor_static policy=runs/r5_depth/traj_dep050_s0 ==========
+reached=2
+##### probe_c1_l12 r06 (try 1) 19:29:44
+========== 闭环 probe_c1_l12__r06 @ corridor_static policy=runs/r5_depth/traj_dep050_s0 ==========
+reached=1
+##### probe_c1_l12 r07 (try 1) 19:31:05
+========== 闭环 probe_c1_l12__r07 @ corridor_static policy=runs/r5_depth/traj_dep050_s0 ==========
+reached=2
+##### probe_c1_l12 r08 (try 1) 19:32:25
+========== 闭环 probe_c1_l12__r08 @ corridor_static policy=runs/r5_depth/traj_dep050_s0 ==========
+reached=1
+===== eval batch r5pa_dep_s0 完成 19:33:46 =====
+===== R5PA ALL DONE Sun 20 Dec 2026 07:33:46 PM JST =====

@@ -3,7 +3,7 @@
   "seed": 2,
   "n_train_eps": 79,
   "n_train_frames": 14495,
-  "train_sec": 464.0,
+  "train_sec": 461.8,
   "val_clean": {
     "n": 2138,
     "ADE": 0.3013130724430084,

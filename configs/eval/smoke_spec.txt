@@ -1,0 +1,1 @@
+fp3s_smoke3|floorplan3_static|/home/l/catkin_ws/src/uav_simulator/worlds/floorplan3/floorplan3_static.world|-0.2,-5.6 17.2,-5.4 25.0,-5.5

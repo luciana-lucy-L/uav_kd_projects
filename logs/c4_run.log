@@ -1,0 +1,183 @@
+##### c2_corridor_short r01 (try 1) 03:21:00
+========== 闭环 c2_corridor_short__r01 @ corridor_static policy=runs/c3_ds1c/ctrl_s0 ==========
+reached=1
+##### c2_corridor_short r02 (try 1) 03:23:28
+========== 闭环 c2_corridor_short__r02 @ corridor_static policy=runs/c3_ds1c/ctrl_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c4_c2_ctrl_clean_s0/c2_corridor_short__r02.glitch1，重跑
+##### c2_corridor_short r02 (try 2) 03:26:06
+========== 闭环 c2_corridor_short__r02 @ corridor_static policy=runs/c3_ds1c/ctrl_s0 ==========
+reached=1
+===== eval batch c4_c2_ctrl_clean_s0 完成 03:28:20 =====
+##### c2_corridor_short r01 (try 1) 03:28:20
+========== 闭环 c2_corridor_short__r01 @ corridor_static policy=runs/c4_perturb/ctrl_blur3_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c4_c2_ctrl_blur3_s0/c2_corridor_short__r01.glitch1，重跑
+##### c2_corridor_short r01 (try 2) 03:30:51
+========== 闭环 c2_corridor_short__r01 @ corridor_static policy=runs/c4_perturb/ctrl_blur3_s0 ==========
+reached=1
+##### c2_corridor_short r02 (try 1) 03:33:13
+========== 闭环 c2_corridor_short__r02 @ corridor_static policy=runs/c4_perturb/ctrl_blur3_s0 ==========
+reached=1
+##### c2_corridor_short r03 (try 1) 03:35:34
+========== 闭环 c2_corridor_short__r03 @ corridor_static policy=runs/c4_perturb/ctrl_blur3_s0 ==========
+reached=1
+##### c2_corridor_short r04 (try 1) 03:37:55
+========== 闭环 c2_corridor_short__r04 @ corridor_static policy=runs/c4_perturb/ctrl_blur3_s0 ==========
+reached=1
+##### c2_corridor_short r05 (try 1) 03:40:17
+========== 闭环 c2_corridor_short__r05 @ corridor_static policy=runs/c4_perturb/ctrl_blur3_s0 ==========
+reached=1
+===== eval batch c4_c2_ctrl_blur3_s0 完成 03:42:40 =====
+##### c2_corridor_short r01 (try 1) 03:42:40
+========== 闭环 c2_corridor_short__r01 @ corridor_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=4
+##### c2_corridor_short r02 (try 1) 03:44:51
+========== 闭环 c2_corridor_short__r02 @ corridor_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=1
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c4_c2_traj_clean_s0/c2_corridor_short__r02.glitch1，重跑
+##### c2_corridor_short r02 (try 2) 03:47:09
+========== 闭环 c2_corridor_short__r02 @ corridor_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=6
+===== eval batch c4_c2_traj_clean_s0 完成 03:49:02 =====
+##### c2_corridor_short r01 (try 1) 03:49:02
+========== 闭环 c2_corridor_short__r01 @ corridor_static policy=runs/c4_perturb/traj_blur3_s0 ==========
+reached=1
+##### c2_corridor_short r02 (try 1) 03:51:21
+========== 闭环 c2_corridor_short__r02 @ corridor_static policy=runs/c4_perturb/traj_blur3_s0 ==========
+reached=1
+##### c2_corridor_short r03 (try 1) 03:53:40
+========== 闭环 c2_corridor_short__r03 @ corridor_static policy=runs/c4_perturb/traj_blur3_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c4_c2_traj_blur3_s0/c2_corridor_short__r03.glitch1，重跑
+##### c2_corridor_short r03 (try 2) 03:56:05
+========== 闭环 c2_corridor_short__r03 @ corridor_static policy=runs/c4_perturb/traj_blur3_s0 ==========
+reached=1
+##### c2_corridor_short r04 (try 1) 03:58:23
+========== 闭环 c2_corridor_short__r04 @ corridor_static policy=runs/c4_perturb/traj_blur3_s0 ==========
+reached=1
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c4_c2_traj_blur3_s0/c2_corridor_short__r04.glitch1，重跑
+##### c2_corridor_short r04 (try 2) 04:00:42
+========== 闭环 c2_corridor_short__r04 @ corridor_static policy=runs/c4_perturb/traj_blur3_s0 ==========
+reached=1
+##### c2_corridor_short r05 (try 1) 04:03:12
+========== 闭环 c2_corridor_short__r05 @ corridor_static policy=runs/c4_perturb/traj_blur3_s0 ==========
+reached=1
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c4_c2_traj_blur3_s0/c2_corridor_short__r05.glitch1，重跑
+##### c2_corridor_short r05 (try 2) 04:05:31
+========== 闭环 c2_corridor_short__r05 @ corridor_static policy=runs/c4_perturb/traj_blur3_s0 ==========
+reached=1
+===== eval batch c4_c2_traj_blur3_s0 完成 04:07:49 =====
+##### c2_corridor_short r01 (try 1) 04:07:49
+========== 闭环 c2_corridor_short__r01 @ corridor_static policy=runs/c3_ds1c/ctrl_s1 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c4_c2_ctrl_clean_s1/c2_corridor_short__r01.glitch1，重跑
+##### c2_corridor_short r01 (try 2) 04:10:33
+========== 闭环 c2_corridor_short__r01 @ corridor_static policy=runs/c3_ds1c/ctrl_s1 ==========
+reached=0
+##### c2_corridor_short r02 (try 1) 04:13:20
+========== 闭环 c2_corridor_short__r02 @ corridor_static policy=runs/c3_ds1c/ctrl_s1 ==========
+reached=0
+===== eval batch c4_c2_ctrl_clean_s1 完成 04:15:51 =====
+##### c2_corridor_short r01 (try 1) 04:15:51
+========== 闭环 c2_corridor_short__r01 @ corridor_static policy=runs/c4_perturb/ctrl_blur3_s1 ==========
+reached=3
+##### c2_corridor_short r02 (try 1) 04:18:00
+========== 闭环 c2_corridor_short__r02 @ corridor_static policy=runs/c4_perturb/ctrl_blur3_s1 ==========
+reached=1
+##### c2_corridor_short r03 (try 1) 04:20:16
+========== 闭环 c2_corridor_short__r03 @ corridor_static policy=runs/c4_perturb/ctrl_blur3_s1 ==========
+reached=1
+##### c2_corridor_short r04 (try 1) 04:22:49
+========== 闭环 c2_corridor_short__r04 @ corridor_static policy=runs/c4_perturb/ctrl_blur3_s1 ==========
+reached=1
+##### c2_corridor_short r05 (try 1) 04:25:23
+========== 闭环 c2_corridor_short__r05 @ corridor_static policy=runs/c4_perturb/ctrl_blur3_s1 ==========
+reached=1
+===== eval batch c4_c2_ctrl_blur3_s1 完成 04:27:46 =====
+##### c2_corridor_short r01 (try 1) 04:27:46
+========== 闭环 c2_corridor_short__r01 @ corridor_static policy=runs/c3_ds1c/traj_s1 ==========
+reached=6
+##### c2_corridor_short r02 (try 1) 04:29:39
+========== 闭环 c2_corridor_short__r02 @ corridor_static policy=runs/c3_ds1c/traj_s1 ==========
+reached=1
+===== eval batch c4_c2_traj_clean_s1 完成 04:32:04 =====
+##### c2_corridor_short r01 (try 1) 04:32:04
+========== 闭环 c2_corridor_short__r01 @ corridor_static policy=runs/c4_perturb/traj_blur3_s1 ==========
+reached=1
+##### c2_corridor_short r02 (try 1) 04:34:23
+========== 闭环 c2_corridor_short__r02 @ corridor_static policy=runs/c4_perturb/traj_blur3_s1 ==========
+reached=1
+##### c2_corridor_short r03 (try 1) 04:36:45
+========== 闭环 c2_corridor_short__r03 @ corridor_static policy=runs/c4_perturb/traj_blur3_s1 ==========
+reached=1
+##### c2_corridor_short r04 (try 1) 04:39:04
+========== 闭环 c2_corridor_short__r04 @ corridor_static policy=runs/c4_perturb/traj_blur3_s1 ==========
+reached=1
+##### c2_corridor_short r05 (try 1) 04:41:23
+========== 闭环 c2_corridor_short__r05 @ corridor_static policy=runs/c4_perturb/traj_blur3_s1 ==========
+reached=1
+===== eval batch c4_c2_traj_blur3_s1 完成 04:43:39 =====
+⚠️ c2_corridor_short__r02.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+task=c2_corridor_short role=eval n=2 leg_SR=0.167 episode_SR=0.0 collision_rate=0.5 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=c2_corridor_short role=ref n=3 leg_SR=0.722 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c4_c2_ctrl_clean_s0/exclude
+task=c2_corridor_short role=eval n=2 leg_SR=0.083 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=c2_corridor_short role=ref n=3 leg_SR=0.722 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c4_c2_ctrl_clean_s0/contact_fail
+⚠️ c2_corridor_short__r01.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+task=c2_corridor_short role=eval n=2 leg_SR=0.0 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=c2_corridor_short role=ref n=3 leg_SR=0.722 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c4_c2_ctrl_clean_s1/exclude
+task=c2_corridor_short role=eval n=2 leg_SR=0.0 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=c2_corridor_short role=ref n=3 leg_SR=0.722 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c4_c2_ctrl_clean_s1/contact_fail
+⚠️ c2_corridor_short__r01.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+task=c2_corridor_short role=eval n=5 leg_SR=0.167 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=c2_corridor_short role=ref n=3 leg_SR=0.722 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c4_c2_ctrl_blur3_s0/exclude
+task=c2_corridor_short role=eval n=5 leg_SR=0.133 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=c2_corridor_short role=ref n=3 leg_SR=0.722 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c4_c2_ctrl_blur3_s0/contact_fail
+task=c2_corridor_short role=eval n=5 leg_SR=0.233 episode_SR=0.0 collision_rate=0.6 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=c2_corridor_short role=ref n=3 leg_SR=0.722 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c4_c2_ctrl_blur3_s1/exclude
+task=c2_corridor_short role=eval n=5 leg_SR=0.233 episode_SR=0.0 collision_rate=0.6 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=c2_corridor_short role=ref n=3 leg_SR=0.722 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c4_c2_ctrl_blur3_s1/contact_fail
+⚠️ c2_corridor_short__r02.glitch1: 仿真器 Q0 故障（contact=0），不计入 SR / Fréchet
+task=c2_corridor_short role=eval n=2 leg_SR=0.833 episode_SR=0.5 collision_rate=0.5 efficiency_median=0.963 frechet_vs_ref_median= frechet_n=0
+task=c2_corridor_short role=ref n=3 leg_SR=0.722 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c4_c2_traj_clean_s0/exclude
+⚠️ c2_corridor_short__r02.glitch1: 仿真器 Q0 故障（contact=0），不计入 SR / Fréchet
+task=c2_corridor_short role=eval n=2 leg_SR=0.833 episode_SR=0.5 collision_rate=0.5 efficiency_median=0.963 frechet_vs_ref_median= frechet_n=0
+task=c2_corridor_short role=ref n=3 leg_SR=0.722 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c4_c2_traj_clean_s0/contact_fail
+task=c2_corridor_short role=eval n=2 leg_SR=0.583 episode_SR=0.5 collision_rate=0.5 efficiency_median=0.963 frechet_vs_ref_median= frechet_n=0
+task=c2_corridor_short role=ref n=3 leg_SR=0.722 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c4_c2_traj_clean_s1/exclude
+task=c2_corridor_short role=eval n=2 leg_SR=0.583 episode_SR=0.5 collision_rate=0.5 efficiency_median=0.963 frechet_vs_ref_median= frechet_n=0
+task=c2_corridor_short role=ref n=3 leg_SR=0.722 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c4_c2_traj_clean_s1/contact_fail
+⚠️ c2_corridor_short__r03.glitch1: 仿真器 Q0 故障（contact=0），不计入 SR / Fréchet
+⚠️ c2_corridor_short__r04.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ c2_corridor_short__r05.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+task=c2_corridor_short role=eval n=5 leg_SR=0.167 episode_SR=0.0 collision_rate=0.2 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=c2_corridor_short role=ref n=3 leg_SR=0.722 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c4_c2_traj_blur3_s0/exclude
+⚠️ c2_corridor_short__r03.glitch1: 仿真器 Q0 故障（contact=0），不计入 SR / Fréchet
+task=c2_corridor_short role=eval n=5 leg_SR=0.167 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=c2_corridor_short role=ref n=3 leg_SR=0.722 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c4_c2_traj_blur3_s0/contact_fail
+task=c2_corridor_short role=eval n=5 leg_SR=0.167 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=c2_corridor_short role=ref n=3 leg_SR=0.722 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c4_c2_traj_blur3_s1/exclude
+task=c2_corridor_short role=eval n=5 leg_SR=0.167 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=c2_corridor_short role=ref n=3 leg_SR=0.722 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c4_c2_traj_blur3_s1/contact_fail
+[c2] teacher leg SR 0.722 (n=3)  validity ≥ 0.40 → True
+ctrl  clean 0.148 [0.21, 0.1] n=[4, 5]  blur 0.200 [0.17, 0.23]  Δ +0.052 [-0.083,+0.200]  validity clean ≥ 0.20 → False
+traj  clean 0.717 [0.83, 0.6] n=[5, 5]  blur 0.167 [0.17, 0.17]  Δ -0.550 [-0.733,-0.283]  validity clean ≥ 0.20 → True
+DiD traj − ctrl -0.602 [-0.850,-0.302]
+VERDICT: INCONCLUSIVE (validity failed)
+===== C4 ALL DONE Sun 20 Dec 2026 04:43:49 AM JST =====

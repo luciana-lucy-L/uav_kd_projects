@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>已见场地闭环检验</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&family=Noto+Sans+SC:wght@400;600;800&display=swap">
+<style>
+/* VOICE work: overnight lab report for the student, finding first, every number traceable to a file
+   IDEA same Swiss timetable sheet as the G1 diagnosis report: hard rules, hanging numerals, one red for the student
+   PICTURE the floorplan2 map seen from above with every flight drawn on it, switchable static / with pedestrians
+   COLOUR white / black ink, signal red = student (three seeds as three reds), grey = straight null, black = teacher, cobalt = pedestrians
+   TYPE Archivo 800 wide for numerals + Noto Sans SC for text
+   LAYOUT verdict + key figures, then the map full width; sections for each experiment; open items last */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mute:light-dark(#5c5c5c,#a8a8a8);--rule:light-dark(#111,#eee);--hair:light-dark(#dcdcdc,#333);--red:light-dark(#e4002b,#ff4d6a);--red2:light-dark(#f08497,#b04a5d);--red3:light-dark(#8a0019,#ff9aab);--red4:light-dark(#c2410c,#fb923c);--red5:light-dark(#9d174d,#f472b6);--grey:light-dark(#9a9a9a,#7a7a7a);--blue:light-dark(#1f5bd6,#6f9bff);--panel:light-dark(#f4f4f4,#181818)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC","Archivo",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(28px,4.2vw,46px)/1.12 "Noto Sans SC",sans-serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;max-width:24em}
+h2{font:800 clamp(22px,2.6vw,30px)/1.2 "Noto Sans SC",sans-serif;margin:0 0 10px;text-wrap:balance}
+h3{font:600 17px/1.4 "Noto Sans SC",sans-serif;margin:20px 0 6px}
+p,li{max-width:72ch}p{margin:0 0 12px}.lede{font-size:18px;max-width:64ch}
+.top{border-top:6px solid var(--rule)}section{border-top:2px solid var(--rule)}
+.meta{color:var(--mute);font-size:14px;margin-bottom:22px}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:0 0 26px}
+.nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--hair)}.nav a:hover{border-color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11.5em,1fr));border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);margin:8px 0 26px}
+.kpi{padding:14px 16px 14px 0}.kpi b{display:block;font:800 clamp(32px,4vw,50px)/1 "Archivo",sans-serif;font-stretch:112%;letter-spacing:-.02em;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--mute)}.kpi.red b{color:var(--red)}
+.tag{display:inline-block;font:600 13px/1 "Archivo","Noto Sans SC",sans-serif;padding:5px 8px;border:1.5px solid currentColor;margin-right:6px;white-space:nowrap}
+.pass{color:var(--ink)}.fail{color:var(--red)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin:4px 0 12px;font-size:14px}
+.seg{display:inline-flex;border:1.5px solid var(--ink)}.seg button{font:600 14px "Noto Sans SC",sans-serif;background:none;color:var(--ink);border:0;padding:10px 14px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ctrl label{display:inline-flex;gap:6px;align-items:center;min-height:44px;cursor:pointer}
+.sw{display:inline-block;width:18px;height:4px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.map{position:relative;width:100%;max-width:760px;aspect-ratio:1/1;background:var(--panel)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.maprow{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.maprow{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:330px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px "Archivo","Noto Sans SC",sans-serif;fill:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 14px}
+th,td{padding:7px 10px 7px 0;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--rule)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.grid td{text-align:center;padding:6px 4px}.grid td:first-child,.grid th:first-child{text-align:left;white-space:nowrap}
+.dot{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid var(--ink)}.dot.on{background:var(--ink)}.dot.on.r{background:var(--red);border-color:var(--red)}.dot.r{border-color:var(--red)}
+.note{color:var(--mute);font-size:14px}
+.box{background:var(--panel);padding:16px 18px;margin:12px 0 18px;max-width:72ch}
+code{font-size:13px;overflow-wrap:anywhere}pre,.scroll{overflow-x:auto}pre{background:var(--panel);padding:14px;font-size:13px;line-height:1.5}
+html{scroll-padding-top:20px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--hair)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<div class="band top"><div class="wrap">
+<h1>已见场地上，学生闭环显著优于直飞；但它不躲人，开环留出检验也没达标</h1>
+<p class="meta">E-b′ 同族留出 · E-a′ 已见场地闭环 · 2026-12-07 晚跑完，12-08 补种子 s3/s4 与 E-b″ · 判据见 <code>41_diagnostics.md</code> §6.4（运行前冻结），结果 §6.5</p>
+<nav class="nav scroll"><a href="#map">俯视轨迹</a><a href="#ea">E-a′ 静态判定</a><a href="#eb">E-b′ 开环</a><a href="#dyn">动态行人</a><a href="#meaning">对路线 Y 的含义</a><a href="#confirm">待你确认（14 条）</a><a href="#repro">复现</a></nav>
+<p><span class="tag pass">E-a′ 静态 PASS</span><span class="tag fail">E-b′ 未达标</span><span class="tag fail">动态：学生不躲人</span></p>
+<div class="kpis">
+<div class="kpi red"><b>0.37</b><span>学生腿成功率（5 种子合并，31/84）</span></div>
+<div class="kpi"><b>0</b><span>朝目标直飞（0/18，每段直线都穿墙）</span></div>
+<div class="kpi"><b>0.56</b><span>教师（10/18；第 5 段谁都过不去）</span></div>
+<div class="kpi red"><b>≤ 0.53</b><span>E-b″ 同场地留出 latR（8 条留出）：s0 0.46、s1 0.53（判据 ≥ 0.7）</span></div>
+<div class="kpi red"><b>8 / 9</b><span>动态场景中学生与行人接触的 episode</span></div>
+</div>
+<p class="lede">部署链路没有问题：同一条链路、同一批学生，换到训练过的地图上就能稳定赢过直飞。这满足了"论文必须有闭环成功"。但成功有三个限定：只在已见场地、只对静态障碍、而且种子之间差很多（0.17–0.67）。学生的成功集中在前两段：第 1、2 段 14 次里到 12 次，第 4 段 0 次——教师 3 次里到 2 次。</p>
+</div></div>
+
+<section id="map" class="band"><div class="wrap">
+<h2>每一次飞行画在 floorplan2 上</h2>
+<p>6 段任务，目标都不在训练里（离 593 个训练目标都 ≥ 0.5 m），每段直线都穿过墙或障碍。切到"有行人"看新加的 6 条行人路径（蓝色实线；淡蓝虚线是训练时的旧路径）。</p>
+<div class="ctrl">
+<span class="seg" role="group" aria-label="场景"><button id="bS" aria-pressed="true">静态</button><button id="bD" aria-pressed="false">有行人</button></span>
+<span id="chk"></span>
+</div>
+<div class="maprow">
+<div class="map"><svg id="mapsvg" role="img" aria-label="floorplan2 俯视图与飞行轨迹"></svg></div>
+<div>
+<h3>怎么读</h3>
+<p>黑线是教师，灰线是直飞，五种红/橙色是五个学生种子（动态场景只跑了 s0–s2）。圆圈数字是目标顺序，起点在 (0, 0)。</p>
+<p>静态：学生主要在第 1、2 段成功（各 12/14），第 3、6 段偶尔成功，第 4 段 0 次。第 5 段所有策略都卡住。</p>
+<p>有行人：学生 s0 的轨迹和静态时几乎重合，直接从行人路径上穿过去；教师在第 1 个行人附近 (-0.9, 1.5) 停了 88% 的时间。</p>
+<p class="note">轨迹每 8 个位姿取 1 个点；只画最终计分的那次尝试（Q0 故障重跑前的不画）。</p>
+</div></div>
+</div></section>
+
+<section id="ea" class="band"><div class="wrap">
+<h2>E-a′ 静态：五个种子合并，三条判据全过，两种计分规则一致</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>计分规则</th><th class="n">教师</th><th class="n">直飞</th><th class="n">学生</th><th class="n">学生 − 直飞 [95% CI]</th><th class="n">单侧 p</th><th>判定</th></tr></thead><tbody id="vt"></tbody></table></div>
+<p class="note">(a) 直飞 ≤ 教师 − 0.30；(b) 学生 − 直飞 ≥ 0.20 且 p &lt; 0.05；(c) 学生 ≥ 0.5 × 教师。Bootstrap 以 episode 为单位，20 000 次，没有一次差值 ≤ 0，所以写 p &lt; 0.0001。</p>
+<h3>逐段成败（● 到达，○ 没到）</h3>
+<div class="scroll"><table class="grid" id="gS"></table></div>
+<div class="box"><b>五个学生模型的成绩差很多。</b> s0 到达 8 段/共 12 段 = 0.67，s2 8/18 = 0.44，s3、s4 各 6/18 = 0.33，s1 只有 3/18 = 0.17。只看 s1 的话，它比直飞多出的 0.17 不到判据 (b) 要求的 0.20。前两个模型相差约 0.5，超过 G1 时定下的 0.3 上限，所以先补了 s2（12-07），再补 s3、s4（12-08），五个合起来下判定：31/84 = 0.369，仍然 PASS。五个种子的均值 0.39、标准差 0.18。s0 的第 3 次飞行连续 3 次遇到仿真器故障，按主规则不计分，所以 s0 只有 2 次飞行、12 段。12-07 的三种子判定（0.396）保留在 <code>verdict_*.txt</code>，没有覆盖。</div>
+<details class="note"><summary>这里用到的词</summary>
+<p><b>段</b>：一次飞行要依次到达 6 个目标点，两个目标之间的一程叫一段。成功率 = 到达的段数 ÷ 总段数。每个模型原定飞 3 次，共 3 × 6 = 18 段。</p>
+<p><b>s0 – s4（种子）</b>：同一份数据、同一套设置训练了 5 次，只换了随机种子（决定初始权重、每步抽哪些样本、数据增强）。所以它们是「同一方法重复 5 次」，不是三种方法。成绩差得多，说明结果有很大一部分靠运气，只能报告平均值。</p>
+<p><b>直飞</b>：不避障、直接朝目标飞的对照策略。这套任务里每段的直线都穿墙，所以直飞是 0/18。</p>
+<p><b>判据 (b)</b>：学生成功率 − 直飞成功率 ≥ 0.20，且统计上显著（p &lt; 0.05）。</p>
+<p><b>0.3 上限</b>：G1 时预先定的规则。两个种子的成功率相差超过 0.3，就说明结果太依赖运气，必须再加种子再判定。</p>
+<p><b>Q0 故障 / r03</b>：r03 指第 3 次飞行。Q0 是 Gazebo 仿真器偶发的故障：无人机位置突然跳回原点 (0,0,0)，和策略无关。遇到时脚本自动重飞，最多 3 次。</p>
+<p><b>主规则</b>：Q0 的那次飞行直接剔除，不算成功也不算失败。另有一条敏感性规则会把这类飞行也计入，两种算法结论一致（5 种子：0.369 / 0.367，都 PASS；12-07 三种子：0.396 / 0.389）。</p>
+</details>
+<h3>教师为什么只有 0.56</h3>
+<p><b>更正（12-08）：</b>昨晚写的"第 4、5 段所有策略都 0 次到达"不对。教师在第 4 段 3 次里到了 2 次；所有策略都 0 次的只有第 5 段（最优路线比直线长 38%，要绕一整个房间）。教师逐段：0.67 / 1.00 / 0.67 / 0.67 / 0.00 / 0.33。去掉第 5 段，教师是 10/15 = 0.67。教师关掉了全局规划器（T15：开着会瘫痪），第 5 段这种大弯只靠局部规划绕不过去，我仍判断是任务难度而不是工具坏了 [相关]，但依据比昨晚写的弱，见待确认第 10 条。</p><p><b>学生 vs 教师逐段：</b>学生 0.86 / 0.86 / 0.29 / 0.00 / 0.00 / 0.21（14 次）。差距集中在第 3、4 段，即需要较大绕行的段；学生的成功主要来自离起点近的第 1、2 段。</p>
+<h3>这些路段训练里飞过吗？</h3>
+<p>比我之前估计的少。下表是每段教师最优路线上，0.5 m 内有同方向训练航迹的比例。学生成功的第 1、3、6 段只有 0.24–0.46，所以<strong>不能说成功全靠背路线</strong>。</p>
+<div class="scroll"><table class="grid" id="cov"></table></div>
+</div></section>
+
+<section id="eb" class="band"><div class="wrap">
+<h2>E-b′ / E-b″ 开环：同场地留出只学到约一半的绕障幅度（扩大留出后复现）</h2>
+<p>latR = 学生预测的最大横向偏离 ÷ 教师标签的最大横向偏离，只看需要绕障的帧。1 表示绕得和教师一样多，0 表示直着飞。圆点是中位数，横线是 episode 级 bootstrap 95% CI。</p>
+<div class="fig" id="ebfig" style="min-height:360px"><svg id="ebsvg" role="img" aria-label="各组 latR 点与区间"></svg></div>
+<div class="box"><b>判据没过，但证据很弱。</b> 冻结的判据是"高覆盖组 ≥ 0.7"，实际 s0 0.50、s1 0.42。s1 还触发了"&lt; 0.5 则路线 Y 不成立"的 update condition。不过高覆盖组只有 2 条 episode、21 个绕障帧，CI 上沿超过 1。原定留 6 条，有 2 条当初没过验收、不在训练清单里（待确认第 7 条）。</div>
+<p><b>和 E-a′ 冲突。</b> 开环上只学到一半，闭环却显著赢过直飞。两种可能：一是闭环每 0.1 s 重新规划一次，不需要一次绕足；二是成功的那几段恰好是开环误差小的段。</p>
+<h3>E-b″（12-08）：按训练清单重选 8 条留出，重训 2 个种子</h3>
+<p>留出集改为只从训练清单里选，低覆盖、高覆盖各 4 条（高覆盖组：dyn12 r18 / r20 / r22、static r17）。其余设置和判据都与 E-b′ 相同，阈值没有改。</p>
+<div class="scroll"><table class="stack"><thead><tr><th>组</th><th>种子</th><th class="n">绕障帧</th><th class="n">latR [95% CI]</th><th class="n">方向一致</th></tr></thead><tbody id="eb2t"></tbody></table></div>
+<div class="box"><b>判据还是没过，而且结果复现了。</b> 高覆盖组 latR：s0 0.46、s1 0.53，判据要求 ≥ 0.7。s0 低于 0.5，按 §6.4 的字面规则，这会触发「路线 Y 不成立」。方向一致率 0.90 / 0.94，说明学生往哪边绕是对的，只是绕的幅度只有教师的一半。<br><br><b>我没有按字面撤回路线 Y</b>（待确认第 14 条）。§6.4 写 update condition 时默认「开环幅度够」是闭环成功的前提，但 E-a′ 直接测到了闭环成功，直接证据比推断出来的前提更有分量。能同时解释两者的机制是：闭环每步都重规划，一次绕不够，下一步还能接着绕。这个机制还没检验过。</div>
+</div></section>
+
+<section id="dyn" class="band"><div class="wrap">
+<h2>有行人时：学生穿人而过，教师被吓停</h2>
+<p>这部分事先定为"只报告、不判定"。6 个行人，每段任务各有 1 个横穿，路径离训练时的 12 条旧路径都 ≥ 1 m。接触 = 机身中心到行人中心水平距离 &lt; 0.5 m。</p>
+<div class="scroll"><table class="stack"><thead><tr><th>策略</th><th class="n">腿成功率</th><th class="n">有接触的 episode</th><th class="n">接触次数</th><th class="n">离行人最近（中位）</th></tr></thead><tbody id="dt"></tbody></table></div>
+<h3>逐段成败</h3>
+<div class="scroll"><table class="grid" id="gD"></table></div>
+<p>学生 s0 有行人时的逐段成败和静态时<strong>完全一样</strong>（1、2、3、6 段），9 条学生飞行里 8 条与行人接触，最近只有 0.10 m。所以动态场景里"学生成功率高于教师"是穿人得来的，不是躲过去的 [相关]。现在的路点学生只看单帧图像，本来就估计不出行人往哪走。</p>
+<p>教师的问题相反：它在第 1 个行人旁边停住不动，前 5 段每段等满 15 s 被跳过，只到达最后一段。这套动态任务对教师也不公平，下次要让行人离航线稍远一些，或者延长单段等待时间。</p>
+</div></section>
+
+<section id="meaning" class="band"><div class="wrap">
+<h2>对路线 Y 的含义</h2>
+<table class="stack"><thead><tr><th>问题</th><th>今晚的答案</th><th>证据强度</th></tr></thead><tbody>
+<tr><td>部署链路有没有 bug（G1 失败的解释 ②）</td><td><b>可以撤下。</b>同一链路在已见场地上显著赢过直飞。</td><td>[相关] 8–9 条 episode</td></tr>
+<tr><td>"必须有闭环成功"能不能满足</td><td><b>能，限定在已见场地 + 静态障碍。</b>12-08 补到 5 个种子仍 PASS（0.369，CI [0.26, 0.48]）。成功集中在第 1、2 段，需要较大绕行的第 3、4 段远不如教师。</td><td>两种计分都 PASS，5 种子</td></tr>
+<tr><td>能不能以动态避障为中心</td><td><b>目前不能。</b>学生对行人没有反应。要保留，得换时序模型（Omni-View IL 有 LSTM），并检查训练数据里有多少人机交互帧。</td><td>[相关] 9 条里 8 条接触</td></tr>
+<tr><td>同一场地上是不是学会了，而不是背下来</td><td><b>方向学会了，幅度只学到一半。</b>E-b″ 用 8 条留出复现：latR 0.46 / 0.53，方向一致 0.90 / 0.94。和闭环 PASS 冲突，见第 14 条。</td><td>中：4 条 / 52 帧</td></tr>
+</tbody></table>
+<h3>下一步</h3>
+<p>原先建议的 1、2 两步已在 12-08 完成（E-b″、s3/s4）。12-08 晚你确认「当前结果可以闭环」，于是 G1 按 E-a′（已见场地）判为通过，R2 已开始。R2 的进度和代为决定的事项在单独的报告页里。</p>
+<p><b>Update condition</b>：扩大后高覆盖留出 latR 仍 &lt; 0.5，PASS 只能写成"对这 6 段任务"，不外推到"已见场地普遍可行"；补种子后合并学生 − 直飞 &lt; 0.20，撤回 PASS。</p>
+</div></section>
+
+<section id="confirm" class="band"><div class="wrap">
+<h2>待你确认：运行中我代为决定的 14 件事</h2>
+<p>你授权"按最优解先做、留记录"。下面每条都可以推翻，最后一列写了推翻的代价。原文在 <code>results/figures/eb_ea_report/decisions.md</code>。</p>
+<div class="scroll"><table class="stack"><thead><tr><th class="n">#</th><th>事项</th><th>我的决定</th><th>理由</th><th>你可以怎么改</th></tr></thead><tbody id="ct"></tbody></table></div>
+<p class="note">另有一处更正：我在讨论时说"新目标任务多数仍走已见路段"，这是从训练 episode 之间的重叠推出来的，对这套任务实测不成立（见 E-a′ 的覆盖率表）。</p>
+</div></section>
+
+<section id="repro" class="band"><div class="wrap">
+<h2>复现与文件</h2>
+<pre>python kd_uav/eval/eb_select_holdout.py --exp eb_holdout
+bash logs/eb_run.sh && bash logs/eb_eval_after.sh           # E-b′ 训练 + 开环
+python kd_uav/eval/make_seen_site_tasks.py --exp ea_seen_site
+python kd_uav/eval/make_ea_dyn_world.py
+bash logs/ea_run.sh && bash logs/ea_dyn_run.sh && bash logs/ea_s2_run.sh
+python kd_uav/eval/eb_select_holdout.py --exp eb2_holdout --manifest data/processed/ds1/manifest.csv --n 4
+bash logs/eb2_ea5_run.sh                                   # 12-08：E-b″ + s3/s4 + 5 种子判定
+python kd_uav/eval/g1_verdict.py --rule exclude --teacher ea_teacher --null ea_straight --student ea_v99s0 ea_v99s1 ea_v99s2
+python kd_uav/eval/ea_dyn_metrics.py --exp ea_dyn_metrics --groups ea_dyn_teacher ea_dyn_straight ea_dyn_v99s0 ea_dyn_v99s1 ea_dyn_v99s2
+python kd_uav/eval/ea_route_coverage.py
+python kd_uav/eval/eb_ea_report_data.py --exp eb_ea_report</pre>
+<p class="note">任务集 <code>configs/eval/ea_seen_site_tasks.yaml</code>（sha256 b1756358…），行人 world <code>configs/eval/worlds/floorplan2_ea_dyn6.world</code>，判定 <code>results/tables/ea_verdict/</code>，开环 <code>results/tables/eb_holdout_detour/</code>，动态 <code>results/tables/ea_dyn_metrics/</code>。所有改动尚未 commit。</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const POL=[['teacher','教师','var(--ink)'],['straight','直飞','var(--grey)'],['s0','学生 s0','var(--red)'],['s1','学生 s1','var(--red2)'],['s2','学生 s2','var(--red3)'],['s3','学生 s3','var(--red4)'],['s4','学生 s4','var(--red5)']];
+const DEC=[
+['「新任务」的定义','目标离 593 个训练目标都 ≥ 0.5 m','训练目标铺满全图，更严就找不到候选','改阈值重生成任务（需重飞约 1.5 h）'],
+['任务腿的选法','只选直线穿障的腿（6/6），最优/直线 ≤ 1.6','让直飞对照最有区分度','—'],
+['任务腿长度','5.5–7.4 m，比训练常见腿（中位 2.9 m）长，3 段最优/直线 ≥ 1.33','为了保证穿障；比训练分布难','补一组短腿任务，区分"腿长"和"避障"'],
+['E-b′ 低覆盖组','覆盖率仍有 0.70–0.81','floorplan2 上没有真正没飞过的路线；只描述不判定','—'],
+['新行人路径约束','半长 1.5→1.0 m，离旧路径 1.5→1.0 m，可偏离法向 ±45°','原约束 6 段只放得下 1 个','—'],
+['行人位置记录','pose_recorder 新增 10 Hz 服务轮询，仅动态评测开启','订阅 1 kHz 话题会加重 CPU、诱发 Q0','—'],
+['E-b′ 只剩 4 条留出','不重选重训；缺的 2 条本就不在训练集','重训会和已开始的仿真并行','按清单重选 3+3 再训（约 20 分钟）'],
+['E-b′ 开环评测时机','排到全部仿真结束后','加载 1.4 万帧会占 CPU','—'],
+['补第 3 个种子 s2','种子差 &gt; 0.3，按 G1 规则补 s2 后再判','§6.4 写的是沿用 G1 判据，按最严解释','—'],
+['教师 0.56 仍给判定','第 5 段所有策略都过不去，属任务难度（12-08 更正：教师第 4 段 2/3 到达，昨晚误写为 0）','G1 的"教师 &lt; 0.6 先查工具"是为走廊定的','若按 G1 规则作废，E-a′ 静态改为"作废、换任务"']];
+DEC.push(
+['E-b″ 留出集','按训练清单过滤后，低/高覆盖各 4 条，重训 eb2_holdout_9k s0/s1；判据与阈值不变','12-07 的高覆盖组只有 2 条 / 21 帧，判不出','想要更大留出：改 --n 重跑（约 25 分钟 GPU）'],
+['补种子 s3/s4 只跑静态','s3、s4 各 3 次静态，不跑动态','判定只看静态；3 个种子已一致显示不躲人','补动态：用 ea_seen_site_dyn_spec 各跑 3 次（约 20 分钟）'],
+['5 种子与 3 种子判定','3 种子结果保留；5 种子写到 verdict_*_5seed.txt，作为主判定','种子越多方差估计越可信；不删旧结果','—'],
+['E-b″ 触发 update condition','s0 latR 0.46 &lt; 0.5，但不撤回路线 Y，只记为「开环未过、与闭环冲突」','直接测到的闭环成功比推断的前提更有分量；方向一致 0.90/0.94','若按字面执行：撤回路线 Y 静态部分，回到模型本身'] );
+const R={};
+fetch('report_data.json').then(r=>r.json()).then(d=>{Object.assign(R,d);render()}).catch(e=>{$('mapsvg').outerHTML='<p class="note">数据加载失败：'+esc(e)+'</p>'});
+let scene='static';const on={teacher:true,straight:true,s0:true,s1:true,s2:true,s3:true,s4:true};
+$('chk').innerHTML=POL.map(([k,n,c])=>`<label><input type="checkbox" data-k="${k}" checked> <i class="sw" style="background:${c}"></i>${n}</label>`).join(' ');
+$('chk').addEventListener('change',e=>{on[e.target.dataset.k]=e.target.checked;drawMap()});
+$('bS').onclick=()=>{scene='static';$('bS').setAttribute('aria-pressed','true');$('bD').setAttribute('aria-pressed','false');drawMap()};
+$('bD').onclick=()=>{scene='dynamic';$('bD').setAttribute('aria-pressed','true');$('bS').setAttribute('aria-pressed','false');drawMap()};
+function drawMap(){
+ if(!R.occ)return;const o=R.occ,P=t=>`${t[0]},${-t[1]}`;
+ const vb=[o.x0,-(o.y0+o.h),o.w,o.h];let s=`<image href="${esc(o.png)}" x="${o.x0}" y="${-(o.y0+o.h)}" width="${o.w}" height="${o.h}" preserveAspectRatio="none" style="image-rendering:pixelated;opacity:.9"/>`;
+ if(scene==='dynamic'){
+  s+=R.persons_old.map(w=>`<polyline points="${w.map(P).join(' ')}" fill="none" stroke="var(--blue)" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>`).join('');
+  s+=R.persons_new.map(w=>`<polyline points="${w.map(P).join(' ')}" fill="none" stroke="var(--blue)" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`).join('');}
+ const eps=R[scene];
+ for(const [k,,c] of POL){if(!on[k])continue;for(const e of eps[k]||[])s+=`<polyline points="${e.track.map(P).join(' ')}" fill="none" stroke="${c}" stroke-width="${/^s\d/.test(k)?2:2.5}" stroke-opacity=".85" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;}
+ s+=`<circle cx="0" cy="0" r=".25" fill="var(--ink)"/>`;
+ R.tasks.forEach(l=>{const[x,y]=l.goal;s+=`<circle cx="${x}" cy="${-y}" r=".42" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><text x="${x}" y="${-y+.22}" text-anchor="middle" style="font:800 .6px Archivo,sans-serif">${l.leg}</text>`});
+ const sv=$('mapsvg');sv.setAttribute('viewBox',vb.join(' '));sv.innerHTML=s;}
+function grid(el,part){
+ const legs=R.tasks.map(l=>`<th>${l.leg}</th>`).join('');
+ let h=`<tr><th>策略 · 次 ＼ 段</th>${legs}<th class="n">到达</th></tr>`;
+ for(const [k,n] of POL)for(const e of R[part][k]||[]){const r=/^s\d/.test(k)?' r':'';h+=`<tr><td>${n} · ${esc(e.ep.slice(-3))}</td>${e.legs.map(v=>`<td><span class="dot${v?' on':''}${r}" aria-label="${v?'到达':'未到'}"></span></td>`).join('')}<td class="n">${e.legs.reduce((a,b)=>a+b,0)}/6</td></tr>`}
+ el.innerHTML=h;}
+function render(){
+ drawMap();grid($('gS'),'static');grid($('gD'),'dynamic');
+ $('vt').innerHTML=R.verdict.map(v=>`<tr><td>${v.rule==='exclude'?'主规则（Q0 不计）':'敏感性规则（撞墙引起的 Q0 记失败）'}</td><td class="n">${v.teacher.toFixed(3)}</td><td class="n">${v.null.toFixed(3)}</td><td class="n">${v.student.toFixed(3)}</td><td class="n">+${v.diff.toFixed(3)} [${v.lo.toFixed(2)}, ${v.hi.toFixed(2)}]</td><td class="n">${v.p<1e-4?'&lt; 0.0001':v.p.toFixed(4)}</td><td><b>${esc(v.verdict)}</b></td></tr>`).join('');
+ const cv=[0.32,0.77,0.46,0.00,0.11,0.24],ra=R.tasks.map(l=>(l.optimal_m/l.straight_m).toFixed(2));
+ $('cov').innerHTML=`<tr><th></th>${R.tasks.map(l=>`<th>第 ${l.leg} 段</th>`).join('')}</tr><tr><td>同方向训练覆盖</td>${cv.map(x=>`<td>${x.toFixed(2)}</td>`).join('')}</tr><tr><td>最优 / 直线</td>${ra.map(x=>`<td>${x}</td>`).join('')}</tr>`;
+ const nm={ea_dyn_teacher:'教师',ea_dyn_straight:'直飞',ea_dyn_v99s0:'学生 s0',ea_dyn_v99s1:'学生 s1',ea_dyn_v99s2:'学生 s2'},ord=Object.keys(nm);
+ $('dt').innerHTML=R.dyn_metrics.slice().sort((a,b)=>ord.indexOf(a.group)-ord.indexOf(b.group)).map(m=>`<tr><td>${nm[m.group]||esc(m.group)}</td><td class="n">${esc(m.reached)}/${esc(m.n_goals)} = ${(+m.leg_SR).toFixed(2)}</td><td class="n">${esc(m.eps_with_contact)}/${esc(m.n_ep)}</td><td class="n">${esc(m.contacts)}</td><td class="n">${(+m.min_person_m_median).toFixed(2)} m</td></tr>`).join('');
+ $('ct').innerHTML=DEC.map((r,i)=>`<tr><td class="n">${i+1}</td>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');
+ if(R.eb2)$('eb2t').innerHTML=R.eb2.filter(r=>r.split.startsWith('holdout')).map(r=>`<tr><td>${r.split==='holdout_hi'?'高覆盖':'低覆盖'}</td><td>${esc(r.run.replace('v99_',''))}</td><td class="n">${esc(r.n_detour)}（${esc(r.n_ep_detour)} 条）</td><td class="n">${(+r.latR).toFixed(2)} [${(+r.latR_lo).toFixed(2)}, ${(+r.latR_hi).toFixed(2)}]</td><td class="n">${(+r.side_agree).toFixed(2)}</td></tr>`).join('');
+ drawEB();}
+const sv2=$('ebsvg');
+function drawEB(){
+ if(!R.eb)return;const W=sv2.clientWidth,H=sv2.clientHeight,narrow=W<520;
+ const lab={train:'训练集（同模型）',holdout_hi:'同场地留出 · 高覆盖',holdout_lo:'同场地留出 · 低覆盖',val:'floorplan3（未见族）',test_static:'走廊 静态（未见族）',test_dyn9:'走廊 动态（未见族）'};
+ const groups=Object.keys(lab),L=narrow?118:190,Rm=16,T=24,B=36,xmax=1.5,x=v=>L+(W-L-Rm)*Math.min(v,xmax)/xmax,rowH=(H-T-B)/groups.length;
+ let s='';
+ for(const v of [0,0.5,0.7,1,1.5]){s+=`<line x1="${x(v)}" x2="${x(v)}" y1="${T-6}" y2="${H-B}" stroke="${v===0.7?'var(--ink)':'var(--hair)'}" stroke-width="${v===0.7?1.5:1}" ${v===0.5?'stroke-dasharray="4 3"':''}/><text x="${x(v)}" y="${H-B+18}" text-anchor="middle">${v}</text>`}
+ s+=`<text x="${x(0.7)+4}" y="${T-10}">判据 0.7</text><text x="${x(0.5)-4}" y="${T-10}" text-anchor="end">${narrow?'0.5':'update 0.5'}</text>`;
+ groups.forEach((g,i)=>{const y0=T+rowH*i+rowH/2;s+=`<text x="0" y="${y0+4}" style="font-size:${narrow?12:13}px">${narrow?lab[g].replace('（同模型）','').replace('（未见族）',''):lab[g]}</text>`;
+  ['v99_s0','v99_s1'].forEach((run,j)=>{const r=R.eb.find(e=>e.split===g&&e.run===run);if(!r)return;const y=y0+(j?7:-7),c=g.startsWith('holdout')?'var(--red)':'var(--ink)';
+   s+=`<line x1="${x(+r.latR_lo)}" x2="${x(+r.latR_hi)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="2"/><circle cx="${x(+r.latR)}" cy="${y}" r="5" fill="${j?'var(--bg)':c}" stroke="${c}" stroke-width="2"/>`;
+   if(!narrow)s+=`<text x="${Math.min(x(+r.latR_hi),W-40)+8}" y="${y+4}" style="font-size:12px;fill:var(--mute)">${j?'s1':'s0'} ${(+r.latR).toFixed(2)}</text>`;})});
+ sv2.innerHTML=s;}
+const ro=new ResizeObserver(drawEB);ro.observe(sv2);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+c2_corridor_short|corridor_static|/home/l/catkin_ws/src/uav_simulator/worlds/corridor/corridor_static.world|7.3,1.4 3.1,0.5 10.0,1.1 13.8,-1.4 19.2,1.4 24.3,-0.1

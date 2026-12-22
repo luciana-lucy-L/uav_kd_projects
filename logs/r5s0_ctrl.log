@@ -1,0 +1,12 @@
+##### ctrl_fp2a r01 (try 1) 20:32:07
+========== 闭环 ctrl_fp2a__r01 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r5s0_noshadow_ctrl/ctrl_fp2a__r01.glitch1，重跑
+##### ctrl_fp2a r01 (try 2) 20:33:59
+========== 闭环 ctrl_fp2a__r01 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r5s0_noshadow_ctrl/ctrl_fp2a__r01.glitch2，重跑
+##### ctrl_fp2a r01 (try 3) 20:35:53
+========== 闭环 ctrl_fp2a__r01 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=0
+===== eval batch r5s0_noshadow_ctrl 完成 20:37:45 =====

@@ -1,0 +1,49 @@
+##### probe_ea_l34 r01 (try 1) 18:30:57
+========== 闭环 probe_ea_l34__r01 @ floorplan2_static policy=teacher ==========
+reached=1
+##### probe_ea_l34 r02 (try 1) 18:32:03
+========== 闭环 probe_ea_l34__r02 @ floorplan2_static policy=teacher ==========
+reached=1
+##### probe_c1_l12 r01 (try 1) 18:33:07
+========== 闭环 probe_c1_l12__r01 @ corridor_static policy=teacher ==========
+reached=2
+##### probe_c1_l12 r02 (try 1) 18:34:23
+========== 闭环 probe_c1_l12__r02 @ corridor_static policy=teacher ==========
+reached=1
+===== eval batch r5p0b_teacher 完成 18:35:53 =====
+##### probe_ea_l34 r01 (try 1) 18:35:53
+========== 闭环 probe_ea_l34__r01 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=1
+##### probe_ea_l34 r02 (try 1) 18:37:03
+========== 闭环 probe_ea_l34__r02 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=1
+##### probe_ea_l34 r03 (try 1) 18:38:14
+========== 闭环 probe_ea_l34__r03 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=1
+##### probe_ea_l34 r04 (try 1) 18:39:24
+========== 闭环 probe_ea_l34__r04 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=1
+##### probe_ea_l34 r05 (try 1) 18:40:34
+========== 闭环 probe_ea_l34__r05 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=1
+##### probe_c1_l12 r01 (try 1) 18:41:45
+========== 闭环 probe_c1_l12__r01 @ corridor_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=1
+##### probe_c1_l12 r02 (try 1) 18:43:10
+========== 闭环 probe_c1_l12__r02 @ corridor_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=1
+##### probe_c1_l12 r03 (try 1) 18:44:49
+========== 闭环 probe_c1_l12__r03 @ corridor_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=2
+##### probe_c1_l12 r04 (try 1) 18:46:10
+========== 闭环 probe_c1_l12__r04 @ corridor_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=1
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r5p0b_traj_s0/probe_c1_l12__r04.glitch1，重跑
+##### probe_c1_l12 r04 (try 2) 18:47:52
+========== 闭环 probe_c1_l12__r04 @ corridor_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=2
+##### probe_c1_l12 r05 (try 1) 18:49:12
+========== 闭环 probe_c1_l12__r05 @ corridor_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=1
+===== eval batch r5p0b_traj_s0 完成 18:50:47 =====
+===== R5P0B ALL DONE Sun 20 Dec 2026 06:50:47 PM JST =====

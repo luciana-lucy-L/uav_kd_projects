@@ -1,0 +1,1083 @@
+[1/24] ########## train__corridor-static__r01 (try 1) 23:00:29
+  reached=5
+  [INFO] [1797688930.058131, 81.403000]: [Layers] shutdown: 758 frames, coverage={'kept': 0.0792, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[2/24] ########## train__corridor-static__r02 (try 1) 23:02:23
+  reached=12
+  [INFO] [1797689069.066437, 107.762000]: [Layers] shutdown: 2769 frames, coverage={'kept': 0.108, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[3/24] ########## train__corridor-static__r03 (try 1) 23:04:42
+  reached=8
+  [INFO] [1797689184.748709, 84.502000]: [Layers] shutdown: 2072 frames, coverage={'kept': 0.1076, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[4/24] ########## train__corridor-static__r04 (try 1) 23:06:37
+  reached=10
+  [INFO] [1797689377.381664, 161.102000]: [Layers] shutdown: 3459 frames, coverage={'kept': 0.1078, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[5/24] ########## train__corridor-static__r05 (try 1) 23:09:50
+  reached=7
+  [INFO] [1797689537.211236, 128.539000]: [Layers] shutdown: 2832 frames, coverage={'kept': 0.0918, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[6/24] ########## train__corridor-static__r06 (try 1) 23:12:30
+  reached=12
+  [INFO] [1797689669.302353, 100.870000]: [Layers] shutdown: 2564 frames, coverage={'kept': 0.1073, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[7/24] ########## train__corridor-static__r07 (try 1) 23:14:42
+  reached=9
+  [INFO] [1797689821.908884, 121.304000]: [Layers] shutdown: 3178 frames, coverage={'kept': 0.1111, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[8/24] ########## train__corridor-static__r08 (try 1) 23:17:14
+  reached=9
+  [INFO] [1797689953.064036, 99.806000]: [Layers] shutdown: 2074 frames, coverage={'kept': 0.1056, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[9/24] ########## train__corridor-static__r09 (try 1) 23:19:26
+  reached=7
+  [INFO] [1797690100.694707, 116.400000]: [Layers] shutdown: 2565 frames, coverage={'kept': 0.1064, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[10/24] ########## train__corridor-static__r10 (try 1) 23:21:53
+  reached=11
+  [INFO] [1797690255.938614, 123.993000]: [Layers] shutdown: 3256 frames, coverage={'kept': 0.1066, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[11/24] ########## train__corridor-static__r11 (try 1) 23:24:29
+  reached=11
+  [INFO] [1797690432.121069, 144.807000]: [Layers] shutdown: 3883 frames, coverage={'kept': 0.0912, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[12/24] ########## train__corridor-static__r12 (try 1) 23:27:25
+  reached=6
+  [INFO] [1797690524.287056, 60.828000]: [Layers] shutdown: 1371 frames, coverage={'kept': 0.108, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[13/24] ########## train__corridor-dyn9__r01 (try 1) 23:28:57
+  reached=3
+  [INFO] [1797690689.681060, 134.634000]: [Layers] shutdown: 3546 frames, coverage={'kept': 0.0237, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[14/24] ########## train__corridor-dyn9__r02 (try 1) 23:31:42
+  reached=2
+  [INFO] [1797690909.813198, 189.420000]: [Layers] shutdown: 518 frames, coverage={'kept': 0.112, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[15/24] ########## train__corridor-dyn9__r03 (try 1) 23:35:22
+  reached=7
+  [INFO] [1797691016.894809, 76.384000]: [Layers] shutdown: 1815 frames, coverage={'kept': 0.1129, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[16/24] ########## train__corridor-dyn9__r04 (try 1) 23:37:10
+  reached=11
+  [INFO] [1797691191.580445, 143.822000]: [Layers] shutdown: 3388 frames, coverage={'kept': 0.1139, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[17/24] ########## train__corridor-dyn9__r05 (try 1) 23:40:04
+  reached=9
+  [INFO] [1797691300.108014, 77.612000]: [Layers] shutdown: 1837 frames, coverage={'kept': 0.1132, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[18/24] ########## train__corridor-dyn9__r06 (try 1) 23:41:53
+  reached=4
+  [INFO] [1797691508.567196, 177.522000]: [Layers] shutdown: 4853 frames, coverage={'kept': 0.0266, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[19/24] ########## train__corridor-dyn9__r07 (try 1) 23:45:21
+  reached=12
+  [INFO] [1797691681.259066, 141.782000]: [Layers] shutdown: 3783 frames, coverage={'kept': 0.1139, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[20/24] ########## train__corridor-dyn9__r08 (try 1) 23:48:14
+  reached=0
+  [INFO] [1797691918.999731, 206.886000]: [Layers] shutdown: 5713 frames, coverage={'kept': 0.0019, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[21/24] ########## train__corridor-dyn9__r09 (try 1) 23:52:12
+  reached=3
+  [INFO] [1797692054.672479, 104.940000]: [Layers] shutdown: 1005 frames, coverage={'kept': 0.0348, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[22/24] ########## train__corridor-dyn9__r10 (try 1) 23:54:27
+  reached=6
+  [INFO] [1797692247.578608, 161.970000]: [Layers] shutdown: 4393 frames, coverage={'kept': 0.0403, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[23/24] ########## train__corridor-dyn9__r11 (try 1) 23:57:40
+  reached=6
+  [INFO] [1797692388.942711, 110.584000]: [Layers] shutdown: 1909 frames, coverage={'kept': 0.1111, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+[24/24] ########## train__corridor-dyn9__r12 (try 1) 00:00:01
+  reached=10
+  [INFO] [1797692501.222466, 81.604000]: [Layers] shutdown: 1961 frames, coverage={'kept': 0.1122, 'depth': 1.0, 'l1': 1.0, 'l2': 1.0, 'l3': 0.0, 'l4': 1.0, 'l5': 1.0}
+===== ds1 batch 完成 00:01:54 =====
+===== C3 COLLECT DONE Sun 20 Dec 2026 12:01:54 AM JST =====
+train__corridor-static__r01: raw=758 → kept=57 (7.5%) | Q0_incomplete=0 Q0_state_glitch=194 Q1_low_alt=0 Q1_tilt=0 C4_failed_leg=23 C8_infeasible=0 C1_redundant=484 SP_spin=0 kept_turning=8 kept_low_speed=1 raw_low_speed=53 c8_source=truth flown_min_clear_m=0.4 esdf_lt_0.1=13 esdf_lt_0.25=117 esdf_lt_0.35=122 truth_lt_0.1=0 truth_lt_0.25=0 truth_lt_0.35=0
+train__corridor-static__r02: raw=2769 → kept=297 (10.7%) | Q0_incomplete=0 Q0_state_glitch=0 Q1_low_alt=0 Q1_tilt=0 C4_failed_leg=0 C8_infeasible=0 C1_redundant=2457 SP_spin=15 kept_turning=83 kept_low_speed=2 raw_low_speed=92 c8_source=truth flown_min_clear_m=0.4 esdf_lt_0.1=411 esdf_lt_0.25=690 esdf_lt_0.35=1004 truth_lt_0.1=0 truth_lt_0.25=0 truth_lt_0.35=9
+train__corridor-static__r03: raw=2072 → kept=222 (10.7%) | Q0_incomplete=0 Q0_state_glitch=0 Q1_low_alt=0 Q1_tilt=0 C4_failed_leg=0 C8_infeasible=0 C1_redundant=1845 SP_spin=5 kept_turning=72 kept_low_speed=4 raw_low_speed=85 c8_source=truth flown_min_clear_m=0.4 esdf_lt_0.1=140 esdf_lt_0.25=340 esdf_lt_0.35=671 truth_lt_0.1=0 truth_lt_0.25=0 truth_lt_0.35=54
+train__corridor-static__r04: raw=3459 → kept=329 (9.5%) | Q0_incomplete=0 Q0_state_glitch=0 Q1_low_alt=0 Q1_tilt=0 C4_failed_leg=417 C8_infeasible=0 C1_redundant=2713 SP_spin=0 kept_turning=106 kept_low_speed=5 raw_low_speed=168 c8_source=truth flown_min_clear_m=0.4 esdf_lt_0.1=148 esdf_lt_0.25=694 esdf_lt_0.35=1103 truth_lt_0.1=0 truth_lt_0.25=0 truth_lt_0.35=0
+train__corridor-static__r05: raw=2832 → kept=199 (7.0%) | Q0_incomplete=0 Q0_state_glitch=416 Q1_low_alt=0 Q1_tilt=0 C4_failed_leg=539 C8_infeasible=0 C1_redundant=1678 SP_spin=0 kept_turning=60 kept_low_speed=4 raw_low_speed=150 c8_source=truth flown_min_clear_m=0.4 esdf_lt_0.1=46 esdf_lt_0.25=313 esdf_lt_0.35=533 truth_lt_0.1=0 truth_lt_0.25=0 truth_lt_0.35=0
+train__corridor-static__r06: raw=2564 → kept=275 (10.7%) | Q0_incomplete=0 Q0_state_glitch=0 Q1_low_alt=0 Q1_tilt=0 C4_failed_leg=0 C8_infeasible=0 C1_redundant=2289 SP_spin=0 kept_turning=60 kept_low_speed=4 raw_low_speed=69 c8_source=truth flown_min_clear_m=0.4 esdf_lt_0.1=304 esdf_lt_0.25=713 esdf_lt_0.35=943 truth_lt_0.1=0 truth_lt_0.25=0 truth_lt_0.35=0
+train__corridor-static__r07: raw=3178 → kept=353 (11.1%) | Q0_incomplete=0 Q0_state_glitch=0 Q1_low_alt=0 Q1_tilt=0 C4_failed_leg=0 C8_infeasible=0 C1_redundant=2825 SP_spin=0 kept_turning=125 kept_low_speed=7 raw_low_speed=129 c8_source=truth flown_min_clear_m=0.4 esdf_lt_0.1=376 esdf_lt_0.25=847 esdf_lt_0.35=1286 truth_lt_0.1=0 truth_lt_0.25=0 truth_lt_0.35=0
+train__corridor-static__r08: raw=2074 → kept=213 (10.3%) | Q0_incomplete=0 Q0_state_glitch=0 Q1_low_alt=0 Q1_tilt=0 C4_failed_leg=66 C8_infeasible=0 C1_redundant=1795 SP_spin=0 kept_turning=68 kept_low_speed=4 raw_low_speed=78 c8_source=truth flown_min_clear_m=0.4 esdf_lt_0.1=117 esdf_lt_0.25=345 esdf_lt_0.35=567 truth_lt_0.1=0 truth_lt_0.25=0 truth_lt_0.35=0
+train__corridor-static__r09: raw=2565 → kept=208 (8.1%) | Q0_incomplete=0 Q0_state_glitch=0 Q1_low_alt=0 Q1_tilt=0 C4_failed_leg=571 C8_infeasible=0 C1_redundant=1786 SP_spin=0 kept_turning=48 kept_low_speed=5 raw_low_speed=104 c8_source=truth flown_min_clear_m=0.4 esdf_lt_0.1=40 esdf_lt_0.25=355 esdf_lt_0.35=790 truth_lt_0.1=0 truth_lt_0.25=0 truth_lt_0.35=0
+train__corridor-static__r10: raw=3256 → kept=346 (10.6%) | Q0_incomplete=0 Q0_state_glitch=0 Q1_low_alt=0 Q1_tilt=0 C4_failed_leg=0 C8_infeasible=1 C1_redundant=2888 SP_spin=21 kept_turning=107 kept_low_speed=5 raw_low_speed=108 c8_source=truth flown_min_clear_m=0.4 esdf_lt_0.1=115 esdf_lt_0.25=699 esdf_lt_0.35=1084 truth_lt_0.1=0 truth_lt_0.25=1 truth_lt_0.35=4
+train__corridor-static__r11: raw=3883 → kept=349 (9.0%) | Q0_incomplete=0 Q0_state_glitch=0 Q1_low_alt=0 Q1_tilt=0 C4_failed_leg=570 C8_infeasible=20 C1_redundant=2929 SP_spin=15 kept_turning=116 kept_low_speed=3 raw_low_speed=94 c8_source=truth flown_min_clear_m=0.4 esdf_lt_0.1=155 esdf_lt_0.25=610 esdf_lt_0.35=1138 truth_lt_0.1=0 truth_lt_0.25=20 truth_lt_0.35=30
+train__corridor-static__r12: raw=1371 → kept=146 (10.6%) | Q0_incomplete=0 Q0_state_glitch=0 Q1_low_alt=0 Q1_tilt=0 C4_failed_leg=0 C8_infeasible=0 C1_redundant=1212 SP_spin=13 kept_turning=47 kept_low_speed=2 raw_low_speed=78 c8_source=truth flown_min_clear_m=0.4 esdf_lt_0.1=98 esdf_lt_0.25=223 esdf_lt_0.35=363 truth_lt_0.1=0 truth_lt_0.25=0 truth_lt_0.35=0
+train__corridor-dyn9__r01: raw=3546 → kept=57 (1.6%) | Q0_incomplete=0 Q0_state_glitch=2813 Q1_low_alt=0 Q1_tilt=0 C4_failed_leg=216 C8_infeasible=0 C1_redundant=460 SP_spin=0 kept_turning=14 kept_low_speed=1 raw_low_speed=2793 c8_source=truth flown_min_clear_m=0.4 esdf_lt_0.1=166 esdf_lt_0.25=323 esdf_lt_0.35=353 truth_lt_0.1=0 truth_lt_0.25=0 truth_lt_0.35=0
+train__corridor-dyn9__r02: raw=518 → kept=47 (9.1%) | Q0_incomplete=0 Q0_state_glitch=0 Q1_low_alt=0 Q1_tilt=0 C4_failed_leg=101 C8_infeasible=0 C1_redundant=370 SP_spin=0 kept_turning=17 kept_low_speed=1 raw_low_speed=38 c8_source=truth flown_min_clear_m=0.4 esdf_lt_0.1=3 esdf_lt_0.25=87 esdf_lt_0.35=203 truth_lt_0.1=0 truth_lt_0.25=0 truth_lt_0.35=0
+train__corridor-dyn9__r03: raw=1815 → kept=196 (10.8%) | Q0_incomplete=0 Q0_state_glitch=0 Q1_low_alt=0 Q1_tilt=0 C4_failed_leg=0 C8_infeasible=88 C1_redundant=1531 SP_spin=0 kept_turning=59 kept_low_speed=4 raw_low_speed=43 c8_source=truth flown_min_clear_m=0.0 esdf_lt_0.1=391 esdf_lt_0.25=856 esdf_lt_0.35=1108 truth_lt_0.1=64 truth_lt_0.25=88 truth_lt_0.35=99
+train__corridor-dyn9__r04: raw=3388 → kept=323 (9.5%) | Q0_incomplete=0 Q0_state_glitch=0 Q1_low_alt=0 Q1_tilt=0 C4_failed_leg=557 C8_infeasible=0 C1_redundant=2508 SP_spin=0 kept_turning=101 kept_low_speed=5 raw_low_speed=129 c8_source=truth flown_min_clear_m=0.4 esdf_lt_0.1=702 esdf_lt_0.25=1216 esdf_lt_0.35=1640 truth_lt_0.1=0 truth_lt_0.25=0 truth_lt_0.35=0
+train__corridor-dyn9__r05: raw=1837 → kept=198 (10.8%) | Q0_incomplete=0 Q0_state_glitch=0 Q1_low_alt=0 Q1_tilt=0 C4_failed_leg=0 C8_infeasible=89 C1_redundant=1550 SP_spin=0 kept_turning=59 kept_low_speed=3 raw_low_speed=49 c8_source=truth flown_min_clear_m=0.0 esdf_lt_0.1=486 esdf_lt_0.25=871 esdf_lt_0.35=1077 truth_lt_0.1=78 truth_lt_0.25=89 truth_lt_0.35=99
+train__corridor-dyn9__r06: raw=4853 → kept=114 (2.3%) | Q0_incomplete=0 Q0_state_glitch=3764 Q1_low_alt=0 Q1_tilt=0 C4_failed_leg=103 C8_infeasible=0 C1_redundant=872 SP_spin=0 kept_turning=36 kept_low_speed=3 raw_low_speed=3566 c8_source=truth flown_min_clear_m=0.4 esdf_lt_0.1=231 esdf_lt_0.25=421 esdf_lt_0.35=572 truth_lt_0.1=0 truth_lt_0.25=0 truth_lt_0.35=0
+train__corridor-dyn9__r07: raw=3783 → kept=422 (11.2%) | Q0_incomplete=0 Q0_state_glitch=0 Q1_low_alt=0 Q1_tilt=0 C4_failed_leg=0 C8_infeasible=91 C1_redundant=3267 SP_spin=3 kept_turning=114 kept_low_speed=7 raw_low_speed=110 c8_source=truth flown_min_clear_m=0.0 esdf_lt_0.1=860 esdf_lt_0.25=1678 esdf_lt_0.35=2121 truth_lt_0.1=76 truth_lt_0.25=91 truth_lt_0.35=100
+train__corridor-dyn9__r08: raw=5713 → kept=0 (0.0%) | Q0_incomplete=0 Q0_state_glitch=5618 Q1_low_alt=0 Q1_tilt=0 C4_failed_leg=95 C8_infeasible=0 C1_redundant=0 SP_spin=0 kept_turning=0 kept_low_speed=0 raw_low_speed=5470 c8_source=truth flown_min_clear_m= esdf_lt_0.1=0 esdf_lt_0.25=0 esdf_lt_0.35=0 truth_lt_0.1=0 truth_lt_0.25=0 truth_lt_0.35=0
+train__corridor-dyn9__r09: raw=1005 → kept=34 (3.4%) | Q0_incomplete=0 Q0_state_glitch=707 Q1_low_alt=0 Q1_tilt=0 C4_failed_leg=0 C8_infeasible=0 C1_redundant=264 SP_spin=0 kept_turning=8 kept_low_speed=1 raw_low_speed=11 c8_source=truth flown_min_clear_m=0.4 esdf_lt_0.1=75 esdf_lt_0.25=167 esdf_lt_0.35=188 truth_lt_0.1=0 truth_lt_0.25=0 truth_lt_0.35=0
+train__corridor-dyn9__r10: raw=4393 → kept=144 (3.3%) | Q0_incomplete=0 Q0_state_glitch=0 Q1_low_alt=0 Q1_tilt=2855 C4_failed_leg=133 C8_infeasible=102 C1_redundant=1159 SP_spin=0 kept_turning=44 kept_low_speed=1 raw_low_speed=638 c8_source=truth flown_min_clear_m=0.0 esdf_lt_0.1=637 esdf_lt_0.25=873 esdf_lt_0.35=965 truth_lt_0.1=74 truth_lt_0.25=102 truth_lt_0.35=171
+train__corridor-dyn9__r11: raw=1909 → kept=196 (10.3%) | Q0_incomplete=0 Q0_state_glitch=0 Q1_low_alt=0 Q1_tilt=0 C4_failed_leg=80 C8_infeasible=93 C1_redundant=1535 SP_spin=5 kept_turning=52 kept_low_speed=2 raw_low_speed=68 c8_source=truth flown_min_clear_m=0.0 esdf_lt_0.1=483 esdf_lt_0.25=891 esdf_lt_0.35=1239 truth_lt_0.1=80 truth_lt_0.25=93 truth_lt_0.35=100
+train__corridor-dyn9__r12: raw=1961 → kept=210 (10.7%) | Q0_incomplete=0 Q0_state_glitch=0 Q1_low_alt=0 Q1_tilt=0 C4_failed_leg=0 C8_infeasible=92 C1_redundant=1659 SP_spin=0 kept_turning=58 kept_low_speed=3 raw_low_speed=30 c8_source=truth flown_min_clear_m=0.0 esdf_lt_0.1=575 esdf_lt_0.25=919 esdf_lt_0.35=1143 truth_lt_0.1=78 truth_lt_0.25=92 truth_lt_0.35=96
+→ results/tables/ds1_c3
+episode=train__corridor-static__r01 frames=758 kept=57 rgb_hz=30.02 save_fps=29.97 cov_min=1.0 reached=5/8 flown_min_clear_m=0.4 max_tilt_run=0 save_gaps=0 q0_glitch_frames=194 pass=0 fail=q0_kept<100
+episode=train__corridor-static__r02 frames=2769 kept=297 rgb_hz=30.03 save_fps=30.01 cov_min=1.0 reached=12/12 flown_min_clear_m=0.4 max_tilt_run=0 save_gaps=0 q0_glitch_frames=0 pass=1 fail=
+episode=train__corridor-static__r03 frames=2072 kept=222 rgb_hz=30.03 save_fps=30.01 cov_min=1.0 reached=8/8 flown_min_clear_m=0.4 max_tilt_run=0 save_gaps=0 q0_glitch_frames=0 pass=1 fail=
+episode=train__corridor-static__r04 frames=3459 kept=329 rgb_hz=30.03 save_fps=30.03 cov_min=1.0 reached=10/12 flown_min_clear_m=0.4 max_tilt_run=0 save_gaps=2 q0_glitch_frames=0 pass=1 fail=
+episode=train__corridor-static__r05 frames=2832 kept=199 rgb_hz=29.87 save_fps=29.79 cov_min=1.0 reached=7/9 flown_min_clear_m=0.4 max_tilt_run=0 save_gaps=0 q0_glitch_frames=416 pass=1 fail=
+episode=train__corridor-static__r06 frames=2564 kept=275 rgb_hz=30.01 save_fps=29.99 cov_min=1.0 reached=12/12 flown_min_clear_m=0.4 max_tilt_run=0 save_gaps=0 q0_glitch_frames=0 pass=1 fail=
+episode=train__corridor-static__r07 frames=3178 kept=353 rgb_hz=30.03 save_fps=30.03 cov_min=1.0 reached=9/9 flown_min_clear_m=0.4 max_tilt_run=0 save_gaps=0 q0_glitch_frames=0 pass=1 fail=
+episode=train__corridor-static__r08 frames=2074 kept=213 rgb_hz=30.06 save_fps=30.04 cov_min=1.0 reached=9/10 flown_min_clear_m=0.4 max_tilt_run=0 save_gaps=1 q0_glitch_frames=0 pass=1 fail=
+episode=train__corridor-static__r09 frames=2565 kept=208 rgb_hz=30.01 save_fps=30.01 cov_min=1.0 reached=7/8 flown_min_clear_m=0.4 max_tilt_run=0 save_gaps=1 q0_glitch_frames=0 pass=1 fail=
+episode=train__corridor-static__r10 frames=3256 kept=346 rgb_hz=30.02 save_fps=30.01 cov_min=1.0 reached=11/11 flown_min_clear_m=0.4 max_tilt_run=0 save_gaps=0 q0_glitch_frames=0 pass=1 fail=
+episode=train__corridor-static__r11 frames=3883 kept=349 rgb_hz=30.05 save_fps=30.04 cov_min=1.0 reached=11/12 flown_min_clear_m=0.4 max_tilt_run=0 save_gaps=0 q0_glitch_frames=0 pass=1 fail=
+episode=train__corridor-static__r12 frames=1371 kept=146 rgb_hz=30.09 save_fps=29.99 cov_min=1.0 reached=6/6 flown_min_clear_m=0.4 max_tilt_run=0 save_gaps=0 q0_glitch_frames=0 pass=1 fail=
+episode=train__corridor-dyn9__r01 frames=3546 kept=57 rgb_hz=29.91 save_fps=29.88 cov_min=1.0 reached=3/9 flown_min_clear_m=0.4 max_tilt_run=0 save_gaps=0 q0_glitch_frames=2813 pass=0 fail=q0_kept<100
+episode=train__corridor-dyn9__r02 frames=518 kept=47 rgb_hz=30.03 save_fps=30.06 cov_min=1.0 reached=2/12 flown_min_clear_m=0.4 max_tilt_run=0 save_gaps=0 q0_glitch_frames=0 pass=0 fail=reach<2/3
+episode=train__corridor-dyn9__r03 frames=1815 kept=196 rgb_hz=30.03 save_fps=29.99 cov_min=1.0 reached=7/7 flown_min_clear_m=0.0 max_tilt_run=0 save_gaps=0 q0_glitch_frames=0 pass=0 fail=collision
+episode=train__corridor-dyn9__r04 frames=3388 kept=323 rgb_hz=30.04 save_fps=30.04 cov_min=1.0 reached=11/12 flown_min_clear_m=0.4 max_tilt_run=0 save_gaps=1 q0_glitch_frames=0 pass=1 fail=
+episode=train__corridor-dyn9__r05 frames=1837 kept=198 rgb_hz=29.72 save_fps=29.68 cov_min=1.0 reached=9/9 flown_min_clear_m=0.0 max_tilt_run=0 save_gaps=0 q0_glitch_frames=0 pass=0 fail=collision
+episode=train__corridor-dyn9__r06 frames=4853 kept=114 rgb_hz=30.03 save_fps=30.02 cov_min=1.0 reached=4/12 flown_min_clear_m=0.4 max_tilt_run=0 save_gaps=0 q0_glitch_frames=3764 pass=1 fail=
+episode=train__corridor-dyn9__r07 frames=3783 kept=422 rgb_hz=30.06 save_fps=30.06 cov_min=1.0 reached=12/12 flown_min_clear_m=0.0 max_tilt_run=0 save_gaps=0 q0_glitch_frames=0 pass=0 fail=collision
+episode=train__corridor-dyn9__r08 frames=5713 kept=0 rgb_hz=29.92 save_fps=29.9 cov_min=1.0 reached=0/12 flown_min_clear_m=nan max_tilt_run=0 save_gaps=0 q0_glitch_frames=5618 pass=0 fail=q0_kept<100
+episode=train__corridor-dyn9__r09 frames=1005 kept=34 rgb_hz=30.01 save_fps=30.0 cov_min=1.0 reached=3/8 flown_min_clear_m=0.4 max_tilt_run=0 save_gaps=0 q0_glitch_frames=707 pass=0 fail=q0_kept<100
+episode=train__corridor-dyn9__r10 frames=4393 kept=144 rgb_hz=30.07 save_fps=30.07 cov_min=1.0 reached=6/12 flown_min_clear_m=0.0 max_tilt_run=2855 save_gaps=0 q0_glitch_frames=0 pass=0 fail=reach<2/3;collision;tilt
+episode=train__corridor-dyn9__r11 frames=1909 kept=196 rgb_hz=30.0 save_fps=30.01 cov_min=1.0 reached=6/8 flown_min_clear_m=0.0 max_tilt_run=0 save_gaps=1 q0_glitch_frames=0 pass=0 fail=collision
+episode=train__corridor-dyn9__r12 frames=1961 kept=210 rgb_hz=29.92 save_fps=29.86 cov_min=1.0 reached=10/10 flown_min_clear_m=0.0 max_tilt_run=0 save_gaps=0 q0_glitch_frames=0 pass=0 fail=collision
+pass 13/24 → results/tables/ds1_c3/acceptance.csv
+acceptance lines with pass: 13
+train__floorplan2-static__r01            kept=189
+train__floorplan2-static__r03            kept=171
+train__floorplan2-static__r04            kept=124
+train__floorplan2-static__r05            kept=189
+train__floorplan2-static__r06            kept=194
+train__floorplan2-dyn12__r01             kept=114
+train__floorplan2-dyn12__r02             kept=190
+train__floorplan2-dyn12__r03             kept=137
+train__floorplan2-dyn12__r04             kept=147
+train__floorplan2-dyn12__r05             kept=174
+train__square-dyn7__r01                  kept=194
+train__square-dyn7__r02                  kept=204
+train__square-dyn7__r03                  kept=177
+train__square-dyn7__r04                  kept=189
+train__square-dyn7__r05                  kept=211
+train__building-4f__r02                  kept=294
+train__building-4f__r03                  kept=168
+train__building-4f__r05                  kept=252
+train__building-4f__r06                  kept=120
+val__floorplan3-static__r01              kept=273
+val__floorplan3-dyn8__r01                kept=278
+val__floorplan3-dyn8__r02                kept=267
+test__corridor-static__r01               kept=305
+test__corridor-static__r02               kept=361
+test__corridor-static__r03               kept=284
+test__corridor-dyn9__r01                 kept=232
+test__corridor-dyn9__r02                 kept=130
+test__corridor-dyn9__r03                 kept=121
+train__floorplan2-static__r07            kept=157
+train__floorplan2-dyn12__r07             kept=195
+train__building-4f__r07                  kept=241
+train__building-4f__r08                  kept=139
+val__floorplan3-static__r03              kept=260
+test__corridor-dyn9__r04                 kept=243
+test__corridor-dyn9__r05                 kept=198
+train__square-dyn7__r08                  kept=200
+train__floorplan2-static__r09            kept=165
+train__floorplan2-static__r10            kept=177
+train__floorplan2-static__r11            kept=159
+train__floorplan2-static__r12            kept=145
+train__floorplan2-static__r13            kept=167
+train__floorplan2-static__r15            kept=169
+train__floorplan2-static__r16            kept=169
+train__floorplan2-static__r17            kept=179
+train__floorplan2-static__r19            kept=167
+train__floorplan2-static__r22            kept=178
+train__floorplan2-static__r23            kept=151
+train__floorplan2-static__r24            kept=159
+train__floorplan2-static__r25            kept=190
+train__floorplan2-static__r26            kept=182
+train__floorplan2-dyn12__r11             kept=183
+train__floorplan2-dyn12__r12             kept=198
+train__floorplan2-dyn12__r13             kept=196
+train__floorplan2-dyn12__r14             kept=196
+train__floorplan2-dyn12__r16             kept=156
+train__floorplan2-dyn12__r17             kept=179
+train__floorplan2-dyn12__r18             kept=172
+train__floorplan2-dyn12__r19             kept=166
+train__floorplan2-dyn12__r20             kept=106
+train__floorplan2-dyn12__r21             kept=126
+train__floorplan2-dyn12__r22             kept=180
+train__floorplan2-dyn12__r23             kept=168
+train__floorplan2-dyn12__r24             kept=198
+train__floorplan2-dyn12__r25             kept=214
+train__floorplan2-dyn12__r26             kept=226
+train__floorplan2-dyn12__r27             kept=153
+train__floorplan2-dyn12__r28             kept=168
+train__square-dyn7__r09                  kept=106
+train__square-dyn7__r10                  kept=186
+train__square-dyn7__r11                  kept=191
+train__square-dyn7__r12                  kept=213
+train__square-dyn7__r13                  kept=166
+train__square-dyn7__r14                  kept=145
+train__square-dyn7__r15                  kept=172
+train__square-dyn7__r16                  kept=209
+train__square-dyn7__r17                  kept=153
+train__square-dyn7__r18                  kept=230
+train__square-dyn7__r19                  kept=179
+train__square-dyn7__r20                  kept=167
+train__square-dyn7__r21                  kept=179
+train__square-dyn7__r22                  kept=175
+train__square-dyn7__r23                  kept=104
+train__building-4f__r10                  kept=267
+train__building-4f__r12                  kept=313
+train__building-4f__r13                  kept=195
+train__building-4f__r16                  kept=178
+train__building-4f__r17                  kept=324
+train__building-4f__r18                  kept=359
+train__building-4f__r19                  kept=220
+train__building-4f__r20                  kept=161
+train__building-4f__r21                  kept=191
+val__floorplan3-static__r04              kept=262
+val__floorplan3-static__r06              kept=287
+val__floorplan3-dyn8__r04                kept=276
+val__floorplan3-dyn8__r05                kept=293
+val__floorplan3-dyn8__r06                kept=288
+test__corridor-static__r04               kept=365
+test__corridor-static__r05               kept=359
+test__corridor-dyn9__r07                 kept=242
+test__corridor-dyn9__r08                 kept=246
+test__corridor-dyn9__r09                 kept=196
+test__corridor-static__r07               kept=186
+test__corridor-static__r08               kept=187
+test__corridor-static__r09               kept=365
+test__corridor-static__r10               kept=366
+train__corridor-static__r02              kept=297
+train__corridor-static__r03              kept=222
+train__corridor-static__r04              kept=329
+train__corridor-static__r05              kept=199
+train__corridor-static__r06              kept=275
+train__corridor-static__r07              kept=353
+train__corridor-static__r08              kept=213
+train__corridor-static__r09              kept=208
+train__corridor-static__r10              kept=346
+train__corridor-static__r11              kept=349
+train__corridor-static__r12              kept=146
+train__corridor-dyn9__r04                kept=323
+train__corridor-dyn9__r06                kept=114
+train: 第一批名额 24 eps / 4370 帧；全部 92 eps / 17869 帧
+val: 第一批名额 4 eps / 1078 帧；全部 9 eps / 2484 帧
+test: 第一批名额 6 eps / 1623 帧；全部 17 eps / 4386 帧
+corridor train episodes in ds1c: 13
+train__floorplan2-static__r01: 189 frames, mean v_fwd 0.39, mean |v_lat| 0.38
+train__floorplan2-static__r03: 171 frames, mean v_fwd 0.56, mean |v_lat| 0.33
+train__floorplan2-static__r04: 124 frames, mean v_fwd 0.21, mean |v_lat| 0.40
+train__floorplan2-static__r05: 189 frames, mean v_fwd 0.47, mean |v_lat| 0.34
+train__floorplan2-static__r06: 194 frames, mean v_fwd 0.51, mean |v_lat| 0.32
+train__floorplan2-dyn12__r01: 114 frames, mean v_fwd 0.23, mean |v_lat| 0.38
+train__floorplan2-dyn12__r02: 190 frames, mean v_fwd 0.42, mean |v_lat| 0.31
+train__floorplan2-dyn12__r03: 137 frames, mean v_fwd 0.37, mean |v_lat| 0.40
+train__floorplan2-dyn12__r04: 147 frames, mean v_fwd 0.25, mean |v_lat| 0.37
+train__floorplan2-dyn12__r05: 174 frames, mean v_fwd 0.38, mean |v_lat| 0.34
+train__square-dyn7__r01: 194 frames, mean v_fwd 0.41, mean |v_lat| 0.34
+train__square-dyn7__r02: 204 frames, mean v_fwd 0.38, mean |v_lat| 0.32
+train__square-dyn7__r03: 177 frames, mean v_fwd 0.38, mean |v_lat| 0.35
+train__square-dyn7__r04: 189 frames, mean v_fwd 0.37, mean |v_lat| 0.34
+train__square-dyn7__r05: 211 frames, mean v_fwd 0.40, mean |v_lat| 0.31
+train__building-4f__r02: 294 frames, mean v_fwd 0.62, mean |v_lat| 0.29
+train__building-4f__r03: 168 frames, mean v_fwd 0.62, mean |v_lat| 0.24
+train__building-4f__r05: 252 frames, mean v_fwd 0.67, mean |v_lat| 0.22
+train__building-4f__r06: 120 frames, mean v_fwd 0.77, mean |v_lat| 0.13
+val__floorplan3-static__r01: 273 frames, mean v_fwd 0.64, mean |v_lat| 0.23
+val__floorplan3-dyn8__r01: 278 frames, mean v_fwd 0.54, mean |v_lat| 0.25
+val__floorplan3-dyn8__r02: 267 frames, mean v_fwd 0.57, mean |v_lat| 0.21
+test__corridor-static__r01: 305 frames, mean v_fwd 0.71, mean |v_lat| 0.22
+test__corridor-static__r02: 361 frames, mean v_fwd 0.71, mean |v_lat| 0.22
+test__corridor-static__r03: 284 frames, mean v_fwd 0.70, mean |v_lat| 0.23
+test__corridor-dyn9__r01: 232 frames, mean v_fwd 0.59, mean |v_lat| 0.22
+test__corridor-dyn9__r02: 130 frames, mean v_fwd 0.59, mean |v_lat| 0.22
+test__corridor-dyn9__r03: 121 frames, mean v_fwd 0.64, mean |v_lat| 0.23
+train__floorplan2-static__r07: 157 frames, mean v_fwd 0.50, mean |v_lat| 0.36
+train__floorplan2-dyn12__r07: 195 frames, mean v_fwd 0.36, mean |v_lat| 0.35
+train__building-4f__r07: 241 frames, mean v_fwd 0.64, mean |v_lat| 0.20
+train__building-4f__r08: 139 frames, mean v_fwd 0.56, mean |v_lat| 0.22
+val__floorplan3-static__r03: 260 frames, mean v_fwd 0.67, mean |v_lat| 0.22
+test__corridor-dyn9__r04: 243 frames, mean v_fwd 0.59, mean |v_lat| 0.21
+test__corridor-dyn9__r05: 198 frames, mean v_fwd 0.60, mean |v_lat| 0.21
+train__square-dyn7__r08: 200 frames, mean v_fwd 0.50, mean |v_lat| 0.29
+train__floorplan2-static__r09: 165 frames, mean v_fwd 0.33, mean |v_lat| 0.44
+train__floorplan2-static__r10: 177 frames, mean v_fwd 0.41, mean |v_lat| 0.39
+train__floorplan2-static__r11: 159 frames, mean v_fwd 0.47, mean |v_lat| 0.40
+train__floorplan2-static__r12: 145 frames, mean v_fwd 0.51, mean |v_lat| 0.36
+train__floorplan2-static__r13: 167 frames, mean v_fwd 0.41, mean |v_lat| 0.39
+train__floorplan2-static__r15: 169 frames, mean v_fwd 0.37, mean |v_lat| 0.41
+train__floorplan2-static__r16: 169 frames, mean v_fwd 0.36, mean |v_lat| 0.38
+train__floorplan2-static__r17: 179 frames, mean v_fwd 0.43, mean |v_lat| 0.37
+train__floorplan2-static__r19: 167 frames, mean v_fwd 0.41, mean |v_lat| 0.40
+train__floorplan2-static__r22: 178 frames, mean v_fwd 0.40, mean |v_lat| 0.38
+train__floorplan2-static__r23: 151 frames, mean v_fwd 0.45, mean |v_lat| 0.39
+train__floorplan2-static__r24: 159 frames, mean v_fwd 0.41, mean |v_lat| 0.39
+train__floorplan2-static__r25: 190 frames, mean v_fwd 0.39, mean |v_lat| 0.41
+train__floorplan2-static__r26: 182 frames, mean v_fwd 0.41, mean |v_lat| 0.41
+train__floorplan2-dyn12__r11: 183 frames, mean v_fwd 0.31, mean |v_lat| 0.38
+train__floorplan2-dyn12__r12: 198 frames, mean v_fwd 0.24, mean |v_lat| 0.36
+train__floorplan2-dyn12__r13: 196 frames, mean v_fwd 0.38, mean |v_lat| 0.37
+train__floorplan2-dyn12__r14: 196 frames, mean v_fwd 0.40, mean |v_lat| 0.34
+train__floorplan2-dyn12__r16: 156 frames, mean v_fwd 0.25, mean |v_lat| 0.40
+train__floorplan2-dyn12__r17: 179 frames, mean v_fwd 0.36, mean |v_lat| 0.35
+train__floorplan2-dyn12__r18: 172 frames, mean v_fwd 0.35, mean |v_lat| 0.37
+train__floorplan2-dyn12__r19: 166 frames, mean v_fwd 0.41, mean |v_lat| 0.30
+train__floorplan2-dyn12__r20: 106 frames, mean v_fwd 0.52, mean |v_lat| 0.33
+train__floorplan2-dyn12__r21: 126 frames, mean v_fwd 0.41, mean |v_lat| 0.32
+train__floorplan2-dyn12__r22: 180 frames, mean v_fwd 0.42, mean |v_lat| 0.34
+train__floorplan2-dyn12__r23: 168 frames, mean v_fwd 0.30, mean |v_lat| 0.40
+train__floorplan2-dyn12__r24: 198 frames, mean v_fwd 0.36, mean |v_lat| 0.37
+train__floorplan2-dyn12__r25: 214 frames, mean v_fwd 0.44, mean |v_lat| 0.31
+train__floorplan2-dyn12__r26: 226 frames, mean v_fwd 0.30, mean |v_lat| 0.36
+train__floorplan2-dyn12__r27: 153 frames, mean v_fwd 0.37, mean |v_lat| 0.35
+train__floorplan2-dyn12__r28: 168 frames, mean v_fwd 0.30, mean |v_lat| 0.39
+train__square-dyn7__r09: 106 frames, mean v_fwd 0.36, mean |v_lat| 0.36
+train__square-dyn7__r10: 186 frames, mean v_fwd 0.33, mean |v_lat| 0.35
+train__square-dyn7__r11: 191 frames, mean v_fwd 0.43, mean |v_lat| 0.31
+train__square-dyn7__r12: 213 frames, mean v_fwd 0.40, mean |v_lat| 0.32
+train__square-dyn7__r13: 166 frames, mean v_fwd 0.46, mean |v_lat| 0.42
+train__square-dyn7__r14: 145 frames, mean v_fwd 0.37, mean |v_lat| 0.37
+train__square-dyn7__r15: 172 frames, mean v_fwd 0.45, mean |v_lat| 0.35
+train__square-dyn7__r16: 209 frames, mean v_fwd 0.34, mean |v_lat| 0.38
+train__square-dyn7__r17: 153 frames, mean v_fwd 0.47, mean |v_lat| 0.31
+train__square-dyn7__r18: 230 frames, mean v_fwd 0.41, mean |v_lat| 0.28
+train__square-dyn7__r19: 179 frames, mean v_fwd 0.45, mean |v_lat| 0.37
+train__square-dyn7__r20: 167 frames, mean v_fwd 0.34, mean |v_lat| 0.39
+train__square-dyn7__r21: 179 frames, mean v_fwd 0.32, mean |v_lat| 0.38
+train__square-dyn7__r22: 175 frames, mean v_fwd 0.36, mean |v_lat| 0.35
+train__square-dyn7__r23: 104 frames, mean v_fwd 0.38, mean |v_lat| 0.30
+train__building-4f__r10: 267 frames, mean v_fwd 0.64, mean |v_lat| 0.24
+train__building-4f__r12: 313 frames, mean v_fwd 0.76, mean |v_lat| 0.21
+train__building-4f__r13: 195 frames, mean v_fwd 0.58, mean |v_lat| 0.19
+train__building-4f__r16: 178 frames, mean v_fwd 0.58, mean |v_lat| 0.23
+train__building-4f__r17: 324 frames, mean v_fwd 0.61, mean |v_lat| 0.21
+train__building-4f__r18: 359 frames, mean v_fwd 0.74, mean |v_lat| 0.23
+train__building-4f__r19: 220 frames, mean v_fwd 0.60, mean |v_lat| 0.18
+train__building-4f__r20: 161 frames, mean v_fwd 0.90, mean |v_lat| 0.20
+train__building-4f__r21: 191 frames, mean v_fwd 0.74, mean |v_lat| 0.23
+val__floorplan3-static__r04: 262 frames, mean v_fwd 0.54, mean |v_lat| 0.28
+val__floorplan3-static__r06: 287 frames, mean v_fwd 0.67, mean |v_lat| 0.21
+val__floorplan3-dyn8__r04: 276 frames, mean v_fwd 0.46, mean |v_lat| 0.29
+val__floorplan3-dyn8__r05: 293 frames, mean v_fwd 0.67, mean |v_lat| 0.17
+val__floorplan3-dyn8__r06: 288 frames, mean v_fwd 0.61, mean |v_lat| 0.19
+test__corridor-static__r04: 365 frames, mean v_fwd 0.71, mean |v_lat| 0.20
+test__corridor-static__r05: 359 frames, mean v_fwd 0.71, mean |v_lat| 0.22
+test__corridor-dyn9__r07: 242 frames, mean v_fwd 0.55, mean |v_lat| 0.24
+test__corridor-dyn9__r08: 246 frames, mean v_fwd 0.60, mean |v_lat| 0.22
+test__corridor-dyn9__r09: 196 frames, mean v_fwd 0.58, mean |v_lat| 0.23
+test__corridor-static__r07: 186 frames, mean v_fwd 0.71, mean |v_lat| 0.21
+test__corridor-static__r08: 187 frames, mean v_fwd 0.73, mean |v_lat| 0.21
+test__corridor-static__r09: 365 frames, mean v_fwd 0.70, mean |v_lat| 0.21
+test__corridor-static__r10: 366 frames, mean v_fwd 0.69, mean |v_lat| 0.21
+train__corridor-static__r02: 297 frames, mean v_fwd 0.59, mean |v_lat| 0.28
+train__corridor-static__r03: 222 frames, mean v_fwd 0.59, mean |v_lat| 0.26
+train__corridor-static__r04: 329 frames, mean v_fwd 0.59, mean |v_lat| 0.27
+train__corridor-static__r05: 199 frames, mean v_fwd 0.51, mean |v_lat| 0.27
+train__corridor-static__r06: 275 frames, mean v_fwd 0.63, mean |v_lat| 0.25
+train__corridor-static__r07: 353 frames, mean v_fwd 0.56, mean |v_lat| 0.27
+train__corridor-static__r08: 213 frames, mean v_fwd 0.66, mean |v_lat| 0.23
+train__corridor-static__r09: 208 frames, mean v_fwd 0.57, mean |v_lat| 0.22
+train__corridor-static__r10: 346 frames, mean v_fwd 0.62, mean |v_lat| 0.25
+train__corridor-static__r11: 349 frames, mean v_fwd 0.69, mean |v_lat| 0.23
+train__corridor-static__r12: 146 frames, mean v_fwd 0.49, mean |v_lat| 0.26
+train__corridor-dyn9__r04: 323 frames, mean v_fwd 0.47, mean |v_lat| 0.27
+train__corridor-dyn9__r06: 114 frames, mean v_fwd 0.37, mean |v_lat| 0.34
+kd_uav/train/train_ds1_arms.py:91: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=device.type == 'cuda')
+runs/c3_ds1c/traj_s0: train 92 eps / 17869 frames
+{'step': 100, 'loss': 0.17429, 'L_traj': 0.17429, 'sec': 4.9}
+{'step': 200, 'loss': 0.14758, 'L_traj': 0.14758, 'sec': 9.5}
+{'step': 300, 'loss': 0.07289, 'L_traj': 0.07289, 'sec': 14.2}
+{'step': 400, 'loss': 0.05333, 'L_traj': 0.05333, 'sec': 18.8}
+{'step': 500, 'loss': 0.06881, 'L_traj': 0.06881, 'sec': 23.5}
+{'step': 600, 'loss': 0.06305, 'L_traj': 0.06305, 'sec': 28.1}
+{'step': 700, 'loss': 0.04243, 'L_traj': 0.04243, 'sec': 32.8}
+{'step': 800, 'loss': 0.04143, 'L_traj': 0.04143, 'sec': 37.4}
+{'step': 900, 'loss': 0.0682, 'L_traj': 0.0682, 'sec': 42.1}
+{'step': 1000, 'loss': 0.04795, 'L_traj': 0.04795, 'sec': 46.8}
+{'step': 1100, 'loss': 0.07077, 'L_traj': 0.07077, 'sec': 51.4}
+{'step': 1200, 'loss': 0.06463, 'L_traj': 0.06463, 'sec': 56.0}
+{'step': 1300, 'loss': 0.04227, 'L_traj': 0.04227, 'sec': 60.6}
+{'step': 1400, 'loss': 0.03064, 'L_traj': 0.03064, 'sec': 65.3}
+{'step': 1500, 'loss': 0.04004, 'L_traj': 0.04004, 'sec': 70.0}
+{'step': 1600, 'loss': 0.02473, 'L_traj': 0.02473, 'sec': 74.6}
+{'step': 1700, 'loss': 0.09176, 'L_traj': 0.09176, 'sec': 79.3}
+{'step': 1800, 'loss': 0.0455, 'L_traj': 0.0455, 'sec': 83.9}
+{'step': 1900, 'loss': 0.06219, 'L_traj': 0.06219, 'sec': 88.6}
+{'step': 2000, 'loss': 0.02789, 'L_traj': 0.02789, 'sec': 93.2}
+{'step': 2100, 'loss': 0.09252, 'L_traj': 0.09252, 'sec': 97.9}
+{'step': 2200, 'loss': 0.01918, 'L_traj': 0.01918, 'sec': 102.6}
+{'step': 2300, 'loss': 0.03829, 'L_traj': 0.03829, 'sec': 107.2}
+{'step': 2400, 'loss': 0.0281, 'L_traj': 0.0281, 'sec': 111.9}
+{'step': 2500, 'loss': 0.04933, 'L_traj': 0.04933, 'sec': 116.6}
+{'step': 2600, 'loss': 0.02876, 'L_traj': 0.02876, 'sec': 121.2}
+{'step': 2700, 'loss': 0.03225, 'L_traj': 0.03225, 'sec': 125.9}
+{'step': 2800, 'loss': 0.01755, 'L_traj': 0.01755, 'sec': 130.6}
+{'step': 2900, 'loss': 0.05553, 'L_traj': 0.05553, 'sec': 135.2}
+{'step': 3000, 'loss': 0.02236, 'L_traj': 0.02236, 'sec': 139.9}
+{'step': 3100, 'loss': 0.01468, 'L_traj': 0.01468, 'sec': 144.7}
+{'step': 3200, 'loss': 0.04418, 'L_traj': 0.04418, 'sec': 149.4}
+{'step': 3300, 'loss': 0.01827, 'L_traj': 0.01827, 'sec': 154.1}
+{'step': 3400, 'loss': 0.04035, 'L_traj': 0.04035, 'sec': 158.7}
+{'step': 3500, 'loss': 0.03383, 'L_traj': 0.03383, 'sec': 163.4}
+{'step': 3600, 'loss': 0.02209, 'L_traj': 0.02209, 'sec': 168.1}
+{'step': 3700, 'loss': 0.01613, 'L_traj': 0.01613, 'sec': 172.8}
+{'step': 3800, 'loss': 0.01291, 'L_traj': 0.01291, 'sec': 177.5}
+{'step': 3900, 'loss': 0.02536, 'L_traj': 0.02536, 'sec': 182.2}
+{'step': 4000, 'loss': 0.01705, 'L_traj': 0.01705, 'sec': 186.8}
+{'step': 4100, 'loss': 0.01838, 'L_traj': 0.01838, 'sec': 191.5}
+{'step': 4200, 'loss': 0.02664, 'L_traj': 0.02664, 'sec': 196.2}
+{'step': 4300, 'loss': 0.01779, 'L_traj': 0.01779, 'sec': 200.9}
+{'step': 4400, 'loss': 0.02415, 'L_traj': 0.02415, 'sec': 205.6}
+{'step': 4500, 'loss': 0.02603, 'L_traj': 0.02603, 'sec': 210.3}
+{'step': 4600, 'loss': 0.03644, 'L_traj': 0.03644, 'sec': 214.9}
+{'step': 4700, 'loss': 0.02034, 'L_traj': 0.02034, 'sec': 219.6}
+{'step': 4800, 'loss': 0.01372, 'L_traj': 0.01372, 'sec': 224.3}
+{'step': 4900, 'loss': 0.01095, 'L_traj': 0.01095, 'sec': 229.0}
+{'step': 5000, 'loss': 0.01715, 'L_traj': 0.01715, 'sec': 233.7}
+{'step': 5100, 'loss': 0.01485, 'L_traj': 0.01485, 'sec': 238.4}
+{'step': 5200, 'loss': 0.0161, 'L_traj': 0.0161, 'sec': 243.2}
+{'step': 5300, 'loss': 0.01678, 'L_traj': 0.01678, 'sec': 247.9}
+{'step': 5400, 'loss': 0.01744, 'L_traj': 0.01744, 'sec': 252.6}
+{'step': 5500, 'loss': 0.0095, 'L_traj': 0.0095, 'sec': 257.3}
+{'step': 5600, 'loss': 0.00967, 'L_traj': 0.00967, 'sec': 262.0}
+{'step': 5700, 'loss': 0.01046, 'L_traj': 0.01046, 'sec': 266.7}
+{'step': 5800, 'loss': 0.02284, 'L_traj': 0.02284, 'sec': 271.3}
+{'step': 5900, 'loss': 0.01741, 'L_traj': 0.01741, 'sec': 276.1}
+{'step': 6000, 'loss': 0.02016, 'L_traj': 0.02016, 'sec': 280.8}
+{'step': 6100, 'loss': 0.0162, 'L_traj': 0.0162, 'sec': 285.5}
+{'step': 6200, 'loss': 0.01157, 'L_traj': 0.01157, 'sec': 290.2}
+{'step': 6300, 'loss': 0.01257, 'L_traj': 0.01257, 'sec': 294.9}
+{'step': 6400, 'loss': 0.01151, 'L_traj': 0.01151, 'sec': 299.6}
+{'step': 6500, 'loss': 0.01056, 'L_traj': 0.01056, 'sec': 304.3}
+{'step': 6600, 'loss': 0.01473, 'L_traj': 0.01473, 'sec': 309.0}
+{'step': 6700, 'loss': 0.01109, 'L_traj': 0.01109, 'sec': 313.7}
+{'step': 6800, 'loss': 0.01983, 'L_traj': 0.01983, 'sec': 318.4}
+{'step': 6900, 'loss': 0.01163, 'L_traj': 0.01163, 'sec': 323.2}
+{'step': 7000, 'loss': 0.01007, 'L_traj': 0.01007, 'sec': 327.9}
+{'step': 7100, 'loss': 0.0103, 'L_traj': 0.0103, 'sec': 332.5}
+{'step': 7200, 'loss': 0.00763, 'L_traj': 0.00763, 'sec': 337.3}
+{'step': 7300, 'loss': 0.01094, 'L_traj': 0.01094, 'sec': 342.0}
+{'step': 7400, 'loss': 0.01618, 'L_traj': 0.01618, 'sec': 346.6}
+{'step': 7500, 'loss': 0.00706, 'L_traj': 0.00706, 'sec': 351.3}
+{'step': 7600, 'loss': 0.01532, 'L_traj': 0.01532, 'sec': 356.0}
+{'step': 7700, 'loss': 0.01207, 'L_traj': 0.01207, 'sec': 360.7}
+{'step': 7800, 'loss': 0.01068, 'L_traj': 0.01068, 'sec': 365.4}
+{'step': 7900, 'loss': 0.01168, 'L_traj': 0.01168, 'sec': 370.1}
+{'step': 8000, 'loss': 0.00872, 'L_traj': 0.00872, 'sec': 374.8}
+{'step': 8100, 'loss': 0.01481, 'L_traj': 0.01481, 'sec': 379.5}
+{'step': 8200, 'loss': 0.00874, 'L_traj': 0.00874, 'sec': 384.2}
+{'step': 8300, 'loss': 0.0133, 'L_traj': 0.0133, 'sec': 388.9}
+{'step': 8400, 'loss': 0.00786, 'L_traj': 0.00786, 'sec': 393.7}
+{'step': 8500, 'loss': 0.00858, 'L_traj': 0.00858, 'sec': 398.4}
+{'step': 8600, 'loss': 0.01644, 'L_traj': 0.01644, 'sec': 403.1}
+{'step': 8700, 'loss': 0.01333, 'L_traj': 0.01333, 'sec': 407.8}
+{'step': 8800, 'loss': 0.00893, 'L_traj': 0.00893, 'sec': 412.4}
+{'step': 8900, 'loss': 0.00924, 'L_traj': 0.00924, 'sec': 417.2}
+{'step': 9000, 'loss': 0.01084, 'L_traj': 0.01084, 'sec': 421.9}
+done runs/c3_ds1c/traj_s0 421.9 s
+kd_uav/train/train_ds1_arms.py:91: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=device.type == 'cuda')
+runs/c3_ds1c/traj_s1: train 92 eps / 17869 frames
+{'step': 100, 'loss': 0.1552, 'L_traj': 0.1552, 'sec': 4.9}
+{'step': 200, 'loss': 0.07682, 'L_traj': 0.07682, 'sec': 9.6}
+{'step': 300, 'loss': 0.08797, 'L_traj': 0.08797, 'sec': 14.3}
+{'step': 400, 'loss': 0.09339, 'L_traj': 0.09339, 'sec': 19.0}
+{'step': 500, 'loss': 0.05353, 'L_traj': 0.05353, 'sec': 23.7}
+{'step': 600, 'loss': 0.0958, 'L_traj': 0.0958, 'sec': 28.4}
+{'step': 700, 'loss': 0.09026, 'L_traj': 0.09026, 'sec': 33.2}
+{'step': 800, 'loss': 0.06906, 'L_traj': 0.06906, 'sec': 37.9}
+{'step': 900, 'loss': 0.08317, 'L_traj': 0.08317, 'sec': 42.6}
+{'step': 1000, 'loss': 0.03408, 'L_traj': 0.03408, 'sec': 47.3}
+{'step': 1100, 'loss': 0.04965, 'L_traj': 0.04965, 'sec': 52.0}
+{'step': 1200, 'loss': 0.05871, 'L_traj': 0.05871, 'sec': 56.7}
+{'step': 1300, 'loss': 0.09176, 'L_traj': 0.09176, 'sec': 61.4}
+{'step': 1400, 'loss': 0.03841, 'L_traj': 0.03841, 'sec': 66.1}
+{'step': 1500, 'loss': 0.04714, 'L_traj': 0.04714, 'sec': 70.9}
+{'step': 1600, 'loss': 0.06797, 'L_traj': 0.06797, 'sec': 75.6}
+{'step': 1700, 'loss': 0.05527, 'L_traj': 0.05527, 'sec': 80.2}
+{'step': 1800, 'loss': 0.02282, 'L_traj': 0.02282, 'sec': 84.9}
+{'step': 1900, 'loss': 0.05519, 'L_traj': 0.05519, 'sec': 89.7}
+{'step': 2000, 'loss': 0.09506, 'L_traj': 0.09506, 'sec': 94.3}
+{'step': 2100, 'loss': 0.03122, 'L_traj': 0.03122, 'sec': 99.0}
+{'step': 2200, 'loss': 0.04197, 'L_traj': 0.04197, 'sec': 103.8}
+{'step': 2300, 'loss': 0.03168, 'L_traj': 0.03168, 'sec': 108.5}
+{'step': 2400, 'loss': 0.05749, 'L_traj': 0.05749, 'sec': 113.2}
+{'step': 2500, 'loss': 0.04799, 'L_traj': 0.04799, 'sec': 117.9}
+{'step': 2600, 'loss': 0.02728, 'L_traj': 0.02728, 'sec': 122.6}
+{'step': 2700, 'loss': 0.02241, 'L_traj': 0.02241, 'sec': 127.3}
+{'step': 2800, 'loss': 0.04109, 'L_traj': 0.04109, 'sec': 132.1}
+{'step': 2900, 'loss': 0.0745, 'L_traj': 0.0745, 'sec': 136.7}
+{'step': 3000, 'loss': 0.05877, 'L_traj': 0.05877, 'sec': 141.4}
+{'step': 3100, 'loss': 0.03142, 'L_traj': 0.03142, 'sec': 146.1}
+{'step': 3200, 'loss': 0.02612, 'L_traj': 0.02612, 'sec': 150.8}
+{'step': 3300, 'loss': 0.04331, 'L_traj': 0.04331, 'sec': 155.6}
+{'step': 3400, 'loss': 0.02113, 'L_traj': 0.02113, 'sec': 160.3}
+{'step': 3500, 'loss': 0.01749, 'L_traj': 0.01749, 'sec': 165.0}
+{'step': 3600, 'loss': 0.03076, 'L_traj': 0.03076, 'sec': 169.7}
+{'step': 3700, 'loss': 0.01719, 'L_traj': 0.01719, 'sec': 174.4}
+{'step': 3800, 'loss': 0.02993, 'L_traj': 0.02993, 'sec': 179.1}
+{'step': 3900, 'loss': 0.01797, 'L_traj': 0.01797, 'sec': 183.9}
+{'step': 4000, 'loss': 0.01822, 'L_traj': 0.01822, 'sec': 188.6}
+{'step': 4100, 'loss': 0.02325, 'L_traj': 0.02325, 'sec': 193.3}
+{'step': 4200, 'loss': 0.01393, 'L_traj': 0.01393, 'sec': 198.0}
+{'step': 4300, 'loss': 0.01761, 'L_traj': 0.01761, 'sec': 202.7}
+{'step': 4400, 'loss': 0.02796, 'L_traj': 0.02796, 'sec': 207.4}
+{'step': 4500, 'loss': 0.01694, 'L_traj': 0.01694, 'sec': 212.1}
+{'step': 4600, 'loss': 0.01542, 'L_traj': 0.01542, 'sec': 216.8}
+{'step': 4700, 'loss': 0.0484, 'L_traj': 0.0484, 'sec': 221.5}
+{'step': 4800, 'loss': 0.0221, 'L_traj': 0.0221, 'sec': 226.2}
+{'step': 4900, 'loss': 0.01713, 'L_traj': 0.01713, 'sec': 230.9}
+{'step': 5000, 'loss': 0.02265, 'L_traj': 0.02265, 'sec': 235.6}
+{'step': 5100, 'loss': 0.02162, 'L_traj': 0.02162, 'sec': 240.3}
+{'step': 5200, 'loss': 0.01479, 'L_traj': 0.01479, 'sec': 245.0}
+{'step': 5300, 'loss': 0.03618, 'L_traj': 0.03618, 'sec': 249.7}
+{'step': 5400, 'loss': 0.01421, 'L_traj': 0.01421, 'sec': 254.4}
+{'step': 5500, 'loss': 0.01927, 'L_traj': 0.01927, 'sec': 259.1}
+{'step': 5600, 'loss': 0.01633, 'L_traj': 0.01633, 'sec': 263.8}
+{'step': 5700, 'loss': 0.03772, 'L_traj': 0.03772, 'sec': 268.5}
+{'step': 5800, 'loss': 0.01904, 'L_traj': 0.01904, 'sec': 273.1}
+{'step': 5900, 'loss': 0.01156, 'L_traj': 0.01156, 'sec': 277.8}
+{'step': 6000, 'loss': 0.02229, 'L_traj': 0.02229, 'sec': 282.6}
+{'step': 6100, 'loss': 0.01358, 'L_traj': 0.01358, 'sec': 287.3}
+{'step': 6200, 'loss': 0.01268, 'L_traj': 0.01268, 'sec': 292.0}
+{'step': 6300, 'loss': 0.01064, 'L_traj': 0.01064, 'sec': 296.8}
+{'step': 6400, 'loss': 0.01082, 'L_traj': 0.01082, 'sec': 301.5}
+{'step': 6500, 'loss': 0.01311, 'L_traj': 0.01311, 'sec': 306.2}
+{'step': 6600, 'loss': 0.01329, 'L_traj': 0.01329, 'sec': 310.9}
+{'step': 6700, 'loss': 0.01061, 'L_traj': 0.01061, 'sec': 315.6}
+{'step': 6800, 'loss': 0.01177, 'L_traj': 0.01177, 'sec': 320.3}
+{'step': 6900, 'loss': 0.01933, 'L_traj': 0.01933, 'sec': 325.0}
+{'step': 7000, 'loss': 0.01745, 'L_traj': 0.01745, 'sec': 329.7}
+{'step': 7100, 'loss': 0.0127, 'L_traj': 0.0127, 'sec': 334.5}
+{'step': 7200, 'loss': 0.0267, 'L_traj': 0.0267, 'sec': 339.2}
+{'step': 7300, 'loss': 0.01188, 'L_traj': 0.01188, 'sec': 343.9}
+{'step': 7400, 'loss': 0.01267, 'L_traj': 0.01267, 'sec': 348.6}
+{'step': 7500, 'loss': 0.00936, 'L_traj': 0.00936, 'sec': 353.4}
+{'step': 7600, 'loss': 0.01015, 'L_traj': 0.01015, 'sec': 358.1}
+{'step': 7700, 'loss': 0.0231, 'L_traj': 0.0231, 'sec': 362.8}
+{'step': 7800, 'loss': 0.00816, 'L_traj': 0.00816, 'sec': 367.5}
+{'step': 7900, 'loss': 0.00976, 'L_traj': 0.00976, 'sec': 372.3}
+{'step': 8000, 'loss': 0.01709, 'L_traj': 0.01709, 'sec': 377.0}
+{'step': 8100, 'loss': 0.01654, 'L_traj': 0.01654, 'sec': 381.7}
+{'step': 8200, 'loss': 0.00866, 'L_traj': 0.00866, 'sec': 386.4}
+{'step': 8300, 'loss': 0.00875, 'L_traj': 0.00875, 'sec': 391.1}
+{'step': 8400, 'loss': 0.01249, 'L_traj': 0.01249, 'sec': 395.9}
+{'step': 8500, 'loss': 0.0149, 'L_traj': 0.0149, 'sec': 400.6}
+{'step': 8600, 'loss': 0.00837, 'L_traj': 0.00837, 'sec': 405.3}
+{'step': 8700, 'loss': 0.01319, 'L_traj': 0.01319, 'sec': 410.1}
+{'step': 8800, 'loss': 0.01329, 'L_traj': 0.01329, 'sec': 414.8}
+{'step': 8900, 'loss': 0.00973, 'L_traj': 0.00973, 'sec': 419.5}
+{'step': 9000, 'loss': 0.00913, 'L_traj': 0.00913, 'sec': 424.2}
+done runs/c3_ds1c/traj_s1 424.3 s
+kd_uav/train/train_ds1_arms.py:91: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=device.type == 'cuda')
+runs/c3_ds1c/ctrl_s0: train 92 eps / 17869 frames
+{'step': 100, 'loss': 0.07713, 'L_ctrl': 0.07713, 'sec': 4.9}
+{'step': 200, 'loss': 0.06525, 'L_ctrl': 0.06525, 'sec': 9.6}
+{'step': 300, 'loss': 0.07879, 'L_ctrl': 0.07879, 'sec': 14.4}
+{'step': 400, 'loss': 0.06538, 'L_ctrl': 0.06538, 'sec': 19.1}
+{'step': 500, 'loss': 0.07466, 'L_ctrl': 0.07466, 'sec': 23.9}
+{'step': 600, 'loss': 0.0537, 'L_ctrl': 0.0537, 'sec': 28.6}
+{'step': 700, 'loss': 0.06454, 'L_ctrl': 0.06454, 'sec': 33.3}
+{'step': 800, 'loss': 0.06241, 'L_ctrl': 0.06241, 'sec': 38.0}
+{'step': 900, 'loss': 0.06219, 'L_ctrl': 0.06219, 'sec': 42.8}
+{'step': 1000, 'loss': 0.05482, 'L_ctrl': 0.05482, 'sec': 47.5}
+{'step': 1100, 'loss': 0.06107, 'L_ctrl': 0.06107, 'sec': 52.2}
+{'step': 1200, 'loss': 0.05202, 'L_ctrl': 0.05202, 'sec': 56.9}
+{'step': 1300, 'loss': 0.05434, 'L_ctrl': 0.05434, 'sec': 61.7}
+{'step': 1400, 'loss': 0.04635, 'L_ctrl': 0.04635, 'sec': 66.5}
+{'step': 1500, 'loss': 0.05372, 'L_ctrl': 0.05372, 'sec': 71.3}
+{'step': 1600, 'loss': 0.04733, 'L_ctrl': 0.04733, 'sec': 76.0}
+{'step': 1700, 'loss': 0.05546, 'L_ctrl': 0.05546, 'sec': 80.8}
+{'step': 1800, 'loss': 0.04455, 'L_ctrl': 0.04455, 'sec': 85.5}
+{'step': 1900, 'loss': 0.05068, 'L_ctrl': 0.05068, 'sec': 90.2}
+{'step': 2000, 'loss': 0.04688, 'L_ctrl': 0.04688, 'sec': 94.9}
+{'step': 2100, 'loss': 0.04562, 'L_ctrl': 0.04562, 'sec': 99.7}
+{'step': 2200, 'loss': 0.04931, 'L_ctrl': 0.04931, 'sec': 104.4}
+{'step': 2300, 'loss': 0.03939, 'L_ctrl': 0.03939, 'sec': 109.1}
+{'step': 2400, 'loss': 0.04041, 'L_ctrl': 0.04041, 'sec': 113.8}
+{'step': 2500, 'loss': 0.04574, 'L_ctrl': 0.04574, 'sec': 118.6}
+{'step': 2600, 'loss': 0.04176, 'L_ctrl': 0.04176, 'sec': 123.4}
+{'step': 2700, 'loss': 0.03829, 'L_ctrl': 0.03829, 'sec': 128.1}
+{'step': 2800, 'loss': 0.03556, 'L_ctrl': 0.03556, 'sec': 132.9}
+{'step': 2900, 'loss': 0.0411, 'L_ctrl': 0.0411, 'sec': 137.6}
+{'step': 3000, 'loss': 0.04385, 'L_ctrl': 0.04385, 'sec': 142.4}
+{'step': 3100, 'loss': 0.0276, 'L_ctrl': 0.0276, 'sec': 147.1}
+{'step': 3200, 'loss': 0.03753, 'L_ctrl': 0.03753, 'sec': 151.8}
+{'step': 3300, 'loss': 0.04164, 'L_ctrl': 0.04164, 'sec': 156.5}
+{'step': 3400, 'loss': 0.0281, 'L_ctrl': 0.0281, 'sec': 161.3}
+{'step': 3500, 'loss': 0.03183, 'L_ctrl': 0.03183, 'sec': 166.0}
+{'step': 3600, 'loss': 0.03514, 'L_ctrl': 0.03514, 'sec': 170.7}
+{'step': 3700, 'loss': 0.03382, 'L_ctrl': 0.03382, 'sec': 175.4}
+{'step': 3800, 'loss': 0.02555, 'L_ctrl': 0.02555, 'sec': 180.2}
+{'step': 3900, 'loss': 0.03023, 'L_ctrl': 0.03023, 'sec': 184.9}
+{'step': 4000, 'loss': 0.03336, 'L_ctrl': 0.03336, 'sec': 189.7}
+{'step': 4100, 'loss': 0.03377, 'L_ctrl': 0.03377, 'sec': 194.5}
+{'step': 4200, 'loss': 0.03496, 'L_ctrl': 0.03496, 'sec': 199.2}
+{'step': 4300, 'loss': 0.02467, 'L_ctrl': 0.02467, 'sec': 204.0}
+{'step': 4400, 'loss': 0.03398, 'L_ctrl': 0.03398, 'sec': 208.7}
+{'step': 4500, 'loss': 0.02708, 'L_ctrl': 0.02708, 'sec': 213.5}
+{'step': 4600, 'loss': 0.02983, 'L_ctrl': 0.02983, 'sec': 218.3}
+{'step': 4700, 'loss': 0.03333, 'L_ctrl': 0.03333, 'sec': 223.0}
+{'step': 4800, 'loss': 0.02803, 'L_ctrl': 0.02803, 'sec': 227.7}
+{'step': 4900, 'loss': 0.0283, 'L_ctrl': 0.0283, 'sec': 232.5}
+{'step': 5000, 'loss': 0.02377, 'L_ctrl': 0.02377, 'sec': 237.2}
+{'step': 5100, 'loss': 0.03583, 'L_ctrl': 0.03583, 'sec': 242.0}
+{'step': 5200, 'loss': 0.02884, 'L_ctrl': 0.02884, 'sec': 246.7}
+{'step': 5300, 'loss': 0.02543, 'L_ctrl': 0.02543, 'sec': 252.0}
+{'step': 5400, 'loss': 0.02177, 'L_ctrl': 0.02177, 'sec': 257.5}
+{'step': 5500, 'loss': 0.02853, 'L_ctrl': 0.02853, 'sec': 263.2}
+{'step': 5600, 'loss': 0.02818, 'L_ctrl': 0.02818, 'sec': 268.8}
+{'step': 5700, 'loss': 0.02699, 'L_ctrl': 0.02699, 'sec': 274.4}
+{'step': 5800, 'loss': 0.02553, 'L_ctrl': 0.02553, 'sec': 280.0}
+{'step': 5900, 'loss': 0.0259, 'L_ctrl': 0.0259, 'sec': 285.5}
+{'step': 6000, 'loss': 0.02181, 'L_ctrl': 0.02181, 'sec': 291.1}
+{'step': 6100, 'loss': 0.02339, 'L_ctrl': 0.02339, 'sec': 296.7}
+{'step': 6200, 'loss': 0.02765, 'L_ctrl': 0.02765, 'sec': 302.2}
+{'step': 6300, 'loss': 0.02076, 'L_ctrl': 0.02076, 'sec': 307.8}
+{'step': 6400, 'loss': 0.02393, 'L_ctrl': 0.02393, 'sec': 313.4}
+{'step': 6500, 'loss': 0.02196, 'L_ctrl': 0.02196, 'sec': 319.0}
+{'step': 6600, 'loss': 0.02801, 'L_ctrl': 0.02801, 'sec': 324.6}
+{'step': 6700, 'loss': 0.02254, 'L_ctrl': 0.02254, 'sec': 330.1}
+{'step': 6800, 'loss': 0.01968, 'L_ctrl': 0.01968, 'sec': 335.6}
+{'step': 6900, 'loss': 0.02797, 'L_ctrl': 0.02797, 'sec': 341.0}
+{'step': 7000, 'loss': 0.02238, 'L_ctrl': 0.02238, 'sec': 346.5}
+{'step': 7100, 'loss': 0.02096, 'L_ctrl': 0.02096, 'sec': 351.9}
+{'step': 7200, 'loss': 0.02268, 'L_ctrl': 0.02268, 'sec': 357.5}
+{'step': 7300, 'loss': 0.02158, 'L_ctrl': 0.02158, 'sec': 363.1}
+{'step': 7400, 'loss': 0.01972, 'L_ctrl': 0.01972, 'sec': 368.6}
+{'step': 7500, 'loss': 0.02075, 'L_ctrl': 0.02075, 'sec': 374.2}
+{'step': 7600, 'loss': 0.01656, 'L_ctrl': 0.01656, 'sec': 379.8}
+{'step': 7700, 'loss': 0.02107, 'L_ctrl': 0.02107, 'sec': 385.3}
+{'step': 7800, 'loss': 0.02206, 'L_ctrl': 0.02206, 'sec': 390.7}
+{'step': 7900, 'loss': 0.02407, 'L_ctrl': 0.02407, 'sec': 396.3}
+{'step': 8000, 'loss': 0.01755, 'L_ctrl': 0.01755, 'sec': 401.9}
+{'step': 8100, 'loss': 0.02117, 'L_ctrl': 0.02117, 'sec': 407.4}
+{'step': 8200, 'loss': 0.02207, 'L_ctrl': 0.02207, 'sec': 413.0}
+{'step': 8300, 'loss': 0.01987, 'L_ctrl': 0.01987, 'sec': 418.6}
+{'step': 8400, 'loss': 0.02025, 'L_ctrl': 0.02025, 'sec': 424.1}
+{'step': 8500, 'loss': 0.02279, 'L_ctrl': 0.02279, 'sec': 429.7}
+{'step': 8600, 'loss': 0.01765, 'L_ctrl': 0.01765, 'sec': 435.3}
+{'step': 8700, 'loss': 0.02025, 'L_ctrl': 0.02025, 'sec': 440.8}
+{'step': 8800, 'loss': 0.02339, 'L_ctrl': 0.02339, 'sec': 446.4}
+{'step': 8900, 'loss': 0.02024, 'L_ctrl': 0.02024, 'sec': 452.0}
+{'step': 9000, 'loss': 0.02353, 'L_ctrl': 0.02353, 'sec': 457.6}
+done runs/c3_ds1c/ctrl_s0 457.6 s
+kd_uav/train/train_ds1_arms.py:91: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=device.type == 'cuda')
+runs/c3_ds1c/ctrl_s1: train 92 eps / 17869 frames
+{'step': 100, 'loss': 0.08127, 'L_ctrl': 0.08127, 'sec': 5.9}
+{'step': 200, 'loss': 0.07016, 'L_ctrl': 0.07016, 'sec': 11.4}
+{'step': 300, 'loss': 0.0479, 'L_ctrl': 0.0479, 'sec': 17.0}
+{'step': 400, 'loss': 0.06947, 'L_ctrl': 0.06947, 'sec': 22.6}
+{'step': 500, 'loss': 0.06567, 'L_ctrl': 0.06567, 'sec': 28.2}
+{'step': 600, 'loss': 0.06832, 'L_ctrl': 0.06832, 'sec': 33.7}
+{'step': 700, 'loss': 0.04223, 'L_ctrl': 0.04223, 'sec': 39.3}
+{'step': 800, 'loss': 0.0745, 'L_ctrl': 0.0745, 'sec': 44.9}
+{'step': 900, 'loss': 0.05137, 'L_ctrl': 0.05137, 'sec': 50.5}
+{'step': 1000, 'loss': 0.05495, 'L_ctrl': 0.05495, 'sec': 56.1}
+{'step': 1100, 'loss': 0.0514, 'L_ctrl': 0.0514, 'sec': 61.6}
+{'step': 1200, 'loss': 0.05214, 'L_ctrl': 0.05214, 'sec': 67.3}
+{'step': 1300, 'loss': 0.05436, 'L_ctrl': 0.05436, 'sec': 72.9}
+{'step': 1400, 'loss': 0.056, 'L_ctrl': 0.056, 'sec': 78.4}
+{'step': 1500, 'loss': 0.05069, 'L_ctrl': 0.05069, 'sec': 84.0}
+{'step': 1600, 'loss': 0.04506, 'L_ctrl': 0.04506, 'sec': 89.6}
+{'step': 1700, 'loss': 0.04341, 'L_ctrl': 0.04341, 'sec': 95.2}
+{'step': 1800, 'loss': 0.05588, 'L_ctrl': 0.05588, 'sec': 100.8}
+{'step': 1900, 'loss': 0.04876, 'L_ctrl': 0.04876, 'sec': 106.5}
+{'step': 2000, 'loss': 0.03657, 'L_ctrl': 0.03657, 'sec': 112.1}
+{'step': 2100, 'loss': 0.04601, 'L_ctrl': 0.04601, 'sec': 117.7}
+{'step': 2200, 'loss': 0.0461, 'L_ctrl': 0.0461, 'sec': 123.2}
+{'step': 2300, 'loss': 0.04482, 'L_ctrl': 0.04482, 'sec': 128.7}
+{'step': 2400, 'loss': 0.04859, 'L_ctrl': 0.04859, 'sec': 134.2}
+{'step': 2500, 'loss': 0.04076, 'L_ctrl': 0.04076, 'sec': 139.8}
+{'step': 2600, 'loss': 0.041, 'L_ctrl': 0.041, 'sec': 145.4}
+{'step': 2700, 'loss': 0.04944, 'L_ctrl': 0.04944, 'sec': 150.9}
+{'step': 2800, 'loss': 0.05032, 'L_ctrl': 0.05032, 'sec': 156.5}
+{'step': 2900, 'loss': 0.03954, 'L_ctrl': 0.03954, 'sec': 162.0}
+{'step': 3000, 'loss': 0.04441, 'L_ctrl': 0.04441, 'sec': 167.7}
+{'step': 3100, 'loss': 0.03748, 'L_ctrl': 0.03748, 'sec': 173.1}
+{'step': 3200, 'loss': 0.03625, 'L_ctrl': 0.03625, 'sec': 178.6}
+{'step': 3300, 'loss': 0.0424, 'L_ctrl': 0.0424, 'sec': 184.3}
+{'step': 3400, 'loss': 0.0366, 'L_ctrl': 0.0366, 'sec': 189.8}
+{'step': 3500, 'loss': 0.0365, 'L_ctrl': 0.0365, 'sec': 195.4}
+{'step': 3600, 'loss': 0.03821, 'L_ctrl': 0.03821, 'sec': 200.9}
+{'step': 3700, 'loss': 0.03275, 'L_ctrl': 0.03275, 'sec': 206.3}
+{'step': 3800, 'loss': 0.02874, 'L_ctrl': 0.02874, 'sec': 211.8}
+{'step': 3900, 'loss': 0.03407, 'L_ctrl': 0.03407, 'sec': 217.4}
+{'step': 4000, 'loss': 0.03856, 'L_ctrl': 0.03856, 'sec': 222.9}
+{'step': 4100, 'loss': 0.04375, 'L_ctrl': 0.04375, 'sec': 228.5}
+{'step': 4200, 'loss': 0.03125, 'L_ctrl': 0.03125, 'sec': 234.1}
+{'step': 4300, 'loss': 0.02986, 'L_ctrl': 0.02986, 'sec': 239.5}
+{'step': 4400, 'loss': 0.03428, 'L_ctrl': 0.03428, 'sec': 245.1}
+{'step': 4500, 'loss': 0.0302, 'L_ctrl': 0.0302, 'sec': 250.6}
+{'step': 4600, 'loss': 0.02779, 'L_ctrl': 0.02779, 'sec': 256.2}
+{'step': 4700, 'loss': 0.03328, 'L_ctrl': 0.03328, 'sec': 261.8}
+{'step': 4800, 'loss': 0.0257, 'L_ctrl': 0.0257, 'sec': 267.5}
+{'step': 4900, 'loss': 0.03361, 'L_ctrl': 0.03361, 'sec': 273.0}
+{'step': 5000, 'loss': 0.02816, 'L_ctrl': 0.02816, 'sec': 278.4}
+{'step': 5100, 'loss': 0.02902, 'L_ctrl': 0.02902, 'sec': 283.9}
+{'step': 5200, 'loss': 0.03453, 'L_ctrl': 0.03453, 'sec': 289.5}
+{'step': 5300, 'loss': 0.03285, 'L_ctrl': 0.03285, 'sec': 295.1}
+{'step': 5400, 'loss': 0.02286, 'L_ctrl': 0.02286, 'sec': 300.7}
+{'step': 5500, 'loss': 0.02393, 'L_ctrl': 0.02393, 'sec': 306.3}
+{'step': 5600, 'loss': 0.02299, 'L_ctrl': 0.02299, 'sec': 311.8}
+{'step': 5700, 'loss': 0.0287, 'L_ctrl': 0.0287, 'sec': 317.3}
+{'step': 5800, 'loss': 0.02991, 'L_ctrl': 0.02991, 'sec': 322.8}
+{'step': 5900, 'loss': 0.02592, 'L_ctrl': 0.02592, 'sec': 328.3}
+{'step': 6000, 'loss': 0.02665, 'L_ctrl': 0.02665, 'sec': 333.9}
+{'step': 6100, 'loss': 0.024, 'L_ctrl': 0.024, 'sec': 339.4}
+{'step': 6200, 'loss': 0.02375, 'L_ctrl': 0.02375, 'sec': 345.0}
+{'step': 6300, 'loss': 0.02216, 'L_ctrl': 0.02216, 'sec': 350.5}
+{'step': 6400, 'loss': 0.02241, 'L_ctrl': 0.02241, 'sec': 356.1}
+{'step': 6500, 'loss': 0.02477, 'L_ctrl': 0.02477, 'sec': 361.6}
+{'step': 6600, 'loss': 0.02088, 'L_ctrl': 0.02088, 'sec': 367.2}
+{'step': 6700, 'loss': 0.02386, 'L_ctrl': 0.02386, 'sec': 372.7}
+{'step': 6800, 'loss': 0.02232, 'L_ctrl': 0.02232, 'sec': 378.4}
+{'step': 6900, 'loss': 0.02396, 'L_ctrl': 0.02396, 'sec': 383.9}
+{'step': 7000, 'loss': 0.02252, 'L_ctrl': 0.02252, 'sec': 389.4}
+{'step': 7100, 'loss': 0.0275, 'L_ctrl': 0.0275, 'sec': 395.0}
+{'step': 7200, 'loss': 0.02843, 'L_ctrl': 0.02843, 'sec': 400.5}
+{'step': 7300, 'loss': 0.02147, 'L_ctrl': 0.02147, 'sec': 406.1}
+{'step': 7400, 'loss': 0.02101, 'L_ctrl': 0.02101, 'sec': 411.6}
+{'step': 7500, 'loss': 0.01933, 'L_ctrl': 0.01933, 'sec': 417.1}
+{'step': 7600, 'loss': 0.02422, 'L_ctrl': 0.02422, 'sec': 422.7}
+{'step': 7700, 'loss': 0.02238, 'L_ctrl': 0.02238, 'sec': 428.2}
+{'step': 7800, 'loss': 0.01623, 'L_ctrl': 0.01623, 'sec': 433.8}
+{'step': 7900, 'loss': 0.02384, 'L_ctrl': 0.02384, 'sec': 439.3}
+{'step': 8000, 'loss': 0.02142, 'L_ctrl': 0.02142, 'sec': 444.7}
+{'step': 8100, 'loss': 0.02071, 'L_ctrl': 0.02071, 'sec': 450.0}
+{'step': 8200, 'loss': 0.02023, 'L_ctrl': 0.02023, 'sec': 454.8}
+{'step': 8300, 'loss': 0.01974, 'L_ctrl': 0.01974, 'sec': 459.5}
+{'step': 8400, 'loss': 0.02325, 'L_ctrl': 0.02325, 'sec': 464.3}
+{'step': 8500, 'loss': 0.0221, 'L_ctrl': 0.0221, 'sec': 469.0}
+{'step': 8600, 'loss': 0.01988, 'L_ctrl': 0.01988, 'sec': 473.8}
+{'step': 8700, 'loss': 0.02345, 'L_ctrl': 0.02345, 'sec': 478.6}
+{'step': 8800, 'loss': 0.02032, 'L_ctrl': 0.02032, 'sec': 483.4}
+{'step': 8900, 'loss': 0.01658, 'L_ctrl': 0.01658, 'sec': 488.2}
+{'step': 9000, 'loss': 0.02112, 'L_ctrl': 0.02112, 'sec': 492.9}
+done runs/c3_ds1c/ctrl_s1 493.0 s
+===== C3 TRAIN DONE Sun 20 Dec 2026 12:33:36 AM JST =====
+##### g1_corridor_static r01 (try 1) 00:33:37
+========== 闭环 g1_corridor_static__r01 @ corridor_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=1
+##### g1_corridor_static r02 (try 1) 00:36:19
+========== 闭环 g1_corridor_static__r02 @ corridor_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c3_c1_traj_s0/g1_corridor_static__r02.glitch1，重跑
+##### g1_corridor_static r02 (try 2) 00:38:38
+========== 闭环 g1_corridor_static__r02 @ corridor_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=2
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c3_c1_traj_s0/g1_corridor_static__r02.glitch2，重跑
+##### g1_corridor_static r02 (try 3) 00:41:21
+========== 闭环 g1_corridor_static__r02 @ corridor_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=1
+##### g1_corridor_static r03 (try 1) 00:43:58
+========== 闭环 g1_corridor_static__r03 @ corridor_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=2
+===== eval batch c3_c1_traj_s0 完成 00:46:49 =====
+##### c2_corridor_short r01 (try 1) 00:46:49
+========== 闭环 c2_corridor_short__r01 @ corridor_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=5
+##### c2_corridor_short r02 (try 1) 00:48:47
+========== 闭环 c2_corridor_short__r02 @ corridor_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=6
+##### c2_corridor_short r03 (try 1) 00:50:55
+========== 闭环 c2_corridor_short__r03 @ corridor_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=2
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c3_c2_traj_s0/c2_corridor_short__r03.glitch1，重跑
+##### c2_corridor_short r03 (try 2) 00:53:18
+========== 闭环 c2_corridor_short__r03 @ corridor_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=4
+===== eval batch c3_c2_traj_s0 完成 00:55:42 =====
+##### ea_fp2_static r01 (try 1) 00:55:42
+========== 闭环 ea_fp2_static__r01 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=1
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c3_ea_traj_s0/ea_fp2_static__r01.glitch1，重跑
+##### ea_fp2_static r01 (try 2) 00:57:57
+========== 闭环 ea_fp2_static__r01 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=4
+##### ea_fp2_static r02 (try 1) 01:00:12
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=4
+##### ea_fp2_static r03 (try 1) 01:02:35
+========== 闭环 ea_fp2_static__r03 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=4
+##### ea_fp2_static r04 (try 1) 01:05:10
+========== 闭环 ea_fp2_static__r04 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c3_ea_traj_s0/ea_fp2_static__r04.glitch1，重跑
+##### ea_fp2_static r04 (try 2) 01:07:31
+========== 闭环 ea_fp2_static__r04 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=3
+##### ea_fp2_static r05 (try 1) 01:09:51
+========== 闭环 ea_fp2_static__r05 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=3
+===== eval batch c3_ea_traj_s0 完成 01:12:18 =====
+##### g1_corridor_static r01 (try 1) 01:12:18
+========== 闭环 g1_corridor_static__r01 @ corridor_static policy=runs/c3_ds1c/ctrl_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c3_c1_ctrl_s0/g1_corridor_static__r01.glitch1，重跑
+##### g1_corridor_static r01 (try 2) 01:14:52
+========== 闭环 g1_corridor_static__r01 @ corridor_static policy=runs/c3_ds1c/ctrl_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c3_c1_ctrl_s0/g1_corridor_static__r01.glitch2，重跑
+##### g1_corridor_static r01 (try 3) 01:17:27
+========== 闭环 g1_corridor_static__r01 @ corridor_static policy=runs/c3_ds1c/ctrl_s0 ==========
+reached=1
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c3_c1_ctrl_s0/g1_corridor_static__r01.glitch3，重跑
+##### g1_corridor_static r02 (try 1) 01:20:16
+========== 闭环 g1_corridor_static__r02 @ corridor_static policy=runs/c3_ds1c/ctrl_s0 ==========
+reached=1
+##### g1_corridor_static r03 (try 1) 01:23:10
+========== 闭环 g1_corridor_static__r03 @ corridor_static policy=runs/c3_ds1c/ctrl_s0 ==========
+reached=1
+===== eval batch c3_c1_ctrl_s0 完成 01:26:08 =====
+##### c2_corridor_short r01 (try 1) 01:26:08
+========== 闭环 c2_corridor_short__r01 @ corridor_static policy=runs/c3_ds1c/ctrl_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c3_c2_ctrl_s0/c2_corridor_short__r01.glitch1，重跑
+##### c2_corridor_short r01 (try 2) 01:28:32
+========== 闭环 c2_corridor_short__r01 @ corridor_static policy=runs/c3_ds1c/ctrl_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c3_c2_ctrl_s0/c2_corridor_short__r01.glitch2，重跑
+##### c2_corridor_short r01 (try 3) 01:30:56
+========== 闭环 c2_corridor_short__r01 @ corridor_static policy=runs/c3_ds1c/ctrl_s0 ==========
+reached=1
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c3_c2_ctrl_s0/c2_corridor_short__r01.glitch3，重跑
+##### c2_corridor_short r02 (try 1) 01:33:11
+========== 闭环 c2_corridor_short__r02 @ corridor_static policy=runs/c3_ds1c/ctrl_s0 ==========
+reached=2
+##### c2_corridor_short r03 (try 1) 01:35:28
+========== 闭环 c2_corridor_short__r03 @ corridor_static policy=runs/c3_ds1c/ctrl_s0 ==========
+reached=1
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c3_c2_ctrl_s0/c2_corridor_short__r03.glitch1，重跑
+##### c2_corridor_short r03 (try 2) 01:37:49
+========== 闭环 c2_corridor_short__r03 @ corridor_static policy=runs/c3_ds1c/ctrl_s0 ==========
+reached=1
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c3_c2_ctrl_s0/c2_corridor_short__r03.glitch2，重跑
+##### c2_corridor_short r03 (try 3) 01:40:10
+========== 闭环 c2_corridor_short__r03 @ corridor_static policy=runs/c3_ds1c/ctrl_s0 ==========
+reached=1
+===== eval batch c3_c2_ctrl_s0 完成 01:42:36 =====
+##### ea_fp2_static r01 (try 1) 01:42:36
+========== 闭环 ea_fp2_static__r01 @ floorplan2_static policy=runs/c3_ds1c/ctrl_s0 ==========
+reached=2
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c3_ea_ctrl_s0/ea_fp2_static__r01.glitch1，重跑
+##### ea_fp2_static r01 (try 2) 01:44:53
+========== 闭环 ea_fp2_static__r01 @ floorplan2_static policy=runs/c3_ds1c/ctrl_s0 ==========
+reached=2
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c3_ea_ctrl_s0/ea_fp2_static__r01.glitch2，重跑
+##### ea_fp2_static r01 (try 3) 01:47:13
+========== 闭环 ea_fp2_static__r01 @ floorplan2_static policy=runs/c3_ds1c/ctrl_s0 ==========
+reached=2
+##### ea_fp2_static r02 (try 1) 01:49:28
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/c3_ds1c/ctrl_s0 ==========
+reached=1
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c3_ea_ctrl_s0/ea_fp2_static__r02.glitch1，重跑
+##### ea_fp2_static r02 (try 2) 01:51:47
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/c3_ds1c/ctrl_s0 ==========
+reached=2
+##### ea_fp2_static r03 (try 1) 01:54:54
+========== 闭环 ea_fp2_static__r03 @ floorplan2_static policy=runs/c3_ds1c/ctrl_s0 ==========
+reached=2
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c3_ea_ctrl_s0/ea_fp2_static__r03.glitch1，重跑
+##### ea_fp2_static r03 (try 2) 01:57:06
+========== 闭环 ea_fp2_static__r03 @ floorplan2_static policy=runs/c3_ds1c/ctrl_s0 ==========
+reached=2
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c3_ea_ctrl_s0/ea_fp2_static__r03.glitch2，重跑
+##### ea_fp2_static r03 (try 3) 01:59:53
+========== 闭环 ea_fp2_static__r03 @ floorplan2_static policy=runs/c3_ds1c/ctrl_s0 ==========
+reached=2
+##### ea_fp2_static r04 (try 1) 02:02:43
+========== 闭环 ea_fp2_static__r04 @ floorplan2_static policy=runs/c3_ds1c/ctrl_s0 ==========
+reached=2
+##### ea_fp2_static r05 (try 1) 02:04:58
+========== 闭环 ea_fp2_static__r05 @ floorplan2_static policy=runs/c3_ds1c/ctrl_s0 ==========
+reached=2
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c3_ea_ctrl_s0/ea_fp2_static__r05.glitch1，重跑
+##### ea_fp2_static r05 (try 2) 02:07:19
+========== 闭环 ea_fp2_static__r05 @ floorplan2_static policy=runs/c3_ds1c/ctrl_s0 ==========
+reached=2
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c3_ea_ctrl_s0/ea_fp2_static__r05.glitch2，重跑
+##### ea_fp2_static r05 (try 3) 02:09:33
+========== 闭环 ea_fp2_static__r05 @ floorplan2_static policy=runs/c3_ds1c/ctrl_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c3_ea_ctrl_s0/ea_fp2_static__r05.glitch3，重跑
+===== eval batch c3_ea_ctrl_s0 完成 02:11:50 =====
+##### g1_corridor_static r01 (try 1) 02:11:50
+========== 闭环 g1_corridor_static__r01 @ corridor_static policy=runs/c3_ds1c/traj_s1 ==========
+reached=1
+##### g1_corridor_static r02 (try 1) 02:14:27
+========== 闭环 g1_corridor_static__r02 @ corridor_static policy=runs/c3_ds1c/traj_s1 ==========
+reached=2
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c3_c1_traj_s1/g1_corridor_static__r02.glitch1，重跑
+##### g1_corridor_static r02 (try 2) 02:17:16
+========== 闭环 g1_corridor_static__r02 @ corridor_static policy=runs/c3_ds1c/traj_s1 ==========
+reached=1
+##### g1_corridor_static r03 (try 1) 02:19:58
+========== 闭环 g1_corridor_static__r03 @ corridor_static policy=runs/c3_ds1c/traj_s1 ==========
+reached=6
+===== eval batch c3_c1_traj_s1 完成 02:23:19 =====
+##### c2_corridor_short r01 (try 1) 02:23:19
+========== 闭环 c2_corridor_short__r01 @ corridor_static policy=runs/c3_ds1c/traj_s1 ==========
+reached=5
+##### c2_corridor_short r02 (try 1) 02:25:30
+========== 闭环 c2_corridor_short__r02 @ corridor_static policy=runs/c3_ds1c/traj_s1 ==========
+reached=1
+##### c2_corridor_short r03 (try 1) 02:27:58
+========== 闭环 c2_corridor_short__r03 @ corridor_static policy=runs/c3_ds1c/traj_s1 ==========
+reached=5
+===== eval batch c3_c2_traj_s1 完成 02:29:55 =====
+##### ea_fp2_static r01 (try 1) 02:29:55
+========== 闭环 ea_fp2_static__r01 @ floorplan2_static policy=runs/c3_ds1c/traj_s1 ==========
+reached=0
+##### ea_fp2_static r02 (try 1) 02:32:22
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/c3_ds1c/traj_s1 ==========
+reached=2
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c3_ea_traj_s1/ea_fp2_static__r02.glitch1，重跑
+##### ea_fp2_static r02 (try 2) 02:34:41
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/c3_ds1c/traj_s1 ==========
+reached=3
+##### ea_fp2_static r03 (try 1) 02:37:19
+========== 闭环 ea_fp2_static__r03 @ floorplan2_static policy=runs/c3_ds1c/traj_s1 ==========
+reached=3
+##### ea_fp2_static r04 (try 1) 02:39:55
+========== 闭环 ea_fp2_static__r04 @ floorplan2_static policy=runs/c3_ds1c/traj_s1 ==========
+reached=3
+##### ea_fp2_static r05 (try 1) 02:42:07
+========== 闭环 ea_fp2_static__r05 @ floorplan2_static policy=runs/c3_ds1c/traj_s1 ==========
+reached=3
+===== eval batch c3_ea_traj_s1 完成 02:45:02 =====
+##### g1_corridor_static r01 (try 1) 02:45:02
+========== 闭环 g1_corridor_static__r01 @ corridor_static policy=runs/c3_ds1c/ctrl_s1 ==========
+reached=1
+##### g1_corridor_static r02 (try 1) 02:47:45
+========== 闭环 g1_corridor_static__r02 @ corridor_static policy=runs/c3_ds1c/ctrl_s1 ==========
+reached=1
+##### g1_corridor_static r03 (try 1) 02:50:31
+========== 闭环 g1_corridor_static__r03 @ corridor_static policy=runs/c3_ds1c/ctrl_s1 ==========
+reached=1
+===== eval batch c3_c1_ctrl_s1 完成 02:53:19 =====
+##### c2_corridor_short r01 (try 1) 02:53:19
+========== 闭环 c2_corridor_short__r01 @ corridor_static policy=runs/c3_ds1c/ctrl_s1 ==========
+reached=3
+##### c2_corridor_short r02 (try 1) 02:56:03
+========== 闭环 c2_corridor_short__r02 @ corridor_static policy=runs/c3_ds1c/ctrl_s1 ==========
+reached=0
+##### c2_corridor_short r03 (try 1) 02:58:39
+========== 闭环 c2_corridor_short__r03 @ corridor_static policy=runs/c3_ds1c/ctrl_s1 ==========
+reached=0
+===== eval batch c3_c2_ctrl_s1 完成 03:01:04 =====
+##### ea_fp2_static r01 (try 1) 03:01:04
+========== 闭环 ea_fp2_static__r01 @ floorplan2_static policy=runs/c3_ds1c/ctrl_s1 ==========
+reached=2
+##### ea_fp2_static r02 (try 1) 03:03:53
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/c3_ds1c/ctrl_s1 ==========
+reached=2
+##### ea_fp2_static r03 (try 1) 03:06:26
+========== 闭环 ea_fp2_static__r03 @ floorplan2_static policy=runs/c3_ds1c/ctrl_s1 ==========
+reached=2
+##### ea_fp2_static r04 (try 1) 03:09:17
+========== 闭环 ea_fp2_static__r04 @ floorplan2_static policy=runs/c3_ds1c/ctrl_s1 ==========
+reached=2
+##### ea_fp2_static r05 (try 1) 03:11:31
+========== 闭环 ea_fp2_static__r05 @ floorplan2_static policy=runs/c3_ds1c/ctrl_s1 ==========
+reached=2
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c3_ea_ctrl_s1/ea_fp2_static__r05.glitch1，重跑
+##### ea_fp2_static r05 (try 2) 03:13:52
+========== 闭环 ea_fp2_static__r05 @ floorplan2_static policy=runs/c3_ds1c/ctrl_s1 ==========
+reached=2
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/c3_ea_ctrl_s1/ea_fp2_static__r05.glitch2，重跑
+##### ea_fp2_static r05 (try 3) 03:16:12
+========== 闭环 ea_fp2_static__r05 @ floorplan2_static policy=runs/c3_ds1c/ctrl_s1 ==========
+reached=2
+===== eval batch c3_ea_ctrl_s1 完成 03:18:31 =====
+⚠️ g1_corridor_static__r02.glitch1: 仿真器 Q0 故障（contact=0），不计入 SR / Fréchet
+⚠️ g1_corridor_static__r02.glitch2: 仿真器 Q0 故障（contact=0），不计入 SR / Fréchet
+task=g1_corridor_static role=eval n=3 leg_SR=0.222 episode_SR=0.0 collision_rate=0.667 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=g1_corridor_static role=ref n=5 leg_SR=0.967 episode_SR=0.8 collision_rate=0.0 efficiency_median=0.996 frechet_vs_ref_median=0.678 frechet_n=6
+→ results/tables/c3_c1_traj_s0/exclude
+⚠️ c2_corridor_short__r03.glitch1: 仿真器 Q0 故障（contact=0），不计入 SR / Fréchet
+task=c2_corridor_short role=eval n=3 leg_SR=0.833 episode_SR=0.333 collision_rate=1.0 efficiency_median=0.968 frechet_vs_ref_median= frechet_n=0
+task=c2_corridor_short role=ref n=3 leg_SR=0.722 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c3_c2_traj_s0/exclude
+⚠️ ea_fp2_static__r01.glitch1: 仿真器 Q0 故障（contact=0），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r04.glitch1: 仿真器 Q0 故障（contact=0），不计入 SR / Fréchet
+task=ea_fp2_static role=eval n=5 leg_SR=0.6 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=ea_fp2_static role=ref n=3 leg_SR=0.556 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c3_ea_traj_s0/exclude
+⚠️ g1_corridor_static__r02.glitch1: 仿真器 Q0 故障（contact=0），不计入 SR / Fréchet
+⚠️ g1_corridor_static__r02.glitch2: 仿真器 Q0 故障（contact=0），不计入 SR / Fréchet
+task=g1_corridor_static role=eval n=3 leg_SR=0.222 episode_SR=0.0 collision_rate=0.667 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=g1_corridor_static role=ref n=5 leg_SR=0.967 episode_SR=0.8 collision_rate=0.0 efficiency_median=0.996 frechet_vs_ref_median=0.678 frechet_n=6
+→ results/tables/c3_c1_traj_s0/contact_fail
+⚠️ c2_corridor_short__r03.glitch1: 仿真器 Q0 故障（contact=0），不计入 SR / Fréchet
+task=c2_corridor_short role=eval n=3 leg_SR=0.833 episode_SR=0.333 collision_rate=1.0 efficiency_median=0.968 frechet_vs_ref_median= frechet_n=0
+task=c2_corridor_short role=ref n=3 leg_SR=0.722 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c3_c2_traj_s0/contact_fail
+⚠️ ea_fp2_static__r01.glitch1: 仿真器 Q0 故障（contact=0），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r04.glitch1: 仿真器 Q0 故障（contact=0），不计入 SR / Fréchet
+task=ea_fp2_static role=eval n=5 leg_SR=0.6 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=ea_fp2_static role=ref n=3 leg_SR=0.556 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c3_ea_traj_s0/contact_fail
+⚠️ g1_corridor_static__r01.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ g1_corridor_static__r01.glitch2: 仿真器 Q0 故障（contact=0），不计入 SR / Fréchet
+⚠️ g1_corridor_static__r01.glitch3: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+task=g1_corridor_static role=eval n=2 leg_SR=0.167 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=g1_corridor_static role=ref n=5 leg_SR=0.967 episode_SR=0.8 collision_rate=0.0 efficiency_median=0.996 frechet_vs_ref_median=0.678 frechet_n=6
+→ results/tables/c3_c1_ctrl_s0/exclude
+⚠️ c2_corridor_short__r01.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ c2_corridor_short__r01.glitch2: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ c2_corridor_short__r01.glitch3: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ c2_corridor_short__r03.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ c2_corridor_short__r03.glitch2: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+task=c2_corridor_short role=eval n=2 leg_SR=0.25 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=c2_corridor_short role=ref n=3 leg_SR=0.722 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c3_c2_ctrl_s0/exclude
+⚠️ ea_fp2_static__r01.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r01.glitch2: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r02.glitch1: 仿真器 Q0 故障（contact=0），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r03.glitch1: 仿真器 Q0 故障（contact=0），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r03.glitch2: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r05.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r05.glitch2: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r05.glitch3: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+task=ea_fp2_static role=eval n=4 leg_SR=0.333 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=ea_fp2_static role=ref n=3 leg_SR=0.556 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c3_ea_ctrl_s0/exclude
+task=g1_corridor_static role=eval n=3 leg_SR=0.111 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=g1_corridor_static role=ref n=5 leg_SR=0.967 episode_SR=0.8 collision_rate=0.0 efficiency_median=0.996 frechet_vs_ref_median=0.678 frechet_n=6
+→ results/tables/c3_c1_ctrl_s0/contact_fail
+task=c2_corridor_short role=eval n=3 leg_SR=0.167 episode_SR=0.0 collision_rate=0.667 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=c2_corridor_short role=ref n=3 leg_SR=0.722 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c3_c2_ctrl_s0/contact_fail
+⚠️ ea_fp2_static__r02.glitch1: 仿真器 Q0 故障（contact=0），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r03.glitch1: 仿真器 Q0 故障（contact=0），不计入 SR / Fréchet
+task=ea_fp2_static role=eval n=5 leg_SR=0.333 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=ea_fp2_static role=ref n=3 leg_SR=0.556 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c3_ea_ctrl_s0/contact_fail
+⚠️ g1_corridor_static__r02.glitch1: 仿真器 Q0 故障（contact=0），不计入 SR / Fréchet
+task=g1_corridor_static role=eval n=3 leg_SR=0.444 episode_SR=0.333 collision_rate=1.0 efficiency_median=1.006 frechet_vs_ref_median=2.271 frechet_n=4
+task=g1_corridor_static role=ref n=5 leg_SR=0.967 episode_SR=0.8 collision_rate=0.0 efficiency_median=0.996 frechet_vs_ref_median=0.678 frechet_n=6
+→ results/tables/c3_c1_traj_s1/exclude
+task=c2_corridor_short role=eval n=3 leg_SR=0.611 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=c2_corridor_short role=ref n=3 leg_SR=0.722 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c3_c2_traj_s1/exclude
+⚠️ ea_fp2_static__r02.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+task=ea_fp2_static role=eval n=5 leg_SR=0.4 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=ea_fp2_static role=ref n=3 leg_SR=0.556 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c3_ea_traj_s1/exclude
+⚠️ g1_corridor_static__r02.glitch1: 仿真器 Q0 故障（contact=0），不计入 SR / Fréchet
+task=g1_corridor_static role=eval n=3 leg_SR=0.444 episode_SR=0.333 collision_rate=1.0 efficiency_median=1.006 frechet_vs_ref_median=2.271 frechet_n=4
+task=g1_corridor_static role=ref n=5 leg_SR=0.967 episode_SR=0.8 collision_rate=0.0 efficiency_median=0.996 frechet_vs_ref_median=0.678 frechet_n=6
+→ results/tables/c3_c1_traj_s1/contact_fail
+task=c2_corridor_short role=eval n=3 leg_SR=0.611 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=c2_corridor_short role=ref n=3 leg_SR=0.722 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c3_c2_traj_s1/contact_fail
+task=ea_fp2_static role=eval n=5 leg_SR=0.367 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=ea_fp2_static role=ref n=3 leg_SR=0.556 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c3_ea_traj_s1/contact_fail
+task=g1_corridor_static role=eval n=3 leg_SR=0.167 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=g1_corridor_static role=ref n=5 leg_SR=0.967 episode_SR=0.8 collision_rate=0.0 efficiency_median=0.996 frechet_vs_ref_median=0.678 frechet_n=6
+→ results/tables/c3_c1_ctrl_s1/exclude
+task=c2_corridor_short role=eval n=3 leg_SR=0.167 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=c2_corridor_short role=ref n=3 leg_SR=0.722 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c3_c2_ctrl_s1/exclude
+⚠️ ea_fp2_static__r05.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r05.glitch2: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+task=ea_fp2_static role=eval n=5 leg_SR=0.333 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=ea_fp2_static role=ref n=3 leg_SR=0.556 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c3_ea_ctrl_s1/exclude
+task=g1_corridor_static role=eval n=3 leg_SR=0.167 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=g1_corridor_static role=ref n=5 leg_SR=0.967 episode_SR=0.8 collision_rate=0.0 efficiency_median=0.996 frechet_vs_ref_median=0.678 frechet_n=6
+→ results/tables/c3_c1_ctrl_s1/contact_fail
+task=c2_corridor_short role=eval n=3 leg_SR=0.167 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=c2_corridor_short role=ref n=3 leg_SR=0.722 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c3_c2_ctrl_s1/contact_fail
+task=ea_fp2_static role=eval n=5 leg_SR=0.333 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=ea_fp2_static role=ref n=3 leg_SR=0.556 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/c3_ea_ctrl_s1/contact_fail
+===== C3 ALL DONE Sun 20 Dec 2026 03:19:32 AM JST =====

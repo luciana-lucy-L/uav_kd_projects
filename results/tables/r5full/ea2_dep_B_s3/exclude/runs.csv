@@ -1,0 +1,10 @@
+episode,role,sim_glitch,contact_glitch,task,world,policy,reached,n_goals,all_reached,path_m,optimal_m,efficiency,min_clear_m,collision,flight_wall_s,scored
+ea2_fp2_static__r01.glitch1,eval,1,0,ea2_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r5_rec/dep_depth_s3,0,6,0,1.9,46.8,,0.6,0,101,0
+ea2_fp2_static__r01,eval,0,,ea2_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r5_rec/dep_depth_s3,5,6,0,47.6,46.8,,0.22,1,103,1
+ea2_fp2_static__r02,eval,0,,ea2_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r5_rec/dep_depth_s3,6,6,1,55.5,46.8,1.186,0.2,1,114,1
+ea2_fp2_static__r03.glitch1,eval,1,0,ea2_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r5_rec/dep_depth_s3,3,6,0,31.2,46.8,,0.2,1,109,0
+ea2_fp2_static__r03,eval,0,,ea2_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r5_rec/dep_depth_s3,6,6,1,56.1,46.8,1.198,0.2,1,116,1
+ea2_fp2_static__r04.glitch1,eval,1,0,ea2_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r5_rec/dep_depth_s3,2,6,0,26.2,46.8,,0.14,1,108,0
+ea2_fp2_static__r04,eval,0,,ea2_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r5_rec/dep_depth_s3,6,6,1,55.0,46.8,1.174,0.28,0,112,1
+ea2_fp2_static__r05.glitch1,eval,1,0,ea2_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r5_rec/dep_depth_s3,2,6,0,23.6,46.8,,0.22,1,106,0
+ea2_fp2_static__r05,eval,0,,ea2_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r5_rec/dep_depth_s3,5,6,0,47.2,46.8,,0.22,1,104,1

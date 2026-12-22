@@ -1,0 +1,22 @@
+##### ea_ctrl_clean 16:40:21
+========== 闭环 ea_ctrl_clean @ floorplan2_static policy=runs/r2_arms_9k/ctrl_s0 ==========
+reached=2
+-rw-rw-r-- 1 l l 64255126 Dec 20 16:43 /home/l/uav_kd_project/results/deployment/demo_c/ea_ctrl_clean/demo.bag
+##### ea_ctrl_blur3 16:43:21
+========== 闭环 ea_ctrl_blur3 @ floorplan2_static policy=runs/r3_perturb/ctrl_blur3_s0 ==========
+reached=0
+-rw-rw-r-- 1 l l 55108756 Dec 20 16:45 /home/l/uav_kd_project/results/deployment/demo_c/ea_ctrl_blur3/demo.bag
+##### c2_traj_clean 16:45:49
+========== 闭环 c2_traj_clean @ corridor_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=5
+-rw-rw-r-- 1 l l 81588818 Dec 20 16:47 /home/l/uav_kd_project/results/deployment/demo_c/c2_traj_clean/demo.bag
+##### c2_traj_blur3 16:48:09
+========== 闭环 c2_traj_blur3 @ corridor_static policy=runs/c4_perturb/traj_blur3_s0 ==========
+reached=1
+-rw-rw-r-- 1 l l 73562729 Dec 20 16:50 /home/l/uav_kd_project/results/deployment/demo_c/c2_traj_blur3/demo.bag
+===== DEMO C FLIGHTS DONE Sun 20 Dec 2026 04:50:28 PM JST =====
+→ results/figures/report_site/media/ea_ctrl_clean.mp4  (1380 frames, 137.9 s sim) 
+→ results/figures/report_site/media/ea_ctrl_blur3.mp4  (1063 frames, 106.7 s sim) 
+→ results/figures/report_site/media/c2_traj_clean.mp4  (1006 frames, 99.6 s sim) 
+→ results/figures/report_site/media/c2_traj_blur3.mp4  (981 frames, 97.6 s sim) 
+===== DEMO C ALL DONE Sun 20 Dec 2026 04:51:42 PM JST =====

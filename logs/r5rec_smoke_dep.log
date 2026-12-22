@@ -1,0 +1,4 @@
+##### probe_ea2_leg1 r01 (try 1) 16:33:31
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r5_rec/dep_depth_s0 ==========
+reached=1
+===== eval batch r5rec_smoke_dep 完成 16:34:41 =====

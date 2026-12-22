@@ -1,0 +1,10 @@
+##### fp3s_smoke3 r01 (try 1) 12:50:06
+========== 闭环 fp3s_smoke3__r01 @ floorplan3_static policy=runs/ds1_lc_full/v99_s0 ==========
+reached=3
+##### fp3s_smoke3 r02 (try 1) 12:51:35
+========== 闭环 fp3s_smoke3__r02 @ floorplan3_static policy=runs/ds1_lc_full/v99_s0 ==========
+reached=3
+##### fp3s_smoke3 r03 (try 1) 12:53:04
+========== 闭环 fp3s_smoke3__r03 @ floorplan3_static policy=runs/ds1_lc_full/v99_s0 ==========
+reached=3
+===== eval batch smoke_student_v99s0 完成 12:54:33 =====

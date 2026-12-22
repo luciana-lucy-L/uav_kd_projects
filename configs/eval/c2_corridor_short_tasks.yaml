@@ -1,0 +1,93 @@
+frozen: '2026-12-07'
+experiment: E-a′ (41_diagnostics §6.4)
+rule: seed=0; clearance>=1.0 m; >=0.5 m from all 1 floorplan2 training goals; 3.0<=leg<=8.0
+  m; >=2.0 m from earlier goals; optimal/straight<=1.6; prefer legs whose straight
+  line hits an obstacle
+world: corridor/corridor_static.world
+spawn:
+- 0.0
+- 0.0
+goals:
+- - 7.3
+  - 1.4
+- - 3.1
+  - 0.5
+- - 10.0
+  - 1.1
+- - 13.8
+  - -1.4
+- - 19.2
+  - 1.4
+- - 24.3
+  - -0.1
+goals_arg: 7.3,1.4 3.1,0.5 10.0,1.1 13.8,-1.4 19.2,1.4 24.3,-0.1
+n_blocked_legs: 5
+criterion_blocked_legs: '>= 4'
+legs:
+- leg: 1
+  start:
+  - 0.0
+  - 0.0
+  goal:
+  - 7.3
+  - 1.4
+  straight_m: 7.43
+  optimal_m: 7.88
+  straight_line_clearance_m: 0.0
+  nearest_training_goal_m: 1414213556.22
+- leg: 2
+  start:
+  - 7.3
+  - 1.4
+  goal:
+  - 3.1
+  - 0.5
+  straight_m: 4.3
+  optimal_m: 4.82
+  straight_line_clearance_m: 0.0
+  nearest_training_goal_m: 1414213559.83
+- leg: 3
+  start:
+  - 3.1
+  - 0.5
+  goal:
+  - 10.0
+  - 1.1
+  straight_m: 6.93
+  optimal_m: 7.4
+  straight_line_clearance_m: 0.0
+  nearest_training_goal_m: 1414213554.52
+- leg: 4
+  start:
+  - 10.0
+  - 1.1
+  goal:
+  - 13.8
+  - -1.4
+  straight_m: 4.55
+  optimal_m: 4.84
+  straight_line_clearance_m: 1.0
+  nearest_training_goal_m: 1414213553.6
+- leg: 5
+  start:
+  - 13.8
+  - -1.4
+  goal:
+  - 19.2
+  - 1.4
+  straight_m: 6.08
+  optimal_m: 6.62
+  straight_line_clearance_m: 0.0
+  nearest_training_goal_m: 1414213547.81
+- leg: 6
+  start:
+  - 19.2
+  - 1.4
+  goal:
+  - 24.3
+  - -0.1
+  straight_m: 5.32
+  optimal_m: 5.72
+  straight_line_clearance_m: 0.0
+  nearest_training_goal_m: 1414213545.26
+policy: Generated before any E-a′ flight. Do not edit after flights start.

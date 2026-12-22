@@ -1,0 +1,26 @@
+========== 影子教师 s0__fp2__a @ floorplan2_static policy=/home/l/uav_kd_project/runs/c3_ds1c/traj_s0 ==========
+========== 影子教师 s0__fp2__b @ floorplan2_static policy=/home/l/uav_kd_project/runs/c3_ds1c/traj_s0 ==========
+reached=3
+========== 影子教师 s0__cor__a @ corridor_static policy=/home/l/uav_kd_project/runs/c3_ds1c/traj_s0 ==========
+reached=4
+dumped /home/l/uav_kd_project/data/raw/dagger_s0b/s0__cor__a
+Traceback (most recent call last):
+  File "kd_uav/eval/shadow_check.py", line 111, in <module>
+    dump(ep); print('dumped', ep)
+  File "kd_uav/eval/shadow_check.py", line 41, in dump
+    plan_n=np.array([len(P) for _, P in plans]), plan_pts=np.concatenate([P for _, P in plans]),
+  File "<__array_function__ internals>", line 5, in concatenate
+ValueError: need at least one array to concatenate
+dumped /home/l/uav_kd_project/data/raw/dagger_s0b/s0__fp2__b
+{'ep': 's0__cor__a', 'n_plans': 45, 'off_med': 0.033318357284443524, 'fresh': 0.8345864661654135, 'n_stuck': 1, 'stuck_good': 0, 'q0': False} | 通过 (a) off<0.15: True (b) fresh≥0.8: True
+Traceback (most recent call last):
+  File "kd_uav/eval/shadow_check.py", line 118, in <module>
+    r = check(ep, tm)
+  File "kd_uav/eval/shadow_check.py", line 70, in check
+    plans, od = load(ep)
+  File "kd_uav/eval/shadow_check.py", line 46, in load
+    z = np.load(Path(ep) / 'shadow_plan.npz')
+  File "/home/l/miniconda3/envs/dbc241/lib/python3.8/site-packages/numpy/lib/npyio.py", line 405, in load
+    fid = stack.enter_context(open(os_fspath(file), "rb"))
+FileNotFoundError: [Errno 2] No such file or directory: '/home/l/uav_kd_project/data/raw/dagger_s0b/s0__fp2__a/shadow_plan.npz'
+===== R5S0B ALL DONE Sun 20 Dec 2026 08:57:14 PM JST =====

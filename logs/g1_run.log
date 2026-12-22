@@ -1,0 +1,153 @@
+##### g1_corridor_static r01 (try 1) 16:00:15
+========== 闭环 g1_corridor_static__r01 @ corridor_static policy=straight ==========
+reached=2
+##### g1_corridor_static r02 (try 1) 16:03:05
+========== 闭环 g1_corridor_static__r02 @ corridor_static policy=straight ==========
+reached=2
+##### g1_corridor_static r03 (try 1) 16:05:52
+========== 闭环 g1_corridor_static__r03 @ corridor_static policy=straight ==========
+reached=2
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/g1_straight/g1_corridor_static__r03.glitch1，重跑
+##### g1_corridor_static r03 (try 2) 16:08:35
+========== 闭环 g1_corridor_static__r03 @ corridor_static policy=straight ==========
+reached=2
+##### g1_corridor_dyn9 r01 (try 1) 16:11:29
+========== 闭环 g1_corridor_dyn9__r01 @ corridor_dyn9 policy=straight ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/g1_straight/g1_corridor_dyn9__r01.glitch1，重跑
+##### g1_corridor_dyn9 r01 (try 2) 16:13:49
+========== 闭环 g1_corridor_dyn9__r01 @ corridor_dyn9 policy=straight ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/g1_straight/g1_corridor_dyn9__r01.glitch2，重跑
+##### g1_corridor_dyn9 r01 (try 3) 16:16:32
+========== 闭环 g1_corridor_dyn9__r01 @ corridor_dyn9 policy=straight ==========
+reached=0
+##### g1_corridor_dyn9 r02 (try 1) 16:19:12
+========== 闭环 g1_corridor_dyn9__r02 @ corridor_dyn9 policy=straight ==========
+reached=0
+##### g1_corridor_dyn9 r03 (try 1) 16:21:53
+========== 闭环 g1_corridor_dyn9__r03 @ corridor_dyn9 policy=straight ==========
+reached=0
+===== eval batch g1_straight 完成 16:24:37 =====
+##### g1_corridor_static r01 (try 1) 16:24:37
+========== 闭环 g1_corridor_static__r01 @ corridor_static policy=teacher ==========
+reached=6
+##### g1_corridor_static r02 (try 1) 16:27:16
+========== 闭环 g1_corridor_static__r02 @ corridor_static policy=teacher ==========
+reached=6
+##### g1_corridor_static r03 (try 1) 16:29:54
+========== 闭环 g1_corridor_static__r03 @ corridor_static policy=teacher ==========
+reached=6
+##### g1_corridor_static r04 (try 1) 16:32:33
+========== 闭环 g1_corridor_static__r04 @ corridor_static policy=teacher ==========
+reached=6
+##### g1_corridor_static r05 (try 1) 16:35:11
+========== 闭环 g1_corridor_static__r05 @ corridor_static policy=teacher ==========
+reached=5
+##### g1_corridor_dyn9 r01 (try 1) 16:37:53
+========== 闭环 g1_corridor_dyn9__r01 @ corridor_dyn9 policy=teacher ==========
+reached=4
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/g1_teacher/g1_corridor_dyn9__r01.glitch1，重跑
+##### g1_corridor_dyn9 r01 (try 2) 16:40:15
+========== 闭环 g1_corridor_dyn9__r01 @ corridor_dyn9 policy=teacher ==========
+reached=5
+##### g1_corridor_dyn9 r02 (try 1) 16:43:01
+========== 闭环 g1_corridor_dyn9__r02 @ corridor_dyn9 policy=teacher ==========
+reached=5
+##### g1_corridor_dyn9 r03 (try 1) 16:45:16
+========== 闭环 g1_corridor_dyn9__r03 @ corridor_dyn9 policy=teacher ==========
+reached=5
+##### g1_corridor_dyn9 r04 (try 1) 16:47:30
+========== 闭环 g1_corridor_dyn9__r04 @ corridor_dyn9 policy=teacher ==========
+reached=5
+##### g1_corridor_dyn9 r05 (try 1) 16:50:07
+========== 闭环 g1_corridor_dyn9__r05 @ corridor_dyn9 policy=teacher ==========
+reached=6
+===== eval batch g1_teacher 完成 16:52:42 =====
+##### g1_corridor_static r01 (try 1) 16:52:42
+========== 闭环 g1_corridor_static__r01 @ corridor_static policy=runs/ds1_lc_full_9k/v99_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/g1_v99s0/g1_corridor_static__r01.glitch1，重跑
+##### g1_corridor_static r01 (try 2) 16:55:07
+========== 闭环 g1_corridor_static__r01 @ corridor_static policy=runs/ds1_lc_full_9k/v99_s0 ==========
+reached=1
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/g1_v99s0/g1_corridor_static__r01.glitch2，重跑
+##### g1_corridor_static r01 (try 3) 16:58:44
+========== 闭环 g1_corridor_static__r01 @ corridor_static policy=runs/ds1_lc_full_9k/v99_s0 ==========
+reached=1
+##### g1_corridor_static r02 (try 1) 17:02:15
+========== 闭环 g1_corridor_static__r02 @ corridor_static policy=runs/ds1_lc_full_9k/v99_s0 ==========
+reached=2
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/g1_v99s0/g1_corridor_static__r02.glitch1，重跑
+##### g1_corridor_static r02 (try 2) 17:05:03
+========== 闭环 g1_corridor_static__r02 @ corridor_static policy=runs/ds1_lc_full_9k/v99_s0 ==========
+reached=2
+##### g1_corridor_static r03 (try 1) 17:08:17
+========== 闭环 g1_corridor_static__r03 @ corridor_static policy=runs/ds1_lc_full_9k/v99_s0 ==========
+reached=1
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/g1_v99s0/g1_corridor_static__r03.glitch1，重跑
+##### g1_corridor_static r03 (try 2) 17:11:18
+========== 闭环 g1_corridor_static__r03 @ corridor_static policy=runs/ds1_lc_full_9k/v99_s0 ==========
+reached=2
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/g1_v99s0/g1_corridor_static__r03.glitch2，重跑
+##### g1_corridor_static r03 (try 3) 17:14:20
+========== 闭环 g1_corridor_static__r03 @ corridor_static policy=runs/ds1_lc_full_9k/v99_s0 ==========
+reached=2
+##### g1_corridor_dyn9 r01 (try 1) 17:17:45
+========== 闭环 g1_corridor_dyn9__r01 @ corridor_dyn9 policy=runs/ds1_lc_full_9k/v99_s0 ==========
+reached=1
+##### g1_corridor_dyn9 r02 (try 1) 17:20:37
+========== 闭环 g1_corridor_dyn9__r02 @ corridor_dyn9 policy=runs/ds1_lc_full_9k/v99_s0 ==========
+reached=1
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/g1_v99s0/g1_corridor_dyn9__r02.glitch1，重跑
+##### g1_corridor_dyn9 r02 (try 2) 17:23:10
+========== 闭环 g1_corridor_dyn9__r02 @ corridor_dyn9 policy=runs/ds1_lc_full_9k/v99_s0 ==========
+reached=1
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/g1_v99s0/g1_corridor_dyn9__r02.glitch2，重跑
+##### g1_corridor_dyn9 r02 (try 3) 17:25:46
+========== 闭环 g1_corridor_dyn9__r02 @ corridor_dyn9 policy=runs/ds1_lc_full_9k/v99_s0 ==========
+reached=2
+##### g1_corridor_dyn9 r03 (try 1) 17:29:25
+========== 闭环 g1_corridor_dyn9__r03 @ corridor_dyn9 policy=runs/ds1_lc_full_9k/v99_s0 ==========
+reached=2
+===== eval batch g1_v99s0 完成 17:33:06 =====
+##### g1_corridor_static r01 (try 1) 17:33:06
+========== 闭环 g1_corridor_static__r01 @ corridor_static policy=runs/ds1_lc_full_9k/v99_s1 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/g1_v99s1/g1_corridor_static__r01.glitch1，重跑
+##### g1_corridor_static r01 (try 2) 17:35:52
+========== 闭环 g1_corridor_static__r01 @ corridor_static policy=runs/ds1_lc_full_9k/v99_s1 ==========
+reached=1
+##### g1_corridor_static r02 (try 1) 17:39:01
+========== 闭环 g1_corridor_static__r02 @ corridor_static policy=runs/ds1_lc_full_9k/v99_s1 ==========
+reached=1
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/g1_v99s1/g1_corridor_static__r02.glitch1，重跑
+##### g1_corridor_static r02 (try 2) 17:42:16
+========== 闭环 g1_corridor_static__r02 @ corridor_static policy=runs/ds1_lc_full_9k/v99_s1 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/g1_v99s1/g1_corridor_static__r02.glitch2，重跑
+##### g1_corridor_static r02 (try 3) 17:44:54
+========== 闭环 g1_corridor_static__r02 @ corridor_static policy=runs/ds1_lc_full_9k/v99_s1 ==========
+reached=0
+##### g1_corridor_static r03 (try 1) 17:47:45
+========== 闭环 g1_corridor_static__r03 @ corridor_static policy=runs/ds1_lc_full_9k/v99_s1 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/g1_v99s1/g1_corridor_static__r03.glitch1，重跑
+##### g1_corridor_static r03 (try 2) 17:50:17
+========== 闭环 g1_corridor_static__r03 @ corridor_static policy=runs/ds1_lc_full_9k/v99_s1 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/g1_v99s1/g1_corridor_static__r03.glitch2，重跑
+##### g1_corridor_static r03 (try 3) 17:52:58
+========== 闭环 g1_corridor_static__r03 @ corridor_static policy=runs/ds1_lc_full_9k/v99_s1 ==========
+reached=0
+##### g1_corridor_dyn9 r01 (try 1) 17:55:34
+========== 闭环 g1_corridor_dyn9__r01 @ corridor_dyn9 policy=runs/ds1_lc_full_9k/v99_s1 ==========
+reached=0
+##### g1_corridor_dyn9 r02 (try 1) 17:58:18
+========== 闭环 g1_corridor_dyn9__r02 @ corridor_dyn9 policy=runs/ds1_lc_full_9k/v99_s1 ==========
+reached=0
+##### g1_corridor_dyn9 r03 (try 1) 18:01:01
+========== 闭环 g1_corridor_dyn9__r03 @ corridor_dyn9 policy=runs/ds1_lc_full_9k/v99_s1 ==========
+reached=0
+===== eval batch g1_v99s1 完成 18:03:39 =====
+===== G1 ALL DONE Thu 03 Dec 2026 06:03:39 PM JST =====

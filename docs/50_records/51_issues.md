@@ -5,6 +5,52 @@
 
 ---
 
+## 2026-12-18 — `pkill -f "bash logs/r3_run.sh"` 杀掉了发出命令的 shell 自己
+
+- **现象**：想停掉排队等待中的 `r3_run.sh`，同一条 Bash 命令里后续的 sed（生成 cp3_run.sh）全部没执行，退出码 144。
+- **根因**：`pkill -f` 匹配完整命令行；发出命令的 shell 的命令行里也含这个字符串，于是把自己也杀了。
+- **修复**：用 `pgrep` 先拿 PID 再 `kill <pid>`，或者让 pkill 单独成一条命令。r3_run.sh 当时只在 until 循环里等，没有损失。
+
+---
+
+## 2026-12-08 — R2 ctrl 标签含 NaN ⇒ 首批四臂训练权重全部变 NaN
+
+- **现象**：`train_ds1_arms.py --arm ctrl` 第 4000 步起日志间歇出现 nan，最终权重 NaN，推理输出全 NaN。
+- **根因**：`data/raw/ds1/train__square-dyn7__r11/L5_control/target_state.csv` 第 1662、1663 行**时间戳重复**（71.472），
+  `np.gradient(yaw, t)` 除零 ⇒ 4 帧 yaw_rate 标签为 NaN，`np.clip` 不处理 NaN。和 12-02 的 Q0（CERLAB 在 dt=0 时算出 NaN）是同一类问题：原始记录里可能有 dt=0。
+- **修复**：`build_ds1_ctrl_labels.py` 先按 timestamp 去重（保留首条），写盘前断言全部有限；`train_ds1_arms.py` 加载时再断言一次。
+  失败的模型保留在 `runs/r2_arms_9k_nan_failed/`。
+- **教训**：任何对原始时间序列做差分的标签构造，都要先去重 / 断言 dt > 0。
+
+## 2026-12-02 — ⭐ 仿真器 Q0 故障（位姿突变 (0,0,0)）根因：CERLAB tracking_controller 在 dt=0 时算出 NaN
+
+**症状**：闭环冒烟中学生 7/7 次飞行触发 Q0（教师同任务 0/1）；飞行平稳（倾角 ≤4°、离墙 ≥0.9 m）时位姿瞬间变成 (0,0,0)、odom 速度 NaN。
+**录包证据**（`results/deployment/_dev/bagdiag/diag.bag`）：学生发的 `target_state` 全程有限、平滑；**`cmd_acc`（tracking_controller 输出）先于 odom 22 ms 变 NaN**；
+首个 NaN 恰在**首个时间戳重复的控制周期**（18.241 → 漏 18.251 → 18.261 ×2）。
+**原因**：`trackingController.cpp:452` `deltaPosError_ = (positionError − prevPosError_) / deltaTime_`；100 Hz 定时器在负载下追赶、同一仿真时刻触发两次 ⇒ dt=0 ⇒ NaN
+⇒ `cmd_acc` NaN ⇒ 插件状态崩溃。[因果，n=1 次录包]；与 10-28 条「损坏前一帧 target_state 完全正常」一致——NaN 不在指令里，在跟踪器内部。
+**推论（待验证）**：教师 ds1 的 23% Q0 率很可能同一机制（教师也走同一跟踪器）。Update condition：录一次教师 Q0 包，若首个 NaN 不在 dt=0 周期上 ⇒ 教师故障另有原因。
+**缓解**（不改 CERLAB 源码）：学生节点 `torch.set_num_threads(1)`、`cv2.setNumThreads(1)`、launch 里 `OMP/MKL_NUM_THREADS=1`，减轻 CPU 负载、少追赶 ⇒ 之后 3/3 无故障。
+`closed_loop_metrics.sim_glitch()` 识别 Q0；`run_eval_batch.sh` 遇 Q0 把目录改名 `.glitchN` 留档并重跑（≤3 次），Q0 episode 不进 SR。
+⚠️ 评测时不要并行跑 GPU 训练 / 其他重负载：负载 ↑ ⇒ Q0 ↑，且 Q0 率与被测策略相关时会偏置 SR。
+
+---
+
+## 2026-12-02 — 学生路点 → 速度不能按 bspline timestep（0.1 s/点）换算
+
+**症状**：按 0.1 s/点换算，学生飞 1.2–1.5 m/s；教师实际 `target_state` 速度中位 0.77 m/s。
+**原因**：L4 路点点距 ≈0.133 m，但教师下发速度 ≈ 点距 / 0.178 s，不是 / 0.1 s（规划路径采样与执行时间参数化不一致，原因未查）。
+**修复**：`student_goal_traj_node.py` `~sec_per_point=0.178`（79 条 train、76 025 帧「点距 / target_state 速度」中位，IQR 0.152–0.216）。
+（当时怀疑速度诱发 Q0，按 0.178 重跑仍 3/3 故障 ⇒ 速度不是 Q0 的原因，见上条。）
+
+---
+
+## 2026-12-02 — catkin devel 转发脚本用系统 python 启动节点 ⇒ 学生节点 `No module named 'torch'`
+
+**修复**：`student_eval.launch` 的节点加 `launch-prefix="/home/l/miniconda3/envs/dbc241/bin/python3"`（shebang 在 devel 转发脚本里不生效）。
+
+---
+
 ## 2026-11-18 — L5 `target_state.csv` 的 `yaw_rate` 列不能当标签
 
 **症状**：ds1 train 保留帧 yaw_rate 标准差 3.9 rad/s，p99 7.2、最大 183 rad/s；CERLAB `desired_angular_velocity` 只有 0.5 rad/s。
@@ -562,3 +608,24 @@ B 组开启后，目标偏航由 `atan2(vel(1), vel(0))` 决定。UAV 减速时�
 
 **修复**：三个 workspace source 完之后手动补回（照抄 `launch_collector.sh` 的五行 export）。
 **预防**：任何同时用到 cerlab_ws 和 ros_ws 的终端，都用同一段 env 片段，不要临时拼。
+
+## 2026-12-16 — run_eval_batch.sh 续跑时 Q0 留档会撞名
+
+- **现象**：（预防性发现，未实际发生）Q0 重跑时把 episode 移到 `<out>.glitch<try>`，try 每次从 1 开始。续跑同一个 slot 时（bc_s1 r02 在 12-08 已有 .glitch1–3），`mv` 会把新目录塞进已有的 `.glitch1/` 里面。
+- **修复**：改为取下一个不存在的编号。
+
+## 2026-12-19 — trajv 干净闭环几乎每次 2.7 m 内仿真器 Q0，扰动组正常（R3-D10/D11）
+
+- 现象：`logs/tv_run.sh` 中训练结束后紧接的干净飞行（r2_ea_trajv_s0/s1，22:04 起），s0 15 次尝试只有 2 次计分、s1 5 次，腿 SR 都是 0，路径长 0–3 m 就 Q0；同一模型随后的 noise / blur / dark 组（23:00 后）正常飞，SR 0.25–0.50。
+- 两组 config 只差 `perturb` 键，模型文件同一个（软链接）。
+- 待查：同日重飞干净（`logs/tvc_run.sh`，00:50 起）。若重飞正常 ⇒ 首轮是训练刚结束后的仿真/GPU 状态问题，首轮作废、不删；若重飞仍 0 ⇒ 干净输入下 trajv 本身有问题（扰动反而救了它），R3-D10 判别失效。
+- **复查结果（01:23）**：同日重飞干净仍为 0（s0 4 次计分 / s1 5 次，共 12 次 Q0）⇒ 不是仿真状态问题，可复现。
+- 排除：部署节点干净/扰动两条图像路径相同（只多一次 `perturb.apply`，同为 uint8 → /255）；离线训练集帧上 trajv 干净误差与 TrajKD 相同（w9 0.171 vs 0.165 m）。
+- 未解释：为什么只有干净闭环在 0–3 m 内撞（多为起飞后第一个障碍）。没有继续追（支线，R3-D11）。
+
+
+## 2026-12-19 `pgrep -f` 又把自己的 shell 杀了
+
+- 现象：`P=$(pgrep -f "bash logs/c12_run.sh"); kill $P` 返回 exit 144，命令后半段没执行。
+- 原因：Bash 工具把整条命令放进 `bash -c '…'`，命令文本里含有同样的字符串，`pgrep -f` 同时匹配到了调用者自己的 shell。
+- 做法：用 `ps -eo pid,args | grep "logs/c12_run.sh" | grep -v grep` 先看，再按 PID 单独 kill；kill 与其他操作分两次调用。

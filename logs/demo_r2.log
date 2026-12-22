@@ -1,0 +1,37 @@
+##### demo teacher 16:15:51
+========== 闭环 teacher @ floorplan2_static policy=teacher ==========
+reached=5
+-rw-rw-r-- 1 l l 41266352 Dec 16 16:17 /home/l/uav_kd_project/results/deployment/demo_r2/teacher/demo.bag
+##### demo straight 16:17:50
+========== 闭环 straight @ floorplan2_static policy=straight ==========
+reached=0
+-rw-rw-r-- 1 l l 47581116 Dec 16 16:20 /home/l/uav_kd_project/results/deployment/demo_r2/straight/demo.bag
+##### demo trajkd 16:20:25
+========== 闭环 trajkd @ floorplan2_static policy=runs/ds1_lc_full_9k/v99_s0 ==========
+reached=4
+-rw-rw-r-- 1 l l 43373055 Dec 16 16:22 /home/l/uav_kd_project/results/deployment/demo_r2/trajkd/demo.bag
+##### demo ctrlkd 16:22:43
+========== 闭环 ctrlkd @ floorplan2_static policy=runs/r2_arms_9k/ctrl_s0 ==========
+reached=2
+-rw-rw-r-- 1 l l 47587507 Dec 16 16:24 /home/l/uav_kd_project/results/deployment/demo_r2/ctrlkd/demo.bag
+##### demo jointkd_trajhead 16:25:08
+========== 闭环 jointkd_trajhead @ floorplan2_static policy=runs/r2_arms_9k/joint_s0_trajhead ==========
+reached=0
+-rw-rw-r-- 1 l l 45302411 Dec 16 16:27 /home/l/uav_kd_project/results/deployment/demo_r2/jointkd_trajhead/demo.bag
+##### demo jointkd_ctrlhead 16:27:33
+========== 闭环 jointkd_ctrlhead @ floorplan2_static policy=runs/r2_arms_9k/joint_s0 ==========
+reached=2
+-rw-rw-r-- 1 l l 49998562 Dec 16 16:30 /home/l/uav_kd_project/results/deployment/demo_r2/jointkd_ctrlhead/demo.bag
+##### demo bc 16:30:13
+========== 闭环 bc @ floorplan2_static policy=runs/r2_arms_9k/bc_s0 ==========
+reached=0
+-rw-rw-r-- 1 l l 56153028 Dec 16 16:32 /home/l/uav_kd_project/results/deployment/demo_r2/bc/demo.bag
+===== DEMO FLIGHTS DONE Wed 16 Dec 2026 04:32:49 PM JST =====
+→ results/videos/r2_arms/teacher.mp4  (771 frames, 76.3 s sim) 
+→ results/videos/r2_arms/straight.mp4  (1115 frames, 112.2 s sim) 
+→ results/videos/r2_arms/trajkd.mp4  (942 frames, 95.4 s sim) 
+→ results/videos/r2_arms/ctrlkd.mp4  (1023 frames, 102.0 s sim) 
+→ results/videos/r2_arms/jointkd_trajhead.mp4  (1028 frames, 102.4 s sim) 
+→ results/videos/r2_arms/jointkd_ctrlhead.mp4  (1160 frames, 117.5 s sim) 
+→ results/videos/r2_arms/bc.mp4  (1133 frames, 113.2 s sim) 
+===== DEMO ALL DONE Wed 16 Dec 2026 04:34:15 PM JST =====

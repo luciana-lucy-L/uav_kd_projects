@@ -1,0 +1,258 @@
+kd_uav/train/train_ds1_traj.py:133: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=device.type == 'cuda')
+runs/eb_holdout_9k/v99_s0: train 75 eps / 13802 frames, val 2484 frames
+{'step': 100, 'loss': 0.13399, 'sec': 5.3}
+{'step': 200, 'loss': 0.10524, 'sec': 10.1}
+{'step': 300, 'loss': 0.05688, 'sec': 15.1}
+{'step': 400, 'loss': 0.08231, 'sec': 20.2}
+{'step': 500, 'loss': 0.05194, 'sec': 25.1}
+{'step': 600, 'loss': 0.02599, 'sec': 29.9}
+{'step': 700, 'loss': 0.07288, 'sec': 34.8}
+{'step': 800, 'loss': 0.12933, 'sec': 39.6}
+{'step': 900, 'loss': 0.09909, 'sec': 44.7}
+{'step': 1000, 'loss': 0.08929, 'sec': 49.7}
+{'step': 1100, 'loss': 0.05328, 'sec': 54.5}
+{'step': 1200, 'loss': 0.04904, 'sec': 59.3}
+{'step': 1300, 'loss': 0.04779, 'sec': 64.2}
+{'step': 1400, 'loss': 0.0254, 'sec': 69.1}
+{'step': 1500, 'loss': 0.02793, 'sec': 74.0}
+{'step': 1600, 'loss': 0.02386, 'sec': 78.8}
+{'step': 1700, 'loss': 0.04253, 'sec': 83.6}
+{'step': 1800, 'loss': 0.02834, 'sec': 88.4}
+{'step': 1900, 'loss': 0.0563, 'sec': 93.3}
+{'step': 2000, 'loss': 0.02613, 'sec': 98.5}
+{'step': 2100, 'loss': 0.04038, 'sec': 103.6}
+{'step': 2200, 'loss': 0.02055, 'sec': 108.8}
+{'step': 2300, 'loss': 0.05136, 'sec': 114.1}
+{'step': 2400, 'loss': 0.01496, 'sec': 119.2}
+{'step': 2500, 'loss': 0.02342, 'sec': 124.3}
+{'step': 2600, 'loss': 0.04249, 'sec': 129.3}
+{'step': 2700, 'loss': 0.02211, 'sec': 134.4}
+{'step': 2800, 'loss': 0.02324, 'sec': 139.5}
+{'step': 2900, 'loss': 0.01895, 'sec': 144.6}
+{'step': 3000, 'loss': 0.04282, 'sec': 149.7}
+{'step': 3100, 'loss': 0.0438, 'sec': 154.8}
+{'step': 3200, 'loss': 0.03146, 'sec': 159.8}
+{'step': 3300, 'loss': 0.01524, 'sec': 164.9}
+{'step': 3400, 'loss': 0.01094, 'sec': 170.0}
+{'step': 3500, 'loss': 0.02796, 'sec': 175.1}
+{'step': 3600, 'loss': 0.01587, 'sec': 180.2}
+{'step': 3700, 'loss': 0.02625, 'sec': 185.3}
+{'step': 3800, 'loss': 0.0103, 'sec': 190.4}
+{'step': 3900, 'loss': 0.02077, 'sec': 195.5}
+{'step': 4000, 'loss': 0.02314, 'sec': 200.6}
+{'step': 4100, 'loss': 0.00963, 'sec': 205.8}
+{'step': 4200, 'loss': 0.02019, 'sec': 210.9}
+{'step': 4300, 'loss': 0.01543, 'sec': 215.9}
+{'step': 4400, 'loss': 0.01799, 'sec': 220.9}
+{'step': 4500, 'loss': 0.03353, 'sec': 226.0}
+{'step': 4600, 'loss': 0.0143, 'sec': 231.1}
+{'step': 4700, 'loss': 0.02729, 'sec': 236.1}
+{'step': 4800, 'loss': 0.0117, 'sec': 241.2}
+{'step': 4900, 'loss': 0.01412, 'sec': 246.2}
+{'step': 5000, 'loss': 0.0156, 'sec': 251.3}
+{'step': 5100, 'loss': 0.02974, 'sec': 256.3}
+{'step': 5200, 'loss': 0.0179, 'sec': 261.4}
+{'step': 5300, 'loss': 0.01188, 'sec': 266.4}
+{'step': 5400, 'loss': 0.00693, 'sec': 271.5}
+{'step': 5500, 'loss': 0.01411, 'sec': 276.5}
+{'step': 5600, 'loss': 0.01967, 'sec': 281.5}
+{'step': 5700, 'loss': 0.01708, 'sec': 286.6}
+{'step': 5800, 'loss': 0.00997, 'sec': 291.7}
+{'step': 5900, 'loss': 0.01298, 'sec': 296.8}
+{'step': 6000, 'loss': 0.02412, 'sec': 301.8}
+{'step': 6100, 'loss': 0.01286, 'sec': 306.9}
+{'step': 6200, 'loss': 0.01018, 'sec': 312.0}
+{'step': 6300, 'loss': 0.01765, 'sec': 317.1}
+{'step': 6400, 'loss': 0.01322, 'sec': 322.1}
+{'step': 6500, 'loss': 0.01359, 'sec': 327.2}
+{'step': 6600, 'loss': 0.01429, 'sec': 332.3}
+{'step': 6700, 'loss': 0.01384, 'sec': 337.4}
+{'step': 6800, 'loss': 0.02768, 'sec': 342.5}
+{'step': 6900, 'loss': 0.01152, 'sec': 347.6}
+{'step': 7000, 'loss': 0.01298, 'sec': 352.6}
+{'step': 7100, 'loss': 0.01461, 'sec': 357.7}
+{'step': 7200, 'loss': 0.01377, 'sec': 362.8}
+{'step': 7300, 'loss': 0.00743, 'sec': 367.9}
+{'step': 7400, 'loss': 0.00622, 'sec': 373.0}
+{'step': 7500, 'loss': 0.00641, 'sec': 378.1}
+{'step': 7600, 'loss': 0.0071, 'sec': 383.2}
+{'step': 7700, 'loss': 0.0097, 'sec': 388.2}
+{'step': 7800, 'loss': 0.00817, 'sec': 393.3}
+{'step': 7900, 'loss': 0.0179, 'sec': 398.4}
+{'step': 8000, 'loss': 0.00687, 'sec': 403.5}
+{'step': 8100, 'loss': 0.00719, 'sec': 408.6}
+{'step': 8200, 'loss': 0.01268, 'sec': 413.6}
+{'step': 8300, 'loss': 0.0061, 'sec': 418.7}
+{'step': 8400, 'loss': 0.00987, 'sec': 423.8}
+{'step': 8500, 'loss': 0.00851, 'sec': 428.9}
+{'step': 8600, 'loss': 0.00704, 'sec': 434.0}
+{'step': 8700, 'loss': 0.01605, 'sec': 439.1}
+{'step': 8800, 'loss': 0.00648, 'sec': 444.2}
+{'step': 8900, 'loss': 0.00874, 'sec': 449.3}
+{'step': 9000, 'loss': 0.02587, 'sec': 454.4}
+{
+ "per_variant": 99,
+ "seed": 0,
+ "n_train_eps": 75,
+ "n_train_frames": 13802,
+ "train_sec": 455.0,
+ "val_clean": {
+  "n": 2138,
+  "ADE": 0.3118473291397095,
+  "FDE": 0.4119453430175781,
+  "turn_ADE": 0.6334606409072876,
+  "n_turn": 577,
+  "heading_amp_ratio": 0.9909734129905701,
+  "heading_r": 0.9915060871448633,
+  "n_heading": 2085
+ },
+ "val_all": {
+  "n": 2484,
+  "ADE": 0.3057500720024109,
+  "FDE": 0.4036003649234772,
+  "turn_ADE": 0.6284403800964355,
+  "n_turn": 666,
+  "heading_amp_ratio": 0.9902099370956421,
+  "heading_r": 0.9921584509838788,
+  "n_heading": 2422
+ }
+}
+kd_uav/train/train_ds1_traj.py:133: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=device.type == 'cuda')
+runs/eb_holdout_9k/v99_s1: train 75 eps / 13802 frames, val 2484 frames
+{'step': 100, 'loss': 0.12905, 'sec': 5.0}
+{'step': 200, 'loss': 0.08499, 'sec': 10.1}
+{'step': 300, 'loss': 0.07345, 'sec': 15.1}
+{'step': 400, 'loss': 0.06679, 'sec': 20.2}
+{'step': 500, 'loss': 0.09151, 'sec': 25.3}
+{'step': 600, 'loss': 0.05961, 'sec': 30.4}
+{'step': 700, 'loss': 0.05383, 'sec': 35.5}
+{'step': 800, 'loss': 0.07671, 'sec': 40.6}
+{'step': 900, 'loss': 0.07427, 'sec': 45.7}
+{'step': 1000, 'loss': 0.05284, 'sec': 50.8}
+{'step': 1100, 'loss': 0.04619, 'sec': 55.9}
+{'step': 1200, 'loss': 0.06101, 'sec': 61.0}
+{'step': 1300, 'loss': 0.05463, 'sec': 66.1}
+{'step': 1400, 'loss': 0.05902, 'sec': 71.2}
+{'step': 1500, 'loss': 0.0468, 'sec': 76.4}
+{'step': 1600, 'loss': 0.0192, 'sec': 81.5}
+{'step': 1700, 'loss': 0.02456, 'sec': 86.6}
+{'step': 1800, 'loss': 0.04272, 'sec': 91.7}
+{'step': 1900, 'loss': 0.033, 'sec': 96.8}
+{'step': 2000, 'loss': 0.04772, 'sec': 101.9}
+{'step': 2100, 'loss': 0.04906, 'sec': 107.0}
+{'step': 2200, 'loss': 0.04279, 'sec': 112.1}
+{'step': 2300, 'loss': 0.0584, 'sec': 117.2}
+{'step': 2400, 'loss': 0.03359, 'sec': 122.3}
+{'step': 2500, 'loss': 0.01982, 'sec': 127.4}
+{'step': 2600, 'loss': 0.02998, 'sec': 132.6}
+{'step': 2700, 'loss': 0.02764, 'sec': 137.7}
+{'step': 2800, 'loss': 0.03793, 'sec': 142.8}
+{'step': 2900, 'loss': 0.04, 'sec': 148.0}
+{'step': 3000, 'loss': 0.04221, 'sec': 153.1}
+{'step': 3100, 'loss': 0.01131, 'sec': 158.2}
+{'step': 3200, 'loss': 0.02844, 'sec': 163.4}
+{'step': 3300, 'loss': 0.03228, 'sec': 168.4}
+{'step': 3400, 'loss': 0.02924, 'sec': 173.6}
+{'step': 3500, 'loss': 0.03782, 'sec': 178.7}
+{'step': 3600, 'loss': 0.01483, 'sec': 183.8}
+{'step': 3700, 'loss': 0.02637, 'sec': 188.9}
+{'step': 3800, 'loss': 0.01493, 'sec': 194.1}
+{'step': 3900, 'loss': 0.01919, 'sec': 199.2}
+{'step': 4000, 'loss': 0.02137, 'sec': 204.4}
+{'step': 4100, 'loss': 0.04165, 'sec': 209.5}
+{'step': 4200, 'loss': 0.03535, 'sec': 214.6}
+{'step': 4300, 'loss': 0.01212, 'sec': 219.8}
+{'step': 4400, 'loss': 0.02117, 'sec': 224.9}
+{'step': 4500, 'loss': 0.01272, 'sec': 230.1}
+{'step': 4600, 'loss': 0.01186, 'sec': 235.2}
+{'step': 4700, 'loss': 0.01504, 'sec': 240.3}
+{'step': 4800, 'loss': 0.02328, 'sec': 245.5}
+{'step': 4900, 'loss': 0.01845, 'sec': 250.6}
+{'step': 5000, 'loss': 0.01725, 'sec': 255.7}
+{'step': 5100, 'loss': 0.03002, 'sec': 260.9}
+{'step': 5200, 'loss': 0.01423, 'sec': 266.3}
+{'step': 5300, 'loss': 0.02106, 'sec': 271.7}
+{'step': 5400, 'loss': 0.015, 'sec': 277.1}
+{'step': 5500, 'loss': 0.01555, 'sec': 282.5}
+{'step': 5600, 'loss': 0.00998, 'sec': 288.1}
+{'step': 5700, 'loss': 0.00941, 'sec': 294.3}
+{'step': 5800, 'loss': 0.02407, 'sec': 300.3}
+{'step': 5900, 'loss': 0.01048, 'sec': 306.8}
+{'step': 6000, 'loss': 0.01214, 'sec': 313.0}
+{'step': 6100, 'loss': 0.01184, 'sec': 318.8}
+{'step': 6200, 'loss': 0.01595, 'sec': 324.3}
+{'step': 6300, 'loss': 0.0163, 'sec': 329.6}
+{'step': 6400, 'loss': 0.00848, 'sec': 335.1}
+{'step': 6500, 'loss': 0.00922, 'sec': 340.7}
+{'step': 6600, 'loss': 0.00825, 'sec': 346.0}
+{'step': 6700, 'loss': 0.00981, 'sec': 351.4}
+{'step': 6800, 'loss': 0.01753, 'sec': 356.9}
+{'step': 6900, 'loss': 0.00861, 'sec': 362.4}
+{'step': 7000, 'loss': 0.01348, 'sec': 368.0}
+{'step': 7100, 'loss': 0.00731, 'sec': 373.6}
+{'step': 7200, 'loss': 0.00732, 'sec': 379.1}
+{'step': 7300, 'loss': 0.00813, 'sec': 384.6}
+{'step': 7400, 'loss': 0.03187, 'sec': 390.2}
+{'step': 7500, 'loss': 0.0117, 'sec': 395.7}
+{'step': 7600, 'loss': 0.01108, 'sec': 401.4}
+{'step': 7700, 'loss': 0.01881, 'sec': 406.8}
+{'step': 7800, 'loss': 0.01306, 'sec': 412.6}
+{'step': 7900, 'loss': 0.01124, 'sec': 418.1}
+{'step': 8000, 'loss': 0.01331, 'sec': 423.4}
+{'step': 8100, 'loss': 0.01397, 'sec': 428.9}
+{'step': 8200, 'loss': 0.00848, 'sec': 434.1}
+{'step': 8300, 'loss': 0.0119, 'sec': 439.3}
+{'step': 8400, 'loss': 0.01601, 'sec': 444.4}
+{'step': 8500, 'loss': 0.01175, 'sec': 449.6}
+{'step': 8600, 'loss': 0.02003, 'sec': 454.8}
+{'step': 8700, 'loss': 0.00755, 'sec': 460.0}
+{'step': 8800, 'loss': 0.00842, 'sec': 465.1}
+{'step': 8900, 'loss': 0.01187, 'sec': 470.3}
+{'step': 9000, 'loss': 0.00893, 'sec': 475.5}
+{
+ "per_variant": 99,
+ "seed": 1,
+ "n_train_eps": 75,
+ "n_train_frames": 13802,
+ "train_sec": 476.1,
+ "val_clean": {
+  "n": 2138,
+  "ADE": 0.3222184479236603,
+  "FDE": 0.4143812656402588,
+  "turn_ADE": 0.6940088272094727,
+  "n_turn": 577,
+  "heading_amp_ratio": 1.0004278421401978,
+  "heading_r": 0.9747610444456973,
+  "n_heading": 2085
+ },
+ "val_all": {
+  "n": 2484,
+  "ADE": 0.3173767924308777,
+  "FDE": 0.4062468409538269,
+  "turn_ADE": 0.6895661950111389,
+  "n_turn": 666,
+  "heading_amp_ratio": 1.0011624097824097,
+  "heading_r": 0.9777117322945064,
+  "n_heading": 2422
+ }
+}
+{'split': 'train', 'run': 'v99_s0', 'n': 13802, 'n_detour': 1066, 'n_ep_detour': 66, 'ADE': 0.112, 'ADE_straight': 0.539, 'detour_ADE': 0.198, 'detour_ADE_straight': 0.837, 'detour_skill': 0.76, 'latR': 0.93, 'latR_lo': 0.89, 'latR_hi': 0.96, 'side_agree': 0.99}
+{'split': 'train', 'run': 'v99_s1', 'n': 13802, 'n_detour': 1066, 'n_ep_detour': 66, 'ADE': 0.114, 'ADE_straight': 0.539, 'detour_ADE': 0.206, 'detour_ADE_straight': 0.837, 'detour_skill': 0.75, 'latR': 0.91, 'latR_lo': 0.88, 'latR_hi': 0.93, 'side_agree': 0.99}
+{'split': 'val', 'run': 'v99_s0', 'n': 2484, 'n_detour': 70, 'n_ep_detour': 9, 'ADE': 0.306, 'ADE_straight': 0.57, 'detour_ADE': 0.664, 'detour_ADE_straight': 0.487, 'detour_skill': -0.36, 'latR': 0.24, 'latR_lo': 0.16, 'latR_hi': 0.41, 'side_agree': 0.7}
+{'split': 'val', 'run': 'v99_s1', 'n': 2484, 'n_detour': 70, 'n_ep_detour': 9, 'ADE': 0.317, 'ADE_straight': 0.57, 'detour_ADE': 0.6, 'detour_ADE_straight': 0.487, 'detour_skill': -0.23, 'latR': 0.24, 'latR_lo': 0.17, 'latR_hi': 0.36, 'side_agree': 0.7}
+{'split': 'test_static', 'run': 'v99_s0', 'n': 2778, 'n_detour': 994, 'n_ep_detour': 9, 'ADE': 0.425, 'ADE_straight': 0.535, 'detour_ADE': 0.402, 'detour_ADE_straight': 0.526, 'detour_skill': 0.24, 'latR': 0.18, 'latR_lo': 0.16, 'latR_hi': 0.19, 'side_agree': 0.59}
+{'split': 'test_static', 'run': 'v99_s1', 'n': 2778, 'n_detour': 994, 'n_ep_detour': 9, 'ADE': 0.38, 'ADE_straight': 0.535, 'detour_ADE': 0.377, 'detour_ADE_straight': 0.526, 'detour_skill': 0.28, 'latR': 0.15, 'latR_lo': 0.14, 'latR_hi': 0.16, 'side_agree': 0.67}
+{'split': 'test_dyn9', 'run': 'v99_s0', 'n': 1608, 'n_detour': 571, 'n_ep_detour': 8, 'ADE': 0.416, 'ADE_straight': 0.549, 'detour_ADE': 0.448, 'detour_ADE_straight': 0.617, 'detour_skill': 0.27, 'latR': 0.16, 'latR_lo': 0.15, 'latR_hi': 0.17, 'side_agree': 0.66}
+{'split': 'test_dyn9', 'run': 'v99_s1', 'n': 1608, 'n_detour': 571, 'n_ep_detour': 8, 'ADE': 0.393, 'ADE_straight': 0.549, 'detour_ADE': 0.445, 'detour_ADE_straight': 0.617, 'detour_skill': 0.28, 'latR': 0.12, 'latR_lo': 0.11, 'latR_hi': 0.13, 'side_agree': 0.66}
+Traceback (most recent call last):
+  File "kd_uav/eval/g1_split_detour.py", line 106, in <module>
+    main()
+  File "kd_uav/eval/g1_split_detour.py", line 72, in main
+    ds = tr if s == 'train' else Ds1Dataset(args.processed, eps)
+  File "/home/l/uav_kd_project/kd_uav/datasets/ds1_dataset.py", line 64, in __init__
+    parts = [load_episode(processed, man[e]) for e in episodes]
+  File "/home/l/uav_kd_project/kd_uav/datasets/ds1_dataset.py", line 64, in <listcomp>
+    parts = [load_episode(processed, man[e]) for e in episodes]
+KeyError: 'train__floorplan2-static__r18'

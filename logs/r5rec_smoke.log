@@ -1,0 +1,8 @@
+##### probe_ea2_leg1 r01 (try 1) 16:31:06
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r5_rec/base_rand_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r5rec_smoke/probe_ea2_leg1__r01.glitch1，重跑
+##### probe_ea2_leg1 r01 (try 2) 16:32:20
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r5_rec/base_rand_s0 ==========
+reached=1
+===== eval batch r5rec_smoke 完成 16:33:23 =====

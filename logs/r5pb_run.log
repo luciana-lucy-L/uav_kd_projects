@@ -1,0 +1,250 @@
+##### dag1__fp2__01 (try 1) 21:02:26
+========== 影子教师 dag1__fp2__01 @ floorplan2_static policy=/home/l/uav_kd_project/runs/c3_ds1c/traj_s0 ==========
+reached=4
+##### dag1__fp2__02 (try 1) 21:03:53
+========== 影子教师 dag1__fp2__02 @ floorplan2_static policy=/home/l/uav_kd_project/runs/c3_ds1c/traj_s0 ==========
+reached=4
+##### dag1__fp2__03 (try 1) 21:05:10
+========== 影子教师 dag1__fp2__03 @ floorplan2_static policy=/home/l/uav_kd_project/runs/c3_ds1c/traj_s0 ==========
+reached=0
+##### dag1__fp2__04 (try 1) 21:07:22
+========== 影子教师 dag1__fp2__04 @ floorplan2_static policy=/home/l/uav_kd_project/runs/c3_ds1c/traj_s0 ==========
+reached=1
+##### dag1__fp2__05 (try 1) 21:09:42
+========== 影子教师 dag1__fp2__05 @ floorplan2_static policy=/home/l/uav_kd_project/runs/c3_ds1c/traj_s0 ==========
+reached=4
+##### dag1__fp2__06 (try 1) 21:11:05
+========== 影子教师 dag1__fp2__06 @ floorplan2_static policy=/home/l/uav_kd_project/runs/c3_ds1c/traj_s0 ==========
+reached=0
+##### dag1__fp2__07 (try 1) 21:13:31
+========== 影子教师 dag1__fp2__07 @ floorplan2_static policy=/home/l/uav_kd_project/runs/c3_ds1c/traj_s0 ==========
+reached=3
+##### dag1__fp2__08 (try 1) 21:14:57
+========== 影子教师 dag1__fp2__08 @ floorplan2_static policy=/home/l/uav_kd_project/runs/c3_ds1c/traj_s0 ==========
+reached=2
+##### dag1__fp2__09 (try 1) 21:16:43
+========== 影子教师 dag1__fp2__09 @ floorplan2_static policy=/home/l/uav_kd_project/runs/c3_ds1c/traj_s0 ==========
+reached=2
+##### dag1__fp2__10 (try 1) 21:18:38
+========== 影子教师 dag1__fp2__10 @ floorplan2_static policy=/home/l/uav_kd_project/runs/c3_ds1c/traj_s0 ==========
+reached=4
+##### dag1__fp2__11 (try 1) 21:19:56
+========== 影子教师 dag1__fp2__11 @ floorplan2_static policy=/home/l/uav_kd_project/runs/c3_ds1c/traj_s0 ==========
+reached=3
+##### dag1__fp2__12 (try 1) 21:21:27
+========== 影子教师 dag1__fp2__12 @ floorplan2_static policy=/home/l/uav_kd_project/runs/c3_ds1c/traj_s0 ==========
+reached=4
+##### dag1__cor__01 (try 1) 21:22:41
+========== 影子教师 dag1__cor__01 @ corridor_static policy=/home/l/uav_kd_project/runs/c3_ds1c/traj_s0 ==========
+reached=4
+##### dag1__cor__02 (try 1) 21:23:53
+========== 影子教师 dag1__cor__02 @ corridor_static policy=/home/l/uav_kd_project/runs/c3_ds1c/traj_s0 ==========
+reached=4
+##### dag1__cor__03 (try 1) 21:25:07
+========== 影子教师 dag1__cor__03 @ corridor_static policy=/home/l/uav_kd_project/runs/c3_ds1c/traj_s0 ==========
+reached=4
+##### dag1__cor__04 (try 1) 21:26:38
+========== 影子教师 dag1__cor__04 @ corridor_static policy=/home/l/uav_kd_project/runs/c3_ds1c/traj_s0 ==========
+reached=4
+dumped /home/l/uav_kd_project/data/raw/dagger_r1/dag1__cor__01
+dumped /home/l/uav_kd_project/data/raw/dagger_r1/dag1__cor__02
+dumped /home/l/uav_kd_project/data/raw/dagger_r1/dag1__cor__03
+dumped /home/l/uav_kd_project/data/raw/dagger_r1/dag1__cor__04
+dumped /home/l/uav_kd_project/data/raw/dagger_r1/dag1__fp2__01
+dumped /home/l/uav_kd_project/data/raw/dagger_r1/dag1__fp2__02
+dumped /home/l/uav_kd_project/data/raw/dagger_r1/dag1__fp2__03
+dumped /home/l/uav_kd_project/data/raw/dagger_r1/dag1__fp2__04
+dumped /home/l/uav_kd_project/data/raw/dagger_r1/dag1__fp2__05
+dumped /home/l/uav_kd_project/data/raw/dagger_r1/dag1__fp2__06
+dumped /home/l/uav_kd_project/data/raw/dagger_r1/dag1__fp2__07
+dumped /home/l/uav_kd_project/data/raw/dagger_r1/dag1__fp2__08
+dumped /home/l/uav_kd_project/data/raw/dagger_r1/dag1__fp2__09
+dumped /home/l/uav_kd_project/data/raw/dagger_r1/dag1__fp2__10
+dumped /home/l/uav_kd_project/data/raw/dagger_r1/dag1__fp2__11
+dumped /home/l/uav_kd_project/data/raw/dagger_r1/dag1__fp2__12
+{'ep': 'dag1__cor__01', 'n_plans': 45, 'off_med': 0.032587263355850465, 'fresh': 0.835820895522388, 'n_stuck': 1, 'stuck_good': 0, 'q0': False} | 通过 (a) off<0.15: True (b) fresh≥0.8: True
+{'ep': 'dag1__cor__02', 'n_plans': 50, 'off_med': 0.02629873097105538, 'fresh': 0.8461538461538461, 'n_stuck': 1, 'stuck_good': 0, 'q0': False} | 通过 (a) off<0.15: True (b) fresh≥0.8: True
+{'ep': 'dag1__cor__03', 'n_plans': 86, 'off_med': 0.02513466881231019, 'fresh': 0.8974358974358975, 'n_stuck': 1, 'stuck_good': 0, 'q0': False} | 通过 (a) off<0.15: True (b) fresh≥0.8: True
+{'ep': 'dag1__cor__04', 'n_plans': 115, 'off_med': 0.03249730685916622, 'fresh': 0.9283387622149837, 'n_stuck': 1, 'stuck_good': 0, 'q0': False} | 通过 (a) off<0.15: True (b) fresh≥0.8: True
+{'ep': 'dag1__fp2__01', 'n_plans': 81, 'off_med': 0.0421799529340969, 'fresh': 0.8980582524271845, 'n_stuck': 1, 'stuck_good': 0, 'q0': False} | 通过 (a) off<0.15: True (b) fresh≥0.8: True
+{'ep': 'dag1__fp2__02', 'n_plans': 59, 'off_med': 0.030827997615317976, 'fresh': 0.8633540372670807, 'n_stuck': 1, 'stuck_good': 0, 'q0': False} | 通过 (a) off<0.15: True (b) fresh≥0.8: True
+{'ep': 'dag1__fp2__03', 'n_plans': 11, 'off_med': 0.031219853504149075, 'fresh': 0.052752293577981654, 'n_stuck': 10, 'stuck_good': 9, 'q0': False} | 通过 (a) off<0.15: True (b) fresh≥0.8: False
+{'ep': 'dag1__fp2__04', 'n_plans': 24, 'off_med': 0.05192757244440145, 'fresh': 0.09894736842105263, 'n_stuck': 5, 'stuck_good': 0, 'q0': False} | 通过 (a) off<0.15: True (b) fresh≥0.8: False
+{'ep': 'dag1__fp2__05', 'n_plans': 69, 'off_med': 0.031136021876125065, 'fresh': 0.8860103626943006, 'n_stuck': 1, 'stuck_good': 0, 'q0': False} | 通过 (a) off<0.15: True (b) fresh≥0.8: True
+{'ep': 'dag1__fp2__06', 'n_plans': 12, 'off_med': 0.037309180369110476, 'fresh': 0.03592814371257485, 'n_stuck': 3, 'stuck_good': 0, 'q0': False} | 通过 (a) off<0.15: True (b) fresh≥0.8: False
+{'ep': 'dag1__fp2__07', 'n_plans': 45, 'off_med': 0.024900037013363668, 'fresh': 0.8320610687022901, 'n_stuck': 1, 'stuck_good': 0, 'q0': True} | 通过 (a) off<0.15: True (b) fresh≥0.8: True
+{'ep': 'dag1__fp2__08', 'n_plans': 24, 'off_med': 0.043408404325642344, 'fresh': 0.20198675496688742, 'n_stuck': 3, 'stuck_good': 2, 'q0': False} | 通过 (a) off<0.15: True (b) fresh≥0.8: False
+{'ep': 'dag1__fp2__09', 'n_plans': 25, 'off_med': 0.055033375314699096, 'fresh': 0.15142857142857144, 'n_stuck': 4, 'stuck_good': 3, 'q0': False} | 通过 (a) off<0.15: True (b) fresh≥0.8: False
+{'ep': 'dag1__fp2__10', 'n_plans': 57, 'off_med': 0.03717739228674823, 'fresh': 0.8562874251497006, 'n_stuck': 1, 'stuck_good': 0, 'q0': False} | 通过 (a) off<0.15: True (b) fresh≥0.8: True
+{'ep': 'dag1__fp2__11', 'n_plans': 45, 'off_med': 0.03199834267245334, 'fresh': 0.5, 'n_stuck': 2, 'stuck_good': 1, 'q0': False} | 通过 (a) off<0.15: True (b) fresh≥0.8: False
+{'ep': 'dag1__fp2__12', 'n_plans': 52, 'off_med': 0.029124742472649432, 'fresh': 0.8533333333333334, 'n_stuck': 1, 'stuck_good': 0, 'q0': False} | 通过 (a) off<0.15: True (b) fresh≥0.8: True
+train__dagger-cor__dagger_r1-01               kept   52 → labelled   52 (×4)
+train__dagger-cor__dagger_r1-02               kept   58 → labelled   58 (×4)
+train__dagger-cor__dagger_r1-03               kept  111 → labelled  110 (×4)
+train__dagger-cor__dagger_r1-04               kept  136 → labelled  136 (×4)
+train__dagger-fp2__dagger_r1-01               kept  106 → labelled  105 (×4)
+train__dagger-fp2__dagger_r1-02               kept   76 → labelled   76 (×4)
+train__dagger-fp2__dagger_r1-03               kept   16 → labelled   10 (×4)
+train__dagger-fp2__dagger_r1-04               kept   45 → labelled   30 (×4)
+train__dagger-fp2__dagger_r1-05               kept   90 → labelled   90 (×4)
+train__dagger-fp2__dagger_r1-06               kept   19 → labelled   11 (×4)
+train__dagger-fp2__dagger_r1-07               kept   59 → labelled   59 (×4)
+train__dagger-fp2__dagger_r1-08               kept   42 → labelled   35 (×4)
+train__dagger-fp2__dagger_r1-09               kept   47 → labelled   33 (×4)
+train__dagger-fp2__dagger_r1-10               kept   81 → labelled   80 (×4)
+train__dagger-fp2__dagger_r1-11               kept   68 → labelled   63 (×4)
+train__dagger-fp2__dagger_r1-12               kept   70 → labelled   70 (×4)
+DAgger 16 eps / 1018 帧（kept 1076）；基础 train 17869 帧
+kd_uav/train/train_ds1_arms.py:100: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=device.type == 'cuda')
+runs/r5_dag1/traj_s0: train 108 eps / 21941 frames
+{'step': 100, 'loss': 0.1575, 'L_traj': 0.1575, 'sec': 4.9}
+{'step': 200, 'loss': 0.2315, 'L_traj': 0.2315, 'sec': 9.4}
+{'step': 300, 'loss': 0.10168, 'L_traj': 0.10168, 'sec': 14.1}
+{'step': 400, 'loss': 0.0869, 'L_traj': 0.0869, 'sec': 18.6}
+{'step': 500, 'loss': 0.07655, 'L_traj': 0.07655, 'sec': 23.2}
+{'step': 600, 'loss': 0.07417, 'L_traj': 0.07417, 'sec': 27.8}
+{'step': 700, 'loss': 0.04576, 'L_traj': 0.04576, 'sec': 32.5}
+{'step': 800, 'loss': 0.08694, 'L_traj': 0.08694, 'sec': 37.1}
+{'step': 900, 'loss': 0.04155, 'L_traj': 0.04155, 'sec': 41.8}
+{'step': 1000, 'loss': 0.06044, 'L_traj': 0.06044, 'sec': 46.4}
+{'step': 1100, 'loss': 0.084, 'L_traj': 0.084, 'sec': 51.0}
+{'step': 1200, 'loss': 0.07682, 'L_traj': 0.07682, 'sec': 55.7}
+{'step': 1300, 'loss': 0.0453, 'L_traj': 0.0453, 'sec': 60.3}
+{'step': 1400, 'loss': 0.05291, 'L_traj': 0.05291, 'sec': 64.9}
+{'step': 1500, 'loss': 0.02507, 'L_traj': 0.02507, 'sec': 69.5}
+{'step': 1600, 'loss': 0.01786, 'L_traj': 0.01786, 'sec': 74.2}
+{'step': 1700, 'loss': 0.10266, 'L_traj': 0.10266, 'sec': 78.8}
+{'step': 1800, 'loss': 0.04012, 'L_traj': 0.04012, 'sec': 83.5}
+{'step': 1900, 'loss': 0.07657, 'L_traj': 0.07657, 'sec': 88.2}
+{'step': 2000, 'loss': 0.04765, 'L_traj': 0.04765, 'sec': 92.8}
+{'step': 2100, 'loss': 0.01714, 'L_traj': 0.01714, 'sec': 97.5}
+{'step': 2200, 'loss': 0.04848, 'L_traj': 0.04848, 'sec': 102.1}
+{'step': 2300, 'loss': 0.04239, 'L_traj': 0.04239, 'sec': 106.8}
+{'step': 2400, 'loss': 0.01512, 'L_traj': 0.01512, 'sec': 111.4}
+{'step': 2500, 'loss': 0.0563, 'L_traj': 0.0563, 'sec': 116.0}
+{'step': 2600, 'loss': 0.03649, 'L_traj': 0.03649, 'sec': 120.7}
+{'step': 2700, 'loss': 0.05679, 'L_traj': 0.05679, 'sec': 125.4}
+{'step': 2800, 'loss': 0.01863, 'L_traj': 0.01863, 'sec': 130.1}
+{'step': 2900, 'loss': 0.0255, 'L_traj': 0.0255, 'sec': 134.8}
+{'step': 3000, 'loss': 0.04282, 'L_traj': 0.04282, 'sec': 139.5}
+{'step': 3100, 'loss': 0.01737, 'L_traj': 0.01737, 'sec': 144.2}
+{'step': 3200, 'loss': 0.02782, 'L_traj': 0.02782, 'sec': 148.9}
+{'step': 3300, 'loss': 0.02069, 'L_traj': 0.02069, 'sec': 153.6}
+{'step': 3400, 'loss': 0.02729, 'L_traj': 0.02729, 'sec': 158.3}
+{'step': 3500, 'loss': 0.01831, 'L_traj': 0.01831, 'sec': 163.1}
+{'step': 3600, 'loss': 0.04126, 'L_traj': 0.04126, 'sec': 167.8}
+{'step': 3700, 'loss': 0.02769, 'L_traj': 0.02769, 'sec': 172.5}
+{'step': 3800, 'loss': 0.01906, 'L_traj': 0.01906, 'sec': 177.2}
+{'step': 3900, 'loss': 0.02844, 'L_traj': 0.02844, 'sec': 181.9}
+{'step': 4000, 'loss': 0.01421, 'L_traj': 0.01421, 'sec': 186.6}
+{'step': 4100, 'loss': 0.03186, 'L_traj': 0.03186, 'sec': 191.3}
+{'step': 4200, 'loss': 0.02184, 'L_traj': 0.02184, 'sec': 195.9}
+{'step': 4300, 'loss': 0.01538, 'L_traj': 0.01538, 'sec': 200.7}
+{'step': 4400, 'loss': 0.02486, 'L_traj': 0.02486, 'sec': 205.4}
+{'step': 4500, 'loss': 0.02329, 'L_traj': 0.02329, 'sec': 210.1}
+{'step': 4600, 'loss': 0.0135, 'L_traj': 0.0135, 'sec': 214.7}
+{'step': 4700, 'loss': 0.02103, 'L_traj': 0.02103, 'sec': 219.4}
+{'step': 4800, 'loss': 0.01814, 'L_traj': 0.01814, 'sec': 224.1}
+{'step': 4900, 'loss': 0.03411, 'L_traj': 0.03411, 'sec': 228.8}
+{'step': 5000, 'loss': 0.02937, 'L_traj': 0.02937, 'sec': 233.4}
+{'step': 5100, 'loss': 0.02022, 'L_traj': 0.02022, 'sec': 238.1}
+{'step': 5200, 'loss': 0.02528, 'L_traj': 0.02528, 'sec': 242.8}
+{'step': 5300, 'loss': 0.02322, 'L_traj': 0.02322, 'sec': 247.5}
+{'step': 5400, 'loss': 0.02839, 'L_traj': 0.02839, 'sec': 252.2}
+{'step': 5500, 'loss': 0.03963, 'L_traj': 0.03963, 'sec': 256.9}
+{'step': 5600, 'loss': 0.01933, 'L_traj': 0.01933, 'sec': 261.5}
+{'step': 5700, 'loss': 0.01343, 'L_traj': 0.01343, 'sec': 266.2}
+{'step': 5800, 'loss': 0.01865, 'L_traj': 0.01865, 'sec': 270.9}
+{'step': 5900, 'loss': 0.0101, 'L_traj': 0.0101, 'sec': 275.6}
+{'step': 6000, 'loss': 0.01313, 'L_traj': 0.01313, 'sec': 280.3}
+{'step': 6100, 'loss': 0.02502, 'L_traj': 0.02502, 'sec': 285.0}
+{'step': 6200, 'loss': 0.0102, 'L_traj': 0.0102, 'sec': 289.7}
+{'step': 6300, 'loss': 0.01365, 'L_traj': 0.01365, 'sec': 294.4}
+{'step': 6400, 'loss': 0.01417, 'L_traj': 0.01417, 'sec': 299.1}
+{'step': 6500, 'loss': 0.01483, 'L_traj': 0.01483, 'sec': 303.8}
+{'step': 6600, 'loss': 0.00531, 'L_traj': 0.00531, 'sec': 308.5}
+{'step': 6700, 'loss': 0.03343, 'L_traj': 0.03343, 'sec': 313.2}
+{'step': 6800, 'loss': 0.01365, 'L_traj': 0.01365, 'sec': 317.9}
+{'step': 6900, 'loss': 0.022, 'L_traj': 0.022, 'sec': 322.6}
+{'step': 7000, 'loss': 0.01571, 'L_traj': 0.01571, 'sec': 327.3}
+{'step': 7100, 'loss': 0.01644, 'L_traj': 0.01644, 'sec': 331.9}
+{'step': 7200, 'loss': 0.0144, 'L_traj': 0.0144, 'sec': 336.6}
+{'step': 7300, 'loss': 0.0111, 'L_traj': 0.0111, 'sec': 341.3}
+{'step': 7400, 'loss': 0.01081, 'L_traj': 0.01081, 'sec': 346.0}
+{'step': 7500, 'loss': 0.01006, 'L_traj': 0.01006, 'sec': 350.7}
+{'step': 7600, 'loss': 0.00994, 'L_traj': 0.00994, 'sec': 355.4}
+{'step': 7700, 'loss': 0.01237, 'L_traj': 0.01237, 'sec': 360.1}
+{'step': 7800, 'loss': 0.0222, 'L_traj': 0.0222, 'sec': 364.8}
+{'step': 7900, 'loss': 0.00975, 'L_traj': 0.00975, 'sec': 369.5}
+{'step': 8000, 'loss': 0.01362, 'L_traj': 0.01362, 'sec': 374.2}
+{'step': 8100, 'loss': 0.01742, 'L_traj': 0.01742, 'sec': 378.9}
+{'step': 8200, 'loss': 0.01151, 'L_traj': 0.01151, 'sec': 383.6}
+{'step': 8300, 'loss': 0.03263, 'L_traj': 0.03263, 'sec': 388.3}
+{'step': 8400, 'loss': 0.01331, 'L_traj': 0.01331, 'sec': 393.0}
+{'step': 8500, 'loss': 0.01104, 'L_traj': 0.01104, 'sec': 397.8}
+{'step': 8600, 'loss': 0.01303, 'L_traj': 0.01303, 'sec': 402.4}
+{'step': 8700, 'loss': 0.00868, 'L_traj': 0.00868, 'sec': 407.1}
+{'step': 8800, 'loss': 0.01382, 'L_traj': 0.01382, 'sec': 411.9}
+{'step': 8900, 'loss': 0.00686, 'L_traj': 0.00686, 'sec': 416.6}
+{'step': 9000, 'loss': 0.01724, 'L_traj': 0.01724, 'sec': 421.3}
+done runs/r5_dag1/traj_s0 421.3 s
+9000,0.01724,0.01724,421.3
+##### probe_ea2_leg1 r01 (try 1) 21:37:17
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r5_dag1/traj_s0 ==========
+reached=1
+##### probe_ea2_leg1 r02 (try 1) 21:38:14
+========== 闭环 probe_ea2_leg1__r02 @ floorplan2_static policy=runs/r5_dag1/traj_s0 ==========
+reached=1
+##### probe_ea2_leg1 r03 (try 1) 21:39:12
+========== 闭环 probe_ea2_leg1__r03 @ floorplan2_static policy=runs/r5_dag1/traj_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r5pb_dag_s0/probe_ea2_leg1__r03.glitch1，重跑
+##### probe_ea2_leg1 r03 (try 2) 21:40:16
+========== 闭环 probe_ea2_leg1__r03 @ floorplan2_static policy=runs/r5_dag1/traj_s0 ==========
+reached=0
+##### probe_ea2_leg1 r04 (try 1) 21:41:27
+========== 闭环 probe_ea2_leg1__r04 @ floorplan2_static policy=runs/r5_dag1/traj_s0 ==========
+reached=0
+##### probe_ea2_leg1 r05 (try 1) 21:42:33
+========== 闭环 probe_ea2_leg1__r05 @ floorplan2_static policy=runs/r5_dag1/traj_s0 ==========
+reached=1
+##### probe_ea2_leg1 r06 (try 1) 21:43:31
+========== 闭环 probe_ea2_leg1__r06 @ floorplan2_static policy=runs/r5_dag1/traj_s0 ==========
+reached=0
+##### probe_ea2_leg1 r07 (try 1) 21:44:34
+========== 闭环 probe_ea2_leg1__r07 @ floorplan2_static policy=runs/r5_dag1/traj_s0 ==========
+reached=1
+##### probe_ea2_leg1 r08 (try 1) 21:45:31
+========== 闭环 probe_ea2_leg1__r08 @ floorplan2_static policy=runs/r5_dag1/traj_s0 ==========
+reached=0
+##### probe_c1_l12 r01 (try 1) 21:46:35
+========== 闭环 probe_c1_l12__r01 @ corridor_static policy=runs/r5_dag1/traj_s0 ==========
+reached=1
+##### probe_c1_l12 r02 (try 1) 21:47:56
+========== 闭环 probe_c1_l12__r02 @ corridor_static policy=runs/r5_dag1/traj_s0 ==========
+reached=1
+##### probe_c1_l12 r03 (try 1) 21:49:16
+========== 闭环 probe_c1_l12__r03 @ corridor_static policy=runs/r5_dag1/traj_s0 ==========
+reached=2
+##### probe_c1_l12 r04 (try 1) 21:50:38
+========== 闭环 probe_c1_l12__r04 @ corridor_static policy=runs/r5_dag1/traj_s0 ==========
+reached=1
+##### probe_c1_l12 r05 (try 1) 21:51:59
+========== 闭环 probe_c1_l12__r05 @ corridor_static policy=runs/r5_dag1/traj_s0 ==========
+reached=2
+##### probe_c1_l12 r06 (try 1) 21:53:25
+========== 闭环 probe_c1_l12__r06 @ corridor_static policy=runs/r5_dag1/traj_s0 ==========
+reached=1
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r5pb_dag_s0/probe_c1_l12__r06.glitch1，重跑
+##### probe_c1_l12 r06 (try 2) 21:54:52
+========== 闭环 probe_c1_l12__r06 @ corridor_static policy=runs/r5_dag1/traj_s0 ==========
+reached=1
+##### probe_c1_l12 r07 (try 1) 21:56:13
+========== 闭环 probe_c1_l12__r07 @ corridor_static policy=runs/r5_dag1/traj_s0 ==========
+reached=2
+##### probe_c1_l12 r08 (try 1) 21:57:34
+========== 闭环 probe_c1_l12__r08 @ corridor_static policy=runs/r5_dag1/traj_s0 ==========
+reached=1
+===== eval batch r5pb_dag_s0 完成 21:58:56 =====
+===== R5PB ALL DONE Sun 20 Dec 2026 09:58:56 PM JST =====

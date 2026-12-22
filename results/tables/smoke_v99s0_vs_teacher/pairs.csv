@@ -1,0 +1,4 @@
+task,kind,a,b,both_complete,frechet_m,dtw_m
+fp3s_smoke3,eval_vs_ref,fp3s_smoke3__r01,fp3s_smoke3__r01,1,0.684,0.388
+fp3s_smoke3,eval_vs_ref,fp3s_smoke3__r02,fp3s_smoke3__r01,1,0.71,0.387
+fp3s_smoke3,eval_vs_ref,fp3s_smoke3__r03,fp3s_smoke3__r01,1,0.704,0.398

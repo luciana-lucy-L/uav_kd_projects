@@ -44,6 +44,444 @@
 
 # 日志正文
 
+## 2026-12-17 — 压缩探针第一轮（从头训练）/ 碰撞原因支线 / 第二轮排队
+
+**轮次**：R2 交付物（压缩探针）+ 支线。用户生病，授权代为决策；决定见 `results/figures/r2_arms/decisions.md` R2-D19…D24。
+
+**命令**：`bash logs/cp_run.sh`（训练 19:13–20:07，闭环 20:08–22:55）；支线诊断 `python kd_uav/eval/r2_contact_diag.py`；支线干预 `logs/side_run.sh`（22:53 起）；第二轮 `logs/cp2_run.sh`（排在支线之后）。
+
+**成本**（GoalArmPolicy，224×224，CPU 2 线程）：MNv2-1.0 2.58M 参数 / 300 MMAC / 15.8 ms；MNv2-0.35 0.75M / 58 / 7.7 ms；ShuffleNetV2-0.5 0.63M / 40 / 7.6 ms。
+
+**闭环结果（E-a′，2 种子 × 5 次，exclude 规则；参照：预训练 α=1.0 TrajKD 0.369、CtrlKD 0.367）**：
+
+| 组 | s0 | s1 | 合计 | G1 |
+|---|---|---|---|---|
+| TrajKD α=1.0 从头 | 0.00 | 0.00 | 0/54 | FAIL |
+| TrajKD α=0.35 从头 | 0.07 | 0.00 | 2/54 | FAIL |
+| CtrlKD α=1.0 从头 | 0.30 | 0.00 | 9/60 = 0.15 | FAIL |
+| CtrlKD α=0.35 从头 | 0.00 | 0.07 | 2/48 | FAIL |
+
+**观察**：
+- 从头训练连 α=1.0 对照都失败 ⇒ 第一轮读不出宽度效应（R2-D23）。
+- 离线留出 test_static：从头模型 E1 0.18–0.22，预训练 0.23–0.25（从头反而更好），闭环却崩 ⇒ 离线留出指标不预测闭环 [相关]。
+- 部署日志：从头 TrajKD 的计划横向发散（w9 横向 sd 2.29 / 1.19 / 1.58 m，预训练 0.90 m）⇒ 候选解释：闭环偏离训练分布后，从头特征外推失控 [相关]；未排除：从头训练 9000 步欠收敛（训练集 latR 低于预训练）。
+- 支线：所有学生都碰墙（教师不碰）；碰前 1 s 的计划 96–100% 穿墙，详见 `41_diagnostics.md` §7。
+
+**R3 离线扰动矩阵**（`python kd_uav/eval/r3_offline_perturb.py --exp r3_offline_perturb --runs ...`，test_static，s0/s1 平均；`results/tables/r3_offline_perturb/test_static.csv`）：dP1（τ=1 s 计划位置随扰动的位移中位数，m）在 noise:2 下 BC 0.34 / TrajKD 0.28 / JointKD·路径头 0.25 / CtrlKD 0.20；blur:3 下 TrajKD 0.26 / JointT 0.18 / BC 0.17 / CtrlKD 0.14；亮度、对比度影响小（≤ 0.15）。离线 latR 在 noise:3 下升到 0.7（随机横向），不能当鲁棒性指标。⇒ 闭环条件定为 noise:2 + blur:3（R3-D2，`logs/r3_run.sh`）。
+
+**支线结果（23:57）**：横向 ×2 让三臂贴墙帧比例全部上升（JointT 0.24→0.65、BC 0.34→0.46、Traj 0.004→0.48），SR 无改善 ⇒ 按预写 update condition 放弃「绕障幅度不足」，支线结束（`41_diagnostics.md` §7.1）。
+
+**压缩探针第二轮（`logs/cp2_run.sh`，训练 00:00–00:12，闭环至 01:31）**：ShuffleNetV2-0.5（ImageNet 预训练，0.63M 参数 / 40 MMAC）。exclude 规则：CtrlKD 10/54 = 0.185（s0 0.33 / s1 0.07），TrajKD 3/54 = 0.056（s0 0 / s1 0.13），都 FAIL G1（c）。离线 test_static latR CtrlKD 0.40/0.44、TrajKD 0.27/0.25（都不低于 MNv2-1.0）——离线再次不预测闭环。分层 bootstrap（`python3 kd_uav/eval/g3_bootstrap.py`）：CtrlKD − TrajKD +0.13，95% CI [−0.08, +0.33]；交互 +0.13，CI [−0.13, +0.41]，不显著。⇒ 补 s2、s3（`logs/cp3_run.sh`，R2-D27），排到 G2 判别实验之后、R3 之前。
+
+**G2 判别实验（`logs/g2t_run.sh`，01:31–02:13）**：CtrlKD s0/s1 原模型、部署只取第 1 步速度并保持（`deploy_head: ctrl1`）：19/54 = 0.352（0.38 / 0.33），PASS。`python3 kd_uav/eval/g2_bootstrap.py`：ctrl1 − BC +0.163 [+0.019, +0.310]；CtrlKD − ctrl1 +0.015 [−0.062, +0.089]。⇒ BC 输在训练信号而非部署接口，G2「部分有差异」维持（30_plan G2，R2-D28）。
+
+**压缩第三轮（`logs/cp3_run.sh`，02:13–03:40）**：ShuffleNet 补 s2、s3。4 种子：CtrlKD 30/114 = 0.263（0.33/0.07/0.33/0.33，G1 FAIL：(c) 差 0.015），TrajKD 10/114 = 0.088（0/0.12/0.23/0）。`python3 kd_uav/eval/g3_bootstrap.py`：CtrlKD − TrajKD +0.175 [−0.004, +0.325]；交互 +0.178 [−0.050, +0.395]，P(≤0) = 0.059。⇒ 交互趋势边缘（R2-D29）；对照 `logs/cp4_run.sh`（新脚本训全尺寸 TrajKD）排在 R3 后。
+
+**R3 闭环 noise:2（`logs/r3_run.sh`，03:40–06:43）**，与同种子（s0,s1）干净结果比，`python3 kd_uav/eval/r3_bootstrap.py noise2`：
+
+| 臂 | 干净 | noise:2 | Δ [95% CI] | 贴墙帧 | 卡住帧 | 计划长度中位 (m) |
+|---|---|---|---|---|---|---|
+| BC | 0.117 | 0.296（0 / 0.53） | +0.18 [−0.20, +0.50] | 0.51 → 0.20 | 0.71 → 0.44 | 1.18 → 0.71 |
+| CtrlKD | 0.383 | 0.146（0.17 / 0.11） | **−0.24 [−0.34, −0.17]** | 0.44 → 0.02 | 0.49 → 0.68 | 1.26 → 1.12 |
+| TrajKD | 0.367 | 0.375 | +0.01 [−0.50, +0.38] | 0.32 → 0.33 | 0.56 → 0.56 | — |
+| JointKD·路径头 | 0.389 | 0.483 | +0.09 [−0.06, +0.22] | 0.25 → 0.22 | 0.41 → 0.39 | 1.36 → 1.46 |
+
+- 只有 CtrlKD 显著退化（离线矩阵里 CtrlKD 反而最稳，dP1 0.20）⇒ 离线扰动指标同样不预测闭环。
+- 「噪声带来随机抖动、帮助脱困」被排除：计划逐帧变化不变（BC 0.148→0.144，CtrlKD 0.086→0.080）。
+- 观察到的机制 [相关]：噪声改变各臂的「激进程度」——BC 计划变短（飞慢、少贴墙、少卡住 ⇒ SR 反升）；CtrlKD 几乎不再贴墙但卡住更多（停在墙前）。⇒ 闭环 SR 的变化混合了「看不清」和「飞得慢更安全」，不能直接读成鲁棒性。
+- 地板效应：BC 干净时只有 0.12，退化空间小，H1（结构化知识退化更慢）在 BC 对照上不可检。
+
+**R3 闭环 blur:3（06:43–09:27）**，`python3 kd_uav/eval/r3_bootstrap.py blur3`：
+
+| 臂 | 干净 | blur:3 | Δ [95% CI] | 贴墙帧 | 卡住帧 | w9 前向 / 横向中位 (m) |
+|---|---|---|---|---|---|---|
+| BC | 0.117 | 0.417（0.33 / 0.50） | **+0.30 [+0.10, +0.47]** | 0.51 → 0.22 | 0.71 → 0.48 | +0.65/0.71 → +0.83/0.56 |
+| CtrlKD | 0.383 | 0.033（0 / 0.07） | **−0.35 [−0.45, −0.23]** | 0.44 → 0.51 | 0.49 → 0.80 | +0.49/0.62 → +0.31/0.81 |
+| TrajKD | 0.367 | 0.583（0.67 / 0.50） | +0.22 [−0.17, +0.58] | 0.32 → 0.09 | 0.56 → 0.35 | +1.21/0.98 → +1.31/0.44 |
+| JointKD·路径头 | 0.389 | 0.567（0.63 / 0.50） | **+0.18 [+0.04, +0.32]** | 0.25 → 0.22 | 0.41 → 0.32 | +1.13/0.53 → +1.14/0.57 |
+
+- 模糊让三臂变好、只有 CtrlKD 变差 —— 反常。训练图是无损 PNG ⇒ 排除压缩平滑。候选：模糊去掉了被过拟合的高频纹理 [未检验]；或仿真器随日期漂移（干净结果来自 12-08/12-16）。判别实验 `logs/r3b_run.sh`（R3-D4）。
+- CtrlKD 在两种扰动下都是唯一显著退化的臂，与压缩轴上「CtrlKD 最抗压缩」方向相反 ⇒ 容量轴与扰动轴的臂排序不一致 [相关]。
+
+**对照：新脚本全尺寸 TrajKD（`logs/cp4_run.sh`，09:27–10:21）**：0.537（s0 0.67 / s1 0.375）。交互（合并 7 种子参照）+0.244，95% CI [+0.005, +0.454] ⇒ G3 暂定读数「边缘显著，L5 更抗压缩」（30_plan G3，R2-D30）。
+
+进展报告（12-17～18）：https://claude.ai/artifact/GWFJKnJ1auFvaJSxPZoRui
+
+**R3B 判别实验（`logs/r3b_run.sh`，10:22–13:05，R3-D4 → R3-D5）**：
+- **BC 干净同日重飞**：0.117（0.133 / 0.10），与 12-16 原值逐种子完全相同（Δ +0.00 [−0.15, +0.15]）⇒ **仿真器漂移排除** [因果：同模型同仿真重跑]。「模糊让 BC 变好」保留：blur:3 vs 重飞 +0.30 [+0.12, +0.45]。
+- **blur:2 剂量反应**（vs 干净，s0,s1 × 5）：
+
+| 臂 | 干净 | blur:2 | Δ [95% CI] | blur:3 Δ | 贴墙帧（干净→b2→b3） |
+|---|---|---|---|---|---|
+| BC | 0.117 | 0.450（0.50 / 0.40） | **+0.33 [+0.15, +0.48]** | +0.30 | 0.50 → 0.27 → 0.22 |
+| CtrlKD | 0.383 | 0.222（0.42 / 0.07，s0 只 4 次） | −0.16 [−0.38, +0.13] | −0.35 | 0.44 → 0.25 → 0.51 |
+| JointKD·路径头 | 0.389 | 0.617（0.60 / 0.63） | **+0.23 [+0.10, +0.33]** | +0.18 | 0.25 → 0.11 → 0.22 |
+
+- 读法：BC / JointT 的改善在 σ=2 px 就已饱和（b2 ≈ b3），不是渐进剂量反应；CtrlKD 的退化是渐进的（b2 不显著，b3 显著）。BC 贴墙帧随模糊单调下降（0.50→0.27→0.22），计划撞墙比例 0.86→0.78→0.72 ⇒ 模糊让计划本身更少往墙里走 [相关]。
+- 仍区分不了：(a) 模糊去掉被过拟合的高频纹理；(b) 模糊把输入推离训练分布，策略退回「更直、更少横向」的默认风格，恰好适合本任务。判别需「训练时模糊增强」或换任务，成本高，属支线，暂不做（R3-D5）。
+- 诊断表：`results/tables/r3b_contact_diag/`。
+
+**下一步（队列）**：`cp5_run.sh`（MobileNetV3-small × TrajKD/CtrlKD × 4 种子，13:05 开始训练）。
+
+**第二个压缩点（`logs/cp5_run.sh`，13:05–15:58，R2-D31 → R2-D32）**：MobileNetV3-small ImageNet 预训练。TrajKD 0.450（0.33/0.33/0.57/0.57）、CtrlKD 0.333（4 种子全 0.33），两臂两规则 G1 均 PASS。相对全尺寸：TrajKD +0.02 [−0.16, +0.21]，CtrlKD −0.03 [−0.10, +0.00]。交互（合并参照）−0.05 [−0.25, +0.14] ⇒ **G3 暂定读数撤回**（30_plan G3）。TrajKD MNv3s − ShuffleNet +0.36 [+0.20, +0.52] ⇒ ShuffleNet 上的交互更像架构效应。
+
+**压缩 × 扰动交叉点（`logs/xp_run.sh`，16:00–18:45，R3-D6 → R3-D7）**：MNv3s TrajKD / CtrlKD × s0,s1 × 5 × {noise:2, blur:3}，exclude 规则，相对同种子干净：
+
+| 臂 | 骨干 | 干净 | noise:2 Δ [95% CI] | blur:3 Δ [95% CI] |
+|---|---|---|---|---|
+| CtrlKD | MNv2-1.0 | 0.383 | −0.24 [−0.34, −0.17] | −0.35 [−0.45, −0.23] |
+| CtrlKD | MNv3-small | 0.333 | −0.23 [−0.33, −0.05] | −0.33（4 次全 0；CI 退化） |
+| TrajKD | MNv2-1.0 | 0.367 | +0.01 [−0.50, +0.38] | +0.22 [−0.17, +0.58] |
+| TrajKD | MNv3-small | 0.333 | −0.17（两种子都 0.17；CI 退化） | −0.07 [−0.33, +0.17] |
+
+- 容量 × 扰动（Δ压缩 − Δ全尺寸）：CtrlKD noise +0.00 [−0.17, +0.21]、blur +0.02 [−0.10, +0.12]；TrajKD noise −0.18 [−0.54, +0.33]、blur −0.28 [−0.73, +0.25] ⇒ 都不显著。
+- 臂 × 扰动（ΔTrajKD − ΔCtrlKD）：blur 全尺寸 +0.57 [+0.17, +0.92]、MNv3s +0.27 [0.00, +0.50]；noise 全尺寸 +0.25 [−0.28, +0.63]、MNv3s +0.07 [−0.12, +0.17]。
+- 读法：**CtrlKD 在两种骨干上对扰动的退化几乎相同，复现了 R3 的结果** [因果：同一模型只换输入扰动；两个骨干独立复现]。但 MNv3s 在 blur 下已到 0（地板），「退化相同」部分被地板决定。模糊下 TrajKD 优于 CtrlKD 的方向在两个骨干上一致，压缩后幅度减半、CI 贴 0。
+- ⚠️ 种子内方差为 0 的格子（TrajKD·MNv3s 干净 / noise，CtrlKD·MNv3s blur），bootstrap CI 会退化成一个点，不能当作精确。
+- contact_fail 规则同方向（逐格见 `results/tables/r3_ea_*_mnv3s_*`）。
+
+**第三种扰动 变暗 ×0.4（`logs/dk_run.sh`，18:47–21:45，R3-D8 → R3-D9）**：全尺寸四臂 × s0,s1 × 5。CtrlKD −0.32 [−0.43, −0.20] ⇒ R3-D7 的 update condition **未触发**，结论推广到三种扰动。三种扰动汇总（exclude，相对同种子干净，Δ [95% CI]）：
+
+| 扰动 | BC | CtrlKD | TrajKD | JointKD·路径头 |
+|---|---|---|---|---|
+| 噪声 σ=0.08 | +0.18 [−0.20, +0.50] | **−0.24 [−0.34, −0.17]** | +0.01 [−0.50, +0.38] | +0.09 [−0.06, +0.22] |
+| 模糊 σ=4 px | **+0.30 [+0.09, +0.47]** | **−0.35 [−0.45, −0.23]** | +0.22 [−0.17, +0.58] | **+0.18 [+0.04, +0.32]** |
+| 变暗 ×0.4 | −0.05 [−0.22, +0.14] | **−0.32 [−0.43, −0.20]** | +0.12 [−0.26, +0.45] | +0.18 [−0.05, +0.33] |
+
+ΔX − ΔCtrlKD（其他臂比 CtrlKD 少掉多少）：噪声 Traj +0.25 [−0.28, +0.63] / JointT **+0.33 [+0.16, +0.49]** / BC **+0.42 [+0.02, +0.76]**；模糊 **+0.57 / +0.53 / +0.65**（CI 全不含 0）；变暗 **+0.44 [+0.03, +0.79] / +0.50 [+0.24, +0.69] / +0.27 [+0.05, +0.48]**。9 个比较中 8 个 CI 不含 0。
+
+- 失败形态（`results/tables/r3_dark_contact_diag/`）[相关]：CtrlKD 在三种扰动下共同的变化是**卡住帧上升**（干净 0.49 → 噪声 0.68 / 模糊 0.80 / 变暗 0.69）、**计划穿墙比例上升**（0.72 → 0.85 / 0.82 / 0.91）、计划变短（1.34 → 1.09–1.26 m）；贴墙不一致（噪声下几乎不贴墙 0.02）。⇒ CtrlKD 在扰动下不是撞得更多，而是计划更短、更常指向障碍、停在障碍前。JointKD·路径头变暗下卡住 0.41 → 0.37、穿墙 0.72 → 0.57，没有这种变化。
+- 区分不了（R3-D9）：(a) L5 速度序列这种**知识**让特征更脆；(b) **输出形式**（速度积分成路点，小偏差被积分放大）造成脆弱。JointKD 同时受 L5 监督但部署路径头时不脆 ⇒ 稍偏向 (b)，但 JointKD 速度头干净只有 0.06，无法直接对照。
+
+**R3-D10 判别实验启动（22:00，`logs/tv_run.sh`）**：trajv 臂（L4 路径 → 增量序列，积分部署）训练 s0,s1 后飞干净 + 三种扰动。代码改动：`kd_uav/models/goal_arm_policy.py`、`kd_uav/train/train_ds1_arms.py`、`student_goal_traj_node.py`（只影响 arm=trajv）。
+
+**R3-D10 结果（`logs/tv_run.sh` 22:00–00:44；复查 `logs/tvc_run.sh` 00:50–01:23）**：trajv 干净 0（s0/s1，首轮与复查都是，0–3 m 内 Q0）；噪声 0.250（0.33/0.17）、模糊 0.500（0.5/0.5）、变暗 0.241（0/0.54）。干净过不了 G1 ⇒ **判别失效**（R3-D11），见 51_issues 12-19。离线训练集帧 trajv ≈ TrajKD。
+
+**R3-D12 结果（`logs/s2p_run.sh`，12-19 01:40–05:50，60 次飞行）**：四臂 × s2 × 三扰动补齐，`python kd_uav/eval/r3_bootstrap.py --s3 noise2 blur3 dark2` 重算。
+- CtrlKD Δ：噪声 −0.21 [−0.29, −0.17]、模糊 −0.34 [−0.42, −0.27]、变暗 −0.33 [−0.41, −0.24]，三个种子都掉。
+- 其他臂 Δ 的 CI 全含 0。但噪声下 s2 的 JointT 0.50→0（3 次计分飞行都在 2.6 m 撞停，另 6 次 Q0），BC 0.33→0。
+- 差中差（ΔX − ΔCtrlKD）6/9 不含 0：模糊、变暗全显著，噪声三个都含 0。差中差用临时脚本算（独立 bootstrap，10 000 次）。
+- 读法与新写法见 `30_plan.md` 鲁棒性块的 12-19 06:10 补记；决策 R3-D13。
+
+**06:20 启动 `logs/s3p_run.sh`（R3-D13）**：训 ctrl/joint/bc s3 → 干净 15 次 + 扰动 60 次；结束后用 `r3_bootstrap.py --s4` 重算（`--s4` 开关由等待脚本加入）。
+
+**06:40 论文初稿第三章**：`docs/60_outputs/thesis_draft/ch_robustness_results.md`（鲁棒性结果，3 种子数字与 R3-D13 写法；4 种子结束后更新）。
+
+**R3-D13 结果（`logs/s3p_run.sh`，06:20–12:10）**：训练 ctrl/joint/bc s3（无 NaN）+ 干净 15 次 + 扰动 60 次。新种子干净：CtrlKD 0.33、JointT 0.40、BC 0.30（TrajKD s3 0.33 已有）。4 种子重算见 `30_plan.md` 鲁棒性块 12-19 12:20 补记：CtrlKD 三项都退化（CI 不含 0），差中差 7/9 显著，噪声下只有 TrajKD 显著更稳。噪声下 JointT s2、s3 都在 2.6 m 处撞停。决策 R3-D14：主结论定稿，不再补种子。
+运行：`python kd_uav/eval/r3_bootstrap.py --s4 noise2 blur3 dark2`（`--s4` 开关本次加入 `r3_bootstrap.py`）。
+
+**12:50 第一个障碍分析（R3-D15）**：新脚本 `kd_uav/eval/first_obstacle_trap.py`（只读部署日志）。CtrlKD 模糊下 17/20、JointT 噪声下 8/18、trajv 干净 16/16 的计分飞行死在同一个障碍处（相对起点 (−1.7, 1.8)），撞停的飞行在那里左转。论文第 Z 章更新为 4 种子数字 + 这条观察（`docs/60_outputs/thesis_draft/ch_robustness_results.md` v1）。
+
+**15:15 R3-D16 第二个任务复现启动**：决策门写在 `30_plan.md` 鲁棒性块。`make_seen_site_tasks.py` 加 `--seed` / `--task`（默认输出与冻结的 E-a′ 文件逐字节相同，已 diff 验证）。按事先规则取 seed=1：6 段全部直线穿障，第 1 段朝 (7.2, −2.3)，远离旧陷阱。任务文件 `configs/eval/ea2_seen_site_tasks.yaml`（sha256 1f0198e2…）/ `ea2_seen_site_spec.txt`。批次 `logs/ea2_run.sh`（86 次），判定脚本 `kd_uav/eval/ea2_verdict.py` 在看结果前写好。
+
+**R4-C 走廊（12-19 晚，用户新指示「增加走廊地图，测试复杂地图能到什么程度」）**：计划写在 `30_plan.md` 末尾 R4-C 节（C0–C4）。
+- C0（日志分析）[相关]：12-03 走廊冻结静态任务上，学生停在走廊内障碍处（x ≈ 8.6 / 16 / 21.8 m），没有一次越过 x ≈ 22 m，与直飞空模型停的位置相同；行为接近直飞。瓶颈更像是走廊内的障碍，而不单是腿长。
+- C2 任务：`make_seen_site_tasks.py` 加 `--var`（默认输出仍与冻结 E-a′ 逐字节相同）；`--var corridor_static --task c2_corridor_short` 生成短腿任务（6 段 3–8 m，5 段直线穿障）→ `configs/eval/c2_corridor_short_{tasks.yaml,spec.txt}`。C1 spec = G1 走廊冻结任务的静态行（`configs/eval/c1_corridor_static_spec.txt`）。
+- C3 采集目标：`make_ds1_goal_sequences.py` 加 `--batch 3`（走廊两变体各 12 条，目标离两套走廊测试任务的目标 ≥ 0.5 m；走廊太窄，第 1 个目标的通视阈值用 0.3 m、每条 ≥ 6 个目标）；batch 1 输出仍逐字节相同。→ `configs/data/ds1_c3_spec.txt`。
+- 批次（串行）：`logs/c12_run.sh`（等 ea2 完成；C1 18 次 + C2 24 次）→ `logs/c3_run.sh`（采集 → 清洗验收 → `data/processed/ds1c` → 训 TrajKD / CtrlKD × 2 种子（exp `c3_ds1c`）→ C1 / C2 / E-a′ 共 44 次）。
+- 零样本 TrajKD 用 `runs/cp_9k/traj_s*`（与 C3 同一训练脚本），不用旧 v99。E-a′ 基线：`cp_ea_traj_armscript_s*`、`r2_ea_ctrl_s*`。
+
+**论文初稿（13:30，仿真被 cp5 占用期间）**：`docs/60_outputs/thesis_draft/ch_knowledge_level_results.md`（知识层级消融结果章 v0：协议、四臂、表 X.1/X.2、接口判别实验、离线≠闭环、局限）。`kd_uav/eval/g3_bootstrap.py` 已加 mnv3s 组（文件不存在时自动跳过）。
+
+---
+
+## 2026-12-16（下午）— R2c：新三臂第 3 个种子 s2 / R2 演示录像
+
+**轮次**：R2
+**目的**：用户第二次说「继续」，没有指定先做哪项。
+- 压缩探针缺 α=0.35 的预训练权重：torchvision 没有，安装 timm 的操作被权限拦下。为避免容量和预训练两个变量混在一起，探针暂停，等用户定（R2-D17）。先跑不依赖新环境的第 3 个种子。
+- 随后用户要求：在压缩探针之前，给 R2 多录一份演示录像。
+
+**命令**：
+- `nohup bash logs/r2c_run.sh > logs/r2c_run.log`（13:13 → 16:15）
+- `nohup bash results/deployment/demo_r2/run_all.sh > logs/demo_r2.log`（排在 R2c 之后）
+
+**结果**（3 种子判定，`results/tables/r2c_ea_verdict/`；教师参照仍是 3 次 = 0.556，直飞 0）：
+
+| 臂 | 主规则腿 SR | s0 / s1 / s2 | 碰撞算失败 | 判定 |
+|---|---|---|---|---|
+| CtrlKD | 33/90 = 0.367 | 13/30 · 10/30 · 10/30 | 0.356 | PASS / PASS |
+| JointKD·路径头 | 36/84 = 0.429 | 10/30 · 11/24 · 15/30 | 0.411 | PASS / PASS |
+| TrajKD（5 种子） | 31/84 = 0.369 | — | — | PASS / PASS |
+| BC | 17/90 = 0.189 | 4/30 · 3/30 · 10/30 | 0.156 | FAIL / FAIL |
+| JointKD·速度头 | 5/84 = 0.060 | 1/24 · 2/30 · 2/30 | 0.011 | FAIL / FAIL |
+
+逐腿 Fisher 检验（偏乐观）：
+
+| 比较 | p |
+|---|---|
+| JointKD 路径头 vs 速度头 | < 0.001 |
+| CtrlKD vs TrajKD | 1.0 |
+| JointKD 路径头 vs CtrlKD | 0.44 |
+| CtrlKD vs BC | 0.012 |
+
+**判读**：
+- 第 3 个种子没有改变排序，上午定的改判条件没有触发。
+- BC 种子间差异大（s2 0.33），但 3 种子合并仍 FAIL。
+- 结论强度不变：L4 / L5 无可分辨差异；JointKD 的失败跟着部署速度头走。
+
+**演示录像**：`results/videos/r2_arms/`，7 条（教师、直飞、TrajKD、CtrlKD、JointKD 两个头、BC），种子 0，每条 1 次。⛔ 只作演示，不进判定。
+- 首批有 3 条碰到 Q0（直飞、CtrlKD、JointKD 路径头），由 `results/deployment/demo_r2/rerun_glitch.sh` 重录，故障的那次留在 `*.glitch1/`。
+- 单次结果（到达段数 / 6）：教师 5、TrajKD 4、CtrlKD 2、JointKD 路径头 2、JointKD 速度头 2、BC 0、直飞 0。
+- JointKD 速度头这一次到了 2 段，与它 14 次的统计（0.06）不符。单次录像不能用于比较，报告页已注明。
+- 已放进 R2 报告页的「录像」一节。
+**附带核对**：上午的横向偏移诊断按硬编码列号取路点。已用 `student_log.npz` 的 `cols` 核对：w0x..w9z = 第 9–38 列，数值成立（1.22 / 0.67 / 0.56 / 0.69 m）。
+
+---
+
+## 2026-12-16 — R2b：每臂补到 10 次 + JointKD 改部署路径头
+
+**轮次**：R2
+**目的**：用户「继续」，执行 12-08 提议的下一步：
+- 每臂从 6 次补到计划的 10 次（R2-D9 / D12）；
+- 同一个 JointKD 模型改部署路径头（R2-D14），检查 12-08 的反常：速度头离线和 CtrlKD 相当，闭环却最差。
+
+**命令**：`nohup bash logs/r2b_run.sh > logs/r2b_run.log`，10:54 → 12:35，只跑仿真、不训练。
+**代码改动**：
+- `scripts/run_eval_batch.sh`：Q0 留档改取下一个空闲编号（51_issues 12-16）。
+- `student_goal_traj_node.py`：可选 `deploy_head` 配置键。
+- 新建 `runs/r2_arms_9k/joint_s{0,1}_trajhead/`：model.pt 软链接到原模型，config 加 `deploy_head: traj`。
+
+**结果**（E-a′ 6 段静态任务，教师参照仍是 `ea_teacher` 3 次 = 0.556，直飞 0；判定在 `results/tables/r2b_ea_verdict/`）：
+
+| 臂 | 主规则腿 SR | 各种子 | 碰撞算失败 | 判定 |
+|---|---|---|---|---|
+| CtrlKD | 23/60 = 0.383 | 13/30 / 10/30 | 0.367 | PASS / PASS |
+| JointKD·路径头 | 21/54 = 0.389 | 10/30 / 11/24 | 0.367 | PASS / PASS |
+| TrajKD（5 种子，12-08） | 31/84 = 0.369 | 0.17–0.67 | — | PASS / PASS |
+| BC | 7/60 = 0.117 | 4/30 / 3/30 | 0.067 | FAIL / FAIL |
+| JointKD（速度头） | 3/54 = 0.056 | 1/24 / 2/30 | 0.000 | FAIL / FAIL |
+
+逐腿 Fisher 检验（偏乐观，同一次飞行里的几段不独立）：
+
+| 比较 | p |
+|---|---|
+| JointKD 路径头 vs 速度头 | < 0.001 |
+| CtrlKD vs TrajKD | 0.86 |
+| JointKD 路径头 vs CtrlKD | 1.0 |
+| CtrlKD vs BC | 0.001 |
+
+**部署日志诊断（`student_log.npz`，逐次取中位后再取中位）**：
+
+| 臂 | 计划横向最大偏移 | 指令速度 |
+|---|---|---|
+| JointKD 速度头 | 1.22 m | 0.81 m/s |
+| CtrlKD | 0.67 m | 0.64 m/s |
+| JointKD 路径头 | 0.56 m | 0.61 m/s |
+| BC | 0.69 m | 0.59 m/s |
+
+JointKD 速度头的典型失败（joint_s0 r02）：1 次 TIMEOUT + 5 次 STUCK，0 段到达。**[相关]** 它的速度头在闭环里给出过大的横向计划，飞机横漂后卡住。离线绕障帧上看不到这个现象。机制未知，候选：
+- 联合训练下速度头对分布偏移更敏感；
+- 闭环状态落在训练分布外，横向通道外推；
+- 种子偶然。不过两个种子都这样，这一条较弱。
+
+**结论（附改判条件）**：
+- 「L4 vs L5 监督」在这个任务上没有可分辨差异：CtrlKD ≈ TrajKD ≈ JointKD 路径头。
+- JointKD 12-08 的失败归因于**部署速度头**，而不是联合监督本身。
+- BC 单步监督不过 G1，它的成功多带碰撞。
+- 不写「L5 优于 L4」，也不写「联合监督有害」。
+- 改判条件：补第 3 个种子后，若 JointKD 速度头 ≥ 0.28，或任一通过臂 < 0.28，就重写排序。
+
+**代为决定**：R2-D12 … D16（`results/figures/r2_arms/decisions.md`）。最需确认的是 D13：教师参照不补飞，保持 G1 冻结口径。
+**报告**：https://claude.ai/artifact/3RTc7XrGieKHGQ4v37KKtM
+
+---
+
+## 2026-12-08 — E-b″ 扩大留出 / E-a′ 补种子 s3、s4 / G1 改判 / R2 四臂启动
+
+**E-b″ + E-a′ 5 种子**（判据不变，详见 `41_diagnostics.md` §6.6；代为决定 #11–14 见 `results/figures/eb_ea_report/decisions.md`）
+```bash
+python kd_uav/eval/eb_select_holdout.py --exp eb2_holdout --manifest data/processed/ds1/manifest.csv --n 4   # 新增 --manifest/--n，默认值复现 12-07
+bash logs/eb2_ea5_run.sh   # 16:47 起：eb2_holdout_9k s0/s1 → 开环；ds1_lc_full_9k v99_s3/s4 → E-a′ 静态各 3 次 → 5 种子判定，17:42 结束
+python kd_uav/eval/eb_ea_report_data.py --exp eb_ea_report   # GROUPS 加 s3/s4，主判定读 verdict_*_5seed.txt，加 eb2
+```
+**结果**：E-b″ 高覆盖 latR 0.46 / 0.53（< 0.7，复现），方向一致 0.90 / 0.94；E-a′ 5 种子 PASS（0.369 vs 0 vs 0.556，两规则一致），s3/s4 各 0.33。
+**更正**：12-07 写的「第 4、5 段所有策略 0 次」错误，教师第 4 段 2/3 到达。报告页已更正并重新发布。
+**G1**：用户 17:43 判断「可以闭环，直接跑 R2」⇒ 已见场地口径通过（`30_plan.md` §G1 改判段）。
+
+**R2 四臂**（代为决定 R2-D0…D10 见 `results/figures/r2_arms/decisions.md`）
+新代码：
+- `kd_uav/datasets/build_ds1_ctrl_labels.py` → `data/processed/ds1/<ep>/ctrl_H10_dt200ms.npz`（L5 序列 U、mask、实际未来位移 F）
+- `kd_uav/models/goal_arm_policy.py`（统一底座 + traj/ctrl 头；`ctrl_to_waypoints`、`arm_waypoints` 训练/评测/部署共用）
+- `kd_uav/train/train_ds1_arms.py`（--arm bc|ctrl|traj|joint）
+- `kd_uav/eval/r2_arms_offline.py`（各臂按部署换算后与实际航迹比：latR / side / E1 / E2）
+- `student_goal_traj_node.py`：run_dir/config.yaml 有 `arm` 键时加载 GoalArmPolicy；ctrl 类臂路点间隔 0.2 s。旧模型行为不变
+```bash
+python kd_uav/datasets/build_ds1_ctrl_labels.py
+bash logs/r2_train.sh         # bc/ctrl/joint × s0,s1，9000 步，同 ds1_lc_full_9k 设置
+bash logs/r2_after_train.sh   # 离线 → E-a′ 静态闭环（每臂每种子 3 次）→ closed_loop_metrics → g1_verdict（results/tables/r2_ea_verdict/）
+```
+**冒烟发现**：离线指标按机头系横向算时，直飞对照 latR 0.66 反而高于学生 ⇒ 改为相对「到目标直线」的横向（与 g1_split_detour 同口径），改后直飞 latR = 0、side = 0.5。
+**种子 0 闭环（19:00，E-a′ 6 段静态 × 3 次，Q0 不计）**：CtrlKD 5/18 = 0.28、JointKD 1/18 = 0.06、BC 5/18 = 0.28；参照 TrajKD 5 种子 0.37（s0 0.67）、教师 0.56、直飞 0。
+单种子，不下臂间结论（TrajKD 种子间差 0.17–0.67）。Q0 重跑：ctrl 3、joint 2、bc 2 次。种子 1 与判定、离线评测运行中（`logs/r2_run.log`）。
+
+> ⚠️ 更正（20:10）：上一行 19:00 的数是我手算错的。按逐段列表，CtrlKD s0 = 3+3+2 = **8/18 = 0.44**，BC s0 = 3+0+1 = **4/18 = 0.22**（JointKD 1/18 正确）。以下面 `closed_loop_metrics` 的计数为准，原行保留。
+
+**R2 全部完成（20:07，`logs/r2_run.log` "R2 ALL DONE"）**。闭环判定在 `results/tables/r2_ea_verdict/<arm>_<rule>.txt`，离线结果在 `results/tables/r2_arms_offline/offline.csv`。
+
+| 臂 | 主规则（Q0 不计）腿 SR | 各种子 | 学生 − 直飞 [95% CI] | 判定 主 / 碰撞算失败 |
+|---|---|---|---|---|
+| TrajKD（ds1_lc_full_9k，5 种子） | 31/84 = 0.369 | 0.67/0.17/0.44/0.33/0.33 | +0.37 | PASS / PASS |
+| CtrlKD | 14/36 = 0.389 | 0.44 / 0.33 | +0.39 [0.33, 0.44] | PASS / PASS（0.361） |
+| BC | 7/30 = 0.233 | 0.22 / 0.25（s1 只计 2 次） | +0.23 [0.03, 0.43] | FAIL（c 不过）/ FAIL（0.028） |
+| JointKD（部署速度头） | 3/36 = 0.083 | 0.06 / 0.11 | +0.08 [0.03, 0.14] | FAIL / FAIL（0.000） |
+| 教师 / 直飞 | 0.556 / 0 | | | |
+
+- BC s1 r02 连续 3 次 Q0（重跑上限），按主规则不计，所以 BC 只有 5 次。
+- 逐腿 Fisher（conda dbc241，scipy）：CtrlKD vs TrajKD p = 0.84；CtrlKD vs JointKD p = 0.005；CtrlKD vs BC p = 0.20（碰撞算失败时 p = 0.0006）。⚠️ 同一次飞行里的各段不独立，p 偏乐观。
+- **[相关] BC、JointKD 的「到达」大多带碰撞**：改成碰撞算失败后，BC 从 0.23 掉到 0.03，JointKD 掉到 0；CtrlKD 只从 0.39 到 0.36。
+- **离线（2 种子均值，绕障帧 latR / 方向一致）**：
+
+| 头 | 训练集 | floorplan3（val） | 走廊 |
+|---|---|---|---|
+| 速度头（CtrlKD / JointKD） | ≈ 0.69 / 0.98 | 0.23–0.28 | 0.19–0.26 |
+| 路径头（TrajKD） | ≈ 0.34 / 0.68 | 0.13 | 0.20 |
+| BC | 0.59 / 0.67 | 0.28 | 0.40 / 0.65 |
+
+- **离线和闭环对不上**：JointKD 速度头离线与 CtrlKD 相当，闭环却最差。原因未知，候选解释：
+  - 种子 / 样本噪声（每臂 6 次）；
+  - 联合训练改变了闭环分布偏移下的行为，而离线集上看不到；
+  - 部署链路与 JointKD 输出幅值的交互。
+- **结论强度**：
+  - 「CtrlKD ≈ TrajKD」：两者都通过 G1，差别在噪声内。
+  - 「JointKD、BC 在该任务上闭环不过 G1」：只在 2 种子 × 3 次上成立。
+  - **不写**「L5 优于 L4」，也**不写**「联合监督有害」。
+- **改判条件**：每臂补到 10 次（R2-D9）后，若 JointKD ≥ 0.28 或 CtrlKD < 0.28，排序重写。
+
+---
+
+## 2026-12-07（晚）— E-b′ 同族留出 / E-a′ 已见场地闭环：静态 PASS，开环未达标，学生不躲人
+
+**轮次**：R1 → G1 后诊断（路线 Y：已见场地 + 新任务）
+**目的**：用户（12-07）确认冻结 §6.4 判据并授权「按最优解先做、留记录」，今晚跑完 E-b′、E-a′ 并出报告。
+**新增代码**：`kd_uav/eval/eb_select_holdout.py`、`make_seen_site_tasks.py`、`make_ea_dyn_world.py`、`ea_dyn_metrics.py`、
+`ea_route_coverage.py`、`eb_ea_report_data.py`；`train_ds1_traj.py --exclude-file`；`g1_split_detour.py --train-exclude/--holdout`；
+`pose_recorder.py` 可选行人记录（`EVAL_RECORD_PERSONS=1` 才开）；新 world `configs/eval/worlds/floorplan2_ea_dyn6.world`（不改 catkin_ws）。
+**命令**：
+```bash
+python kd_uav/eval/eb_select_holdout.py --exp eb_holdout
+bash logs/eb_run.sh            # 训练 runs/eb_holdout_9k/v99_s{0,1}；评测段因 holdout 不在 manifest 失败 → logs/eb_eval_after.sh 重跑
+python kd_uav/eval/make_seen_site_tasks.py --exp ea_seen_site && python kd_uav/eval/make_ea_dyn_world.py
+bash logs/eb_ea_all.sh         # ea_run.sh（静态）+ ea_dyn_run.sh（动态），19:14–20:38
+bash logs/ea_s2_run.sh         # 种子差 > 0.3 ⇒ 训练 ds1_lc_full_9k/v99_s2 + 静态/动态各 3 次，20:41–21:08
+python kd_uav/eval/g1_verdict.py --rule {exclude,contact_fail} --teacher ea_teacher --null ea_straight --student ea_v99s0 ea_v99s1 ea_v99s2
+python kd_uav/eval/ea_dyn_metrics.py --exp ea_dyn_metrics --groups ea_dyn_teacher ea_dyn_straight ea_dyn_v99s0 ea_dyn_v99s1 ea_dyn_v99s2
+python kd_uav/eval/ea_route_coverage.py && python kd_uav/eval/eb_ea_report_data.py --exp eb_ea_report
+```
+**结果**：E-a′ 静态 **PASS**（学生 0.396 vs 直飞 0 vs 教师 0.556，两规则一致；s0/s1/s2 = 0.67/0.17/0.44）。
+E-b′ 高覆盖留出 latR 0.50 / 0.42 **未达 0.7**（2 条 / 21 帧，证据弱）。动态：学生 9 条中 8 条与行人接触，逐腿成败与静态相同 ⇒ 不躲人；教师被行人吓停（3/18）。
+完整表与判读见 `41_diagnostics.md` §6.5；代为决定的 10 条见 `results/figures/eb_ea_report/decisions.md`。
+**结论 / 下一步**：部署链路解释撤下；「已见场地静态闭环成功」成立但种子方差大；动态避障当前不成立。
+下一步：扩大 E-b′ 留出集（按 manifest，≥ 8 条）；补种子；若保留动态方向，评估 Omni-View IL（时序）闭环。
+⚠️ 中途 Q0：静态 9 次、动态 4 次自动重跑；s0 静态 r03 三次均 Q0（主规则下不计分）。
+
+---
+
+## 2026-12-07 — G1 原因诊断：开环分 split 检查 + 演示录像 + 诊断报告页
+
+**轮次**：R1 → G1 后诊断
+**目的**：按 CLAUDE.md 规则 20 过 research-red-team，区分 G1 失败的三种解释（① 视觉避障没学到 ② 部署换算或反应滞后 ③ 走廊分布外）。
+用户（12-07）要求：把 41 的证据整理成可阅读的报告（带图表，发布）；在训练图和测试图上重飞一次，录 Gazebo 视角和相机视角（只作演示，加直飞对照）。
+**新增代码**：
+- `kd_uav/eval/g1_split_detour.py`：train / val / test 的开环 detour 帧指标（latR、side_agree，episode 级 bootstrap）
+- `kd_uav/eval/g1_report_data.py`：报告页数据（闭环 runs、开环 csv、走廊轨迹、墙体底图）
+- `ros_ws/src/uav_kd_eval_tools/scripts/chase_cam.py`：Gazebo 内第三人称跟随相机（ROS 话题，不录桌面）
+- `scripts/record_demo_episode.sh`、`kd_uav/eval/render_demo_video.py`：演示录像（demo.bag → 左右拼接 mp4，叠加学生路点）
+**命令**：
+```bash
+python kd_uav/eval/g1_split_detour.py --exp g1_split_detour --runs runs/ds1_lc_full_9k/v99_s0 runs/ds1_lc_full_9k/v99_s1
+python kd_uav/eval/g1_report_data.py --exp g1_diagnosis          # → results/figures/g1_diagnosis/
+bash results/deployment/demo_g1diag/run_all.sh                  # 演示录像，日志 logs/demo_g1diag.log
+```
+**结果**（latR = 预测 / 标签最大横向偏离，detour 帧帧中位数；s0 / s1）：train 0.92 / 0.90，val 0.21 / 0.24，test static 0.15 / 0.19，test dyn9 0.14 / 0.18。
+绕障侧别一致率 train 0.98–0.99，val 0.70–0.73，test 0.58–0.68。完整表与判读见 `41_diagnostics.md` §6。
+**结论 / 下一步**：失败主因是**跨地图族不泛化**，与 v1 T1 同一形态 [相关]。② 不是必要解释，但没有闭环证据排除。
+提案 E-a（训练图闭环链路对照）、E-b（同族留出），判据待用户确认后冻结。
+⚠️ 演示录像（`results/deployment/demo_g1diag/`）每条只飞一次，不进任何判定。
+
+---
+
+## 2026-12-03 — ❌ G1 闭环判定：学生不优于「朝目标直飞」空模型
+
+**轮次**：R1 → G1
+**目的**：用户（12-03「确认」）冻结 G1 判据（`30_plan.md` §G1 2026-12-03），在冻结的走廊测试任务上做闭环判定。
+**判据要点**：(a) 直飞 ≤ 教师 − 0.30（任务集有效）；(b) 学生 − 直飞 ≥ 0.20 且 p < 0.05；(c) 学生 ≥ 0.5 × 教师。两种 Q0 计分规则都要算。
+  中途补了 Q0 敏感性规则：当时只看过直飞模型的数据，阈值没动。
+**新增代码**：
+- 部署节点 `mode:=straight`（直飞空模型）、`policy=straight`
+- `kd_uav/eval/g1_taskset_check.py`（直线穿墙检查）
+- `kd_uav/eval/g1_verdict.py`
+- `closed_loop_metrics.py --glitch-rule {exclude,contact_fail}`，输出分目录到 `<exp>/<rule>/`
+- `configs/eval/g1_corridor_spec.txt`
+**命令**：
+```bash
+bash logs/g1_run.sh   # straight×3、teacher×5、v99_s0×3、v99_s1×3（每变体），日志 logs/g1_run.log，16:00–18:00
+for r in exclude contact_fail; do
+  for e in g1_teacher g1_straight; do python kd_uav/eval/closed_loop_metrics.py --exp $e --episodes results/deployment/$e/* --glitch-rule $r; done
+  for s in v99s0 v99s1; do python kd_uav/eval/closed_loop_metrics.py --exp g1_$s --episodes results/deployment/g1_$s/* --reference results/deployment/g1_teacher/* --glitch-rule $r; done
+  python kd_uav/eval/g1_verdict.py --rule $r --teacher g1_teacher --null g1_straight --student g1_v99s0 g1_v99s1
+done
+```
+**结果**（腿 SR，两变体合并；主规则 / 敏感性规则）：
+
+| 教师 | 直飞 | 学生 s0 | 学生 s1 | 学生合并 | 学生 − 直飞 | 判定 |
+|---|---|---|---|---|---|---|
+| 0.917 / 0.917 | 0.167 / 0.167 | 0.278 / 0.222 | 0.028 / 0.028 | 0.153 / 0.125 | −0.014（p 0.69）/ −0.042（p 0.92） | **FAIL / FAIL** |
+
+**观察**：
+- 静态走廊上，教师与教师之间的 Fréchet 中位数为 0.68 m，比 T22 的 floorplan2（0.12–0.35 m）大：走廊绕障时教师的路线并不固定。
+- 学生的 Q0 尝试率（12/24）远高于教师（1/11）[相关，原因未查]。
+- [轶事] v99_s1 在第一个障碍处离墙 0.2 m 才开始侧向修正，纵向路点仍有 1.5 m，顶墙卡住；直飞模型卡在同一处。
+- 与离线结果一致：E1 9k 的 detour_ADE 为 0.630，差于直飞的 0.491。
+- ⚠️ 冒烟（floorplan3）的 3/3 是假阳性：那些腿直飞即可到达（`g1_taskset_check.py`）。
+
+**结论 / 下一步**：G1 **不通过** ⇒ 按 30_plan 不进 R2。失败原因有以下竞争解释，尚未区分：
+1. 视觉避障没学到；
+2. 部署换算或反应滞后；
+3. 走廊是没见过的地图族（分布外）。
+先过 research-red-team，再定判别实验。
+
+---
+
+## 2026-12-02 — 闭环评测工具 `uav_kd_eval_tools` 建成 + 冒烟通过；查明仿真器 Q0 故障根因
+
+**轮次**：R1（G1 前置）
+**目的**：用户（12-02「剩下的继续」）：按 `31_schedule.md`「2026-12-02 重排」W13，闭环工具是 G1 / G2 / SR 的唯一卡点。设计依据 `33_ds1_plan.md` §8、§11.7。
+**代码**（新增）：
+- `ros_ws/src/uav_kd_eval_tools/`：`student_goal_traj_node.py`（RGB + 相对目标向量 → GoalTrajPolicy 路点 → `tracking_controller/Target`，与教师同一跟踪链路）、
+  `pose_recorder.py`（教师 / 学生共用位姿记录）、`launch/student_eval.launch`
+- `scripts/run_closed_loop_episode.sh`（单条，policy = teacher | runs 目录）、`scripts/run_eval_batch.sh`（spec × N 次，续跑，Q0 自动重跑）
+- `kd_uav/eval/closed_loop_metrics.py`（SR、碰撞、路径效率、学生 vs 教师 / 教师 vs 教师 Fréchet；Q0 episode 单列不计）
+- `kd_uav/datasets/ds1_dataset.py`：抽出 `goal_feature()`，训练与部署共用（回归检查逐元素一致）
+**部署换算**（实现注记，论文需写）：路点按 `sec_per_point=0.178 s`（train 标定）换算速度，沿折线推进发 Target；偏航 = 切向（同教师 use_yaw_control=true）；
+换算用 odom 位姿属跟踪器侧，网络输入仍只有 RGB + 目标向量（规则 4）。
+**命令**：
+```bash
+bash scripts/run_eval_batch.sh smoke_teacher configs/eval/smoke_spec.txt teacher 1
+bash scripts/run_eval_batch.sh smoke_student_v99s0 configs/eval/smoke_spec.txt runs/ds1_lc_full/v99_s0 3
+python kd_uav/eval/closed_loop_metrics.py --exp smoke_v99s0_vs_teacher \
+  --episodes results/deployment/smoke_student_v99s0/* --reference results/deployment/smoke_teacher/*
+```
+**结果**（floorplan3_static，val 图前 3 个目标；⛔ 冒烟只验工具链，不进任何判定）：
+
+| | 次数 | 到达 | 碰撞 | 路径效率 | 最小离墙 | 与教师 Fréchet |
+|---|---|---|---|---|---|---|
+| 教师 | 1 | 3/3 | 0 | 0.977 | 1.5 m | — |
+| 学生 LC-full v99_s0 | 3 | 3/3 ×3 | 0 | 1.00 | 0.9 m | 0.68–0.71 m |
+
+学生分段用时 8/26/11 s（教师 6/20/10 s）；GPU 推理中位 16–32 ms（10 Hz）。
+
+**过程中的两个问题**（详见 `51_issues.md` 同日）：
+1. 速度标定：按 bspline timestep 0.1 s/点换算，学生飞 1.3 m/s（教师 0.77）⇒ 改为 train 标定 0.178 s/点。
+2. ⭐ Q0 故障根因：录包证实 CERLAB tracking_controller 定时器追赶时 dt=0 ⇒ `cmd_acc` NaN ⇒ 位姿归零。学生节点吃 CPU 加剧追赶（7/7 故障）；
+   限 CPU 线程后 3/3 无故障。[因果，n=1 次录包] 教师 23% Q0 很可能同机制，待一次教师录包确认。
+失败的 7 次与录包留在 `results/deployment/_dev/`。
+
+**下一步**：G1 判据定稿（`41_diagnostics.md` §5 + 闭环 SR，先过 research-red-team）→ 选 G1 任务集（非走廊调试图 + 冻结走廊任务）→ 教师基线每任务 ≥3 次 → 学生部署。
+⚠️ 评测期间不要并行跑训练（负载 ↑ ⇒ Q0 ↑）。
+
+---
+
 ## 2026-12-02 — 两个判别实验：E1 证实 3000 步欠训练（LC-full 持平作废）；E2 排除图像量解释（时序收益成立）
 
 **轮次**：R1
@@ -1440,3 +1878,77 @@ M1、M2 作为"训练集拟合瓶颈"被排除；M3 迹象微弱（TrajKD best 0
 | torchvision | 0.19.1+cpu | **0.19.1+cu121** |
 
 **下一步**：R1-W1 启动诊断实验 T1/T2/T4（见 `40_experiments/41_diagnostics.md`）
+
+## 2026-12-19 20:18 — R3-D16 第二个任务复现结果（R3-D17）
+
+- 批次 `logs/ea2_run.sh` 15:17–20:13 完成（教师 3、直飞 3、CtrlKD/TrajKD × s0–s3 × {干净, blur3} × 5）。
+- `python kd_uav/eval/ea2_verdict.py`：教师 0.944；CtrlKD 干净 0.361 / 模糊 0.386，Δ +0.03 [−0.14, +0.20]；TrajKD 干净 0.067 / 模糊 0.458，Δ +0.39 [+0.14, +0.64]；差中差 +0.37 [+0.05, +0.66]。**判定 INCONCLUSIVE（TrajKD 干净效度不过）→ C**。
+- `python kd_uav/eval/ea2_endpoints.py`（新）：TrajKD 干净 14/20 死在第 1 段同一处（4 种子都有），模糊下 4/20；CtrlKD 两条件都主要停在第 2 段同一处（10/20、13/20）。
+- 读法见 30_plan R3-D16「结果」：CtrlKD 模糊退化不推广到第二个任务，鲁棒性主结论限定为 E-a′；两个任务都被单一决策点主导 [相关]。
+
+## 2026-12-19 23:04 — R4-C C1/C2 走廊零样本结果
+
+- `logs/c12_run.sh` 20:15–22:59 完成（C1 开头连续 2 次 Q0 仿真故障，自动重跑后正常）。
+- `python kd_uav/eval/corridor_summary.py`：C1 教师 0.967 / 直飞 0.333 / TrajKD 0.194 / CtrlKD 0.167 / JointT 0.300；C2 教师 0.722 / 直飞 0.500 / TrajKD 0.200 / CtrlKD 0.200 / JointT 0.111。三臂都判「零样本失败」。
+- 读法见 30_plan R4-C「C1 / C2 结果」：短腿也不过，腿长不是瓶颈；学生低于直飞。C3 23:00 起自动开始。
+
+## 2026-12-20 00:35 — R4-C C3 采集与训练完成
+
+- 采集 24 条（23:00–00:01）。验收 13/24 通过：corridor-static 11/12（r01 Q0 故障，有效帧 <100）；**corridor-dyn9 只有 2/12**（6 条教师自己碰撞，3 条 Q0 故障，1 条到达不足，1 条倾斜）。动态走廊上教师本身就不稳，记为数据局限。
+- 新增走廊有效帧 3374（13 条 episode），并入 ds1c（`data/processed/ds1c`）。
+- 训练 `runs/c3_ds1c/{traj,ctrl}_s{0,1}`，9000 步，无 NaN（00:01–00:33）。
+- 评测 00:33 起：c3_c1（每格 3 次）、c3_c2（3 次）、c3_ea（E-a′ 遗忘检查，5 次），约 3 h。
+
+## 2026-12-20 03:20 — R4-C C3 评测结果 + C4 启动
+
+- `python kd_uav/eval/corridor_summary.py`：加走廊数据后 TrajKD C1 0.333 / C2 **0.722（= 教师）** / E-a′ 0.500；CtrlKD C1 0.167 / C2 0.200 / E-a′ 0.333。TrajKD 在 C2 上「场内数据有效」（Δ +0.52 [+0.06, +0.86]），其余不显著；无显著遗忘。
+- 长腿走廊上 TrajKD 5/6 撞在同一处，CtrlKD 撞点随数据后移但到达数不变。详见 30_plan R4-C「C3 结果」。
+- C4 按登记在 C2 上跑（C1 上 CtrlKD 不到 0.20）：`bash logs/c4_run.sh c2`，03:20 起，28 次；判定 `kd_uav/eval/c4_verdict.py c2`。
+
+## 2026-12-20 04:46 — R4-C4 走廊鲁棒性结果，今晚两项任务全部完成
+
+- `python kd_uav/eval/c4_verdict.py c2`：CtrlKD 干净 0.148 / 模糊 0.200（Δ +0.05 [−0.08, +0.20]）；TrajKD 干净 0.717 / 模糊 0.167（Δ −0.55 [−0.73, −0.28]）；差中差 −0.60 [−0.85, −0.30]。判定 INCONCLUSIVE（CtrlKD 干净效度不过）。
+- TrajKD 模糊 10/10 撞在 x ≈ 4.5 m，即 CtrlKD 一直撞的同一处。
+- 三任务总读法（R4-C3）：臂间鲁棒性排序随任务翻转，鲁棒性章去掉臂级结论。详见 30_plan R4-C「C4 结果」。
+
+## 2026-12-20 — 实验报告网页（总览 + E01–E21）与两处更正
+
+- 报告网页源文件 `results/figures/report_site/`（index.html、pages.js、data/*.json、media/）；数据 `python kd_uav/eval/report_site_data.py --exp report_site`，视频 `python kd_uav/eval/report_site_video.py --episode train__floorplan2-static__r01 --out results/figures/report_site/media/fp2_perturb.mp4`。
+- 复核逐次终点时更正 C4 失败位置：CtrlKD 干净 8/9（原写 7/9）撞在 x ≈ 4.5 m；干净 TrajKD 10/10 越过该处（原写 9/10，其中 2 次在 5.8 m 停下）。C3 长腿 CtrlKD 撞点 3/5 在 8.5 m（原写「后移到 8.5 m」未给次数）。结论不变。30_plan 已改。
+- 数据说明：`configs/eval/c2_corridor_short_tasks.yaml` 的 rule / frozen 字段沿用了生成器默认文字（floorplan2 训练目标、12-07），实际为走廊任务；目标坐标正确，未改文件。
+- E18 整理时发现：第二个任务上直飞 0.333 ≈ CtrlKD 干净 0.361，登记的效度条件没有比较学生与直飞。
+- 12-20 补全：每页加附录（逐次飞行 / 逐 run / 逐 episode 验收，可复制 CSV），数据 `python kd_uav/eval/report_site_appx.py --exp report_site` ⇒ `data/flights.json`（184 个目录、1 921 次飞行，含不计分的 Q0 行）与 `data/appx.json`（离线逐 run 表）。E12、E13、E15、E16 正文加逐种子表（由逐次飞行现算，与各判定脚本数字一致）；E16 加四种扰动视频。复核：r3_bootstrap 输出的 n_ep 是扰动组的次数，TrajKD 干净（ea_v99s0–3）计分 11 次，无矛盾。E17 卡点数由飞行数据复算一致（CtrlKD 模糊 17/20、噪声 5/17、变暗 6/17、干净 0/19，JointT 噪声 8/18，trajv 干净 16/16）。
+- 12-20 16:40–16:52 视频 C（学生视角演示，⛔ 不进判定）：`bash logs/democ_run.sh`，飞行目录 `results/deployment/demo_c/`，视频 `results/figures/report_site/media/{ea_ctrl_clean,ea_ctrl_blur3,c2_traj_clean,c2_traj_blur3}.mp4`。`render_demo_video.py` 新增 `--perturb`：右侧显示学生实际输入（224 缩放 + 同一扰动函数）。单次到达：CtrlKD E-a′ 干净 2/6、模糊 0/6；走廊训练 TrajKD C2 干净 5/6、模糊 1/6，与主实验方向一致。
+- 12-20 用户确认：代为决策 R2-D0…D32、R3-D1…D17、R4-C1、C1b、C2、C3 全部认可（回复「全部认可」）。已在 `results/figures/r2_arms/decisions.md` 顶部与 CLAUDE.md「下一个动作」记录。被取代的中间读法以取代后的为准（G3 以 R2-D32 为准；鲁棒性以 R3-D17、R4-C3 为准）。
+
+## 2026-12-20 — R5 提高 TrajKD 成功率：小测试（关键段探针）
+
+- 用户：深度辅助与影子教师先各做简单小测试；「和之前一样你先代我做决策，结果另外写一份报告」。决策记录 `results/figures/r5/decisions.md`（R5-D*），计划 `30_plan.md` R5-T0/T2/T3。
+- 代码：`run_closed_loop_episode.sh` 支持 `SPAWN="x,y,yaw"`，`run_eval_batch.sh` spec 可选第 5 列；深度辅助 `build_ds1_depth_targets.py`、`GoalArmPolicy(depth_aux)`、`train_ds1_arms.py --depth-aux`；探针计分 `kd_uav/eval/r5_probe_score.py`。
+- P0（`logs/r5p0_run.sh`，18:00–18:50，Q0 3 次自动重飞）：教师 ea2-1 2/2、E-a′-4 0/2、C1-2 2/2；基线 c3 TrajKD s0 ea2-1 0/5、E-a′-4 0/5、C1-2 4/5。处置见 R5-D8；改版探针 P0b `logs/r5p0b_run.sh`。
+- P0b（18:31–18:50）：C1 第 2 段 教师 2/2、基线 2/5 ⇒ 有效；E-a′ 3→4 教师 0/2 ⇒ 放弃（R5-D9）。最终探针 ea2-1 + C1-2，`configs/eval/r5_probe3_spec.txt`。
+- PA 深度辅助 s0（λ_d 0.5，`runs/r5_depth/traj_dep050_s0`，431 s；`logs/r5pa_run.sh`，19:34 完，Q0 4 次自动重飞）：深度辅助 **10/16**（ea2-1 5/8，C1-2 5/8） vs 基线 c3 traj_s0 **3/16**（0/8，3/8），单侧 Fisher p 0.015。L_traj 末值 0.01216 vs 基线 0.01084。单种子 ⇒ 补 s1（R5-D11，`logs/r5pa2_run.sh`）。
+- PA s1（`logs/r5pa2_run.sh`，20:26 完，Q0 4 次）：深度辅助 `runs/r5_depth/traj_dep050_s1` **8/16**（C1-2 8/8，ea2-1 0/8）vs 基线 c3 traj_s1 **5/16**（5/8，0/8），p 0.24。ea2 段 s0 的改善不复现。轶事：s0 ea2-1 基线 8/8 次都停在 (2.3, 0.5)，深度辅助走同侧、5/8 越过。判定见 R5-D12。
+- 影子教师 S0（`logs/r5s0_run.sh`，`data/raw/dagger_s0/`）：学生 c3 traj_s0 三条训练目标序列 reached 0/4、3/3、4/4；对照（无影子）fp2_a 卡同一点 ⇒ 无控制干扰。计划不跟学生（fp2_a 只 1 条不同计划；fp2_b 起点偏 0.80 m）⇒ 加目标重发 2 Hz（R5-D13），S0b 重飞 `logs/r5s0b_run.sh`。注：`shadow_check.py` 第一版把 30 Hz 重复发布当新计划，已改为只计不同计划。
+- 影子教师 S0b（目标重发 2 Hz，`logs/r5s0b_run.sh` + 重飞 `logs/r5s0b_rerun.log`）：运动中计划起点偏差中位 0.02–0.04 m，新鲜度 0.83–0.87 ⇒ 运动态可行；学生贴墙卡住时教师重规划 136/148 次无解 ⇒ 关键失败态无标签（R5-D14）。fp2_a 第一次仿真钟冻结在 13 s（`.glitch1`）。
+- 迷你 DAgger PB 启动（`logs/r5pb_run.sh`，代码 `kd_uav/datasets/build_dagger_processed.py`、`goal_resender.py`、`shadow_teacher.launch`、`run_shadow_episode.sh`）。
+- 迷你 DAgger PB（21:02–21:59）：影子 episode 16/16 完成，标签 1018 帧（×4）；`runs/r5_dag1/traj_s0` 探针 **7/16**（ea2-1 4/8，C1-2 3/8）vs 基线 s0 3/16。灰区。加重训对照 `logs/r5ctl_run.sh`（R5-D15）。
+- 重训对照（`logs/r5ctl_run.sh`，22:30）：同配方同种子重训参数与原模型完全相同（训练确定）⇒ 等于同一权重再飞：C1-2 7/8（上次 3/8）、ea2-1 0/8。C1 探针噪声过大，弃用于筛查；ea2 陷阱对固定权重稳定。多种子筛查 `logs/r5seeds_run.sh`（R5-D16，新增 `runs/c3_ds1c/traj_s{2,3,4}`、`runs/r5_depth/traj_dep050_s{2,3,4}`、`runs/r5_dag1/traj_s{2,3,4}`）。
+
+### 2026-12-21 01:22 R5 多种子筛查（R5-D16/D17）
+- 内容：基线 / 深度辅助 λ0.5 / DAgger 各 s2–s4 训练（`runs/c3_ds1c/traj_s{2,3,4}`、`runs/r5_depth/traj_dep050_s{2,3,4}`、`runs/r5_dag1/traj_s{2,3,4}`），另补 DAgger s1（`runs/r5_dag1/traj_s1`）；每模型 ea2 第 1 段 8 次，结果 `results/deployment/r5sd_*`。
+- 命令：`bash logs/r5seeds_run.sh`；`bash logs/r5dag1s1_run.sh`；计分 `python kd_uav/eval/r5_probe_score.py r5sd_<arm>_s<k>`。
+- 结果（越过陷阱 = ≥ 3/8）：基线 0/5 个模型（合计 1/48 次）；深度 1/5（6/40）；DAgger 2/5（9/39）。模型级 Fisher 单侧 DAgger vs 基线 p 0.22。
+- 判读（事先写定）：两候选均未达 ≥ 3/5 ⇒ 都不进完整评测；R5 改进线暂停。Q0 故障 12 次，均已按 .glitch 留档并重飞。
+
+### 2026-12-21 19:07 R5-T4 卡住恢复小测试（R5-D18/D19）
+- 改动：`ros_ws/src/uav_kd_eval_tools/scripts/student_goal_traj_node.py` 加 `recovery`（off|random|depth，config 键，缺省 off）；运行目录 `runs/r5_rec/{base_rand,dep_rand,dep_depth}_s{0..4}`（config 复制 + 权重符号链接）。
+- 命令：`bash logs/r5rec_run.sh`；计分 `python kd_uav/eval/r5_probe_score.py r5rec_<组>_s<k>`；冒烟 `results/deployment/r5rec_smoke*`（不计）。
+- 结果（ea2-1，越过陷阱 = ≥ 3/8）：base_rand 5/5 个模型（23/40），dep_rand 5/5（30/40），dep_depth 5/5（38/39）；无恢复对照基线 0/5（1/48）。
+- 机制：随机侧首选左 39/40 成功、首选右 11/37；深度头 41/42 次选左。B − A 均值差 0.225，未达事先门槛 0.25。未排除「总往左转」也能达到 B 的效果。Q0 故障 16 次已留档重飞。
+
+### 2026-12-22 10:15 R5 卡住恢复：右侧段检查 + 整趟评测（R5-D20…D23）
+- 命令：`bash logs/r5next_run.sh`；汇总 `python kd_uav/eval/closed_loop_metrics.py --exp r5full/<task>_<grp>_s<k> --episodes results/deployment/r5full_<task>_<grp>_s<k>/*`，`python kd_uav/eval/r5_full_summary.py`；离线左偏检查 `python kd_uav/eval/r5_depth_side_check.py`（输出 `results/tables/r5_depth_side/side_check.json`）；卡点扫描 `python kd_uav/eval/r5_side_scan.py`。
+- 离线：深度头在真值右更空的 val 帧上 83–94% 选右，无左偏。
+- C1-2（右侧段）：dep_rand 37/39、dep_depth 39/40；首选右 9/11 vs 首选左 7/7 ⇒ 该段两侧都能过，不能判正确侧；深度头 28 次中 21 次选右。
+- 整趟腿 SR：E-a′ base 0.447→0.569、dep 0.433→0.597（教师 0.556）；ea2 base 0.120→0.778、dep 0.257→0.820（教师 0.944）；四对全部 5/5 种子更高；逐腿贴墙比例下降。ea2 部分样本内（设计时看过）。Q0 129 次留档重飞。

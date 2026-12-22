@@ -1,0 +1,13 @@
+========== 影子教师 s0__fp2__a @ floorplan2_static policy=/home/l/uav_kd_project/runs/c3_ds1c/traj_s0 ==========
+reached=0
+========== 影子教师 s0__fp2__b @ floorplan2_static policy=/home/l/uav_kd_project/runs/c3_ds1c/traj_s0 ==========
+reached=3
+========== 影子教师 s0__cor__a @ corridor_static policy=/home/l/uav_kd_project/runs/c3_ds1c/traj_s0 ==========
+reached=4
+dumped /home/l/uav_kd_project/data/raw/dagger_s0/s0__cor__a
+dumped /home/l/uav_kd_project/data/raw/dagger_s0/s0__fp2__a
+dumped /home/l/uav_kd_project/data/raw/dagger_s0/s0__fp2__b
+{'ep': 's0__cor__a', 'n_plans': 694, 'off_med': 0.7897792674723588, 'fresh': 0.8507462686567164, 'n_stuck': 1, 'stuck_good': 0, 'q0': False} | 通过 (a) off<0.15: False (b) fresh≥0.8: True
+{'ep': 's0__fp2__a', 'n_plans': 2197, 'off_med': 3.6148683048087467, 'fresh': 0.9477806788511749, 'n_stuck': 2, 'stuck_good': 0, 'q0': False} | 通过 (a) off<0.15: False (b) fresh≥0.8: True
+{'ep': 's0__fp2__b', 'n_plans': 887, 'off_med': 0.7621533072565645, 'fresh': 0.8795180722891566, 'n_stuck': 1, 'stuck_good': 0, 'q0': False} | 通过 (a) off<0.15: False (b) fresh≥0.8: True
+===== R5S0 ALL DONE Sun 20 Dec 2026 08:31:52 PM JST =====

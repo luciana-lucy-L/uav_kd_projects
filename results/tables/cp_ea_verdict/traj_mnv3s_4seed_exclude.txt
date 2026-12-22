@@ -1,0 +1,8 @@
+rule=exclude
+  teacher  leg_SR=0.556  ea_fp2_static: n_ep=3 SR=10/18
+  null     leg_SR=0.000  ea_fp2_static: n_ep=3 SR=0/18
+  student  leg_SR=0.450  ea_fp2_static: n_ep=20 SR=54/120
+  (a) null 0.000 ≤ teacher−0.30 = 0.256: True
+  (b) student−null = +0.450 (95% CI +0.400..+0.508, one-sided p=0.0000) ≥0.20 & p<0.05: True
+  (c) student 0.450 ≥ 0.5×teacher = 0.278: True
+  VERDICT: PASS

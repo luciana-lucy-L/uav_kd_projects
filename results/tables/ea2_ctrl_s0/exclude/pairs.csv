@@ -1,0 +1,13 @@
+task,kind,a,b,both_complete,frechet_m,dtw_m
+ea2_fp2_static,eval_vs_ref,ea2_fp2_static__r01,ea2_fp2_static__r01,0,,
+ea2_fp2_static,eval_vs_ref,ea2_fp2_static__r01,ea2_fp2_static__r02,0,,
+ea2_fp2_static,eval_vs_ref,ea2_fp2_static__r01,ea2_fp2_static__r03,0,,
+ea2_fp2_static,eval_vs_ref,ea2_fp2_static__r04,ea2_fp2_static__r01,0,,
+ea2_fp2_static,eval_vs_ref,ea2_fp2_static__r04,ea2_fp2_static__r02,0,,
+ea2_fp2_static,eval_vs_ref,ea2_fp2_static__r04,ea2_fp2_static__r03,0,,
+ea2_fp2_static,eval_vs_ref,ea2_fp2_static__r05,ea2_fp2_static__r01,0,,
+ea2_fp2_static,eval_vs_ref,ea2_fp2_static__r05,ea2_fp2_static__r02,0,,
+ea2_fp2_static,eval_vs_ref,ea2_fp2_static__r05,ea2_fp2_static__r03,0,,
+ea2_fp2_static,ref_vs_ref,ea2_fp2_static__r01,ea2_fp2_static__r02,0,,
+ea2_fp2_static,ref_vs_ref,ea2_fp2_static__r01,ea2_fp2_static__r03,1,0.626,0.148
+ea2_fp2_static,ref_vs_ref,ea2_fp2_static__r02,ea2_fp2_static__r03,0,,

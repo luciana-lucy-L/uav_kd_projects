@@ -1,0 +1,81 @@
+##### probe_ea_leg4 r01 (try 1) 18:02:10
+========== 闭环 probe_ea_leg4__r01 @ floorplan2_static policy=teacher ==========
+reached=0
+##### probe_ea_leg4 r02 (try 1) 18:03:12
+========== 闭环 probe_ea_leg4__r02 @ floorplan2_static policy=teacher ==========
+reached=0
+##### probe_ea2_leg1 r01 (try 1) 18:04:15
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=teacher ==========
+reached=1
+##### probe_ea2_leg1 r02 (try 1) 18:05:06
+========== 闭环 probe_ea2_leg1__r02 @ floorplan2_static policy=teacher ==========
+reached=1
+##### probe_c1_leg2 r01 (try 1) 18:05:59
+========== 闭环 probe_c1_leg2__r01 @ corridor_static policy=teacher ==========
+reached=1
+##### probe_c1_leg2 r02 (try 1) 18:06:57
+========== 闭环 probe_c1_leg2__r02 @ corridor_static policy=teacher ==========
+reached=1
+===== eval batch r5p0_teacher 完成 18:07:56 =====
+##### probe_ea_leg4 r01 (try 1) 18:07:56
+========== 闭环 probe_ea_leg4__r01 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r5p0_traj_s0/probe_ea_leg4__r01.glitch1，重跑
+##### probe_ea_leg4 r01 (try 2) 18:09:11
+========== 闭环 probe_ea_leg4__r01 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=0
+##### probe_ea_leg4 r02 (try 1) 18:10:12
+========== 闭环 probe_ea_leg4__r02 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=0
+##### probe_ea_leg4 r03 (try 1) 18:11:13
+========== 闭环 probe_ea_leg4__r03 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r5p0_traj_s0/probe_ea_leg4__r03.glitch1，重跑
+##### probe_ea_leg4 r03 (try 2) 18:12:28
+========== 闭环 probe_ea_leg4__r03 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=0
+##### probe_ea_leg4 r04 (try 1) 18:13:29
+========== 闭环 probe_ea_leg4__r04 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+⛔ 起飞失败
+##### probe_ea_leg4 r04 (try 2) 18:16:35
+========== 闭环 probe_ea_leg4__r04 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=0
+##### probe_ea_leg4 r05 (try 1) 18:17:36
+========== 闭环 probe_ea_leg4__r05 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=0
+##### probe_ea2_leg1 r01 (try 1) 18:18:37
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=0
+##### probe_ea2_leg1 r02 (try 1) 18:19:41
+========== 闭环 probe_ea2_leg1__r02 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=0
+##### probe_ea2_leg1 r03 (try 1) 18:20:44
+========== 闭环 probe_ea2_leg1__r03 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=0
+##### probe_ea2_leg1 r04 (try 1) 18:21:47
+========== 闭环 probe_ea2_leg1__r04 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=0
+##### probe_ea2_leg1 r05 (try 1) 18:22:50
+========== 闭环 probe_ea2_leg1__r05 @ floorplan2_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=0
+##### probe_c1_leg2 r01 (try 1) 18:23:54
+========== 闭环 probe_c1_leg2__r01 @ corridor_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=1
+##### probe_c1_leg2 r02 (try 1) 18:24:55
+========== 闭环 probe_c1_leg2__r02 @ corridor_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=1
+##### probe_c1_leg2 r03 (try 1) 18:25:56
+========== 闭环 probe_c1_leg2__r03 @ corridor_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r5p0_traj_s0/probe_c1_leg2__r03.glitch1，重跑
+##### probe_c1_leg2 r03 (try 2) 18:26:55
+========== 闭环 probe_c1_leg2__r03 @ corridor_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=0
+##### probe_c1_leg2 r04 (try 1) 18:28:00
+========== 闭环 probe_c1_leg2__r04 @ corridor_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=1
+##### probe_c1_leg2 r05 (try 1) 18:29:02
+========== 闭环 probe_c1_leg2__r05 @ corridor_static policy=runs/c3_ds1c/traj_s0 ==========
+reached=1
+===== eval batch r5p0_traj_s0 完成 18:30:03 =====
+===== R5P0 ALL DONE Sun 20 Dec 2026 06:30:03 PM JST =====

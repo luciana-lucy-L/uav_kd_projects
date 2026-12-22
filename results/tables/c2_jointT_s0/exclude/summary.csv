@@ -1,0 +1,3 @@
+task,role,n,leg_SR,episode_SR,collision_rate,efficiency_median,frechet_vs_ref_median,frechet_n
+c2_corridor_short,eval,3,0.056,0.0,1.0,,,0
+c2_corridor_short,ref,3,0.722,0.0,0.0,,,0

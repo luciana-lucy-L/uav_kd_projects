@@ -1,0 +1,293 @@
+##### ea_fp2_static r01 (try 1) 16:00:29
+========== 闭环 ea_fp2_static__r01 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_noise2_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r3_ea_traj_mnv3s_noise2_s0/ea_fp2_static__r01.glitch1，重跑
+##### ea_fp2_static r01 (try 2) 16:03:09
+========== 闭环 ea_fp2_static__r01 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_noise2_s0 ==========
+reached=1
+##### ea_fp2_static r02 (try 1) 16:05:58
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_noise2_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r3_ea_traj_mnv3s_noise2_s0/ea_fp2_static__r02.glitch1，重跑
+##### ea_fp2_static r02 (try 2) 16:08:31
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_noise2_s0 ==========
+reached=1
+##### ea_fp2_static r03 (try 1) 16:11:16
+========== 闭环 ea_fp2_static__r03 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_noise2_s0 ==========
+reached=1
+##### ea_fp2_static r04 (try 1) 16:13:59
+========== 闭环 ea_fp2_static__r04 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_noise2_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r3_ea_traj_mnv3s_noise2_s0/ea_fp2_static__r04.glitch1，重跑
+##### ea_fp2_static r04 (try 2) 16:16:43
+========== 闭环 ea_fp2_static__r04 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_noise2_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r3_ea_traj_mnv3s_noise2_s0/ea_fp2_static__r04.glitch2，重跑
+##### ea_fp2_static r04 (try 3) 16:19:29
+========== 闭环 ea_fp2_static__r04 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_noise2_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r3_ea_traj_mnv3s_noise2_s0/ea_fp2_static__r04.glitch3，重跑
+##### ea_fp2_static r05 (try 1) 16:22:18
+========== 闭环 ea_fp2_static__r05 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_noise2_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r3_ea_traj_mnv3s_noise2_s0/ea_fp2_static__r05.glitch1，重跑
+##### ea_fp2_static r05 (try 2) 16:24:57
+========== 闭环 ea_fp2_static__r05 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_noise2_s0 ==========
+reached=1
+===== eval batch r3_ea_traj_mnv3s_noise2_s0 完成 16:27:44 =====
+##### ea_fp2_static r01 (try 1) 16:27:44
+========== 闭环 ea_fp2_static__r01 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_noise2_s0 ==========
+reached=1
+##### ea_fp2_static r02 (try 1) 16:30:28
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_noise2_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r3_ea_ctrl_mnv3s_noise2_s0/ea_fp2_static__r02.glitch1，重跑
+##### ea_fp2_static r02 (try 2) 16:32:44
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_noise2_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r3_ea_ctrl_mnv3s_noise2_s0/ea_fp2_static__r02.glitch2，重跑
+##### ea_fp2_static r02 (try 3) 16:35:17
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_noise2_s0 ==========
+reached=0
+##### ea_fp2_static r03 (try 1) 16:38:34
+========== 闭环 ea_fp2_static__r03 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_noise2_s0 ==========
+reached=2
+##### ea_fp2_static r04 (try 1) 16:41:10
+========== 闭环 ea_fp2_static__r04 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_noise2_s0 ==========
+reached=3
+##### ea_fp2_static r05 (try 1) 16:44:16
+========== 闭环 ea_fp2_static__r05 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_noise2_s0 ==========
+reached=2
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r3_ea_ctrl_mnv3s_noise2_s0/ea_fp2_static__r05.glitch1，重跑
+##### ea_fp2_static r05 (try 2) 16:47:10
+========== 闭环 ea_fp2_static__r05 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_noise2_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r3_ea_ctrl_mnv3s_noise2_s0/ea_fp2_static__r05.glitch2，重跑
+##### ea_fp2_static r05 (try 3) 16:50:36
+========== 闭环 ea_fp2_static__r05 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_noise2_s0 ==========
+reached=0
+===== eval batch r3_ea_ctrl_mnv3s_noise2_s0 完成 16:53:59 =====
+##### ea_fp2_static r01 (try 1) 16:53:59
+========== 闭环 ea_fp2_static__r01 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_noise2_s1 ==========
+reached=1
+##### ea_fp2_static r02 (try 1) 16:56:42
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_noise2_s1 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r3_ea_traj_mnv3s_noise2_s1/ea_fp2_static__r02.glitch1，重跑
+##### ea_fp2_static r02 (try 2) 16:59:19
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_noise2_s1 ==========
+reached=1
+##### ea_fp2_static r03 (try 1) 17:01:58
+========== 闭环 ea_fp2_static__r03 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_noise2_s1 ==========
+reached=1
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r3_ea_traj_mnv3s_noise2_s1/ea_fp2_static__r03.glitch1，重跑
+##### ea_fp2_static r03 (try 2) 17:04:43
+========== 闭环 ea_fp2_static__r03 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_noise2_s1 ==========
+reached=1
+##### ea_fp2_static r04 (try 1) 17:07:26
+========== 闭环 ea_fp2_static__r04 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_noise2_s1 ==========
+reached=1
+##### ea_fp2_static r05 (try 1) 17:10:05
+========== 闭环 ea_fp2_static__r05 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_noise2_s1 ==========
+reached=1
+===== eval batch r3_ea_traj_mnv3s_noise2_s1 完成 17:12:46 =====
+##### ea_fp2_static r01 (try 1) 17:12:46
+========== 闭环 ea_fp2_static__r01 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_noise2_s1 ==========
+reached=0
+##### ea_fp2_static r02 (try 1) 17:15:07
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_noise2_s1 ==========
+reached=0
+##### ea_fp2_static r03 (try 1) 17:17:29
+========== 闭环 ea_fp2_static__r03 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_noise2_s1 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r3_ea_ctrl_mnv3s_noise2_s1/ea_fp2_static__r03.glitch1，重跑
+##### ea_fp2_static r03 (try 2) 17:20:05
+========== 闭环 ea_fp2_static__r03 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_noise2_s1 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r3_ea_ctrl_mnv3s_noise2_s1/ea_fp2_static__r03.glitch2，重跑
+##### ea_fp2_static r03 (try 3) 17:22:39
+========== 闭环 ea_fp2_static__r03 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_noise2_s1 ==========
+reached=0
+##### ea_fp2_static r04 (try 1) 17:25:01
+========== 闭环 ea_fp2_static__r04 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_noise2_s1 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r3_ea_ctrl_mnv3s_noise2_s1/ea_fp2_static__r04.glitch1，重跑
+##### ea_fp2_static r04 (try 2) 17:27:23
+========== 闭环 ea_fp2_static__r04 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_noise2_s1 ==========
+reached=0
+##### ea_fp2_static r05 (try 1) 17:29:44
+========== 闭环 ea_fp2_static__r05 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_noise2_s1 ==========
+reached=0
+===== eval batch r3_ea_ctrl_mnv3s_noise2_s1 完成 17:32:05 =====
+⚠️ ea_fp2_static__r01.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r02.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r04.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r04.glitch2: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r04.glitch3: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r05.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+task=ea_fp2_static role=eval n=4 leg_SR=0.167 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=ea_fp2_static role=ref n=3 leg_SR=0.556 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/r3_ea_traj_mnv3s_noise2_s0/exclude
+task=ea_fp2_static role=eval n=5 leg_SR=0.033 episode_SR=0.0 collision_rate=0.8 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=ea_fp2_static role=ref n=3 leg_SR=0.556 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/r3_ea_traj_mnv3s_noise2_s0/contact_fail
+⚠️ ea_fp2_static__r02.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r02.glitch2: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r05.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r05.glitch2: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+task=ea_fp2_static role=eval n=5 leg_SR=0.2 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=ea_fp2_static role=ref n=3 leg_SR=0.556 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/r3_ea_ctrl_mnv3s_noise2_s0/exclude
+task=ea_fp2_static role=eval n=5 leg_SR=0.267 episode_SR=0.0 collision_rate=0.8 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=ea_fp2_static role=ref n=3 leg_SR=0.556 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/r3_ea_ctrl_mnv3s_noise2_s0/contact_fail
+⚠️ ea_fp2_static__r02.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r03.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+task=ea_fp2_static role=eval n=5 leg_SR=0.167 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=ea_fp2_static role=ref n=3 leg_SR=0.556 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/r3_ea_traj_mnv3s_noise2_s1/exclude
+task=ea_fp2_static role=eval n=5 leg_SR=0.133 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=ea_fp2_static role=ref n=3 leg_SR=0.556 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/r3_ea_traj_mnv3s_noise2_s1/contact_fail
+⚠️ ea_fp2_static__r03.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r03.glitch2: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r04.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+task=ea_fp2_static role=eval n=5 leg_SR=0.0 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=ea_fp2_static role=ref n=3 leg_SR=0.556 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/r3_ea_ctrl_mnv3s_noise2_s1/exclude
+task=ea_fp2_static role=eval n=5 leg_SR=0.0 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=ea_fp2_static role=ref n=3 leg_SR=0.556 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/r3_ea_ctrl_mnv3s_noise2_s1/contact_fail
+===== XP noise2 DONE Fri 18 Dec 2026 05:32:13 PM JST =====
+##### ea_fp2_static r01 (try 1) 17:32:13
+========== 闭环 ea_fp2_static__r01 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_blur3_s0 ==========
+reached=3
+##### ea_fp2_static r02 (try 1) 17:34:38
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_blur3_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r3_ea_traj_mnv3s_blur3_s0/ea_fp2_static__r02.glitch1，重跑
+##### ea_fp2_static r02 (try 2) 17:37:02
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_blur3_s0 ==========
+reached=2
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r3_ea_traj_mnv3s_blur3_s0/ea_fp2_static__r02.glitch2，重跑
+##### ea_fp2_static r02 (try 3) 17:39:20
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_blur3_s0 ==========
+reached=3
+##### ea_fp2_static r03 (try 1) 17:42:02
+========== 闭环 ea_fp2_static__r03 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_blur3_s0 ==========
+reached=3
+##### ea_fp2_static r04 (try 1) 17:44:24
+========== 闭环 ea_fp2_static__r04 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_blur3_s0 ==========
+reached=3
+##### ea_fp2_static r05 (try 1) 17:46:51
+========== 闭环 ea_fp2_static__r05 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_blur3_s0 ==========
+reached=3
+===== eval batch r3_ea_traj_mnv3s_blur3_s0 完成 17:49:21 =====
+##### ea_fp2_static r01 (try 1) 17:49:21
+========== 闭环 ea_fp2_static__r01 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_blur3_s0 ==========
+reached=0
+##### ea_fp2_static r02 (try 1) 17:52:02
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_blur3_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r3_ea_ctrl_mnv3s_blur3_s0/ea_fp2_static__r02.glitch1，重跑
+##### ea_fp2_static r02 (try 2) 17:54:35
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_blur3_s0 ==========
+reached=0
+##### ea_fp2_static r03 (try 1) 17:57:10
+========== 闭环 ea_fp2_static__r03 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_blur3_s0 ==========
+reached=0
+##### ea_fp2_static r04 (try 1) 17:59:45
+========== 闭环 ea_fp2_static__r04 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_blur3_s0 ==========
+reached=0
+##### ea_fp2_static r05 (try 1) 18:02:20
+========== 闭环 ea_fp2_static__r05 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_blur3_s0 ==========
+reached=0
+===== eval batch r3_ea_ctrl_mnv3s_blur3_s0 完成 18:05:03 =====
+##### ea_fp2_static r01 (try 1) 18:05:03
+========== 闭环 ea_fp2_static__r01 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_blur3_s1 ==========
+reached=0
+##### ea_fp2_static r02 (try 1) 18:07:34
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_blur3_s1 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r3_ea_traj_mnv3s_blur3_s1/ea_fp2_static__r02.glitch1，重跑
+##### ea_fp2_static r02 (try 2) 18:10:05
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_blur3_s1 ==========
+reached=0
+##### ea_fp2_static r03 (try 1) 18:12:28
+========== 闭环 ea_fp2_static__r03 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_blur3_s1 ==========
+reached=0
+##### ea_fp2_static r04 (try 1) 18:15:06
+========== 闭环 ea_fp2_static__r04 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_blur3_s1 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r3_ea_traj_mnv3s_blur3_s1/ea_fp2_static__r04.glitch1，重跑
+##### ea_fp2_static r04 (try 2) 18:17:37
+========== 闭环 ea_fp2_static__r04 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_blur3_s1 ==========
+reached=1
+##### ea_fp2_static r05 (try 1) 18:20:17
+========== 闭环 ea_fp2_static__r05 @ floorplan2_static policy=runs/r3_perturb/traj_mnv3s_blur3_s1 ==========
+reached=0
+===== eval batch r3_ea_traj_mnv3s_blur3_s1 完成 18:22:49 =====
+##### ea_fp2_static r01 (try 1) 18:22:49
+========== 闭环 ea_fp2_static__r01 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_blur3_s1 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r3_ea_ctrl_mnv3s_blur3_s1/ea_fp2_static__r01.glitch1，重跑
+##### ea_fp2_static r01 (try 2) 18:25:13
+========== 闭环 ea_fp2_static__r01 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_blur3_s1 ==========
+reached=0
+##### ea_fp2_static r02 (try 1) 18:28:15
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_blur3_s1 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r3_ea_ctrl_mnv3s_blur3_s1/ea_fp2_static__r02.glitch1，重跑
+##### ea_fp2_static r02 (try 2) 18:30:48
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_blur3_s1 ==========
+reached=0
+##### ea_fp2_static r03 (try 1) 18:33:46
+========== 闭环 ea_fp2_static__r03 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_blur3_s1 ==========
+reached=0
+##### ea_fp2_static r04 (try 1) 18:36:46
+========== 闭环 ea_fp2_static__r04 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_blur3_s1 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r3_ea_ctrl_mnv3s_blur3_s1/ea_fp2_static__r04.glitch1，重跑
+##### ea_fp2_static r04 (try 2) 18:39:10
+========== 闭环 ea_fp2_static__r04 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_blur3_s1 ==========
+reached=0
+##### ea_fp2_static r05 (try 1) 18:42:14
+========== 闭环 ea_fp2_static__r05 @ floorplan2_static policy=runs/r3_perturb/ctrl_mnv3s_blur3_s1 ==========
+reached=0
+===== eval batch r3_ea_ctrl_mnv3s_blur3_s1 完成 18:45:08 =====
+⚠️ ea_fp2_static__r02.glitch1: 仿真器 Q0 故障（contact=0），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r02.glitch2: 仿真器 Q0 故障（contact=0），不计入 SR / Fréchet
+task=ea_fp2_static role=eval n=5 leg_SR=0.5 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=ea_fp2_static role=ref n=3 leg_SR=0.556 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/r3_ea_traj_mnv3s_blur3_s0/exclude
+⚠️ ea_fp2_static__r02.glitch1: 仿真器 Q0 故障（contact=0），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r02.glitch2: 仿真器 Q0 故障（contact=0），不计入 SR / Fréchet
+task=ea_fp2_static role=eval n=5 leg_SR=0.5 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=ea_fp2_static role=ref n=3 leg_SR=0.556 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/r3_ea_traj_mnv3s_blur3_s0/contact_fail
+⚠️ ea_fp2_static__r02.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+task=ea_fp2_static role=eval n=5 leg_SR=0.0 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=ea_fp2_static role=ref n=3 leg_SR=0.556 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/r3_ea_ctrl_mnv3s_blur3_s0/exclude
+task=ea_fp2_static role=eval n=5 leg_SR=0.0 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=ea_fp2_static role=ref n=3 leg_SR=0.556 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/r3_ea_ctrl_mnv3s_blur3_s0/contact_fail
+⚠️ ea_fp2_static__r02.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r04.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+task=ea_fp2_static role=eval n=5 leg_SR=0.033 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=ea_fp2_static role=ref n=3 leg_SR=0.556 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/r3_ea_traj_mnv3s_blur3_s1/exclude
+task=ea_fp2_static role=eval n=5 leg_SR=0.0 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=ea_fp2_static role=ref n=3 leg_SR=0.556 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/r3_ea_traj_mnv3s_blur3_s1/contact_fail
+⚠️ ea_fp2_static__r01.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r02.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r04.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+task=ea_fp2_static role=eval n=5 leg_SR=0.0 episode_SR=0.0 collision_rate=0.4 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=ea_fp2_static role=ref n=3 leg_SR=0.556 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/r3_ea_ctrl_mnv3s_blur3_s1/exclude
+task=ea_fp2_static role=eval n=5 leg_SR=0.0 episode_SR=0.0 collision_rate=0.2 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=ea_fp2_static role=ref n=3 leg_SR=0.556 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/r3_ea_ctrl_mnv3s_blur3_s1/contact_fail
+===== XP blur3 DONE Fri 18 Dec 2026 06:45:15 PM JST =====
+===== XP ALL DONE Fri 18 Dec 2026 06:45:15 PM JST =====

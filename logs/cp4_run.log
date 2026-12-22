@@ -1,0 +1,267 @@
+kd_uav/train/train_ds1_arms.py:86: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=device.type == 'cuda')
+runs/cp_9k/traj_s0: train 79 eps / 14495 frames
+{'step': 100, 'loss': 0.09226, 'L_traj': 0.09226, 'sec': 5.4}
+{'step': 200, 'loss': 0.06915, 'L_traj': 0.06915, 'sec': 10.5}
+{'step': 300, 'loss': 0.05591, 'L_traj': 0.05591, 'sec': 15.6}
+{'step': 400, 'loss': 0.10013, 'L_traj': 0.10013, 'sec': 20.7}
+{'step': 500, 'loss': 0.08526, 'L_traj': 0.08526, 'sec': 25.9}
+{'step': 600, 'loss': 0.06577, 'L_traj': 0.06577, 'sec': 31.0}
+{'step': 700, 'loss': 0.04213, 'L_traj': 0.04213, 'sec': 36.1}
+{'step': 800, 'loss': 0.07108, 'L_traj': 0.07108, 'sec': 41.2}
+{'step': 900, 'loss': 0.05298, 'L_traj': 0.05298, 'sec': 46.3}
+{'step': 1000, 'loss': 0.02776, 'L_traj': 0.02776, 'sec': 51.5}
+{'step': 1100, 'loss': 0.02664, 'L_traj': 0.02664, 'sec': 57.0}
+{'step': 1200, 'loss': 0.03617, 'L_traj': 0.03617, 'sec': 62.4}
+{'step': 1300, 'loss': 0.04816, 'L_traj': 0.04816, 'sec': 67.5}
+{'step': 1400, 'loss': 0.02811, 'L_traj': 0.02811, 'sec': 73.2}
+{'step': 1500, 'loss': 0.03585, 'L_traj': 0.03585, 'sec': 79.2}
+{'step': 1600, 'loss': 0.05874, 'L_traj': 0.05874, 'sec': 85.1}
+{'step': 1700, 'loss': 0.05255, 'L_traj': 0.05255, 'sec': 91.1}
+{'step': 1800, 'loss': 0.05242, 'L_traj': 0.05242, 'sec': 97.0}
+{'step': 1900, 'loss': 0.05796, 'L_traj': 0.05796, 'sec': 102.9}
+{'step': 2000, 'loss': 0.04585, 'L_traj': 0.04585, 'sec': 108.8}
+{'step': 2100, 'loss': 0.05522, 'L_traj': 0.05522, 'sec': 114.8}
+{'step': 2200, 'loss': 0.02523, 'L_traj': 0.02523, 'sec': 120.7}
+{'step': 2300, 'loss': 0.05412, 'L_traj': 0.05412, 'sec': 126.7}
+{'step': 2400, 'loss': 0.06302, 'L_traj': 0.06302, 'sec': 131.8}
+{'step': 2500, 'loss': 0.01877, 'L_traj': 0.01877, 'sec': 136.9}
+{'step': 2600, 'loss': 0.01698, 'L_traj': 0.01698, 'sec': 142.1}
+{'step': 2700, 'loss': 0.02243, 'L_traj': 0.02243, 'sec': 147.4}
+{'step': 2800, 'loss': 0.02434, 'L_traj': 0.02434, 'sec': 152.5}
+{'step': 2900, 'loss': 0.04312, 'L_traj': 0.04312, 'sec': 157.7}
+{'step': 3000, 'loss': 0.03405, 'L_traj': 0.03405, 'sec': 162.9}
+{'step': 3100, 'loss': 0.03926, 'L_traj': 0.03926, 'sec': 168.0}
+{'step': 3200, 'loss': 0.0274, 'L_traj': 0.0274, 'sec': 173.2}
+{'step': 3300, 'loss': 0.02154, 'L_traj': 0.02154, 'sec': 178.4}
+{'step': 3400, 'loss': 0.02078, 'L_traj': 0.02078, 'sec': 183.6}
+{'step': 3500, 'loss': 0.0313, 'L_traj': 0.0313, 'sec': 188.7}
+{'step': 3600, 'loss': 0.01222, 'L_traj': 0.01222, 'sec': 193.8}
+{'step': 3700, 'loss': 0.02312, 'L_traj': 0.02312, 'sec': 199.0}
+{'step': 3800, 'loss': 0.01727, 'L_traj': 0.01727, 'sec': 204.2}
+{'step': 3900, 'loss': 0.01998, 'L_traj': 0.01998, 'sec': 209.3}
+{'step': 4000, 'loss': 0.01952, 'L_traj': 0.01952, 'sec': 214.4}
+{'step': 4100, 'loss': 0.02138, 'L_traj': 0.02138, 'sec': 219.5}
+{'step': 4200, 'loss': 0.02151, 'L_traj': 0.02151, 'sec': 224.7}
+{'step': 4300, 'loss': 0.0173, 'L_traj': 0.0173, 'sec': 229.8}
+{'step': 4400, 'loss': 0.0114, 'L_traj': 0.0114, 'sec': 234.9}
+{'step': 4500, 'loss': 0.01278, 'L_traj': 0.01278, 'sec': 240.0}
+{'step': 4600, 'loss': 0.02958, 'L_traj': 0.02958, 'sec': 245.1}
+{'step': 4700, 'loss': 0.00841, 'L_traj': 0.00841, 'sec': 250.2}
+{'step': 4800, 'loss': 0.01884, 'L_traj': 0.01884, 'sec': 255.3}
+{'step': 4900, 'loss': 0.01203, 'L_traj': 0.01203, 'sec': 260.4}
+{'step': 5000, 'loss': 0.01379, 'L_traj': 0.01379, 'sec': 265.6}
+{'step': 5100, 'loss': 0.01881, 'L_traj': 0.01881, 'sec': 270.7}
+{'step': 5200, 'loss': 0.01494, 'L_traj': 0.01494, 'sec': 275.8}
+{'step': 5300, 'loss': 0.01435, 'L_traj': 0.01435, 'sec': 281.0}
+{'step': 5400, 'loss': 0.00966, 'L_traj': 0.00966, 'sec': 286.1}
+{'step': 5500, 'loss': 0.01613, 'L_traj': 0.01613, 'sec': 291.2}
+{'step': 5600, 'loss': 0.02735, 'L_traj': 0.02735, 'sec': 296.3}
+{'step': 5700, 'loss': 0.01879, 'L_traj': 0.01879, 'sec': 301.4}
+{'step': 5800, 'loss': 0.01471, 'L_traj': 0.01471, 'sec': 306.6}
+{'step': 5900, 'loss': 0.01325, 'L_traj': 0.01325, 'sec': 311.7}
+{'step': 6000, 'loss': 0.0171, 'L_traj': 0.0171, 'sec': 316.9}
+{'step': 6100, 'loss': 0.01524, 'L_traj': 0.01524, 'sec': 322.0}
+{'step': 6200, 'loss': 0.01013, 'L_traj': 0.01013, 'sec': 327.1}
+{'step': 6300, 'loss': 0.01437, 'L_traj': 0.01437, 'sec': 332.2}
+{'step': 6400, 'loss': 0.00967, 'L_traj': 0.00967, 'sec': 337.3}
+{'step': 6500, 'loss': 0.0129, 'L_traj': 0.0129, 'sec': 342.5}
+{'step': 6600, 'loss': 0.01036, 'L_traj': 0.01036, 'sec': 347.6}
+{'step': 6700, 'loss': 0.01665, 'L_traj': 0.01665, 'sec': 352.7}
+{'step': 6800, 'loss': 0.00721, 'L_traj': 0.00721, 'sec': 357.9}
+{'step': 6900, 'loss': 0.00886, 'L_traj': 0.00886, 'sec': 363.0}
+{'step': 7000, 'loss': 0.01268, 'L_traj': 0.01268, 'sec': 368.1}
+{'step': 7100, 'loss': 0.0156, 'L_traj': 0.0156, 'sec': 373.3}
+{'step': 7200, 'loss': 0.00953, 'L_traj': 0.00953, 'sec': 378.6}
+{'step': 7300, 'loss': 0.01097, 'L_traj': 0.01097, 'sec': 383.8}
+{'step': 7400, 'loss': 0.01649, 'L_traj': 0.01649, 'sec': 389.0}
+{'step': 7500, 'loss': 0.01143, 'L_traj': 0.01143, 'sec': 394.0}
+{'step': 7600, 'loss': 0.00585, 'L_traj': 0.00585, 'sec': 399.2}
+{'step': 7700, 'loss': 0.01382, 'L_traj': 0.01382, 'sec': 404.3}
+{'step': 7800, 'loss': 0.01256, 'L_traj': 0.01256, 'sec': 409.4}
+{'step': 7900, 'loss': 0.01177, 'L_traj': 0.01177, 'sec': 414.5}
+{'step': 8000, 'loss': 0.00855, 'L_traj': 0.00855, 'sec': 419.8}
+{'step': 8100, 'loss': 0.00931, 'L_traj': 0.00931, 'sec': 424.9}
+{'step': 8200, 'loss': 0.01599, 'L_traj': 0.01599, 'sec': 430.0}
+{'step': 8300, 'loss': 0.00775, 'L_traj': 0.00775, 'sec': 435.1}
+{'step': 8400, 'loss': 0.01076, 'L_traj': 0.01076, 'sec': 440.3}
+{'step': 8500, 'loss': 0.01567, 'L_traj': 0.01567, 'sec': 445.4}
+{'step': 8600, 'loss': 0.00775, 'L_traj': 0.00775, 'sec': 450.5}
+{'step': 8700, 'loss': 0.0126, 'L_traj': 0.0126, 'sec': 455.7}
+{'step': 8800, 'loss': 0.01486, 'L_traj': 0.01486, 'sec': 460.8}
+{'step': 8900, 'loss': 0.00869, 'L_traj': 0.00869, 'sec': 465.9}
+{'step': 9000, 'loss': 0.01098, 'L_traj': 0.01098, 'sec': 471.1}
+done runs/cp_9k/traj_s0 471.1 s
+kd_uav/train/train_ds1_arms.py:86: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=device.type == 'cuda')
+runs/cp_9k/traj_s1: train 79 eps / 14495 frames
+{'step': 100, 'loss': 0.12953, 'L_traj': 0.12953, 'sec': 5.4}
+{'step': 200, 'loss': 0.04837, 'L_traj': 0.04837, 'sec': 10.5}
+{'step': 300, 'loss': 0.06214, 'L_traj': 0.06214, 'sec': 15.6}
+{'step': 400, 'loss': 0.07831, 'L_traj': 0.07831, 'sec': 20.7}
+{'step': 500, 'loss': 0.0686, 'L_traj': 0.0686, 'sec': 25.8}
+{'step': 600, 'loss': 0.09705, 'L_traj': 0.09705, 'sec': 31.0}
+{'step': 700, 'loss': 0.14487, 'L_traj': 0.14487, 'sec': 36.1}
+{'step': 800, 'loss': 0.09634, 'L_traj': 0.09634, 'sec': 41.2}
+{'step': 900, 'loss': 0.08247, 'L_traj': 0.08247, 'sec': 46.3}
+{'step': 1000, 'loss': 0.06464, 'L_traj': 0.06464, 'sec': 51.4}
+{'step': 1100, 'loss': 0.04148, 'L_traj': 0.04148, 'sec': 56.5}
+{'step': 1200, 'loss': 0.06398, 'L_traj': 0.06398, 'sec': 61.7}
+{'step': 1300, 'loss': 0.08807, 'L_traj': 0.08807, 'sec': 66.8}
+{'step': 1400, 'loss': 0.07681, 'L_traj': 0.07681, 'sec': 71.9}
+{'step': 1500, 'loss': 0.07084, 'L_traj': 0.07084, 'sec': 77.0}
+{'step': 1600, 'loss': 0.02868, 'L_traj': 0.02868, 'sec': 82.1}
+{'step': 1700, 'loss': 0.02624, 'L_traj': 0.02624, 'sec': 87.3}
+{'step': 1800, 'loss': 0.05432, 'L_traj': 0.05432, 'sec': 92.4}
+{'step': 1900, 'loss': 0.09266, 'L_traj': 0.09266, 'sec': 97.5}
+{'step': 2000, 'loss': 0.03998, 'L_traj': 0.03998, 'sec': 102.6}
+{'step': 2100, 'loss': 0.03475, 'L_traj': 0.03475, 'sec': 107.7}
+{'step': 2200, 'loss': 0.03209, 'L_traj': 0.03209, 'sec': 112.8}
+{'step': 2300, 'loss': 0.02401, 'L_traj': 0.02401, 'sec': 117.9}
+{'step': 2400, 'loss': 0.02932, 'L_traj': 0.02932, 'sec': 123.0}
+{'step': 2500, 'loss': 0.03249, 'L_traj': 0.03249, 'sec': 128.1}
+{'step': 2600, 'loss': 0.03871, 'L_traj': 0.03871, 'sec': 133.3}
+{'step': 2700, 'loss': 0.05314, 'L_traj': 0.05314, 'sec': 138.4}
+{'step': 2800, 'loss': 0.02739, 'L_traj': 0.02739, 'sec': 143.6}
+{'step': 2900, 'loss': 0.01672, 'L_traj': 0.01672, 'sec': 148.7}
+{'step': 3000, 'loss': 0.03175, 'L_traj': 0.03175, 'sec': 153.9}
+{'step': 3100, 'loss': 0.0225, 'L_traj': 0.0225, 'sec': 158.9}
+{'step': 3200, 'loss': 0.0199, 'L_traj': 0.0199, 'sec': 164.1}
+{'step': 3300, 'loss': 0.01588, 'L_traj': 0.01588, 'sec': 169.2}
+{'step': 3400, 'loss': 0.04518, 'L_traj': 0.04518, 'sec': 174.3}
+{'step': 3500, 'loss': 0.02155, 'L_traj': 0.02155, 'sec': 179.4}
+{'step': 3600, 'loss': 0.01669, 'L_traj': 0.01669, 'sec': 184.6}
+{'step': 3700, 'loss': 0.0269, 'L_traj': 0.0269, 'sec': 189.7}
+{'step': 3800, 'loss': 0.03074, 'L_traj': 0.03074, 'sec': 194.8}
+{'step': 3900, 'loss': 0.03123, 'L_traj': 0.03123, 'sec': 200.0}
+{'step': 4000, 'loss': 0.0177, 'L_traj': 0.0177, 'sec': 205.1}
+{'step': 4100, 'loss': 0.01653, 'L_traj': 0.01653, 'sec': 210.2}
+{'step': 4200, 'loss': 0.02467, 'L_traj': 0.02467, 'sec': 215.3}
+{'step': 4300, 'loss': 0.02223, 'L_traj': 0.02223, 'sec': 220.4}
+{'step': 4400, 'loss': 0.01501, 'L_traj': 0.01501, 'sec': 225.5}
+{'step': 4500, 'loss': 0.02751, 'L_traj': 0.02751, 'sec': 230.6}
+{'step': 4600, 'loss': 0.01905, 'L_traj': 0.01905, 'sec': 235.7}
+{'step': 4700, 'loss': 0.01788, 'L_traj': 0.01788, 'sec': 240.9}
+{'step': 4800, 'loss': 0.01383, 'L_traj': 0.01383, 'sec': 246.1}
+{'step': 4900, 'loss': 0.02991, 'L_traj': 0.02991, 'sec': 251.2}
+{'step': 5000, 'loss': 0.03265, 'L_traj': 0.03265, 'sec': 256.3}
+{'step': 5100, 'loss': 0.02267, 'L_traj': 0.02267, 'sec': 261.5}
+{'step': 5200, 'loss': 0.01424, 'L_traj': 0.01424, 'sec': 266.6}
+{'step': 5300, 'loss': 0.01703, 'L_traj': 0.01703, 'sec': 271.7}
+{'step': 5400, 'loss': 0.0583, 'L_traj': 0.0583, 'sec': 276.8}
+{'step': 5500, 'loss': 0.00723, 'L_traj': 0.00723, 'sec': 281.9}
+{'step': 5600, 'loss': 0.01498, 'L_traj': 0.01498, 'sec': 287.1}
+{'step': 5700, 'loss': 0.0115, 'L_traj': 0.0115, 'sec': 292.2}
+{'step': 5800, 'loss': 0.02729, 'L_traj': 0.02729, 'sec': 297.3}
+{'step': 5900, 'loss': 0.00765, 'L_traj': 0.00765, 'sec': 302.5}
+{'step': 6000, 'loss': 0.01015, 'L_traj': 0.01015, 'sec': 307.6}
+{'step': 6100, 'loss': 0.01443, 'L_traj': 0.01443, 'sec': 312.7}
+{'step': 6200, 'loss': 0.01234, 'L_traj': 0.01234, 'sec': 317.8}
+{'step': 6300, 'loss': 0.0131, 'L_traj': 0.0131, 'sec': 322.9}
+{'step': 6400, 'loss': 0.00989, 'L_traj': 0.00989, 'sec': 328.0}
+{'step': 6500, 'loss': 0.02175, 'L_traj': 0.02175, 'sec': 333.1}
+{'step': 6600, 'loss': 0.01439, 'L_traj': 0.01439, 'sec': 338.3}
+{'step': 6700, 'loss': 0.01205, 'L_traj': 0.01205, 'sec': 343.4}
+{'step': 6800, 'loss': 0.00883, 'L_traj': 0.00883, 'sec': 348.5}
+{'step': 6900, 'loss': 0.00811, 'L_traj': 0.00811, 'sec': 353.6}
+{'step': 7000, 'loss': 0.01386, 'L_traj': 0.01386, 'sec': 358.7}
+{'step': 7100, 'loss': 0.02905, 'L_traj': 0.02905, 'sec': 363.8}
+{'step': 7200, 'loss': 0.00651, 'L_traj': 0.00651, 'sec': 369.0}
+{'step': 7300, 'loss': 0.00802, 'L_traj': 0.00802, 'sec': 374.1}
+{'step': 7400, 'loss': 0.01019, 'L_traj': 0.01019, 'sec': 379.2}
+{'step': 7500, 'loss': 0.01852, 'L_traj': 0.01852, 'sec': 384.4}
+{'step': 7600, 'loss': 0.00727, 'L_traj': 0.00727, 'sec': 389.5}
+{'step': 7700, 'loss': 0.01125, 'L_traj': 0.01125, 'sec': 394.5}
+{'step': 7800, 'loss': 0.02506, 'L_traj': 0.02506, 'sec': 399.6}
+{'step': 7900, 'loss': 0.00791, 'L_traj': 0.00791, 'sec': 404.8}
+{'step': 8000, 'loss': 0.00567, 'L_traj': 0.00567, 'sec': 409.9}
+{'step': 8100, 'loss': 0.00882, 'L_traj': 0.00882, 'sec': 415.0}
+{'step': 8200, 'loss': 0.0159, 'L_traj': 0.0159, 'sec': 420.1}
+{'step': 8300, 'loss': 0.00958, 'L_traj': 0.00958, 'sec': 425.2}
+{'step': 8400, 'loss': 0.01357, 'L_traj': 0.01357, 'sec': 430.4}
+{'step': 8500, 'loss': 0.01577, 'L_traj': 0.01577, 'sec': 435.5}
+{'step': 8600, 'loss': 0.00592, 'L_traj': 0.00592, 'sec': 440.6}
+{'step': 8700, 'loss': 0.01297, 'L_traj': 0.01297, 'sec': 445.8}
+{'step': 8800, 'loss': 0.0077, 'L_traj': 0.0077, 'sec': 450.9}
+{'step': 8900, 'loss': 0.01049, 'L_traj': 0.01049, 'sec': 456.0}
+{'step': 9000, 'loss': 0.00906, 'L_traj': 0.00906, 'sec': 461.2}
+done runs/cp_9k/traj_s1 461.2 s
+##### ea_fp2_static r01 (try 1) 09:41:59
+========== 闭环 ea_fp2_static__r01 @ floorplan2_static policy=runs/cp_9k/traj_s0 ==========
+reached=4
+##### ea_fp2_static r02 (try 1) 09:44:24
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/cp_9k/traj_s0 ==========
+reached=3
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/cp_ea_traj_armscript_s0/ea_fp2_static__r02.glitch1，重跑
+##### ea_fp2_static r02 (try 2) 09:46:56
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/cp_9k/traj_s0 ==========
+reached=4
+##### ea_fp2_static r03 (try 1) 09:49:18
+========== 闭环 ea_fp2_static__r03 @ floorplan2_static policy=runs/cp_9k/traj_s0 ==========
+reached=4
+##### ea_fp2_static r04 (try 1) 09:51:43
+========== 闭环 ea_fp2_static__r04 @ floorplan2_static policy=runs/cp_9k/traj_s0 ==========
+reached=4
+##### ea_fp2_static r05 (try 1) 09:54:00
+========== 闭环 ea_fp2_static__r05 @ floorplan2_static policy=runs/cp_9k/traj_s0 ==========
+reached=4
+===== eval batch cp_ea_traj_armscript_s0 完成 09:56:27 =====
+##### ea_fp2_static r01 (try 1) 09:56:27
+========== 闭环 ea_fp2_static__r01 @ floorplan2_static policy=runs/cp_9k/traj_s1 ==========
+reached=3
+##### ea_fp2_static r02 (try 1) 09:58:55
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/cp_9k/traj_s1 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/cp_ea_traj_armscript_s1/ea_fp2_static__r02.glitch1，重跑
+##### ea_fp2_static r02 (try 2) 10:01:21
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/cp_9k/traj_s1 ==========
+reached=3
+##### ea_fp2_static r03 (try 1) 10:03:47
+========== 闭环 ea_fp2_static__r03 @ floorplan2_static policy=runs/cp_9k/traj_s1 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/cp_ea_traj_armscript_s1/ea_fp2_static__r03.glitch1，重跑
+##### ea_fp2_static r03 (try 2) 10:06:29
+========== 闭环 ea_fp2_static__r03 @ floorplan2_static policy=runs/cp_9k/traj_s1 ==========
+reached=0
+##### ea_fp2_static r04 (try 1) 10:09:01
+========== 闭环 ea_fp2_static__r04 @ floorplan2_static policy=runs/cp_9k/traj_s1 ==========
+reached=2
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/cp_ea_traj_armscript_s1/ea_fp2_static__r04.glitch1，重跑
+##### ea_fp2_static r04 (try 2) 10:11:14
+========== 闭环 ea_fp2_static__r04 @ floorplan2_static policy=runs/cp_9k/traj_s1 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/cp_ea_traj_armscript_s1/ea_fp2_static__r04.glitch2，重跑
+##### ea_fp2_static r04 (try 3) 10:13:30
+========== 闭环 ea_fp2_static__r04 @ floorplan2_static policy=runs/cp_9k/traj_s1 ==========
+reached=2
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/cp_ea_traj_armscript_s1/ea_fp2_static__r04.glitch3，重跑
+##### ea_fp2_static r05 (try 1) 10:15:56
+========== 闭环 ea_fp2_static__r05 @ floorplan2_static policy=runs/cp_9k/traj_s1 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/cp_ea_traj_armscript_s1/ea_fp2_static__r05.glitch1，重跑
+##### ea_fp2_static r05 (try 2) 10:18:24
+========== 闭环 ea_fp2_static__r05 @ floorplan2_static policy=runs/cp_9k/traj_s1 ==========
+reached=3
+===== eval batch cp_ea_traj_armscript_s1 完成 10:20:39 =====
+⚠️ ea_fp2_static__r02.glitch1: 仿真器 Q0 故障（contact=0），不计入 SR / Fréchet
+task=ea_fp2_static role=eval n=5 leg_SR=0.667 episode_SR=0.0 collision_rate=0.8 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=ea_fp2_static role=ref n=3 leg_SR=0.556 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/cp_ea_traj_armscript_s0/exclude
+⚠️ ea_fp2_static__r02.glitch1: 仿真器 Q0 故障（contact=0），不计入 SR / Fréchet
+task=ea_fp2_static role=eval n=5 leg_SR=0.667 episode_SR=0.0 collision_rate=0.8 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=ea_fp2_static role=ref n=3 leg_SR=0.556 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/cp_ea_traj_armscript_s0/contact_fail
+⚠️ ea_fp2_static__r02.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r03.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r04.glitch1: 仿真器 Q0 故障（contact=0），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r04.glitch2: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r04.glitch3: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+⚠️ ea_fp2_static__r05.glitch1: 仿真器 Q0 故障（contact=1），不计入 SR / Fréchet
+task=ea_fp2_static role=eval n=4 leg_SR=0.375 episode_SR=0.0 collision_rate=1.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=ea_fp2_static role=ref n=3 leg_SR=0.556 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/cp_ea_traj_armscript_s1/exclude
+⚠️ ea_fp2_static__r04.glitch1: 仿真器 Q0 故障（contact=0），不计入 SR / Fréchet
+task=ea_fp2_static role=eval n=5 leg_SR=0.1 episode_SR=0.0 collision_rate=0.6 efficiency_median= frechet_vs_ref_median= frechet_n=0
+task=ea_fp2_static role=ref n=3 leg_SR=0.556 episode_SR=0.0 collision_rate=0.0 efficiency_median= frechet_vs_ref_median= frechet_n=0
+→ results/tables/cp_ea_traj_armscript_s1/contact_fail
+===== CP4 ALL DONE Fri 18 Dec 2026 10:20:43 AM JST =====

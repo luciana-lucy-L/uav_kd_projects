@@ -1,0 +1,70 @@
+##### ea_fp2_static r01 (try 1) 19:14:44
+========== 闭环 ea_fp2_static__r01 @ floorplan2_static policy=straight ==========
+reached=0
+##### ea_fp2_static r02 (try 1) 19:17:47
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=straight ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/ea_straight/ea_fp2_static__r02.glitch1，重跑
+##### ea_fp2_static r02 (try 2) 19:20:44
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=straight ==========
+reached=0
+##### ea_fp2_static r03 (try 1) 19:23:39
+========== 闭环 ea_fp2_static__r03 @ floorplan2_static policy=straight ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/ea_straight/ea_fp2_static__r03.glitch1，重跑
+##### ea_fp2_static r03 (try 2) 19:26:14
+========== 闭环 ea_fp2_static__r03 @ floorplan2_static policy=straight ==========
+reached=0
+===== eval batch ea_straight 完成 19:29:07 =====
+##### ea_fp2_static r01 (try 1) 19:29:07
+========== 闭环 ea_fp2_static__r01 @ floorplan2_static policy=teacher ==========
+reached=3
+##### ea_fp2_static r02 (try 1) 19:31:18
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=teacher ==========
+reached=4
+##### ea_fp2_static r03 (try 1) 19:33:26
+========== 闭环 ea_fp2_static__r03 @ floorplan2_static policy=teacher ==========
+reached=3
+===== eval batch ea_teacher 完成 19:35:25 =====
+##### ea_fp2_static r01 (try 1) 19:35:25
+========== 闭环 ea_fp2_static__r01 @ floorplan2_static policy=runs/ds1_lc_full_9k/v99_s0 ==========
+reached=4
+##### ea_fp2_static r02 (try 1) 19:37:44
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/ds1_lc_full_9k/v99_s0 ==========
+reached=3
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/ea_v99s0/ea_fp2_static__r02.glitch1，重跑
+##### ea_fp2_static r02 (try 2) 19:39:59
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/ds1_lc_full_9k/v99_s0 ==========
+reached=3
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/ea_v99s0/ea_fp2_static__r02.glitch2，重跑
+##### ea_fp2_static r02 (try 3) 19:42:31
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/ds1_lc_full_9k/v99_s0 ==========
+reached=4
+##### ea_fp2_static r03 (try 1) 19:44:47
+========== 闭环 ea_fp2_static__r03 @ floorplan2_static policy=runs/ds1_lc_full_9k/v99_s0 ==========
+reached=3
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/ea_v99s0/ea_fp2_static__r03.glitch1，重跑
+##### ea_fp2_static r03 (try 2) 19:47:28
+========== 闭环 ea_fp2_static__r03 @ floorplan2_static policy=runs/ds1_lc_full_9k/v99_s0 ==========
+reached=3
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/ea_v99s0/ea_fp2_static__r03.glitch2，重跑
+##### ea_fp2_static r03 (try 3) 19:49:55
+========== 闭环 ea_fp2_static__r03 @ floorplan2_static policy=runs/ds1_lc_full_9k/v99_s0 ==========
+reached=2
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/ea_v99s0/ea_fp2_static__r03.glitch3，重跑
+===== eval batch ea_v99s0 完成 19:52:32 =====
+##### ea_fp2_static r01 (try 1) 19:52:32
+========== 闭环 ea_fp2_static__r01 @ floorplan2_static policy=runs/ds1_lc_full_9k/v99_s1 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/ea_v99s1/ea_fp2_static__r01.glitch1，重跑
+##### ea_fp2_static r01 (try 2) 19:54:58
+========== 闭环 ea_fp2_static__r01 @ floorplan2_static policy=runs/ds1_lc_full_9k/v99_s1 ==========
+reached=0
+##### ea_fp2_static r02 (try 1) 19:57:26
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/ds1_lc_full_9k/v99_s1 ==========
+reached=3
+##### ea_fp2_static r03 (try 1) 20:00:05
+========== 闭环 ea_fp2_static__r03 @ floorplan2_static policy=runs/ds1_lc_full_9k/v99_s1 ==========
+reached=0
+===== eval batch ea_v99s1 完成 20:02:44 =====
+===== EA ALL DONE Mon 07 Dec 2026 08:02:44 PM JST =====

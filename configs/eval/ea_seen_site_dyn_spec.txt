@@ -1,0 +1,1 @@
+ea_fp2_dyn6|floorplan2_ea_dyn6|/home/l/uav_kd_project/configs/eval/worlds/floorplan2_ea_dyn6.world|-3.8,6.2 3.3,7.7 6.1,2.9 -0.0,6.1 -4.9,0.5 -2.0,-4.9

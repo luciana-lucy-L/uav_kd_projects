@@ -1,0 +1,28 @@
+<launch>
+  <!-- 学生闭环评测：CERLAB tracking_controller（与教师 dynamic_navigation.launch 同参数、同 remap）+ 学生部署节点。
+       教师规划器不启动；学生节点代替 autonomous_flight 发 /autonomous_flight/target_state 与起飞用的 setpoint_pose。
+       ⚠️ 不改 CERLAB 源码：这里只 include 其参数文件。 -->
+  <arg name="run_dir"/>
+  <arg name="out_dir"/>
+  <arg name="device" default="cuda"/>
+  <arg name="infer_rate" default="10"/>
+  <!-- mode=straight：直飞空模型（G1 判据 (a)(b) 的对照，30_plan §G1），不加载网络 -->
+  <arg name="mode" default="model"/>
+
+  <remap from="/mavros/local_position/odom" to="CERLAB/quadcopter/odom" />
+  <remap from="/mavros/setpoint_raw/local" to="CERLAB/quadcopter/cmd_acc" />
+  <rosparam file="$(find tracking_controller)/cfg/controller_param.yaml" ns="controller"/>
+  <node pkg="tracking_controller" type="tracking_controller_node" name="tracking_controller_node" output="screen"/>
+
+  <!-- 学生节点需要 torch：用 dbc241 解释器跑（catkin 的 devel 转发脚本默认用系统 python） -->
+  <node pkg="uav_kd_eval_tools" type="student_goal_traj_node.py" name="student_goal_traj_node" output="screen"
+        launch-prefix="/home/l/miniconda3/envs/dbc241/bin/python3">
+    <env name="OMP_NUM_THREADS" value="1"/>
+    <env name="MKL_NUM_THREADS" value="1"/>
+    <param name="run_dir" value="$(arg run_dir)"/>
+    <param name="out_dir" value="$(arg out_dir)"/>
+    <param name="device" value="$(arg device)"/>
+    <param name="infer_rate" value="$(arg infer_rate)"/>
+    <param name="mode" value="$(arg mode)"/>
+  </node>
+</launch>

@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UAV 蒸馏实验报告</title>
+<meta name="claude:search" content="无人机视觉导航知识蒸馏项目的实验报告网页：总览页有项目流程图、仿照论文版式的方法总览图（教师知识层、学生网络、部署链路与三条研究轴）、按轮次和决策门排列的研究目标与结论总览、实验时间线和全部实验总表，实验页有俯视轨迹回放、成功率与置信区间图、批次时间轴和扰动对比视频。中英双语，右上角按钮切换语言（Chinese/English bilingual report with a language toggle）。类似科研实验记录或课题组内部结果报告。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#5b6170,#9aa1ad);
+--line:light-dark(#dde0e6,#2a2f38);--panel:light-dark(#f4f5f7,#161a21);--acc:light-dark(#0b4f8a,#7fb6e8);--warn:light-dark(#c1121f,#ff6b6b);
+--ctrl:light-dark(#257de0,#338ced);--traj:light-dark(#f47230,#e76624);--ref:light-dark(#8a8f99,#7d838e);--joint:light-dark(#1d7a4d,#279060);--bc:light-dark(#c2408c,#cc4e94);
+--wall:light-dark(#3b4150,#aab0bb);
+--good:light-dark(#0f7b2a,#3cc463);--part:light-dark(#b26b00,#e0a030);--bad:light-dark(#c1121f,#ff6b6b);--na:light-dark(#6b7280,#9aa1ad)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans SC","PingFang SC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,"Noto Serif SC",Georgia,serif;font-weight:600;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(28px,4vw,44px)}h2{font-size:clamp(22px,2.6vw,28px);margin-top:1.6em}h3{font-size:18px;margin-top:1.2em}
+p{margin:.4em 0 .8em;max-width:72ch}
+a{color:var(--acc)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav a{flex:none;padding:10px 14px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px}
+nav a[aria-current=page]{background:var(--panel);color:var(--acc);font-weight:600}
+nav a.off{color:var(--mute);pointer-events:none}
+.view{display:none}.view.on{display:block}
+html[lang=en] [data-only=zh],html:not([lang=en]) [data-only=en]{display:none!important}
+nav .wrap.nr{display:flex;align-items:center;gap:8px;overflow:visible;padding:8px max(5vw,16px)}
+#nav{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0}
+#lang{flex:none;min-height:40px;padding:0 14px;font-weight:600;border-radius:8px}
+.lead{font-size:17px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.kf{display:flex;flex-wrap:wrap;gap:12px 32px;margin:18px 0}
+.kf div{min-width:140px}.kf b{display:block;font:600 30px/1.1 Literata,serif}.kf span{color:var(--mute);font-size:14px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;border:1.5px solid currentColor;white-space:nowrap}
+.v-good{color:var(--good)}.v-part{color:var(--part)}.v-bad{color:var(--bad)}.v-na{color:var(--na)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+figure{margin:20px 0}figcaption{color:var(--mute);font-size:14px;margin-top:8px;max-width:80ch}
+svg text{fill:currentColor}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.panel{background:var(--panel);border-radius:10px;padding:10px}
+.panel h4{margin:0 0 4px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.panel svg{width:100%;height:auto;display:block}
+.ctrls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}
+button,.seg label{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input[type=range]{flex:1;min-width:160px;accent-color:var(--acc);height:44px}
+.seg{display:inline-flex;gap:0}.seg input{position:absolute;opacity:0}.seg label{display:inline-flex;align-items:center;border-radius:0}
+.seg label:first-of-type{border-radius:8px 0 0 8px}.seg label:last-of-type{border-radius:0 8px 8px 0}
+.seg input:checked+label{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.sec{border-top:1px solid var(--line);padding-top:8px}
+.sec ul,.sec ol{max-width:78ch;padding-left:1.3em}.sec li{margin:.3em 0}
+.tag{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:4px}
+.done{color:var(--good);font-weight:600}
+.rows .r{display:grid;grid-template-columns:13em minmax(0,1fr) 4.5em;align-items:center;gap:10px;min-height:34px}
+.rows .lab{font-size:14px}.rows .val{font-variant-numeric:tabular-nums;font-size:14px;text-align:right}
+.track{position:relative;height:26px;border-left:1px solid var(--line)}
+.dot{position:absolute;top:50%;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--bg)}
+.mean{position:absolute;top:2px;bottom:2px;width:3px;border-radius:2px;transform:translateX(-50%)}
+.refl{position:absolute;top:-4px;bottom:-4px;border-left:1.5px dashed var(--ref)}
+.axis{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:10px;font-size:12px;color:var(--mute)}
+.axis div{display:flex;justify-content:space-between}
+.tl .r{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:12px;align-items:center;min-height:32px;font-size:14px}
+.tl .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl .tr{position:relative;height:28px}
+.tl .gl{position:absolute;top:0;bottom:0;border-left:1px solid var(--line)}
+.tl .bar{position:absolute;top:8px;height:12px;border-radius:3px;min-width:6px}
+.tl .dt{position:absolute;top:5px;font-size:12px;color:var(--mute);white-space:nowrap}
+.tl .ph{font-weight:600;margin-top:16px;font-size:14px;color:var(--mute)}
+.tl .ax{position:relative;height:22px;font-size:12px;color:var(--mute)}
+.tl .ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+@media(max-width:700px){.tl .r{grid-template-columns:minmax(0,8em) minmax(0,1fr)}}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;max-width:260px;z-index:9;display:none}
+video{width:100%;max-width:640px;border-radius:8px;background:#000}
+details{margin:14px 0}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+pre{background:var(--panel);padding:12px;border-radius:8px;overflow-x:auto;font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.small{font-size:14px;color:var(--mute)}
+.hb{position:absolute;left:0;top:6px;height:14px;border-radius:0 4px 4px 0}
+.wh{position:absolute;top:12px;height:2px;background:var(--ink);opacity:.7}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}.flow .st{flex:1 1 150px;background:var(--panel);border-radius:8px;padding:10px 12px;font-size:14px}
+.flow .st b{display:block;color:var(--acc);font:600 20px/1 Literata,serif;margin-bottom:4px}.flow .arr{align-self:center;color:var(--mute)}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;position:relative}
+details summary{cursor:pointer;min-height:32px;display:flex;align-items:center;padding-right:96px}
+details .cp{position:absolute;right:10px;top:8px;min-height:32px}
+table.appx{font-size:12px;font-variant-numeric:tabular-nums}table.appx td,table.appx th{white-space:nowrap;padding:3px 8px}
+table.appx tr.un td{color:var(--mute)}
+.panels.one{grid-template-columns:minmax(0,1fr)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:32px 0 8px;border-top:1px solid var(--line);padding-top:16px}
+.pager a{min-height:44px;display:inline-flex;align-items:center;padding:0 12px}
+.rq{background:var(--panel);border-radius:10px;padding:14px 18px;margin:0 0 8px}
+.rq p{margin:.2em 0;max-width:none}.rq .h{color:var(--mute);font-size:14px}
+.rm .st{display:grid;grid-template-columns:28px minmax(0,12rem) minmax(0,1fr) minmax(0,1.3fr);gap:4px 18px;padding:12px 0;position:relative;font-size:15px}
+.rm .st::before{content:'';position:absolute;left:13px;top:0;bottom:0;border-left:2px solid var(--line)}
+.rm .hd+.st::before{top:18px}.rm .st:last-child::before{bottom:auto;height:18px}
+.rm .nd{position:relative;z-index:1;width:14px;height:14px;margin:5px 0 0 7px;border-radius:50%;background:var(--acc)}
+.rm .gt .nd{border-radius:2px;transform:rotate(45deg);background:var(--bg);border:2.5px solid currentColor}
+.rm .fu::before{border-left-style:dashed}.rm .fu .nd{background:var(--bg);border:2px solid var(--mute)}
+.rm .now .nd{box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 25%,transparent)}
+.rm .nm b{display:block;font:600 17px/1.25 Literata,serif}.rm .gt .nm b{font-size:15px}
+.rm .nm span,.rm .k{font-size:13px;color:var(--mute)}
+.rm .gt{padding:6px 0}.rm .gt .q,.rm .gt .a{font-size:14px}
+.rm .hd{color:var(--mute);font-size:13px;font-weight:600}.rm .hd::before{display:none}
+.ch{display:inline-block;font-size:12.5px;font-weight:600;padding:0 7px;margin:4px 4px 0 0;border:1.5px solid currentColor;border-radius:999px;text-decoration:none}
+@media(max-width:760px){.rm .st{grid-template-columns:28px minmax(0,1fr)}.rm .st>:not(.nd){grid-column:2}.rm .hd{display:none}.rm .q{font-weight:600}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){.panels{grid-template-columns:minmax(0,1fr)}.rows .r,.axis{grid-template-columns:6.5em minmax(0,1fr) 3.5em}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="wrap nr"><div id="nav"></div><button id="lang" type="button" aria-label="Switch to English">EN</button></div></nav>
+
+<!-- ================= 总览 ================= -->
+<section class="view" id="v-overview">
+<div class="band"><div class="wrap grid2">
+<div>
+<h1 data-en="From ds1 collection to stuck recovery: 23 experiments, three main conclusions">从 ds1 采集到卡住恢复：23 个实验，三条主结论</h1>
+<p class="lead" data-en="2026-11-11 to 2026-12-22. The student uses only the front RGB image and the relative goal vector; teacher signals serve only as training labels. All closed-loop results come from multi-goal flights in the simulator, measured by leg success rate (goals reached / total goals).">2026-11-11 至 2026-12-22。学生只用前视 RGB 图像和相对目标向量，教师信号只作训练标签。所有闭环结果来自仿真器中的多目标飞行，指标是腿成功率（到达目标数 / 目标总数）。</p>
+<div data-only="zh"><ol class="lead">
+<li><b>已见场地能飞，换场地不能。</b>floorplan2 上学生腿成功率 0.369，直飞 0，教师 0.556（G1 通过）；没见过的走廊上三种学生都低于直飞。</li>
+<li><b>知识层级的差别小于预期。</b>蒸馏学生优于 BC（CtrlKD − BC +0.18 [+0.02, +0.33]）；路径监督（L4）与速度监督（L5）在干净图像上没有可测差异，压缩后也没有稳定交互。</li>
+<li><b>鲁棒性排序随任务翻转。</b>模糊在三个任务上分别击倒 CtrlKD、救起 TrajKD、击倒 TrajKD，都通过同一个关键障碍处的转向选择起作用。</li>
+</ol></div><div data-only="en"><ol class="lead">
+<li><b>It flies on seen sites, not on new ones.</b> On floorplan2 the student's leg success rate is 0.369, straight flight 0, the teacher 0.556 (G1 passed); in the unseen corridor all three students fall below straight flight.</li>
+<li><b>Knowledge layers differ less than expected.</b> Distilled students beat BC (CtrlKD − BC +0.18 [+0.02, +0.33]); path supervision (L4) and velocity supervision (L5) show no measurable difference on clean images, and no stable interaction after compression.</li>
+<li><b>The robustness ranking flips with the task.</b> On the three tasks blur knocks down CtrlKD, rescues TrajKD, and knocks down TrajKD, each time through the turning choice at the same key obstacle.</li>
+</ol></div>
+</div>
+<figure>
+<svg viewBox="0 0 520 450" role="img" aria-label="项目流程：教师采集五层数据，清洗验收后训练四个学生臂，在仿真闭环中评测，结果进入决策门" data-en-aria="Project pipeline: the teacher records five layers of data; after cleaning and acceptance four student arms are trained, evaluated in closed-loop simulation, and the results go to the decision gates">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-size="13" stroke="currentColor" stroke-width="1.5" fill="none">
+<rect x="10" y="10" width="220" height="86" rx="8"/><rect x="290" y="10" width="220" height="86" rx="8"/>
+<rect x="10" y="166" width="220" height="120" rx="8"/><rect x="290" y="166" width="220" height="120" rx="8"/>
+<rect x="150" y="356" width="220" height="80" rx="8" stroke="var(--acc)" stroke-width="2"/>
+<path d="M230 53H286" marker-end="url(#ar)"/><path d="M400 96V120H120V162" marker-end="url(#ar)"/>
+<path d="M230 218H286" marker-end="url(#ar)"/><path d="M400 286V316H260V352" marker-end="url(#ar)"/>
+<path d="M150 396H60V290" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+</g>
+<g font-size="14" font-weight="600"><text x="24" y="36" data-en="Teacher collection (CERLAB)">教师采集（CERLAB）</text><text x="304" y="36" data-en="Cleaning &amp; acceptance">清洗与验收</text>
+<text x="24" y="192" data-en="Student training">训练学生</text><text x="304" y="192" data-en="Closed-loop evaluation">仿真闭环评测</text><text x="164" y="382" fill="var(--acc)" data-en="Decision gates">决策门</text></g>
+<g font-size="12.5" fill="currentColor" opacity=".8">
+<text x="24" y="58" data-en="Front RGB + layers L1–L5">前视 RGB + 五层知识 L1–L5</text><text x="24" y="78" data-en="ds1: several map families, 30 Hz">ds1：多地图族采集，图像 30 Hz</text>
+<text x="304" y="58" data-en="Q0 faults, collisions, reach rate">Q0 仿真故障、碰撞、到达率</text><text x="304" y="78" data-en="train/val/test split by episode">按 episode 划分 train/val/test</text>
+<text x="24" y="214" data-en="BC: image → velocity">BC：图像 → 速度</text><text x="24" y="232" data-en="CtrlKD: L5 velocities (integrated)">CtrlKD：L5 速度序列（积分）</text><text x="24" y="252" data-en="TrajKD: L4 path">TrajKD：L4 路径</text><text x="24" y="272" data-en="JointKD: both heads">JointKD：两头联合</text>
+<text x="304" y="214" data-en="multi-goal tasks, leg SR">多目标任务，腿成功率</text><text x="304" y="232" data-en="control: teacher (upper bound)">对照：教师（上限）</text><text x="304" y="252" data-en="straight flight (lower bound)">直飞（下限）</text><text x="304" y="272" data-en="perturbation: noise / blur / darken">扰动：噪声 / 模糊 / 变暗</text>
+<text x="164" y="404" data-en="G1 flies · G2 knowledge layer">G1 能飞 · G2 知识层级</text><text x="164" y="424" data-en="G3 compression · robust · corridor">G3 压缩 · 鲁棒性 · 走廊</text>
+<text x="66" y="330" font-size="12" data-en="fail → diagnose / add data">不通过 → 诊断 / 补数据</text></g>
+</svg>
+<figcaption data-en="At deployment the student uses only the front image and the relative goal vector; all four arms share the same &quot;waypoints → tracking controller&quot; chain, and CtrlKD integrates its velocity sequence into waypoints.">学生部署时只用前视图像和相对目标向量；四个臂共用同一条「路点 → 跟踪控制器」部署链路，CtrlKD 把速度序列积分成路点。</figcaption>
+</figure>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+<h2 style="margin-top:0" data-en="Method overview: which layer of the teacher&#x27;s knowledge reaches the student, and how">方法总览：教师的哪一层知识，以什么方式交给学生</h2>
+<figure style="margin-top:12px"><div class="scroll" style="background:#fff;border-radius:10px;border:1px solid var(--line)"><div style="min-width:900px">
+<svg data-only="zh" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 600" font-family="Arial, Helvetica, 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" role="img" aria-label="方法总览：CERLAB 教师的 L4 局部轨迹、L5 控制序列和单步动作分别监督 TrajKD、CtrlKD、BC，JointKD 两者都用；学生用前视 RGB 和相对目标向量，主干可换，评测时加扰动；部署时路点交给与教师相同的跟踪控制器" style="display:block;width:100%;height:auto">
+<defs><marker id="mo-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a4a4a"/></marker><marker id="mo-ar-sup" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c44536"/></marker></defs>
+<rect width="1400" height="600" fill="#ffffff"/>
+<rect x="10" y="10" width="318" height="580" rx="10" fill="none" stroke="#8a8a8a" stroke-width="1.3"/>
+<rect x="22" y="22" width="24" height="24" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="34" y="39" font-size="15" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">a</text>
+<text x="58" y="40" font-size="15" font-weight="700" style="fill:#1a1a1a" text-anchor="start">教师知识层 → 实验臂</text>
+<rect x="26" y="70" width="156" height="46" rx="6" fill="#fafafa" stroke="#9a9a9a" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="104.0" y="90.0" font-size="13.5" font-weight="600" style="fill:#7a7a7a" text-anchor="middle">L1–L2 感知</text>
+<text x="104.0" y="107.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">占据 · ESDF · 动态障碍</text>
+<rect x="26" y="140" width="156" height="46" rx="6" fill="#fafafa" stroke="#9a9a9a" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="104.0" y="160.0" font-size="13.5" font-weight="600" style="fill:#7a7a7a" text-anchor="middle">L3 全局路线</text>
+<text x="104.0" y="177.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">不作监督</text>
+<rect x="26" y="210" width="156" height="46" rx="6" fill="#fcf3d9" stroke="#d9ae3f" stroke-width="1.3"/>
+<text x="104.0" y="230.0" font-size="13.5" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">L4 局部轨迹 τ</text>
+<text x="104.0" y="247.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">B 样条路点</text>
+<rect x="26" y="280" width="156" height="46" rx="6" fill="#fcf3d9" stroke="#d9ae3f" stroke-width="1.3"/>
+<text x="104.0" y="300.0" font-size="13.5" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">L5 控制序列 U</text>
+<text x="104.0" y="317.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">未来 H 步速度</text>
+<rect x="26" y="350" width="156" height="46" rx="6" fill="#fcf3d9" stroke="#d9ae3f" stroke-width="1.3"/>
+<text x="104.0" y="370.0" font-size="13.5" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">动作 u</text>
+<text x="104.0" y="387.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">当前一步速度</text>
+<path d="M104.0 116V137" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#mo-ar)"/>
+<path d="M104.0 186V207" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#mo-ar)"/>
+<path d="M104.0 256V277" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#mo-ar)"/>
+<path d="M104.0 326V347" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#mo-ar)"/>
+<rect x="216" y="207.0" width="98" height="30" rx="6" fill="#e6f0fb" stroke="#6f9fd6" stroke-width="1.3"/>
+<text x="265.0" y="227" font-size="13.5" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">TrajKD</text>
+<rect x="216" y="253.0" width="98" height="30" rx="6" fill="#e6f0fb" stroke="#6f9fd6" stroke-width="1.3"/>
+<text x="265.0" y="273" font-size="13.5" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">JointKD</text>
+<rect x="216" y="299.0" width="98" height="30" rx="6" fill="#e6f0fb" stroke="#6f9fd6" stroke-width="1.3"/>
+<text x="265.0" y="319" font-size="13.5" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">CtrlKD</text>
+<rect x="216" y="358.0" width="98" height="30" rx="6" fill="#e6f0fb" stroke="#6f9fd6" stroke-width="1.3"/>
+<text x="265.0" y="378" font-size="13.5" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">BC</text>
+<path d="M182 222H214" fill="none" stroke="#c44536" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#mo-ar-sup)"/>
+<path d="M182 244H198V262H214" fill="none" stroke="#c44536" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#mo-ar-sup)"/>
+<path d="M182 292H198V274H214" fill="none" stroke="#c44536" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#mo-ar-sup)"/>
+<path d="M182 314H214" fill="none" stroke="#c44536" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#mo-ar-sup)"/>
+<path d="M182 373H214" fill="none" stroke="#c44536" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#mo-ar-sup)"/>
+<path d="M320 210H324V386H320" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<path d="M324 298H324" fill="none" stroke="#4a4a4a" stroke-width="1.5"/>
+<rect x="26" y="428" width="288" height="56" rx="6" fill="#e6f0fb" stroke="#6f9fd6" stroke-width="1.3"/>
+<text x="170.0" y="453.0" font-size="13.5" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">四个臂共用同一个学生网络</text>
+<text x="170.0" y="470.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">只换训练监督</text>
+<path d="M324 386V404H270V424" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#mo-ar)"/>
+<line x1="30" y1="516" x2="70" y2="516" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#mo-ar)"/>
+<text x="80" y="520.5" font-size="12" font-weight="400" style="fill:#1a1a1a" text-anchor="start">计算 / 数据流</text>
+<line x1="30" y1="540" x2="70" y2="540" stroke="#c44536" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#mo-ar-sup)"/>
+<text x="80" y="544.5" font-size="12" font-weight="400" style="fill:#1a1a1a" text-anchor="start">训练监督（蒸馏）</text>
+<rect x="30" y="556" width="40" height="16" rx="3" fill="#fafafa" stroke="#9a9a9a" stroke-dasharray="4 3"/>
+<text x="80" y="568.5" font-size="12" font-weight="400" style="fill:#1a1a1a" text-anchor="start">不作监督的层</text>
+<rect x="338" y="10" width="1052" height="580" rx="10" fill="none" stroke="#8a8a8a" stroke-width="1.3"/>
+<rect x="350" y="22" width="24" height="24" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="362" y="39" font-size="15" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">b</text>
+<rect x="352" y="56" width="178" height="520" rx="10" fill="#f2f2f0" stroke="#c9c9c4" stroke-width="1.5"/>
+<text x="366" y="80" font-size="15" font-weight="700" style="fill:#1a1a1a" text-anchor="start">仿真环境</text>
+<text x="366" y="98" font-size="12" font-weight="400" style="fill:#7a7a7a" text-anchor="start">Gazebo · uav_simulator</text>
+<rect x="366" y="112" width="150" height="72" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.3"/>
+<text x="441.0" y="137.0" font-size="14" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">特权信息</text>
+<text x="441.0" y="154.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">深度 · 里程计</text>
+<text x="441.0" y="171.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">目标点</text>
+<line x1="441" y1="258" x2="419.4" y2="243.6" stroke="#4a4a4a" stroke-width="2"/>
+<ellipse cx="419.4" cy="240.6" rx="13.2" ry="3.5999999999999996" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.4"/>
+<line x1="441" y1="258" x2="462.6" y2="243.6" stroke="#4a4a4a" stroke-width="2"/>
+<ellipse cx="462.6" cy="240.6" rx="13.2" ry="3.5999999999999996" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.4"/>
+<line x1="441" y1="258" x2="419.4" y2="272.4" stroke="#4a4a4a" stroke-width="2"/>
+<ellipse cx="419.4" cy="269.4" rx="13.2" ry="3.5999999999999996" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.4"/>
+<line x1="441" y1="258" x2="462.6" y2="272.4" stroke="#4a4a4a" stroke-width="2"/>
+<ellipse cx="462.6" cy="269.4" rx="13.2" ry="3.5999999999999996" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.4"/>
+<rect x="430.2" y="250.8" width="21.599999999999998" height="14.399999999999999" rx="3" fill="#4a4a4a"/>
+<rect x="366" y="330" width="150" height="56" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.3"/>
+<text x="441.0" y="355.0" font-size="14" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">前视 RGB  I</text>
+<text x="441.0" y="372.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">224 × 224</text>
+<rect x="366" y="470" width="150" height="56" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.3"/>
+<text x="441.0" y="495.0" font-size="14" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">相对目标  g</text>
+<text x="441.0" y="512.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">机体系 [dx, dy, dz]</text>
+<rect x="546" y="56" width="652" height="170" rx="10" fill="#fcf3d9" stroke="#d9ae3f" stroke-width="1.5"/>
+<text x="560" y="80" font-size="15" font-weight="700" style="fill:#1a1a1a" text-anchor="start">教师：CERLAB 经典自主栈</text>
+<text x="560" y="98" font-size="12" font-weight="400" style="fill:#7a7a7a" text-anchor="start">只在采集时运行</text>
+<rect x="566" y="112" width="130" height="56" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.3"/>
+<text x="631.0" y="137.0" font-size="14" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">建图</text>
+<text x="631.0" y="154.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">占据 · ESDF</text>
+<rect x="736" y="112" width="150" height="56" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.3"/>
+<text x="811.0" y="137.0" font-size="14" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">局部规划</text>
+<text x="811.0" y="154.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">B 样条轨迹</text>
+<rect x="926" y="112" width="150" height="56" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.3"/>
+<text x="1001.0" y="137.0" font-size="14" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">跟踪控制器</text>
+<text x="1001.0" y="154.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">速度指令</text>
+<path d="M516 148H562" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#mo-ar)"/>
+<path d="M696 140H732" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#mo-ar)"/>
+<path d="M886 140H922" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#mo-ar)"/>
+<rect x="1002.0" y="187" width="56" height="26" rx="13" fill="#ffffff" stroke="#c44536" stroke-width="1.4"/>
+<text x="1030" y="205" font-size="14" font-weight="600" style="fill:#c44536" text-anchor="middle">τ</text>
+<rect x="1100.0" y="187" width="56" height="26" rx="13" fill="#ffffff" stroke="#c44536" stroke-width="1.4"/>
+<text x="1128" y="205" font-size="14" font-weight="600" style="fill:#c44536" text-anchor="middle">U</text>
+<path d="M811 168V200H1000" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#mo-ar)"/>
+<path d="M1076 140H1128V185" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#mo-ar)"/>
+<rect x="546" y="246" width="652" height="330" rx="10" fill="#e6f0fb" stroke="#6f9fd6" stroke-width="1.5"/>
+<text x="560" y="270" font-size="15" font-weight="700" style="fill:#1a1a1a" text-anchor="start">学生：单目视觉策略</text>
+<text x="560" y="288" font-size="12" font-weight="400" style="fill:#7a7a7a" text-anchor="start">部署时只用 I 和 g</text>
+<rect x="566" y="330" width="116" height="56" rx="6" fill="#ffffff" stroke="#1f3b57" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="624.0" y="355.0" font-size="14" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">输入扰动</text>
+<text x="624.0" y="372.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">噪声 · 模糊 · 变暗</text>
+<circle cx="682" cy="330" r="10" fill="#1f3b57"/>
+<text x="682" y="334.5" font-size="12.5" font-weight="700" style="fill:#ffffff" text-anchor="middle">C</text>
+<text x="624" y="404" font-size="11.5" font-weight="400" style="fill:#1f3b57" text-anchor="middle">仅在评测时施加</text>
+<path d="M516 358H562" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#mo-ar)"/>
+<path d="M712 318L792 334V382L712 398Z" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.3"/>
+<text x="750" y="363" font-size="14" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">主干</text>
+<circle cx="792" cy="318" r="10" fill="#1f3b57"/>
+<text x="792" y="322.5" font-size="12.5" font-weight="700" style="fill:#ffffff" text-anchor="middle">B</text>
+<path d="M682 358H708" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#mo-ar)"/>
+<text x="750" y="420" font-size="11" font-weight="400" style="fill:#1f3b57" text-anchor="middle">MobileNetV2-1.0</text>
+<text x="750" y="434" font-size="11" font-weight="400" style="fill:#1f3b57" text-anchor="middle">MobileNetV3-small</text>
+<text x="750" y="448" font-size="11" font-weight="400" style="fill:#1f3b57" text-anchor="middle">ShuffleNetV2-0.5</text>
+<rect x="712" y="474" width="80" height="48" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.3"/>
+<text x="752.0" y="503.0" font-size="14" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">MLP</text>
+<path d="M516 498H708" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#mo-ar)"/>
+<rect x="806" y="336" width="14" height="44" rx="2" fill="#cfe0f5" stroke="#4a4a4a" stroke-width="1"/>
+<rect x="806" y="480" width="14" height="36" rx="2" fill="#cfe0f5" stroke="#4a4a4a" stroke-width="1"/>
+<path d="M792 358H802" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#mo-ar)"/>
+<path d="M792 498H802" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#mo-ar)"/>
+<circle cx="846" cy="428" r="11" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.4"/>
+<path d="M839 428H853M846 421V435" stroke="#4a4a4a" stroke-width="1.4"/>
+<path d="M820 358H846V414" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#mo-ar)"/>
+<path d="M820 498H846V442" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#mo-ar)"/>
+<rect x="880" y="330" width="96" height="56" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.3"/>
+<text x="928.0" y="355.0" font-size="13.5" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">路径头</text>
+<text x="928.0" y="372.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">K = 10 路点</text>
+<rect x="880" y="470" width="96" height="56" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.3"/>
+<text x="928.0" y="495.0" font-size="13.5" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">速度序列头</text>
+<text x="928.0" y="512.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">H 步 · BC 取 1</text>
+<path d="M857 428H866V358H876" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#mo-ar)"/>
+<path d="M866 428V498H876" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#mo-ar)"/>
+<rect x="1002.0" y="345" width="56" height="26" rx="13" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="1030" y="363" font-size="14" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">τ</text>
+<path d="M1026 352L1030 348L1034 352" fill="none" stroke="#1a1a1a" stroke-width="1.4"/>
+<rect x="1100.0" y="485" width="56" height="26" rx="13" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="1128" y="503" font-size="14" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">Û</text>
+<path d="M976 358H1000" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#mo-ar)"/>
+<path d="M976 498H1098" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#mo-ar)"/>
+<path d="M1030 214V342" fill="none" stroke="#c44536" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#mo-ar-sup)"/>
+<path d="M1128 214V482" fill="none" stroke="#c44536" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#mo-ar-sup)"/>
+<text x="1038" y="282" font-size="15" font-weight="600" style="fill:#c44536" text-anchor="start" font-style="italic">L</text>
+<text x="1047" y="286" font-size="11" font-weight="600" style="fill:#c44536" text-anchor="start">traj</text>
+<text x="1136" y="300" font-size="15" font-weight="600" style="fill:#c44536" text-anchor="start" font-style="italic">L</text>
+<text x="1145" y="304" font-size="11" font-weight="600" style="fill:#c44536" text-anchor="start">ctrl</text>
+<rect x="992" y="176" width="178" height="356" rx="8" fill="none" stroke="#1f3b57" stroke-width="1.5" stroke-dasharray="7 5"/>
+<circle cx="992" cy="176" r="10" fill="#1f3b57"/>
+<text x="992" y="180.5" font-size="12.5" font-weight="700" style="fill:#ffffff" text-anchor="middle">A</text>
+<text x="1081" y="552" font-size="11.5" font-weight="600" style="fill:#1f3b57" text-anchor="middle">知识层级：换监督信号</text>
+<rect x="1214" y="56" width="166" height="520" rx="10" fill="#e5f3ea" stroke="#6fae87" stroke-width="1.5"/>
+<text x="1228" y="80" font-size="15" font-weight="700" style="fill:#1a1a1a" text-anchor="start">部署（闭环）</text>
+<rect x="1226" y="330" width="142" height="56" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.3"/>
+<text x="1297.0" y="355.0" font-size="14" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">路点</text>
+<text x="1297.0" y="372.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">CtrlKD：积分 Û</text>
+<rect x="1226" y="200" width="142" height="56" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.3"/>
+<text x="1297.0" y="225.0" font-size="14" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">跟踪控制器</text>
+<text x="1297.0" y="242.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">与教师相同</text>
+<line x1="1297" y1="122" x2="1275.4" y2="107.6" stroke="#4a4a4a" stroke-width="2"/>
+<ellipse cx="1275.4" cy="104.6" rx="13.2" ry="3.5999999999999996" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.4"/>
+<line x1="1297" y1="122" x2="1318.6" y2="107.6" stroke="#4a4a4a" stroke-width="2"/>
+<ellipse cx="1318.6" cy="104.6" rx="13.2" ry="3.5999999999999996" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.4"/>
+<line x1="1297" y1="122" x2="1275.4" y2="136.4" stroke="#4a4a4a" stroke-width="2"/>
+<ellipse cx="1275.4" cy="133.4" rx="13.2" ry="3.5999999999999996" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.4"/>
+<line x1="1297" y1="122" x2="1318.6" y2="136.4" stroke="#4a4a4a" stroke-width="2"/>
+<ellipse cx="1318.6" cy="133.4" rx="13.2" ry="3.5999999999999996" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.4"/>
+<rect x="1286.2" y="114.8" width="21.599999999999998" height="14.399999999999999" rx="3" fill="#4a4a4a"/>
+<text x="1297" y="158" font-size="12" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">无人机</text>
+<path d="M1058 358H1222" fill="none" stroke="#ffffff" stroke-width="5.5"/>
+<path d="M1058 358H1222" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#mo-ar)"/>
+<path d="M1156 498H1297V390" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#mo-ar)"/>
+<path d="M1297 330V260" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#mo-ar)"/>
+<path d="M1297 200V166" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#mo-ar)"/>
+<path d="M1374 122H1386V586H441V580" fill="none" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="3 4" marker-end="url(#mo-ar)"/>
+<rect x="839.0" y="578" width="122" height="16" fill="#ffffff"/>
+<text x="900" y="590" font-size="11" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">无人机运动后的新观测</text>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 600" font-family="Arial, Helvetica, 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" role="img" data-only="en" aria-label="Method overview: the CERLAB teacher's L4 local trajectory, L5 control sequence and single-step action supervise TrajKD, CtrlKD and BC, and JointKD uses both; the student takes the front RGB and the relative goal vector, its backbone can be swapped, and perturbations are applied at evaluation; at deployment the waypoints go to the same tracking controller as the teacher" style="display:block;width:100%;height:auto">
+<defs><marker id="moe-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a4a4a"/></marker><marker id="moe-ar-sup" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c44536"/></marker></defs>
+<rect width="1400" height="600" fill="#ffffff"/>
+<rect x="10" y="10" width="318" height="580" rx="10" fill="none" stroke="#8a8a8a" stroke-width="1.3"/>
+<rect x="22" y="22" width="24" height="24" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="34" y="39" font-size="15" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">a</text>
+<text x="58" y="40" font-size="15" font-weight="700" style="fill:#1a1a1a" text-anchor="start">Teacher layers → arms</text>
+<rect x="26" y="70" width="156" height="46" rx="6" fill="#fafafa" stroke="#9a9a9a" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="104.0" y="90.0" font-size="13.5" font-weight="600" style="fill:#7a7a7a" text-anchor="middle">L1–L2 Perception</text>
+<text x="104.0" y="107.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">occupancy · ESDF · dyn. obs.</text>
+<rect x="26" y="140" width="156" height="46" rx="6" fill="#fafafa" stroke="#9a9a9a" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="104.0" y="160.0" font-size="13.5" font-weight="600" style="fill:#7a7a7a" text-anchor="middle">L3 Global route</text>
+<text x="104.0" y="177.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">not distilled</text>
+<rect x="26" y="210" width="156" height="46" rx="6" fill="#fcf3d9" stroke="#d9ae3f" stroke-width="1.3"/>
+<text x="104.0" y="230.0" font-size="13.5" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">L4 Local trajectory τ</text>
+<text x="104.0" y="247.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">B-spline waypoints</text>
+<rect x="26" y="280" width="156" height="46" rx="6" fill="#fcf3d9" stroke="#d9ae3f" stroke-width="1.3"/>
+<text x="104.0" y="300.0" font-size="13.5" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">L5 Control sequence U</text>
+<text x="104.0" y="317.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">next H velocities</text>
+<rect x="26" y="350" width="156" height="46" rx="6" fill="#fcf3d9" stroke="#d9ae3f" stroke-width="1.3"/>
+<text x="104.0" y="370.0" font-size="13.5" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">Action u</text>
+<text x="104.0" y="387.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">current velocity</text>
+<path d="M104.0 116V137" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#moe-ar)"/>
+<path d="M104.0 186V207" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#moe-ar)"/>
+<path d="M104.0 256V277" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#moe-ar)"/>
+<path d="M104.0 326V347" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#moe-ar)"/>
+<rect x="216" y="207.0" width="98" height="30" rx="6" fill="#e6f0fb" stroke="#6f9fd6" stroke-width="1.3"/>
+<text x="265.0" y="227" font-size="13.5" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">TrajKD</text>
+<rect x="216" y="253.0" width="98" height="30" rx="6" fill="#e6f0fb" stroke="#6f9fd6" stroke-width="1.3"/>
+<text x="265.0" y="273" font-size="13.5" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">JointKD</text>
+<rect x="216" y="299.0" width="98" height="30" rx="6" fill="#e6f0fb" stroke="#6f9fd6" stroke-width="1.3"/>
+<text x="265.0" y="319" font-size="13.5" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">CtrlKD</text>
+<rect x="216" y="358.0" width="98" height="30" rx="6" fill="#e6f0fb" stroke="#6f9fd6" stroke-width="1.3"/>
+<text x="265.0" y="378" font-size="13.5" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">BC</text>
+<path d="M182 222H214" fill="none" stroke="#c44536" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#moe-ar-sup)"/>
+<path d="M182 244H198V262H214" fill="none" stroke="#c44536" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#moe-ar-sup)"/>
+<path d="M182 292H198V274H214" fill="none" stroke="#c44536" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#moe-ar-sup)"/>
+<path d="M182 314H214" fill="none" stroke="#c44536" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#moe-ar-sup)"/>
+<path d="M182 373H214" fill="none" stroke="#c44536" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#moe-ar-sup)"/>
+<path d="M320 210H324V386H320" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<path d="M324 298H324" fill="none" stroke="#4a4a4a" stroke-width="1.5"/>
+<rect x="26" y="428" width="288" height="56" rx="6" fill="#e6f0fb" stroke="#6f9fd6" stroke-width="1.3"/>
+<text x="170.0" y="453.0" font-size="13.5" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">All arms share one student</text>
+<text x="170.0" y="470.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">only the supervision differs</text>
+<path d="M324 386V404H270V424" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#moe-ar)"/>
+<line x1="30" y1="516" x2="70" y2="516" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#moe-ar)"/>
+<text x="80" y="520.5" font-size="12" font-weight="400" style="fill:#1a1a1a" text-anchor="start">computation / data flow</text>
+<line x1="30" y1="540" x2="70" y2="540" stroke="#c44536" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#moe-ar-sup)"/>
+<text x="80" y="544.5" font-size="12" font-weight="400" style="fill:#1a1a1a" text-anchor="start">training supervision (KD)</text>
+<rect x="30" y="556" width="40" height="16" rx="3" fill="#fafafa" stroke="#9a9a9a" stroke-dasharray="4 3"/>
+<text x="80" y="568.5" font-size="12" font-weight="400" style="fill:#1a1a1a" text-anchor="start">layer not distilled</text>
+<rect x="338" y="10" width="1052" height="580" rx="10" fill="none" stroke="#8a8a8a" stroke-width="1.3"/>
+<rect x="350" y="22" width="24" height="24" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.2"/>
+<text x="362" y="39" font-size="15" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">b</text>
+<rect x="352" y="56" width="178" height="520" rx="10" fill="#f2f2f0" stroke="#c9c9c4" stroke-width="1.5"/>
+<text x="366" y="80" font-size="15" font-weight="700" style="fill:#1a1a1a" text-anchor="start">Simulation</text>
+<text x="366" y="98" font-size="12" font-weight="400" style="fill:#7a7a7a" text-anchor="start">Gazebo · uav_simulator</text>
+<rect x="366" y="112" width="150" height="72" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.3"/>
+<text x="441.0" y="137.0" font-size="14" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">Privileged state</text>
+<text x="441.0" y="154.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">depth · odometry</text>
+<text x="441.0" y="171.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">goal</text>
+<line x1="441" y1="258" x2="419.4" y2="243.6" stroke="#4a4a4a" stroke-width="2"/>
+<ellipse cx="419.4" cy="240.6" rx="13.2" ry="3.5999999999999996" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.4"/>
+<line x1="441" y1="258" x2="462.6" y2="243.6" stroke="#4a4a4a" stroke-width="2"/>
+<ellipse cx="462.6" cy="240.6" rx="13.2" ry="3.5999999999999996" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.4"/>
+<line x1="441" y1="258" x2="419.4" y2="272.4" stroke="#4a4a4a" stroke-width="2"/>
+<ellipse cx="419.4" cy="269.4" rx="13.2" ry="3.5999999999999996" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.4"/>
+<line x1="441" y1="258" x2="462.6" y2="272.4" stroke="#4a4a4a" stroke-width="2"/>
+<ellipse cx="462.6" cy="269.4" rx="13.2" ry="3.5999999999999996" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.4"/>
+<rect x="430.2" y="250.8" width="21.599999999999998" height="14.399999999999999" rx="3" fill="#4a4a4a"/>
+<rect x="366" y="330" width="150" height="56" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.3"/>
+<text x="441.0" y="355.0" font-size="14" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">Front RGB  I</text>
+<text x="441.0" y="372.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">224 × 224</text>
+<rect x="366" y="470" width="150" height="56" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.3"/>
+<text x="441.0" y="495.0" font-size="14" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">Relative goal  g</text>
+<text x="441.0" y="512.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">body frame [dx, dy, dz]</text>
+<rect x="546" y="56" width="652" height="170" rx="10" fill="#fcf3d9" stroke="#d9ae3f" stroke-width="1.5"/>
+<text x="560" y="80" font-size="15" font-weight="700" style="fill:#1a1a1a" text-anchor="start">Teacher: CERLAB classical autonomy stack</text>
+<text x="560" y="98" font-size="12" font-weight="400" style="fill:#7a7a7a" text-anchor="start">runs only during data collection</text>
+<rect x="566" y="112" width="130" height="56" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.3"/>
+<text x="631.0" y="137.0" font-size="14" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">Mapping</text>
+<text x="631.0" y="154.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">occupancy · ESDF</text>
+<rect x="736" y="112" width="150" height="56" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.3"/>
+<text x="811.0" y="137.0" font-size="14" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">Local planner</text>
+<text x="811.0" y="154.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">B-spline trajectory</text>
+<rect x="926" y="112" width="150" height="56" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.3"/>
+<text x="1001.0" y="137.0" font-size="14" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">Tracking controller</text>
+<text x="1001.0" y="154.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">velocity commands</text>
+<path d="M516 148H562" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#moe-ar)"/>
+<path d="M696 140H732" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#moe-ar)"/>
+<path d="M886 140H922" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#moe-ar)"/>
+<rect x="1002.0" y="187" width="56" height="26" rx="13" fill="#ffffff" stroke="#c44536" stroke-width="1.4"/>
+<text x="1030" y="205" font-size="14" font-weight="600" style="fill:#c44536" text-anchor="middle">τ</text>
+<rect x="1100.0" y="187" width="56" height="26" rx="13" fill="#ffffff" stroke="#c44536" stroke-width="1.4"/>
+<text x="1128" y="205" font-size="14" font-weight="600" style="fill:#c44536" text-anchor="middle">U</text>
+<path d="M811 168V200H1000" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#moe-ar)"/>
+<path d="M1076 140H1128V185" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#moe-ar)"/>
+<rect x="546" y="246" width="652" height="330" rx="10" fill="#e6f0fb" stroke="#6f9fd6" stroke-width="1.5"/>
+<text x="560" y="270" font-size="15" font-weight="700" style="fill:#1a1a1a" text-anchor="start">Student: monocular visual policy</text>
+<text x="560" y="288" font-size="12" font-weight="400" style="fill:#7a7a7a" text-anchor="start">deployed with I and g only</text>
+<rect x="566" y="330" width="116" height="56" rx="6" fill="#ffffff" stroke="#1f3b57" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="624.0" y="355.0" font-size="14" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">Perturbation</text>
+<text x="624.0" y="372.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">noise · blur · darken</text>
+<circle cx="682" cy="330" r="10" fill="#1f3b57"/>
+<text x="682" y="334.5" font-size="12.5" font-weight="700" style="fill:#ffffff" text-anchor="middle">C</text>
+<text x="624" y="404" font-size="11.5" font-weight="400" style="fill:#1f3b57" text-anchor="middle">evaluation only</text>
+<path d="M516 358H562" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#moe-ar)"/>
+<path d="M712 318L792 334V382L712 398Z" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.3"/>
+<text x="750" y="363" font-size="14" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">Backbone</text>
+<circle cx="792" cy="318" r="10" fill="#1f3b57"/>
+<text x="792" y="322.5" font-size="12.5" font-weight="700" style="fill:#ffffff" text-anchor="middle">B</text>
+<path d="M682 358H708" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#moe-ar)"/>
+<text x="750" y="420" font-size="11" font-weight="400" style="fill:#1f3b57" text-anchor="middle">MobileNetV2-1.0</text>
+<text x="750" y="434" font-size="11" font-weight="400" style="fill:#1f3b57" text-anchor="middle">MobileNetV3-small</text>
+<text x="750" y="448" font-size="11" font-weight="400" style="fill:#1f3b57" text-anchor="middle">ShuffleNetV2-0.5</text>
+<rect x="712" y="474" width="80" height="48" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.3"/>
+<text x="752.0" y="503.0" font-size="14" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">MLP</text>
+<path d="M516 498H708" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#moe-ar)"/>
+<rect x="806" y="336" width="14" height="44" rx="2" fill="#cfe0f5" stroke="#4a4a4a" stroke-width="1"/>
+<rect x="806" y="480" width="14" height="36" rx="2" fill="#cfe0f5" stroke="#4a4a4a" stroke-width="1"/>
+<path d="M792 358H802" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#moe-ar)"/>
+<path d="M792 498H802" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#moe-ar)"/>
+<circle cx="846" cy="428" r="11" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.4"/>
+<path d="M839 428H853M846 421V435" stroke="#4a4a4a" stroke-width="1.4"/>
+<path d="M820 358H846V414" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#moe-ar)"/>
+<path d="M820 498H846V442" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#moe-ar)"/>
+<rect x="880" y="330" width="96" height="56" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.3"/>
+<text x="928.0" y="355.0" font-size="13.5" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">Path head</text>
+<text x="928.0" y="372.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">K = 10 waypoints</text>
+<rect x="880" y="470" width="96" height="56" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.3"/>
+<text x="928.0" y="495.0" font-size="13.5" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">Velocity head</text>
+<text x="928.0" y="512.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">H steps · BC: 1</text>
+<path d="M857 428H866V358H876" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#moe-ar)"/>
+<path d="M866 428V498H876" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#moe-ar)"/>
+<rect x="1002.0" y="345" width="56" height="26" rx="13" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="1030" y="363" font-size="14" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">τ</text>
+<path d="M1026 352L1030 348L1034 352" fill="none" stroke="#1a1a1a" stroke-width="1.4"/>
+<rect x="1100.0" y="485" width="56" height="26" rx="13" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.4"/>
+<text x="1128" y="503" font-size="14" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">Û</text>
+<path d="M976 358H1000" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#moe-ar)"/>
+<path d="M976 498H1098" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#moe-ar)"/>
+<path d="M1030 214V342" fill="none" stroke="#c44536" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#moe-ar-sup)"/>
+<path d="M1128 214V482" fill="none" stroke="#c44536" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#moe-ar-sup)"/>
+<text x="1038" y="282" font-size="15" font-weight="600" style="fill:#c44536" text-anchor="start" font-style="italic">L</text>
+<text x="1047" y="286" font-size="11" font-weight="600" style="fill:#c44536" text-anchor="start">traj</text>
+<text x="1136" y="300" font-size="15" font-weight="600" style="fill:#c44536" text-anchor="start" font-style="italic">L</text>
+<text x="1145" y="304" font-size="11" font-weight="600" style="fill:#c44536" text-anchor="start">ctrl</text>
+<rect x="992" y="176" width="178" height="356" rx="8" fill="none" stroke="#1f3b57" stroke-width="1.5" stroke-dasharray="7 5"/>
+<circle cx="992" cy="176" r="10" fill="#1f3b57"/>
+<text x="992" y="180.5" font-size="12.5" font-weight="700" style="fill:#ffffff" text-anchor="middle">A</text>
+<text x="1081" y="552" font-size="11.5" font-weight="600" style="fill:#1f3b57" text-anchor="middle">Knowledge layer: swap the supervision</text>
+<rect x="1214" y="56" width="166" height="520" rx="10" fill="#e5f3ea" stroke="#6fae87" stroke-width="1.5"/>
+<text x="1228" y="80" font-size="15" font-weight="700" style="fill:#1a1a1a" text-anchor="start">Deployment</text>
+<rect x="1226" y="330" width="142" height="56" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.3"/>
+<text x="1297.0" y="355.0" font-size="14" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">Waypoints</text>
+<text x="1297.0" y="372.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">CtrlKD: integrate Û</text>
+<rect x="1226" y="200" width="142" height="56" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.3"/>
+<text x="1297.0" y="225.0" font-size="14" font-weight="600" style="fill:#1a1a1a" text-anchor="middle">Tracking controller</text>
+<text x="1297.0" y="242.0" font-size="11.5" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">same as teacher</text>
+<line x1="1297" y1="122" x2="1275.4" y2="107.6" stroke="#4a4a4a" stroke-width="2"/>
+<ellipse cx="1275.4" cy="104.6" rx="13.2" ry="3.5999999999999996" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.4"/>
+<line x1="1297" y1="122" x2="1318.6" y2="107.6" stroke="#4a4a4a" stroke-width="2"/>
+<ellipse cx="1318.6" cy="104.6" rx="13.2" ry="3.5999999999999996" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.4"/>
+<line x1="1297" y1="122" x2="1275.4" y2="136.4" stroke="#4a4a4a" stroke-width="2"/>
+<ellipse cx="1275.4" cy="133.4" rx="13.2" ry="3.5999999999999996" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.4"/>
+<line x1="1297" y1="122" x2="1318.6" y2="136.4" stroke="#4a4a4a" stroke-width="2"/>
+<ellipse cx="1318.6" cy="133.4" rx="13.2" ry="3.5999999999999996" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.4"/>
+<rect x="1286.2" y="114.8" width="21.599999999999998" height="14.399999999999999" rx="3" fill="#4a4a4a"/>
+<text x="1297" y="158" font-size="12" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">UAV</text>
+<path d="M1058 358H1222" fill="none" stroke="#ffffff" stroke-width="5.5"/>
+<path d="M1058 358H1222" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#moe-ar)"/>
+<path d="M1156 498H1297V390" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#moe-ar)"/>
+<path d="M1297 330V260" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#moe-ar)"/>
+<path d="M1297 200V166" fill="none" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#moe-ar)"/>
+<path d="M1374 122H1386V586H441V580" fill="none" stroke="#9a9a9a" stroke-width="1.2" stroke-dasharray="3 4" marker-end="url(#moe-ar)"/>
+<rect x="796.0" y="578" width="208.0" height="16" fill="#ffffff"/>
+<text x="900" y="590" font-size="11" font-weight="400" style="fill:#7a7a7a" text-anchor="middle">new observation after the UAV moves</text>
+</svg>
+</div></div>
+<figcaption data-en="(a) How the CERLAB teacher&#x27;s layers map to the arms: the L4 local trajectory supervises TrajKD, the L5 control sequence supervises CtrlKD, the single-step action supervises BC, and JointKD uses both L4 and L5; the perception layers and the global route are not distilled. (b) The full pipeline: the teacher runs only during collection, and the red dashed lines are training-time supervision; at deployment the student uses only the front RGB and the relative goal vector, and every arm&#x27;s output goes as waypoints to the same tracking controller as the teacher (CtrlKD first integrates its velocity sequence into waypoints). A, B and C are the three research axes: A swaps the supervision signal, B swaps the backbone (capacity), C perturbs the input at evaluation. The figure shows the method only, no results.">(a) CERLAB 教师的各层与实验臂的对应：L4 局部轨迹监督 TrajKD，L5 控制序列监督 CtrlKD，单步动作监督 BC，JointKD 同时用 L4 和 L5；感知层与全局路线不作监督。(b) 完整流程：教师只在采集时运行，红色虚线是训练期监督；学生部署时只用前视 RGB 和相对目标向量，四个臂的输出都经路点交给与教师相同的跟踪控制器（CtrlKD 先把速度序列积分成路点）。A、B、C 是三条研究轴：A 换监督信号，B 换主干（容量），C 在评测时给输入加扰动。本图只画方法，不含结果。</figcaption>
+</figure>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+<h2 style="margin-top:0" data-en="Flow and goals: what each round set out to answer, and how far it got">流程与目标：每一轮要回答什么，答到了哪里</h2>
+<figure style="margin-top:12px">
+<div class="rq">
+<p data-en="&lt;b&gt;Research question&lt;/b&gt;　When the teacher is a decomposable classical autonomy stack (CERLAB), which layer of its knowledge is most worth distilling into a resource-constrained monocular visual student? How does the best layer change with student capacity (axis B, compression) and input perturbation (axis C, robustness)?"><b>研究问题</b>　教师是可分解的经典自主栈（CERLAB）时，哪一层知识最值得蒸馏给资源受限的单目视觉学生？最优层级如何随学生容量（B 轴，压缩）和输入扰动（C 轴，鲁棒性）变化？</p>
+<p class="h" data-en="Core hypothesis H1: structured knowledge (L4 path, L5 velocity sequence) makes a small student degrade more slowly than plain action imitation after compression and under perturbation. Current reading: no stable interaction under compression and a robustness ranking that flips with the task; neither supports H1.">核心假设 H1：结构化知识（L4 路径、L5 速度序列）比纯动作模仿让小学生在压缩后、受扰动时退化得更慢。现读数：压缩下无稳定交互，鲁棒排序随任务翻转，两条都不支持 H1。</p>
+</div>
+<div class="rm" id="roadmap" role="list" aria-label="研究流程：R1 诊断与地基，经 G0、G1，到 R2 知识层级、G2、R3 压缩与鲁棒、G3、R4 走廊、R5 改进，之后是写作与定稿" data-en-aria="Research flow: R1 diagnosis and groundwork, through G0 and G1, to R2 knowledge layers, G2, R3 compression and robustness, G3, R4 corridor, R5 improvements, then writing and the final thesis"></div>
+<figcaption data-en="Filled circle = a round of experiments, diamond = decision gate, hollow and dashed = not yet done. The colour of an experiment code is its verdict; click it to open the page. Rounds are in the order they actually ran, which differs from the weeks planned in 30_plan: R2 to R5 all fall between 12-08 and 12-21.">实心圆 = 一轮实验，菱形 = 决策门，空心虚线 = 还没做的部分。实验编号的颜色是它的判定，点击进入实验页。轮次按实际执行顺序排列，与 30_plan 原定的周次不同：R2 至 R5 集中在 12-08 至 12-21。</figcaption>
+</figure>
+</div></div>
+
+<div class="band" style="background:var(--panel)"><div class="wrap">
+<h2 style="margin-top:0" data-en="Timeline: which experiment ran when, and what it found">时间线：哪个实验在什么时候、得出了什么</h2>
+<div class="ctrls"><div class="seg" role="radiogroup" aria-label="时间范围" data-en-aria="Time range">
+<input type="radio" name="rng" id="rng-all" value="all" checked><label for="rng-all" data-en="All 11-11 – 12-22">全程 11-11 – 12-22</label>
+<input type="radio" name="rng" id="rng-end" value="end"><label for="rng-end" data-en="Zoom 12-17 – 12-22">放大 12-17 – 12-22</label></div>
+<div class="legend" id="tl-legend"></div></div>
+<div class="tl" id="tl"></div>
+<p class="small" data-en="Counted in days: an experiment spans the days it ran, with its dates to the right of the bar. Eleven experiments fall in the six days 12-17 to 12-22; use &quot;Zoom&quot; to see them. Colour and label both show the verdict; click a name to open its page.">按天计：一个实验占它进行的那几天，条右侧是日期。12-17 到 12-22 六天里有 11 个实验，用「放大」查看。颜色和标签都表示判定；点击名称进入实验页。</p>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2 style="margin-top:0" data-en="All experiments">全部实验</h2>
+<div class="scroll"><table class="stack" id="exp-table"><thead><tr><th data-en="Code">编号</th><th data-en="Experiment">实验</th><th data-en="Date">日期</th><th data-en="Verdict">判定</th><th data-en="One-line conclusion">一句话结论</th></tr></thead><tbody></tbody></table></div>
+</div></div>
+</section>
+
+<!-- ================= E18 第二个任务复现 ================= -->
+<section class="view" id="v-e18">
+<div class="band"><div class="wrap">
+<p class="small" data-en="E18 · R3-D16 / R3-D17 · 2026-12-19 · &lt;span class=&quot;badge v-na&quot;&gt;◇ unreadable&lt;/span&gt;">E18 · R3-D16 / R3-D17 · 2026-12-19 · <span class="badge v-na">◇ 无法判读</span></p>
+<h1 data-en="On a second task CtrlKD does not degrade under blur; the robustness conclusion holds only on the original task">第二个任务上，CtrlKD 在模糊下没有退化；鲁棒性结论只在原任务成立</h1>
+<div class="kf">
+<div><b id="k-ctrl">—</b><span data-en="CtrlKD blur Δ (original task −0.34)">CtrlKD 模糊 Δ（原任务 −0.34）</span></div>
+<div><b id="k-traj">—</b><span data-en="TrajKD blur Δ (clean only 0.067)">TrajKD 模糊 Δ（干净只有 0.067）</span></div>
+<div><b>14/20</b><span data-en="TrajKD clean stuck at the same spot on leg 1">TrajKD 干净时卡在第 1 段同一处</span></div>
+</div>
+<figure id="fig-traj">
+<div class="ctrls">
+<button id="play" aria-pressed="false">▶ 回放</button>
+<input type="range" id="tslider" min="0" max="100" value="100" aria-label="回放时间" data-en-aria="Replay time">
+<span class="small" id="tlabel">全部轨迹</span>
+</div>
+<div class="panels" id="panels"></div>
+<div class="legend" style="margin-top:10px" data-en="&lt;span&gt;&lt;i style=&quot;background:var(--ctrl)&quot;&gt;&lt;/i&gt;CtrlKD&lt;/span&gt;&lt;span&gt;&lt;i style=&quot;background:var(--traj)&quot;&gt;&lt;/i&gt;TrajKD&lt;/span&gt;&lt;span&gt;&lt;i style=&quot;background:var(--ref)&quot;&gt;&lt;/i&gt;one teacher flight (reference)&lt;/span&gt;&lt;span&gt;× end point (crash or timeout)&lt;/span&gt;&lt;span&gt;①–⑥ goal order&lt;/span&gt;"><span><i style="background:var(--ctrl)"></i>CtrlKD</span><span><i style="background:var(--traj)"></i>TrajKD</span><span><i style="background:var(--ref)"></i>教师一次飞行（参照）</span><span>× 终点（撞停或超时）</span><span>①–⑥ 目标顺序</span></div>
+<figcaption data-en="Top view, floorplan2_static, start at (0, 0). Each panel shows all scored flights of one arm under one input condition (4 seeds × 5 runs). The dashed circle is where clean TrajKD gets stuck: blur lets it get past this spot.">俯视图，floorplan2_static，起点在 (0, 0)。每个面板是一个臂在一种输入条件下的全部计分飞行（4 种子 × 5 次）。虚线圈是 TrajKD 干净时的卡点：模糊让它越过了这里。</figcaption>
+</figure>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+<div data-only="zh"><div class="sec"><h2>1　实验目标</h2>
+<p>检验「CtrlKD 在图像模糊下退化，路径输出的 TrajKD 更稳」这一结论（E16，原任务 E-a′ 上 4 种子成立），在同一世界的另一套任务上是否成立。原任务的失败集中在第一个障碍（E17），本实验要排除「这只是那一个障碍的伪影」。</p></div></div><div data-only="en"><div class="sec"><h2>1　Goal</h2>
+<p>Test whether the conclusion "CtrlKD degrades under image blur while the path-output TrajKD is more stable" (E16, holding with 4 seeds on the original task E-a′) also holds on another set of tasks in the same world. Failures on the original task concentrated at the first obstacle (E17); this experiment is meant to rule out "this is just an artefact of that one obstacle".</p></div></div>
+
+<div data-only="zh"><div class="sec"><h2>2　实验设计</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>项</th><th>内容</th></tr></thead><tbody>
+<tr><td>环境</td><td>floorplan2_static（学生训练时见过的场地），仿真器 uav_simulator</td></tr>
+<tr><td>任务</td><td>E-a′ 生成规则只把随机种子换成 1：离障 ≥ 1.0 m，离 593 个训练目标 ≥ 0.5 m，每段 3–8 m，6 段直线全部被障碍挡住；附加约束：第 1 段离原任务卡点 (−1.7, 1.8) ≥ 1.5 m。文件 <code>configs/eval/ea2_seen_site_tasks.yaml</code></td></tr>
+<tr><td>模型</td><td>CtrlKD <code>runs/r2_arms_9k/ctrl_s0–s3</code>；TrajKD <code>runs/ds1_lc_full_9k/v99_s0–s3</code>。与原任务同一批模型，不重新训练</td></tr>
+<tr><td>自变量</td><td>部署时的输入图像：干净 / 高斯模糊 σ = 4 px（在 224×224 输入上施加，<code>kd_uav/eval/perturb.py</code>）</td></tr>
+<tr><td>对照</td><td>教师规划器（上限），朝目标直飞（下限）</td></tr>
+<tr><td>样本量</td><td>2 臂 × 4 种子 × 2 条件 × 5 次 = 80 次，加教师 3 次、直飞 3 次，计划 86 次</td></tr>
+<tr><td>指标</td><td>腿成功率 = 到达目标数 / 目标总数；仿真器 Q0 故障的飞行不计分并自动重飞（exclude 规则）</td></tr>
+<tr><td>统计</td><td>种子—飞行两层 bootstrap，10 000 次，95% 置信区间；差中差 = TrajKD 的 Δ − CtrlKD 的 Δ，两臂独立重采样</td></tr>
+<tr><td>判定</td><td><code>kd_uav/eval/ea2_verdict.py</code>，飞行开始后、看到结果前写好</td></tr>
+</tbody></table></div></div></div><div data-only="en"><div class="sec"><h2>2　Design</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Content</th></tr></thead><tbody>
+<tr><td>Environment</td><td>floorplan2_static (a site the student saw in training), simulator uav_simulator</td></tr>
+<tr><td>Task</td><td>The E-a′ generation rule with only the random seed changed to 1: ≥ 1.0 m from obstacles, ≥ 0.5 m from the 593 training goals, 3–8 m per leg, all 6 straight lines blocked by obstacles; extra constraint: leg 1 ≥ 1.5 m from the original task's trap (−1.7, 1.8). File <code>configs/eval/ea2_seen_site_tasks.yaml</code></td></tr>
+<tr><td>Models</td><td>CtrlKD <code>runs/r2_arms_9k/ctrl_s0–s3</code>; TrajKD <code>runs/ds1_lc_full_9k/v99_s0–s3</code>. The same models as on the original task, not retrained</td></tr>
+<tr><td>Independent variable</td><td>Input image at deployment: clean / Gaussian blur σ = 4 px (applied to the 224×224 input, <code>kd_uav/eval/perturb.py</code>)</td></tr>
+<tr><td>Controls</td><td>Teacher planner (upper bound), straight to the goal (lower bound)</td></tr>
+<tr><td>Sample size</td><td>2 arms × 4 seeds × 2 conditions × 5 runs = 80, plus teacher 3 and straight 3, 86 planned</td></tr>
+<tr><td>Metric</td><td>Leg success rate = goals reached / total goals; flights with a simulator Q0 fault are not scored and are re-flown automatically (exclude rule)</td></tr>
+<tr><td>Statistics</td><td>Two-level seed–flight bootstrap, 10 000 resamples, 95% confidence intervals; difference in differences = TrajKD's Δ − CtrlKD's Δ, the two arms resampled independently</td></tr>
+<tr><td>Verdict</td><td><code>kd_uav/eval/ea2_verdict.py</code>, written after the flights started and before any result was seen</td></tr>
+</tbody></table></div></div></div>
+
+<div data-only="zh"><div class="sec"><h2>3　预期（事先登记，12-19 15:10）</h2>
+<ul>
+<li>效度条件：教师 ≥ 0.40，且两臂干净 ≥ 0.20；不满足判「无法判读」，只写局限，不再加实验。</li>
+<li>复现：CtrlKD 模糊 Δ 的置信区间为负，且差中差的置信区间为正。</li>
+<li>不复现：CtrlKD 模糊 Δ 的置信区间含 0 ⇒ 结论限定为原任务。</li>
+<li>部分复现：CtrlKD 退化，但差中差的置信区间含 0。</li>
+</ul></div></div><div data-only="en"><div class="sec"><h2>3　Expectation (pre-registered, 12-19 15:10)</h2>
+<ul>
+<li>Validity: teacher ≥ 0.40 and both arms clean ≥ 0.20; otherwise "unreadable", with only the limitations written up and no further runs.</li>
+<li>Reproduces: the CI of CtrlKD's blur Δ is negative and the CI of the difference in differences is positive.</li>
+<li>Does not reproduce: the CI of CtrlKD's blur Δ contains 0 ⇒ the conclusion is limited to the original task.</li>
+<li>Partly reproduces: CtrlKD degrades, but the CI of the difference in differences contains 0.</li>
+</ul></div></div>
+
+<div class="sec"><h2 data-en="4　Data">4　实验数据</h2>
+<h3 data-en="When">测试时间</h3>
+<p><span data-en="2026-12-19 15:17–20:13, 4 h 56 min in total. The log has 123 take-offs, 40 Q0-fault re-flights and 83 scored flights; scored flights average ">2026-12-19 15:17–20:13，共 4 h 56 min。日志里 123 次起飞，40 次 Q0 故障重飞，83 次计分；计分飞行平均 </span><span id="mean-wall">—</span><span data-en=" s (excluding simulator start-up and reset)."> s（不含仿真器启动与重置）。</span></p>
+<figure><div id="gantt"></div><figcaption data-en="One short bar per scored flight: its position is the start time and its length the flight duration. Batches alternate clean and blurred by seed, ruling out simulator drift over time.">每个计分飞行一条短线，位置是开始时刻，长度是飞行时长。批次按种子交替飞干净与模糊，排除仿真器随时间漂移的影响。</figcaption></figure>
+
+<h3 data-en="Leg success rate: each dot is one seed">腿成功率：每个点是一个种子</h3>
+<div class="rows" id="sr-rows"></div>
+<div class="axis"><span></span><div><span>0</span><span>0.25</span><span>0.5</span><span>0.75</span><span>1</span></div><span></span></div>
+<p class="small" data-en="The short vertical line is the combined rate of the cell; the dashed line is straight flight 0.333 (lower bound). Teacher 0.944.">竖短线是该格合并成功率；虚线是直飞 0.333（下限）。教师 0.944。</p>
+
+<h3 data-en="Blur effect Δ (blurred − clean), compared with the original task">模糊的效应 Δ（模糊 − 干净），与原任务对比</h3>
+<figure><svg id="forest" role="img" aria-label="森林图：原任务 CtrlKD Δ −0.34 置信区间不含 0；第二个任务 CtrlKD Δ +0.03 含 0，TrajKD Δ +0.39 不含 0" data-en-aria="Forest plot: original task CtrlKD Δ −0.34, CI excludes 0; second task CtrlKD Δ +0.03, contains 0; TrajKD Δ +0.39, excludes 0"></svg>
+<figcaption data-en="Dot = estimate, line = 95% confidence interval. Original-task numbers from &lt;code&gt;python kd_uav/eval/r3_bootstrap.py --s4 blur3&lt;/code&gt;.">点 = 估计值，横线 = 95% 置信区间。原任务数字来自 <code>python kd_uav/eval/r3_bootstrap.py --s4 blur3</code>。</figcaption></figure>
+
+<h3 data-en="Failure locations (end points clustered on a 1.5 m grid)">失败位置（终点按 1.5 m 网格聚类）</h3>
+<div data-only="zh"><div class="scroll"><table class="stack"><thead><tr><th>条件</th><th>主要停止位置</th><th>次数</th><th>当时已到目标数</th></tr></thead><tbody>
+<tr><td>TrajKD 干净</td><td>第 1 段同一点</td><td class="n">14/20（4 个种子都有）</td><td class="n">0</td></tr>
+<tr><td>TrajKD 模糊</td><td>同一点 / 终段区域</td><td class="n">4/20 / 11/20</td><td class="n">0 / 3–5</td></tr>
+<tr><td>CtrlKD 干净</td><td>第 2 段同一点</td><td class="n">10/20</td><td class="n">1</td></tr>
+<tr><td>CtrlKD 模糊</td><td>第 2 段同一点</td><td class="n">13/20</td><td class="n">2</td></tr>
+</tbody></table></div></div><div data-only="en"><div class="scroll"><table class="stack"><thead><tr><th>Condition</th><th>Main stopping location</th><th>Count</th><th>Goals reached by then</th></tr></thead><tbody>
+<tr><td>TrajKD clean</td><td>same spot on leg 1</td><td class="n">14/20 (all 4 seeds)</td><td class="n">0</td></tr>
+<tr><td>TrajKD blur</td><td>same spot / final-leg area</td><td class="n">4/20 / 11/20</td><td class="n">0 / 3–5</td></tr>
+<tr><td>CtrlKD clean</td><td>same spot on leg 2</td><td class="n">10/20</td><td class="n">1</td></tr>
+<tr><td>CtrlKD blur</td><td>same spot on leg 2</td><td class="n">13/20</td><td class="n">2</td></tr>
+</tbody></table></div></div>
+<p class="small" data-en="Script &lt;code&gt;kd_uav/eval/ea2_endpoints.py&lt;/code&gt;.">脚本 <code>kd_uav/eval/ea2_endpoints.py</code>。</p>
+
+<h3 data-en="What the student sees: the four conditions side by side">学生看到的输入：四种条件并排</h3>
+<figure><video src="media/fp2_perturb.mp4" controls muted playsinline preload="metadata"></video>
+<figcaption data-en="Front images the teacher recorded on floorplan2_static (ds1 train__floorplan2-static__r01), resized to the 224×224 student input and perturbed, 2× speed. This experiment uses only the 4 px blur at bottom left.">教师在 floorplan2_static 采集的前视图像（ds1 train__floorplan2-static__r01），按学生输入口径缩放到 224×224 后施加扰动，2 倍速。本实验只用左下的模糊 4 px。</figcaption></figure>
+
+<h3 data-en="Data sources">数据说明</h3>
+<div data-only="zh"><ul class="small">
+<li>汇总表：<code>results/tables/ea2_*/exclude/runs.csv</code>（每次起飞一行，scored=0 为故障重飞）</li>
+<li>逐次轨迹：<code>results/deployment/ea2_*/*/student_log.npz</code>（t, x, y, yaw, 目标, 预测路点，世界坐标）</li>
+<li>批次日志：<code>logs/ea2_run.log</code>；本页数据：<code>python kd_uav/eval/report_site_data.py</code></li>
+</ul></div><div data-only="en"><ul class="small">
+<li>Summary tables: <code>results/tables/ea2_*/exclude/runs.csv</code> (one row per take-off; scored=0 is a fault re-flight)</li>
+<li>Per-flight tracks: <code>results/deployment/ea2_*/*/student_log.npz</code> (t, x, y, yaw, goal, predicted waypoints, world frame)</li>
+<li>Batch log: <code>logs/ea2_run.log</code>; data for this page: <code>python kd_uav/eval/report_site_data.py</code></li>
+</ul></div>
+<details><summary data-en="Raw output of the verdict script">判定脚本原始输出</summary><pre id="vout"></pre></details>
+</div>
+
+<div class="sec"><h2 data-en="5–6　Interpretation">5–6　结果解释</h2>
+<div class="seg" role="radiogroup" aria-label="解释版本" data-en-aria="Interpretation version">
+<input type="radio" name="ver" id="ver-d" value="d" checked><label for="ver-d" data-en="Detailed">详细版</label>
+<input type="radio" name="ver" id="ver-p" value="p"><label for="ver-p" data-en="Public">对外版</label>
+</div>
+<div id="exp-d"><div data-only="zh">
+<ul>
+<li><b>判定：无法判读。</b>TrajKD 干净 0.067 &lt; 0.20，效度条件不满足。</li>
+<li><b>效度满足的一半给出「不复现」。</b>CtrlKD 干净 0.361，与原任务 0.360 相同；模糊 Δ +0.03 [−0.14, +0.20]，含 0。原任务同一批模型 Δ −0.34 [−0.41, −0.28]。</li>
+<li><b>差中差 +0.37 来自 TrajKD 的地板值，不来自抗模糊。</b>TrajKD 干净时 14/20 次停在第 1 段同一点，0 个目标；模糊改变了它在这一点的转向，于是到达 3–5 个目标。因此差中差的区间虽不含 0，也不读作「TrajKD 更稳」。</li>
+<li><b>与原任务是同一种现象，方向相反</b> [相关]：原任务上模糊使 CtrlKD 17/20 次停在第一个障碍；这里模糊使 TrajKD 离开卡点。被困的臂随任务变。</li>
+<li><b>竞争解释：</b>(1) 扰动只改变关键障碍处的左右选择，与臂无关；(2) TrajKD 在这个任务上本来就弱，模糊的「改善」是从地板上弹起；(3) 仿真器漂移——批次按种子交替飞两种条件，可能性低。现有数据区分不了 (1) 和 (2)。</li>
+<li><b>整理数据时的新发现：</b>直飞 0.333，与 CtrlKD 干净 0.361 基本相同。登记的效度条件没有比较学生与直飞；按 G1 的口径，这个任务上 CtrlKD 干净时没有超过空模型。这一点削弱「不复现」，因为被测的 CtrlKD 接近下限，但不改变判定。</li>
+</ul>
+</div><div data-only="en">
+<ul>
+<li><b>Verdict: unreadable.</b> TrajKD clean 0.067 &lt; 0.20, so the validity condition is not met.</li>
+<li><b>The half that meets validity says "does not reproduce".</b> CtrlKD clean 0.361, the same as on the original task (0.360); blur Δ +0.03 [−0.14, +0.20], contains 0. The same models on the original task gave Δ −0.34 [−0.41, −0.28].</li>
+<li><b>The difference in differences of +0.37 comes from TrajKD's floor value, not from blur resistance.</b> Clean TrajKD stopped at the same spot on leg 1 in 14/20 runs, with 0 goals; blur changed its turn at that spot, so it reached 3–5 goals. So although the interval excludes 0, it is not read as "TrajKD is more stable".</li>
+<li><b>The same phenomenon as on the original task, in the opposite direction</b> [correlational]: on the original task blur made CtrlKD stop at the first obstacle in 17/20 runs; here blur moves TrajKD out of its trap. Which arm gets trapped changes with the task.</li>
+<li><b>Competing explanations:</b> (1) the perturbation only changes the left/right choice at a key obstacle, independent of the arm; (2) TrajKD is weak on this task to begin with, and the blur "improvement" is a bounce off the floor; (3) simulator drift — unlikely, since batches alternate the two conditions by seed. The current data cannot separate (1) and (2).</li>
+<li><b>New finding while preparing the data:</b> straight flight 0.333 is about the same as CtrlKD clean 0.361. The registered validity condition did not compare students with straight flight; by the G1 standard, CtrlKD clean does not beat the null model on this task. This weakens "does not reproduce", since the CtrlKD tested is close to the lower bound, but does not change the verdict.</li>
+</ul>
+</div></div>
+<div id="exp-p" hidden><div data-only="zh">
+<p>我们在同一个仿真场地里换了一套导航任务，检验「输出速度指令的学生在图像模糊时表现变差」这一发现。</p>
+<p>在新任务上，这个学生在模糊图像下没有变差。另一个输出路径的学生在清晰图像下就在同一处卡住，模糊反而让它绕了过去。</p>
+<p>两套任务里，模糊的影响都取决于学生在某一个障碍前往哪边转。这项鲁棒性差异只在原任务上成立，不能当作两种蒸馏方式的一般性质。</p>
+</div><div data-only="en">
+<p>In the same simulated site we switched to a different set of navigation tasks to test the finding that "the student that outputs velocity commands gets worse when images are blurred".</p>
+<p>On the new tasks this student did not get worse with blurred images. Another student that outputs paths got stuck at one spot even with clear images, and blur actually let it get around.</p>
+<p>On both sets of tasks, the effect of blur depends on which way the student turns in front of one particular obstacle. This robustness difference holds only on the original task and cannot be treated as a general property of the two distillation methods.</p>
+</div></div></div>
+
+<div data-only="zh"><div class="sec"><h2>7　在项目中的作用</h2>
+<ul>
+<li>触发鲁棒性主结论（E16，R3-D14）的更新条件 (a)：结论从「臂的性质」降为「原任务上的现象」（R3-D17）。</li>
+<li>论文鲁棒性章由 v1 改为 v2；E21 后再改为 v3，主结论换成方法学发现：单任务的闭环鲁棒性排序不可靠。</li>
+<li>失败位置分析成为 R4-C3 总读法的第二个证据：扰动效应由少数关键障碍决定。</li>
+</ul></div></div><div data-only="en"><div class="sec"><h2>7　Role in the project</h2>
+<ul>
+<li>Triggered update condition (a) of the main robustness conclusion (E16, R3-D14): the conclusion dropped from "a property of the arm" to "an effect on the original task" (R3-D17).</li>
+<li>The thesis robustness chapter went from v1 to v2; after E21 to v3, whose main conclusion became a methodological finding: closed-loop robustness rankings from a single task are unreliable.</li>
+<li>The failure-location analysis became the second piece of evidence for the overall R4-C3 reading: perturbation effects are decided by a few key obstacles.</li>
+</ul></div></div>
+
+<div data-only="zh"><div class="sec"><h2>8　可优化方向与可研究问题</h2>
+<ol>
+<li>区分「扰动改变决策点选择」与「从地板上弹起」：在 TrajKD 干净 ≥ 0.20 的任务上重复模糊测试。<span class="done">→ 已测：E21 走廊，TrajKD 干净 0.717 → 模糊 0.167，方向与本实验相反。</span></li>
+<li>效度条件加入「学生干净 &gt; 直飞 + 0.10」。本实验的 CtrlKD 不满足这一条。<span class="tag">未测</span></li>
+<li>构造没有单一关键障碍的任务（开阔场地、多条等价路线），检验失败是否仍集中。<span class="tag">未测</span></li>
+<li>每格 4 种子 × 5 次：单一决策点使种子级结果接近全有或全无，加任务比加种子信息量大。<span class="done">→ 部分已测：E16 从 3 种子补到 4 种子，结论方向未变。</span></li>
+<li>卡点处的离线分析：同一位置干净与模糊图像下模型预测路点的差异，可直接用已有日志，不需要新飞行。<span class="tag">未测</span></li>
+</ol></div></div><div data-only="en"><div class="sec"><h2>8　Open directions and questions</h2>
+<ol>
+<li>Separate "the perturbation changes the choice at the decision point" from "bouncing off the floor": repeat the blur test on a task where TrajKD clean ≥ 0.20. <span class="done">→ tested: E21 corridor, TrajKD clean 0.717 → blur 0.167, the opposite direction to this experiment.</span></li>
+<li>Add "student clean &gt; straight + 0.10" to the validity condition. CtrlKD in this experiment does not meet it. <span class="tag">not tested</span></li>
+<li>Build tasks without a single key obstacle (open sites, several equivalent routes) to test whether failures still concentrate. <span class="tag">not tested</span></li>
+<li>4 seeds × 5 runs per cell: a single decision point makes seed-level results close to all-or-nothing, so adding tasks is more informative than adding seeds. <span class="done">→ partly tested: E16 went from 3 to 4 seeds and the direction of the conclusion did not change.</span></li>
+<li>Offline analysis at the trap: the difference in predicted waypoints between clean and blurred images at the same location can be computed from existing logs without new flights. <span class="tag">not tested</span></li>
+</ol></div></div>
+
+<details><summary data-en="Appendix: per-flight data (83 rows)">附录：逐次飞行数据（83 行）</summary>
+<div class="ctrls"><button id="copy-csv" data-en="Copy as CSV">复制为 CSV</button><span class="small" id="copy-msg"></span></div>
+<div class="scroll"><table id="flights"><thead><tr><th data-en="Directory">目录</th><th data-en="Flight">飞行</th><th data-en="Start">开始</th><th data-en="Duration s">用时 s</th><th data-en="Reached">到达</th><th data-en="Collision">碰撞</th></tr></thead><tbody></tbody></table></div>
+</details>
+</div></div>
+</section>
+
+<section class="view" id="v-gen"></section>
+<div class="tip" id="tip"></div>
+<script src="pages.js"></script>
+<script src="pages_en.js"></script>
+<script src="render.js"></script>
+
+<script>
+{
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+window.LANG=(()=>{try{return localStorage.getItem('lang')==='en'?'en':'zh'}catch(e){return 'zh'}})();
+const EN=()=>window.LANG==='en',L=(zh,en)=>EN()?en:zh;
+const V_ZH={good:['v-good','✓ 通过'],part:['v-part','◐ 部分'],bad:['v-bad','✕ 不通过'],na:['v-na','◇ 无法判读'],void:['v-na','— 作废/撤回'],desc:['v-na','· 描述性']};
+const V_EN={good:['v-good','✓ pass'],part:['v-part','◐ partial'],bad:['v-bad','✕ fail'],na:['v-na','◇ unreadable'],void:['v-na','— void / withdrawn'],desc:['v-na','· descriptive']};
+let V=V_ZH;
+const PH_ZH=['采集与离线','闭环 G1','R2 四臂与压缩','R3 鲁棒性','R4 走廊','R5 提高成功率'],PH_EN=['Collection & offline','Closed loop G1','R2 four arms & compression','R3 robustness','R4 corridor','R5 raising success'];let PH=PH_ZH;
+const EXP_ZH=[
+['E01',0,'ds1 第一批采集','11-11','11-11','good','43 条飞行 36 条过验收；train 保留帧只有预估的 30%'],
+['E02',0,'第一批离线 L3 / C3 / 学习曲线 LC1','11-18','11-18','void','LC1 判定作废：L4 标签几乎不含避障'],
+['E03',0,'Omni-View IL + LSTM 时序学生','11-18','11-18','desc','时序对偏航率有收益：r 0.738 vs 0.610'],
+['E04',0,'ds1 第二批采集','11-18','11-18','good','三个 split 达到原定保留帧数（共飞 85 条）'],
+['E05',0,'全量 ds1 离线评估与学习曲线 LC-full','11-25','11-25','void','LC-full 持平，后被 E06 判为欠训练作废'],
+['E06',0,'E1 / E2 判别实验','12-02','12-02','desc','E1 证实 3000 步欠训练；E2 排除图像量解释'],
+['E07',1,'闭环评测工具与冒烟','12-02','12-02','good','工具建成；查明仿真器 Q0 故障'],
+['E08',1,'G1 走廊闭环判定','12-03','12-03','bad','学生 0.153 ≈ 直飞 0.167，教师 0.917'],
+['E09',1,'G1 原因诊断','12-07','12-07','desc','开环分 split 检查与演示录像'],
+['E10',1,'E-b′ 同族留出 / E-a′ 已见场地','12-07','12-07','part','已见场地静态闭环通过，开环未达标'],
+['E11',1,'E-a′ 补到 5 种子，G1 改判','12-08','12-08','good','学生 0.369，直飞 0，教师 0.556'],
+['E12',2,'R2 四臂（BC / CtrlKD / TrajKD / JointKD）','12-08','12-16','part','KD 臂 > BC（+0.18 [+0.02, +0.33]）；L4 与 L5 无可测差异'],
+['E13',2,'压缩探针（ShuffleNet / MobileNetV3-small）','12-17','12-18','void','「L5 更抗压缩」第二个压缩点不复现，撤回'],
+['E14',2,'碰撞原因支线','12-17','12-17','void','支线，已关闭'],
+['E15',2,'G2 判别：CtrlKD 只用第 1 步','12-18','12-18','good','0.352 ≈ 完整 0.367，接口解释排除'],
+['E16',3,'扰动鲁棒性：噪声 / 模糊 / 变暗 × 4 种子','12-17','12-19','part','原任务上 CtrlKD 三种扰动都退化；后被 E18、E21 限定'],
+['E17',3,'第一个障碍分析','12-19','12-19','desc','CtrlKD 模糊 17/20 停在同一个障碍'],
+['E18',3,'第二个任务复现','12-19','12-19','na','CtrlKD 模糊不退化；TrajKD 干净效度不过'],
+['E19',4,'走廊零样本 C1 / C2','12-19','12-19','bad','三臂在长腿、短腿走廊上都低于直飞'],
+['E20',4,'加走廊数据 C3','12-19','12-20','part','TrajKD 短腿 0.722 = 教师；长腿 0.333；CtrlKD 不变'],
+['E21',4,'走廊 × 模糊 C4','12-20','12-20','na','TrajKD 模糊 −0.55；CtrlKD 干净效度不过'],
+['E22',5,'深度辅助 / 迷你 DAgger 小测试与多种子筛查','12-20','12-21','bad','越过陷阱的模型：基线 0/5、深度 1/5、DAgger 2/5，未达 3/5'],
+['E23',5,'卡住恢复：探针与整趟评测','12-21','12-22','good','E-a′ 0.447 → 0.569，ea2 0.120 → 0.778，5/5 种子更高']];
+const EXP_EN={E01:['ds1 batch 1 collection','36 of 43 flights accepted; kept train frames only 30% of the estimate'],
+E02:['Batch 1 offline L3 / C3 / learning curve LC1','LC1 verdict void: L4 labels contain almost no avoidance'],
+E03:['Omni-View IL + LSTM temporal student','temporal input helps yaw rate: r 0.738 vs 0.610'],
+E04:['ds1 batch 2 collection','all three splits reach the planned kept frames (85 flights in total)'],
+E05:['Full ds1 offline evaluation and learning curve LC-full','LC-full flat; later voided by E06 as under-trained'],
+E06:['E1 / E2 discriminating runs','E1 confirms 3000 steps under-train; E2 rules out the image-count explanation'],
+E07:['Closed-loop evaluation tool and smoke test','tool built; simulator Q0 fault explained'],
+E08:['G1 corridor closed-loop verdict','student 0.153 ≈ straight 0.167, teacher 0.917'],
+E09:['G1 failure diagnosis','open-loop per-split check and demo videos'],
+E10:['E-b′ same-family hold-out / E-a′ seen site','static closed loop passes on the seen site; open loop falls short'],
+E11:['E-a′ to 5 seeds, G1 re-judged','student 0.369, straight 0, teacher 0.556'],
+E12:['R2 four arms (BC / CtrlKD / TrajKD / JointKD)','KD arms > BC (+0.18 [+0.02, +0.33]); no measurable L4 vs L5 difference'],
+E13:['Compression probe (ShuffleNet / MobileNetV3-small)','"L5 more robust to compression" does not reproduce at a second point; withdrawn'],
+E14:['Collision-cause side branch','side branch, closed'],
+E15:['G2 check: CtrlKD using only step 1','0.352 ≈ full 0.367; interface explanation ruled out'],
+E16:['Perturbation robustness: noise / blur / darken × 4 seeds','on the original task CtrlKD degrades under all three; later scoped by E18, E21'],
+E17:['First-obstacle analysis','CtrlKD under blur stops at the same obstacle in 17/20'],
+E18:['Second-task replication','CtrlKD does not degrade under blur; TrajKD fails clean validity'],
+E19:['Corridor zero-shot C1 / C2','all three arms below straight flight on long- and short-leg corridors'],
+E20:['Corridor data added C3','TrajKD short legs 0.722 = teacher; long legs 0.333; CtrlKD unchanged'],
+E21:['Corridor × blur C4','TrajKD blur −0.55; CtrlKD fails clean validity'],
+E22:['Depth auxiliary / mini DAgger small tests and multi-seed screening','models past the trap: baseline 0/5, depth 1/5, DAgger 2/5; short of 3/5'],
+E23:['Stuck recovery: probe and whole-task evaluation','E-a′ 0.447 → 0.569, ea2 0.120 → 0.778, 5/5 seeds higher']};
+let EXP=EXP_ZH;
+const PG=Object.fromEntries((window.PAGES||[]).map(p=>[p.code,p.id]));PG.E18='e18';
+const day=s=>{const[m,d]=s.split('-').map(Number);return (m===11?d:30+d)-11}, SPAN=day('12-22')+1;
+const badge=v=>`<span class="badge ${V[v][0]}">${V[v][1]}</span>`;
+const link=e=>PG[e[0]]?`<a href="#${PG[e[0]]}">${esc(e[2])}</a>`:esc(e[2]);
+
+const drawNav=()=>$('#nav').innerHTML=`<a href="#overview" data-v="overview">${L('总览','Overview')}</a>`+EXP.map(e=>`<a href="#${PG[e[0]]}" data-v="${PG[e[0]]}" title="${esc(e[2])}">${e[0]}</a>`).join('');
+const drawLegend=()=>$('#tl-legend').innerHTML=Object.keys(V).map(badge).join('');
+const TICKS={all:['11-11','11-18','11-25','12-02','12-09','12-16','12-22'],end:['12-17','12-18','12-19','12-20','12-21','12-22']};
+const drawTL=rng=>{const lo=rng==='all'?0:day('12-17'),hi=day('12-22')+1,W=hi-lo,pc=d=>(d-lo)/W*100;
+ const grid=TICKS[rng].map(t=>`<span class="gl" style="left:${pc(day(t))}%"></span>`).join('');
+ $('#tl').innerHTML=PH.map((ph,i)=>{const es=EXP.filter(e=>e[1]===i&&day(e[4])>=lo);if(!es.length)return'';
+  return `<div class="ph">${ph}</div>`+es.map(e=>{const a=Math.max(day(e[3]),lo),b=day(e[4])+1,dt=e[3]+(e[4]!==e[3]?' – '+e[4]:'');
+  const right=pc(b)>78;
+  return `<div class="r"><div class="nm" title="${esc(e[0]+' '+e[2])}">${e[0]} ${link(e)}</div><div class="tr">${grid}
+  <span class="bar ${V[e[5]][0]}" style="left:${pc(a)}%;width:${pc(b)-pc(a)}%;background:currentColor" data-tip="${esc(e[0]+' '+e[2]+'｜'+dt+'｜'+V[e[5]][1]+'｜'+e[6])}"></span>
+  <span class="dt" style="${right?`right:${100-pc(a)}%;margin-right:6px`:`left:${pc(b)}%;margin-left:6px`}">${dt}</span></div></div>`}).join('')}).join('')
+ +`<div class="r"><div></div><div class="ax">${TICKS[rng].map(t=>`<span style="left:${pc(day(t))+(rng==='end'?50/W:0)}%">${t}</span>`).join('')}</div></div>`};
+let RNG='all';
+document.querySelectorAll('input[name=rng]').forEach(r=>r.addEventListener('change',()=>drawTL(RNG=r.value)));
+const drawTable=()=>$('#exp-table tbody').innerHTML=EXP.map(e=>`<tr><td class="n">${e[0]}</td><td>${link(e)}</td><td class="n">${e[3]}${e[4]!==e[3]?' – '+e[4]:''}</td><td>${badge(e[5])}</td><td>${esc(e[6])}</td></tr>`).join('');
+
+// roadmap: s = round, g = gate, f = not yet done; [type, name, dates, question, answer, experiments, verdict, verdict text]
+const RM_ZH=[
+['s','R1 诊断','09-07 – 10-06','v1 的学生为什么不会转向？','根因是输入信息不完备：前视图里看不到目标，「图像 → 转向」是一对多映射，MSE 把转向抹平。类别不平衡只是次要因素。',[]],
+['g','G0 诊断是否明确','10-06','三个候选机制能否分清主次','分清了 ⇒ 采集协议改为「图像 + 相对目标向量」，目标覆盖优先于数据量。',[],'good'],
+['s','R1 数据与工具','10-07 – 12-02','建可信的数据和评测底座','ds1 两批采集（train 14 495 帧，按地图族划分）；离线评估发现 3000 步欠训练；闭环评测工具建成，查明仿真器 Q0 故障。',['E01','E02','E03','E04','E05','E06','E07']],
+['g','G1 学生能飞吗','12-03 / 12-08','学生能否明显好于「朝目标直飞」','没见过的走廊上不能（0.153 vs 直飞 0.167）；已见场地、新任务上能（0.369 vs 直飞 0，教师 0.556）⇒ 按已见场地口径通过。',['E08','E09','E10','E11'],'part','◐ 已见场地通过'],
+['s','R2 知识层级（A 轴）','12-08 – 12-18','四种监督：BC、L5 速度序列、L4 路径、联合，哪种最好？','多步监督优于单步 BC（+0.18 [+0.02, +0.33]），并排除了部署接口解释；L4 与 L5 无可测差异。',['E12','E15']],
+['g','G2 臂间有差异吗','12-17','决定论文按正结果还是负结果叙述','部分有差异 ⇒ 写「多步监督优于单步」，不写「L5 优于 L4」。',[],'part'],
+['s','R3 压缩（B 轴）+ 鲁棒（C 轴）','12-17 – 12-19','哪种知识在小模型上、扰动下退化更慢（H1）？','两个压缩点上无稳定的知识 × 容量交互；MobileNetV3-small 两臂都保住成绩。鲁棒性排序随任务翻转，都作用在关键障碍处的转向选择。',['E13','E14','E16','E17','E18']],
+['g','G3 容量 × 知识有交互吗','12-18','压缩轴能否成为主贡献','「L5 更抗压缩」在第二个压缩点不复现，撤回 ⇒ 现读数为无稳定交互。',[],'bad','✕ 交互撤回'],
+['s','R4 走廊：复杂地图','12-19 – 12-20','换到没见过的复杂场地能做到什么程度？','零样本三臂都低于直飞。加 13 条走廊 episode 后，TrajKD 短腿 0.722 与教师持平，长腿仍是 0.333；走廊上模糊使 TrajKD −0.55。',['E19','E20','E21']],
+['s','R5 提高 TrajKD 成功率','12-20 – 12-22','能否让学生越过关键障碍？','训练侧：深度辅助、迷你 DAgger 越过陷阱的模型数 1/5、2/5，未达 3/5。部署侧：卡住时后退并转向一侧，整趟腿成功率 E-a′ +0.13–0.17、ea2 +0.56–0.66（部分样本内），5/5 种子更高；深度选侧未证明好于随机。',['E22','E23']],
+['f','写作与补跑','12-22 – 01-17','把已有结果写成论文主体','12-02 重排中 W18 的压缩探针与鲁棒矩阵已提前做完，这段时间留给写作和补跑；12-28 – 01-03 年末不排任务。',[]],
+['f','定稿与答辩准备','01-18 – 01-31','完整论文','不可砍。',[]]];
+const RM_EN=[
+['s','R1 diagnosis','09-07 – 10-06','Why can the v1 student not turn?','Root cause is incomplete input: the goal is not visible in the front image, so "image → turn" is a one-to-many mapping and MSE flattens the turns. Class imbalance is only secondary.',[]],
+['g','G0 is the diagnosis clear','10-06','Can the three candidate mechanisms be ranked','Yes ⇒ the collection protocol changes to "image + relative goal vector", and goal coverage takes priority over data volume.',[],'good'],
+['s','R1 data and tools','10-07 – 12-02','Build trustworthy data and evaluation foundations','Two ds1 collection batches (train 14 495 frames, split by map family); offline evaluation found 3000 steps under-train; closed-loop tool built and the simulator Q0 fault explained.',['E01','E02','E03','E04','E05','E06','E07']],
+['g','G1 can the student fly','12-03 / 12-08','Is the student clearly better than "fly straight to the goal"','Not in the unseen corridor (0.153 vs straight 0.167); yes on a seen site with new tasks (0.369 vs straight 0, teacher 0.556) ⇒ passed under the seen-site view.',['E08','E09','E10','E11'],'part','◐ passed on seen site'],
+['s','R2 knowledge layers (axis A)','12-08 – 12-18','Four kinds of supervision: BC, L5 velocity sequence, L4 path, joint — which is best?','Multi-step supervision beats single-step BC (+0.18 [+0.02, +0.33]), with the deployment-interface explanation ruled out; no measurable L4 vs L5 difference.',['E12','E15']],
+['g','G2 do the arms differ','12-17','Decide whether the thesis tells a positive or a negative result','Partly different ⇒ write "multi-step supervision beats single-step", not "L5 beats L4".',[],'part'],
+['s','R3 compression (axis B) + robustness (axis C)','12-17 – 12-19','Which knowledge degrades more slowly in small models and under perturbation (H1)?','No stable knowledge × capacity interaction at two compression points; on MobileNetV3-small both arms keep their scores. The robustness ranking flips with the task, always acting through the turning choice at a key obstacle.',['E13','E14','E16','E17','E18']],
+['g','G3 capacity × knowledge interaction','12-18','Can the compression axis become a main contribution','"L5 more robust to compression" does not reproduce at a second compression point and is withdrawn ⇒ current reading: no stable interaction.',[],'bad','✕ interaction withdrawn'],
+['s','R4 corridor: complex maps','12-19 – 12-20','How far does it get on an unseen, complex site?','Zero-shot, all three arms fall below straight flight. With 13 corridor episodes added, TrajKD short legs reach 0.722, equal to the teacher, while long legs stay at 0.333; in the corridor blur costs TrajKD −0.55.',['E19','E20','E21']],
+['s','R5 raising TrajKD success','12-20 – 12-22','Can the student be got past the key obstacle?','Training side: depth auxiliary and mini DAgger get 1/5 and 2/5 models past the trap, short of 3/5. Deployment side: backing up and turning to one side when stuck raises whole-task leg success by +0.13–0.17 on E-a′ and +0.56–0.66 on ea2 (partly in-sample), 5/5 seeds higher; depth-based side choice not shown to beat random.',['E22','E23']],
+['f','Writing and extra runs','12-22 – 01-17','Write the existing results into the thesis body','The W18 compression probe and robustness matrix from the 12-02 replan are already done, so this period is for writing and extra runs; nothing scheduled 12-28 – 01-03.',[]],
+['f','Final thesis and defence preparation','01-18 – 01-31','Complete thesis','Cannot be cut.',[]]];
+let RM=RM_ZH;
+const chip=c=>{const e=EXP.find(x=>x[0]===c);return e?`<a class="ch ${V[e[5]][0]}" href="#${PG[c]}" title="${esc(e[2]+L('：',': ')+V[e[5]][1])}">${c}</a>`:''};
+const drawRM=()=>$('#roadmap').innerHTML=`<div class="st hd" aria-hidden="true"><span></span><span>${L('轮次 / 门','Round / gate')}</span><span>${L('要回答的问题','Question')}</span><span>${L('得到的回答','Answer so far')}</span></div>`+RM.map((r,i)=>{
+ const [t,nm,dt,q,a,ex,v,vt]=r,cls=t==='g'?'gt':t==='f'?'fu'+(i===RM.findIndex(x=>x[0]==='f')?' now':''):'st0';
+ return `<div class="st ${cls}" role="listitem"><span class="nd ${t==='g'?V[v][0]:''}"></span>
+ <div class="nm"><b>${esc(nm)}</b><span>${esc(dt)}${t==='f'&&cls.includes('now')?L(' · 现在',' · now'):''}</span>${t==='g'?`<div><span class="badge ${V[v][0]}" style="margin-top:4px">${esc(vt||V[v][1])}</span></div>`:''}</div>
+ <div class="q">${esc(q)}</div><div class="a" style="color:var(--ink)">${esc(a)}${ex.length?`<div>${ex.map(chip).join('')}</div>`:''}</div></div>`}).join('');
+
+// tooltip
+const tip=$('#tip');
+document.addEventListener('pointerover',ev=>{const t=ev.target.closest('[data-tip]');if(!t){tip.style.display='none';return}tip.textContent=t.dataset.tip;tip.style.display='block'});
+document.addEventListener('pointermove',ev=>{if(tip.style.display==='block'){tip.style.left=Math.min(ev.clientX+12,innerWidth-270)+'px';tip.style.top=(ev.clientY+14)+'px'}});
+
+// routing
+const show=()=>{const h=location.hash.slice(1)||'overview',v=document.getElementById('v-'+h)?h:'overview';
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ document.querySelectorAll('#nav a[data-v]').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(v==='e18')loadE18();scrollTo(0,0)};
+const show2=()=>{const h=location.hash.slice(1);const P=(window.PAGES||[]).find(p=>p.id===h);
+ if(!P)return show();document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-gen'));
+ document.querySelectorAll('#nav a[data-v]').forEach(a=>{if(a.dataset.v===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ renderPage(P);scrollTo(0,0)};
+addEventListener('hashchange',show2);
+
+// version toggle
+document.querySelectorAll('input[name=ver]').forEach(r=>r.addEventListener('change',()=>{$('#exp-d').hidden=r.value!=='d';$('#exp-p').hidden=r.value!=='p'}));
+
+let D=null,loading=false;
+async function loadE18(){
+ if(D||loading)return;loading=true;
+ $('#panels').innerHTML=`<p class="small" id="ld">${L('加载飞行数据…','Loading flight data…')}</p>`;
+ const res=await fetch('data/ea2.json'),rd=res.body.getReader();let got=0,chunks=[];
+ for(;;){const{done,value}=await rd.read();if(done)break;chunks.push(value);got+=value.length;const l=$('#ld');if(l)l.textContent=`${L('加载飞行数据…','Loading flight data…')} ${(got/1024).toFixed(0)} KB`}
+ D=JSON.parse(new TextDecoder().decode(await new Blob(chunks).arrayBuffer()));
+ drawE18();
+}
+
+function stats(){
+ const vo=D.verdict_out,num=re=>{const m=vo.match(re);return m?m.slice(1).map(Number):null};
+ return{ctrl:num(/ctrl\s+clean[^Δ]*Δ ([+-][\d.]+) \[([+-][\d.]+),([+-][\d.]+)\]/),
+  traj:num(/traj\s+clean[^Δ]*Δ ([+-][\d.]+) \[([+-][\d.]+),([+-][\d.]+)\]/),
+  did:num(/DiD traj − ctrl ([+-][\d.]+) \[([+-][\d.]+),([+-][\d.]+)\]/)}}
+
+function drawE18(){
+ const S=stats(),f2=x=>(x>0?'+':'')+x.toFixed(2);
+ $('#k-ctrl').textContent=f2(S.ctrl[0]);$('#k-traj').textContent=f2(S.traj[0]);$('#vout').textContent=D.verdict_out;
+ const cell=(a,c)=>D.cells.filter(x=>x.arm===a&&x.cond===c), all=D.cells.flatMap(c=>c.flights.map(f=>({...f,c})));
+ $('#mean-wall').textContent=(all.reduce((s,f)=>s+f.wall_s,0)/all.length).toFixed(0);
+ // ---- trajectory panels
+ const teacher=D.cells.find(c=>c.arm==='teacher').flights[0].track;
+ const P=[['ctrl','clean',L('CtrlKD · 干净','CtrlKD · clean')],['ctrl','blur3',L('CtrlKD · 模糊 4 px','CtrlKD · blur 4 px')],['traj','clean',L('TrajKD · 干净','TrajKD · clean')],['traj','blur3',L('TrajKD · 模糊 4 px','TrajKD · blur 4 px')]];
+ const tc=cell('traj','clean').flatMap(c=>c.flights).filter(f=>f.reached===0).map(f=>f.track.at(-1));
+ const med=k=>{const v=tc.map(p=>p[k]).sort((a,b)=>a-b);return v[v.length>>1]};const trap=[med(0),med(1)];
+ const X=x=>x,Y=y=>-y, pts=t=>t.map(p=>`${X(p[0]).toFixed(2)},${Y(p[1]).toFixed(2)}`).join(' ');
+ const base=`<rect x="-10.4" y="-10.4" width="20.8" height="20.8" fill="none"/>`+D.boxes.map(b=>`<rect x="${b[0]}" y="${-(b[1]+b[3])}" width="${b[2]}" height="${b[3]}" fill="var(--wall)"/>`).join('')
+  +`<polyline points="${pts(teacher)}" fill="none" stroke="var(--ref)" stroke-width=".09" stroke-dasharray=".3 .2"/>`
+  +D.goals.map((g,i)=>`<circle cx="${g[0]}" cy="${-g[1]}" r=".42" fill="var(--bg)" stroke="currentColor" stroke-width=".07"/><text x="${g[0]}" y="${-g[1]+.17}" font-size=".5" text-anchor="middle" font-weight="600">${i+1}</text>`).join('')
+  +`<path d="M-.35 .35L0 -.45L.35 .35z" fill="currentColor"/>`;
+ $('#panels').innerHTML=P.map(([a,c,t],i)=>{const fl=cell(a,c).flatMap(x=>x.flights.map(f=>({...f,seed:x.seed}))),
+   sr=fl.reduce((s,f)=>s+f.reached,0)/fl.reduce((s,f)=>s+f.n,0);
+   return `<div class="panel"><h4><span>${t}</span><span class="small">${L('腿成功率','leg SR')} ${sr.toFixed(3)} · n=${fl.length}</span></h4>
+   <svg viewBox="-10.5 -10.5 21 21" role="img" aria-label="${t}${L(' 的全部飞行轨迹',': all flight tracks')}">${base}
+   ${a==='traj'?`<circle cx="${trap[0]}" cy="${-trap[1]}" r="1.3" fill="none" stroke="var(--warn)" stroke-width=".1" stroke-dasharray=".35 .2"/><text x="${trap[0]+1.5}" y="${-trap[1]-.9}" font-size=".62" fill="var(--warn)">${L('第 1 段卡点','leg-1 trap')}</text>`:''}
+   <g data-p="${i}" stroke="var(--${a})" fill="none" stroke-width=".11" stroke-opacity=".55">${fl.map(f=>`<polyline points="${pts(f.track)}"/>`).join('')}</g>
+   <g data-e="${i}">${fl.map(f=>{const e=f.track.at(-1);return `<path d="M${e[0]-.28} ${-e[1]-.28}l.56 .56m0 -.56l-.56 .56" stroke="var(--${a})" stroke-width=".14"/><circle cx="${e[0]}" cy="${-e[1]}" r=".55" fill="transparent" data-tip="${esc(`s${f.seed} ${f.ep}｜${L('到达','reached')} ${f.reached}/${f.n}｜${f.collision?L('碰撞','collision'):L('未碰撞','no collision')}｜${f.wall_s.toFixed(0)} s`)}"/>`}).join('')}</g>
+   <g data-h="${i}" fill="var(--${a})"></g></svg></div>`}).join('');
+ // replay
+ const groups=P.map((p,i)=>({lines:[...document.querySelectorAll(`[data-p="${i}"] polyline`)],ends:document.querySelector(`[data-e="${i}"]`),heads:document.querySelector(`[data-h="${i}"]`),
+   fl:cell(p[0],p[1]).flatMap(x=>x.flights)}));
+ const TMAX=Math.max(...all.map(f=>f.track.length))*0.5, sl=$('#tslider'), lab=$('#tlabel');
+ const render=t=>{const k=Math.floor(t/0.5);groups.forEach(g=>{
+   g.fl.forEach((f,j)=>g.lines[j].setAttribute('points',pts(f.track.slice(0,Math.max(1,k+1)))));
+   const full=t>=TMAX;g.ends.style.display=full?'':'none';
+   g.heads.innerHTML=full?'':g.fl.map(f=>{const p=f.track[Math.min(k,f.track.length-1)];return `<circle cx="${p[0]}" cy="${-p[1]}" r=".28"/>`}).join('')});
+   lab.textContent=t>=TMAX?L('全部轨迹','All tracks'):`t = ${t.toFixed(0)} s`};
+ sl.max=TMAX;sl.value=TMAX;sl.oninput=()=>{stop();render(+sl.value)};
+ let raf=0,t0=0;const stop=()=>{cancelAnimationFrame(raf);raf=0;$('#play').textContent=L('▶ 回放','▶ Replay');$('#play').setAttribute('aria-pressed','false')};raf_stop=stop;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ $('#play').onclick=()=>{if(raf){stop();return}
+  if(reduce){render(TMAX);return}
+  let t=+sl.value>=TMAX?0:+sl.value;t0=performance.now()-t/8*1000;$('#play').textContent=L('❚❚ 暂停','❚❚ Pause');$('#play').setAttribute('aria-pressed','true');
+  const step=now=>{t=(now-t0)/1000*8;if(t>=TMAX){t=TMAX;render(t);sl.value=t;stop();return}render(t);sl.value=t;raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)};
+ // ---- SR rows
+ const ref=D.cells.find(c=>c.arm==='straight').flights, straight=ref.reduce((s,f)=>s+f.reached,0)/ref.reduce((s,f)=>s+f.n,0);
+ const rows=[['ctrl','clean',L('CtrlKD 干净','CtrlKD clean')],['ctrl','blur3',L('CtrlKD 模糊','CtrlKD blur')],['traj','clean',L('TrajKD 干净','TrajKD clean')],['traj','blur3',L('TrajKD 模糊','TrajKD blur')]];
+ $('#sr-rows').innerHTML=rows.map(([a,c,l])=>{const cs=cell(a,c),fl=cs.flatMap(x=>x.flights),sr=fl.reduce((s,f)=>s+f.reached,0)/fl.reduce((s,f)=>s+f.n,0);
+  return `<div class="r"><span class="lab">${l}</span><div class="track"><span class="refl" style="left:${straight*100}%"></span>
+  ${cs.map(x=>{const v=x.flights.reduce((s,f)=>s+f.reached,0)/x.flights.reduce((s,f)=>s+f.n,0);return `<span class="dot" style="left:${v*100}%;background:var(--${a})" data-tip="${esc(L(`${l} 种子 s${x.seed}：${v.toFixed(2)}（计分 ${x.flights.length} 次）`,`${l} seed s${x.seed}: ${v.toFixed(2)} (${x.flights.length} scored flights)`))}"></span>`}).join('')}
+  <span class="mean" style="left:${sr*100}%;background:var(--ink)"></span></div><span class="val">${sr.toFixed(3)}</span></div>`}).join('');
+ // ---- forest
+ const o1=L('原任务','original task'),o2=L('第二任务','second task');
+ const F=[[o1+' · CtrlKD',-0.343,-0.408,-0.283,'ctrl'],[o1+' · TrajKD',0.121,-0.116,0.326,'traj'],
+  [o2+' · CtrlKD',...S.ctrl,'ctrl'],[o2+' · TrajKD',...S.traj,'traj'],[o2+L(' · 差中差',' · DiD'),...S.did,'ink']];
+ const fsvg=$('#forest');
+ const drawF=()=>{const W=fsvg.clientWidth||600,L=Math.min(150,W*.34),R=16,H=F.length*36+34,x=v=>L+(v+0.8)/1.6*(W-L-R);
+  fsvg.setAttribute('viewBox',`0 0 ${W} ${H}`);fsvg.style.height=H+'px';
+  fsvg.innerHTML=[-0.8,-0.4,0,0.4,0.8].map(v=>`<line x1="${x(v)}" x2="${x(v)}" y1="6" y2="${H-24}" stroke="var(--line)" ${v===0?'stroke="var(--mute)" stroke-width="1.5"':''}/><text x="${x(v)}" y="${H-6}" font-size="12" text-anchor="middle" opacity=".7">${v>0?'+':''}${v}</text>`).join('')
+  +F.map((f,i)=>{const y=20+i*36,c=f[4]==='ink'?'var(--ink)':`var(--${f[4]})`;return `<text x="0" y="${y+4}" font-size="13">${f[0]}</text>
+   <line x1="${x(f[2])}" x2="${x(f[3])}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="2.5" stroke-linecap="round"/>
+   <circle cx="${x(f[1])}" cy="${y}" r="6" fill="${c}" stroke="var(--bg)" stroke-width="2"/>
+   <rect x="${L}" y="${y-14}" width="${W-L-R}" height="28" fill="transparent" data-tip="${esc(`${f[0]}${EN()?': ':'：'}Δ ${f[1]>0?'+':''}${f[1].toFixed(2)} [${f[2].toFixed(2)}, ${f[3].toFixed(2)}]`)}"/>`}).join('')};
+ window._ro&&window._ro.disconnect();window._ro=new ResizeObserver(drawF);window._ro.observe(fsvg);
+ // ---- gantt
+ const tsec=s=>{const m=s.match(/(\d\d):(\d\d):(\d\d)/);return m?(+m[1])*3600+(+m[2])*60+(+m[3]):NaN};
+ const g0=tsec('15:17:00'),g1=tsec('20:14:00');
+ const GR=[[L('参照（教师 / 直飞）','reference (teacher / straight)'),c=>c.arm==='teacher'||c.arm==='straight','ref'],[L('CtrlKD 干净','CtrlKD clean'),c=>c.arm==='ctrl'&&c.cond==='clean','ctrl'],[L('CtrlKD 模糊','CtrlKD blur'),c=>c.arm==='ctrl'&&c.cond==='blur3','ctrl'],[L('TrajKD 干净','TrajKD clean'),c=>c.arm==='traj'&&c.cond==='clean','traj'],[L('TrajKD 模糊','TrajKD blur'),c=>c.arm==='traj'&&c.cond==='blur3','traj']];
+ $('#gantt').innerHTML='<div class="rows">'+GR.map(([l,fn,col])=>`<div class="r"><span class="lab">${l}</span><div class="track">${D.cells.filter(fn).flatMap(c=>c.flights.map(f=>{const s=tsec(f.started);return `<span class="bar" style="position:absolute;top:6px;height:14px;border-radius:3px;left:${(s-g0)/(g1-g0)*100}%;width:${Math.max(.3,f.wall_s/(g1-g0)*100)}%;background:var(--${col})" data-tip="${esc(`${c.exp} ${f.ep}｜${f.started.slice(11,19)}${L(' 起，',' start, ')}${f.wall_s.toFixed(0)} s｜${L('到达','reached')} ${f.reached}/${f.n}`)}"></span>`})).join('')}</div><span></span></div>`).join('')
+  +'</div><div class="axis"><span></span><div><span>15:17</span><span>16:30</span><span>17:45</span><span>19:00</span><span>20:14</span></div><span></span></div>';
+ // ---- appendix
+ const FL=D.cells.flatMap(c=>c.flights.map(f=>[c.exp,f.ep,f.started.slice(11,19),f.wall_s.toFixed(0),`${f.reached}/${f.n}`,f.collision?L('是','yes'):L('否','no')]));
+ $('#flights tbody').innerHTML=FL.map(r=>`<tr>${r.map((v,i)=>`<td${i>1?' class="n"':''}>${esc(v)}</td>`).join('')}</tr>`).join('');
+ $('#copy-csv').onclick=async()=>{const csv=['exp,episode,start,wall_s,reached,collision',...FL.map(r=>r.join(','))].join('\n');
+  try{await navigator.clipboard.writeText(csv);$('#copy-msg').textContent=L('已复制 '+FL.length+' 行','Copied '+FL.length+' rows')}catch(e){$('#copy-msg').textContent=L('浏览器拒绝了剪贴板','The browser refused clipboard access')}};
+ addEventListener('claude:export',e=>e.detail.setRows('#flights',FL.map(r=>EN()?{directory:r[0],flight:r[1],start:r[2],'duration s':r[3],reached:r[4],collision:r[5]}:{目录:r[0],飞行:r[1],开始:r[2],'用时 s':r[3],到达:r[4],碰撞:r[5]})));
+}
+// language
+const setLang=lang=>{window.LANG=lang;try{localStorage.setItem('lang',lang)}catch(e){}
+ const en=EN();document.documentElement.lang=en?'en':'zh-CN';
+ V=en?V_EN:V_ZH;PH=en?PH_EN:PH_ZH;RM=en?RM_EN:RM_ZH;EXP=en?EXP_ZH.map(e=>[e[0],e[1],EXP_EN[e[0]][0],e[3],e[4],e[5],EXP_EN[e[0]][1]]):EXP_ZH;
+ document.querySelectorAll('[data-en]').forEach(el=>{if(el.dataset.zh===undefined)el.dataset.zh=el.innerHTML;el.innerHTML=en?el.dataset.en:el.dataset.zh});
+ document.querySelectorAll('[data-en-aria]').forEach(el=>{if(el.dataset.zhAria===undefined)el.dataset.zhAria=el.getAttribute('aria-label');el.setAttribute('aria-label',en?el.dataset.enAria:el.dataset.zhAria)});
+ const b=$('#lang');b.textContent=en?'中文':'EN';b.setAttribute('aria-label',en?'切换到中文':'Switch to English');b.lang=en?'zh-CN':'en';
+ drawNav();drawLegend();drawTL(RNG);drawTable();drawRM();
+ {const tl=$('#tlabel');if(tl&&/全部轨迹|All tracks/.test(tl.textContent))tl.textContent=L('全部轨迹','All tracks')}
+ if(D){if(raf_stop)raf_stop();drawE18()}else $('#play').textContent=L('▶ 回放','▶ Replay')};
+let raf_stop=null;
+$('#lang').addEventListener('click',()=>{const y=scrollY;setLang(EN()?'zh':'en');show2();scrollTo(0,y)});
+setLang(window.LANG);
+show2();
+}
+</script>
+</body>
+</html>

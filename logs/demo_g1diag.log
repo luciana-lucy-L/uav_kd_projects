@@ -1,0 +1,16 @@
+========== 闭环 train_fp2_teacher @ floorplan2_static policy=teacher ==========
+reached=6
+-rw-rw-r-- 1 l l 14494029 Dec  7 16:48 /home/l/uav_kd_project/results/deployment/demo_g1diag/train_fp2_teacher/demo.bag
+========== 闭环 train_fp2_student @ floorplan2_static policy=runs/ds1_lc_full_9k/v99_s0 ==========
+reached=5
+-rw-rw-r-- 1 l l 25982716 Dec  7 16:50 /home/l/uav_kd_project/results/deployment/demo_g1diag/train_fp2_student/demo.bag
+========== 闭环 test_corridor_teacher @ corridor_static policy=teacher ==========
+reached=6
+-rw-rw-r-- 1 l l 110050459 Dec  7 16:52 /home/l/uav_kd_project/results/deployment/demo_g1diag/test_corridor_teacher/demo.bag
+========== 闭环 test_corridor_straight @ corridor_static policy=straight ==========
+reached=2
+-rw-rw-r-- 1 l l 112506672 Dec  7 16:55 /home/l/uav_kd_project/results/deployment/demo_g1diag/test_corridor_straight/demo.bag
+========== 闭环 test_corridor_student @ corridor_static policy=runs/ds1_lc_full_9k/v99_s0 ==========
+reached=1
+-rw-rw-r-- 1 l l 119918034 Dec  7 16:58 /home/l/uav_kd_project/results/deployment/demo_g1diag/test_corridor_student/demo.bag
+ALL_DONE

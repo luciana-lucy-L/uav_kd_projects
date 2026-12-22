@@ -1,0 +1,10 @@
+episode,role,sim_glitch,contact_glitch,task,world,policy,reached,n_goals,all_reached,path_m,optimal_m,efficiency,min_clear_m,collision,flight_wall_s,scored
+g1_corridor_dyn9__r01.glitch1,eval,1,0,g1_corridor_dyn9,corridor_dyn9,straight,0,6,0,2.1,96.7,,0.4,0,100,0
+g1_corridor_dyn9__r01.glitch2,eval,1,1,g1_corridor_dyn9,corridor_dyn9,straight,0,6,0,9.0,96.7,,0.2,1,121,0
+g1_corridor_dyn9__r01,eval,0,,g1_corridor_dyn9,corridor_dyn9,straight,0,6,0,9.1,96.7,,0.2,1,119,1
+g1_corridor_dyn9__r02,eval,0,,g1_corridor_dyn9,corridor_dyn9,straight,0,6,0,9.1,96.7,,0.2,1,121,1
+g1_corridor_dyn9__r03,eval,0,,g1_corridor_dyn9,corridor_dyn9,straight,0,6,0,9.1,96.7,,0.2,1,123,1
+g1_corridor_static__r01,eval,0,,g1_corridor_static,corridor_static,straight,2,6,0,34.8,97.0,,0.14,1,129,1
+g1_corridor_static__r02,eval,0,,g1_corridor_static,corridor_static,straight,2,6,0,34.8,97.0,,0.14,1,127,1
+g1_corridor_static__r03.glitch1,eval,1,0,g1_corridor_static,corridor_static,straight,2,6,0,32.2,97.0,,0.22,1,123,0
+g1_corridor_static__r03,eval,0,,g1_corridor_static,corridor_static,straight,2,6,0,34.7,97.0,,0.14,1,133,1

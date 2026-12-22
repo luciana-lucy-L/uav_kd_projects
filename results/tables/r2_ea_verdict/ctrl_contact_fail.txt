@@ -1,0 +1,8 @@
+rule=contact_fail
+  teacher  leg_SR=0.556  ea_fp2_static: n_ep=3 SR=10/18
+  null     leg_SR=0.000  ea_fp2_static: n_ep=3 SR=0/18
+  student  leg_SR=0.361  ea_fp2_static: n_ep=6 SR=13/36
+  (a) null 0.000 ≤ teacher−0.30 = 0.256: True
+  (b) student−null = +0.361 (95% CI +0.333..+0.417, one-sided p=0.0000) ≥0.20 & p<0.05: True
+  (c) student 0.361 ≥ 0.5×teacher = 0.278: True
+  VERDICT: PASS

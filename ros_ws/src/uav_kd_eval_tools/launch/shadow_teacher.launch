@@ -1,0 +1,31 @@
+<launch>
+  <!-- 影子教师（2026-12-20，R5-T3 S0）：CERLAB 教师规划器在学生飞行时同时运行，只规划、不控制。
+       与 teacher_yaw_control.launch 同参数（use_yaw_control=true、use_global_planner=false、rrt timeout 0.1），
+       但不启动 tracking_controller（由 student_eval.launch 提供），并把教师的两个控制输出 remap 走：
+         /autonomous_flight/target_state  → /shadow/target_state   （flightBase.cpp:26）
+         /CERLAB/quadcopter/setpoint_pose → /shadow/setpoint_pose  （flightBase.cpp:25，起飞用）
+       教师重规划以当前 odom 为起点（dynamicNavigation.cpp getStartEndConditions、flightBase.cpp stateUpdateCB），
+       所以 /dynamicNavigation/bspline_trajectory 是「从学生所在状态出发的教师计划」= DAgger 标签。
+       ⚠️ 不改 CERLAB 源码：只加载其参数文件并 remap。 -->
+  <arg name="resend" default="true"/>
+  <arg name="resend_rate" default="2.0"/>
+  <remap from="/mavros/local_position/odom" to="CERLAB/quadcopter/odom" />
+  <rosparam file="$(find autonomous_flight)/cfg/dynamic_navigation/fake_detector_param.yaml" />
+  <rosparam file="$(find autonomous_flight)/cfg/dynamic_navigation/flight_base.yaml" ns="autonomous_flight"/>
+  <rosparam file="$(find autonomous_flight)/cfg/dynamic_navigation/planner_param.yaml" />
+  <rosparam file="$(find autonomous_flight)/cfg/dynamic_navigation/mapping_param.yaml" ns="/dynamic_map" />
+  <rosparam file="$(find autonomous_flight)/cfg/dynamic_navigation/dynamic_detector_param.yaml" ns="/onboard_detector" />
+  <param name="/autonomous_flight/use_yaw_control" value="true" type="bool"/>
+  <param name="/autonomous_flight/no_yaw_turning"  value="false" type="bool"/>
+  <param name="/autonomous_flight/use_global_planner" value="false" type="bool"/>
+  <param name="/rrt/timeout" value="0.1" type="double"/>
+  <node pkg="autonomous_flight" type="dynamic_navigation_node" name="dynamic_navigation_node" output="screen">
+    <remap from="/autonomous_flight/target_state" to="/shadow/target_state"/>
+    <remap from="/CERLAB/quadcopter/setpoint_pose" to="/shadow/setpoint_pose"/>
+    <remap from="/move_base_simple/goal" to="/shadow/goal" if="$(arg resend)"/>
+  </node>
+  <!-- R5-D13：按 resend_rate Hz 重发当前目标，迫使教师从学生当前 odom 重规划 -->
+  <node pkg="uav_kd_eval_tools" type="goal_resender.py" name="goal_resender" output="screen" if="$(arg resend)">
+    <param name="rate" value="$(arg resend_rate)"/>
+  </node>
+</launch>

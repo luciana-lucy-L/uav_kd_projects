@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R2 知识层级四臂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&family=Noto+Sans+SC:wght@400;600;800&display=swap">
+<style>
+/* VOICE work: progress report for the student, finding first, every number traceable to a file
+   IDEA same Swiss timetable sheet as the seen-site report; four arms side by side, same six legs
+   PICTURE floorplan2 from above with each arm's flights, toggled per arm
+   COLOUR black teacher, grey straight, red TrajKD (the arm that passed E-a′), cobalt CtrlKD, violet JointKD, amber BC
+   TYPE Archivo 800 wide for numerals + Noto Sans SC for text */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mute:light-dark(#5c5c5c,#a8a8a8);--rule:light-dark(#111,#eee);--hair:light-dark(#dcdcdc,#333);--red:light-dark(#e4002b,#ff4d6a);--red2:light-dark(#f08497,#b04a5d);--red3:light-dark(#8a0019,#ff9aab);--red4:light-dark(#c2410c,#fb923c);--red5:light-dark(#9d174d,#f472b6);--grey:light-dark(#9a9a9a,#7a7a7a);--blue:light-dark(#1f5bd6,#6f9bff);--panel:light-dark(#f4f4f4,#181818);--vio:light-dark(#6d28d9,#a78bfa);--amb:light-dark(#b45309,#f59e0b);--teal:light-dark(#0f766e,#2dd4bf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC","Archivo",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(28px,4.2vw,46px)/1.12 "Noto Sans SC",sans-serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;max-width:24em}
+h2{font:800 clamp(22px,2.6vw,30px)/1.2 "Noto Sans SC",sans-serif;margin:0 0 10px;text-wrap:balance}
+h3{font:600 17px/1.4 "Noto Sans SC",sans-serif;margin:20px 0 6px}
+p,li{max-width:72ch}p{margin:0 0 12px}.lede{font-size:18px;max-width:64ch}
+.top{border-top:6px solid var(--rule)}section{border-top:2px solid var(--rule)}
+.meta{color:var(--mute);font-size:14px;margin-bottom:22px}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:0 0 26px}
+.nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--hair)}.nav a:hover{border-color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11.5em,1fr));border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);margin:8px 0 26px}
+.kpi{padding:14px 16px 14px 0}.kpi b{display:block;font:800 clamp(32px,4vw,50px)/1 "Archivo",sans-serif;font-stretch:112%;letter-spacing:-.02em;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--mute)}.kpi.red b{color:var(--red)}
+.tag{display:inline-block;font:600 13px/1 "Archivo","Noto Sans SC",sans-serif;padding:5px 8px;border:1.5px solid currentColor;margin-right:6px;white-space:nowrap}
+.pass{color:var(--ink)}.fail{color:var(--red)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin:4px 0 12px;font-size:14px}
+.seg{display:inline-flex;border:1.5px solid var(--ink)}.seg button{font:600 14px "Noto Sans SC",sans-serif;background:none;color:var(--ink);border:0;padding:10px 14px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ctrl label{display:inline-flex;gap:6px;align-items:center;min-height:44px;cursor:pointer}
+.sw{display:inline-block;width:18px;height:4px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.map{position:relative;width:100%;max-width:760px;aspect-ratio:1/1;background:var(--panel)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.maprow{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.maprow{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:330px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px "Archivo","Noto Sans SC",sans-serif;fill:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 14px}
+th,td{padding:7px 10px 7px 0;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--rule)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.grid td{text-align:center;padding:6px 4px}.grid td:first-child,.grid th:first-child{text-align:left;white-space:nowrap}
+.dot{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid var(--ink)}.dot.on{background:var(--ink)}.dot.on.r{background:var(--red);border-color:var(--red)}.dot.r{border-color:var(--red)}
+.note{color:var(--mute);font-size:14px}
+.box{background:var(--panel);padding:16px 18px;margin:12px 0 18px;max-width:72ch}
+code{font-size:13px;overflow-wrap:anywhere}pre,.scroll{overflow-x:auto}pre{background:var(--panel);padding:14px;font-size:13px;line-height:1.5}
+html{scroll-padding-top:20px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--hair)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30em),1fr));gap:18px}.vids figure{margin:0}.vids video{width:100%;display:block;background:#000}.vids figcaption{font-size:14px;margin-bottom:6px}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<div class="band top"><div class="wrap">
+<h1 id="h1">R2 四臂（3 种子 × 5 次）：CtrlKD ≈ JointKD·路径头 ≈ TrajKD 都通过；JointKD 速度头、BC 不通过</h1>
+<p class="meta">2026-12-08 · 四臂 = BC / CtrlKD / TrajKD / JointKD · 同一底座、同一数据、同一部署链路，唯一变量是监督信号 · 闭环任务 = E-a′ 的 6 段静态任务</p>
+<nav class="nav scroll"><a href="#cl">闭环</a><a href="#map">轨迹</a><a href="#video">录像</a><a href="#off">离线</a><a href="#arms">四臂怎么定义</a><a href="#status">进度</a><a href="#confirm">待你确认</a><a href="#repro">复现</a></nav>
+<div class="kpis" id="kpis"></div>
+<p class="lede" id="lede">数据加载中……</p>
+</div></div>
+
+<section id="cl" class="band"><div class="wrap">
+<h2>闭环：E-a′ 6 段静态任务</h2>
+<p>腿成功率 = 到达的段数 ÷ 总段数；仿真器故障（Q0）的飞行按主规则不计。TrajKD 就是已经通过 E-a′ 的那个学生（5 个种子），其余三臂是 R2 新训练的（各 3 个种子 × 5 次）；「JointKD·路径头」是同一 JointKD 模型改部署路径头。判定沿用 G1 的 (a)(b)(c)：学生 − 直飞 ≥ 0.20 且 p &lt; 0.05，学生 ≥ 0.5 × 教师。</p>
+<div class="scroll"><table class="stack"><thead><tr><th>臂</th><th>教师给的监督</th><th class="n">腿成功率</th><th class="n">各种子</th><th class="n">学生 − 直飞 [95% CI]</th><th>判定（主 / 敏感性）</th></tr></thead><tbody id="clt"></tbody></table></div>
+<h3>逐段成功率</h3>
+<div class="scroll"><table class="grid" id="legt"></table></div>
+<p class="note">新臂各 3 种子 × 5 次（12-16）；仿真器故障的飞行最多重跑 3 次，仍故障的那一次按主规则不计，所以 JointKD 两组各 14 次。教师 3 次、直飞 3 次、TrajKD 14 次（5 种子）来自 12-07/08 的 E-a′；同一任务文件、同一部署节点。第 5 段所有策略都过不去。</p>
+</div></section>
+
+<section id="map" class="band"><div class="wrap">
+<h2>每次飞行画在 floorplan2 上</h2>
+<div class="ctrl"><span id="chk"></span></div>
+<div class="map"><svg id="mapsvg" role="img" aria-label="floorplan2 俯视图与各臂飞行轨迹"></svg></div>
+<p class="note">只画最终计分的那次尝试；每 8 个位姿取 1 个点。圆圈数字是目标顺序，起点 (0, 0)。</p>
+</div></section>
+
+<section id="video" class="band"><div class="wrap">
+<h2>演示录像：同一任务、每个策略飞一次</h2>
+<p>E-a′ 6 段任务，模型都用种子 0。左边是 Gazebo 第三人称跟随视角；右边是机载前视相机，也就是学生实际看到的输入，上面的青色点是学生当时预测的 10 个路点。<strong>每个只飞一次，只作演示，不进判定</strong>：录像会增加渲染负载，单次成败不代表成功率。</p>
+<div class="vids">
+<figure><figcaption><b>教师</b>（有特权信息的规划器） · <span class="note">本次 5/6 段</span></figcaption><video controls preload="metadata" src="videos/teacher.mp4"></video></figure>
+<figure><figcaption><b>CtrlKD</b>（L5 速度序列监督，通过） · <span class="note">本次 2/6 段</span></figcaption><video controls preload="metadata" src="videos/ctrlkd.mp4"></video></figure>
+<figure><figcaption><b>JointKD·路径头</b>（通过） · <span class="note">本次 2/6 段</span></figcaption><video controls preload="metadata" src="videos/jointkd_trajhead.mp4"></video></figure>
+<figure><figcaption><b>JointKD·速度头</b>（同一模型，不通过） · <span class="note">本次 2/6 段</span></figcaption><video controls preload="metadata" src="videos/jointkd_ctrlhead.mp4"></video></figure>
+<figure><figcaption><b>TrajKD</b>（L4 路径监督，通过） · <span class="note">本次 4/6 段</span></figcaption><video controls preload="metadata" src="videos/trajkd.mp4"></video></figure>
+<figure><figcaption><b>BC</b>（L5 单步，不通过） · <span class="note">本次 0/6 段</span></figcaption><video controls preload="metadata" src="videos/bc.mp4"></video></figure>
+<figure><figcaption><b>直飞对照</b>（不看图像，只朝目标飞） · <span class="note">本次 0/6 段</span></figcaption><video controls preload="metadata" src="videos/straight.mp4"></video></figure>
+</div>
+<p class="note" id="vidnote">注意：单次飞行和统计不一定一致。这次 JointKD 速度头到了 2 段，和路径头一样多，而 14 次统计里两者是 0.06 对 0.43。比较各臂要看上面的表。首批 7 条里有 3 条（直飞、CtrlKD、JointKD 路径头）碰到仿真器故障，已重录；故障的那次留在 <code>results/deployment/demo_r2/*.glitch1/</code>。</p>
+</div></section>
+
+<section id="cp" class="band"><div class="wrap">
+<h2>12-17 / 18 夜间进展：压缩探针、G2 判定、碰撞支线（你生病期间代为决策）</h2>
+<h3>压缩探针：「CtrlKD 更抗压缩」在第二个压缩点上没复现，已撤回</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>骨干</th><th class="n">参数 / 计算 / CPU 2 线程</th><th class="n">TrajKD 腿成功率（各种子）</th><th class="n">CtrlKD 腿成功率（各种子）</th></tr></thead><tbody>
+<tr><td>MobileNetV2 1.0，ImageNet 预训练（R2 主结果）</td><td class="n">2.58M / 300 MMAC / 15.8 ms</td><td class="n">0.37（5 种子）</td><td class="n">0.37（0.43 / 0.33 / 0.33）</td></tr>
+<tr><td><b>MobileNetV3-small，ImageNet 预训练</b></td><td class="n">1.10M / 55 MMAC / 6.1 ms</td><td class="n"><b>54/120 = 0.45（0.33 / 0.33 / 0.57 / 0.57），过 G1</b></td><td class="n"><b>38/114 = 0.33（4 种子全 0.33），过 G1</b></td></tr>
+<tr><td>ShuffleNetV2 0.5，ImageNet 预训练</td><td class="n">0.63M / 40 MMAC / 7.6 ms</td><td class="n">10/114 = 0.09（0 / 0.12 / 0.23 / 0）</td><td class="n">30/114 = 0.26（0.33 / 0.07 / 0.33 / 0.33）</td></tr>
+<tr><td>MobileNetV2 1.0，从头训练</td><td class="n">2.58M / 300 MMAC / 15.8 ms</td><td class="n">0/54 = 0（0 / 0）</td><td class="n">9/60 = 0.15（0.30 / 0）</td></tr>
+<tr><td>MobileNetV2 0.35，从头训练</td><td class="n">0.75M / 58 MMAC / 7.7 ms</td><td class="n">2/54 = 0.04（0.07 / 0）</td><td class="n">2/48 = 0.04（0 / 0.07）</td></tr>
+</tbody></table></div>
+<p class="note"><b>12-18 16:00 更新：</b>第二个压缩点 MobileNetV3-small（参数 43%、计算 18%、CPU 快 2.6 倍）上两臂都保住了全尺寸成绩并过 G1（TrajKD +0.02 [−0.16, +0.21]，CtrlKD −0.03 [−0.10, 0.00]）。交互 −0.05，95% CI [−0.25, +0.14]，跨 0 且方向反转 ⇒ 按事先写好的条件<b>撤回「L5 更抗压缩」</b>（R2-D32）。同一个 TrajKD 在 MobileNetV3-small 上比在 ShuffleNet 上高 0.36 [+0.20, +0.52]，ShuffleNet 上的差异更像骨干架构效应；但 ShuffleNet 参数也更少，两者仍混在一起。<br>以下是撤回前的记录，保留不删：E-a′ 6 段任务，每种子 5 次，exclude 规则；从头训练与 ShuffleNet 配置都没过 G1。<b>第一轮从头训练连 1.0 宽度的对照也失败</b>，所以宽度的影响读不出来：失败来自「没有 ImageNet 预训练」。第二轮改用 torchvision 自带预训练权重的 ShuffleNetV2-0.5，预算和 MobileNetV2-0.35 相当；架构变了，这是新的混淆，报告时会写明。ShuffleNet 补到 4 个种子后，CtrlKD 保住全尺寸成绩的 72%，TrajKD 只剩 24%：CtrlKD − TrajKD +0.18（95% CI [−0.00, +0.33]），交互 +0.18（CI [−0.05, +0.40]）。两种压缩方式的方向一致，加种子后变得更强，但还卡在显著性边缘，<b>记为「交互趋势，边缘、未确立」</b>。<b>对照已做（12-18 10:21）</b>：用同一新脚本重训的全尺寸 TrajKD 得 0.54，没有更低，脚本混淆不成立。把 7 个全尺寸 TrajKD 种子合并作参照，交互 +0.24，95% CI [+0.005, +0.45]，刚好不跨 0 ⇒ G3 暂定读数：<b>边缘显著，L5（CtrlKD）比 L4（TrajKD）更抗压缩</b>。只有一个压缩点，且混着架构差异；第二个压缩点 MobileNetV3-small 已排队，它若不复现就撤回。另外，从头训练的模型离线留出误差反而更小、闭环却崩溃：<b>离线指标不能代替闭环</b>。</p>
+<h3>G2 判定：部分有差异</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>比较</th><th class="n">差</th><th class="n">95% CI（种子—次数分层 bootstrap）</th><th>读法</th></tr></thead><tbody>
+<tr><td>CtrlKD − BC</td><td class="n">+0.18</td><td class="n">[+0.02, +0.33]</td><td>有差异，弱</td></tr>
+<tr><td>JointKD·路径头 − BC</td><td class="n">+0.24</td><td class="n">[+0.08, +0.40]</td><td>有差异</td></tr>
+<tr><td>CtrlKD − TrajKD（L5 − L4）</td><td class="n">−0.00</td><td class="n">[−0.16, +0.16]</td><td>无可测差异</td></tr>
+<tr><td>JointKD 路径头 − 速度头</td><td class="n">+0.37</td><td class="n">[+0.27, +0.46]</td><td>部署头的效应，不是知识层级</td></tr>
+</tbody></table></div>
+<p class="note">写法：多步监督优于单步 BC；L4 与 L5 无可测差异；JointKD 的结果取决于部署哪个头。<b>最强的替代解释</b>是 BC 输在部署接口（单个速度外推成直线），而不是知识层级。<b>判别实验已做完（12-18 02:13）</b>：同一个 CtrlKD 模型只用第 1 步速度并保持（和 BC 完全相同的部署方式），仍有 19/54 = 0.35，比 BC 高 0.16（95% CI [+0.02, +0.31]），和完整 CtrlKD（0.37）几乎一样。⇒ BC 不是输在部署接口，而是输在训练信号：教它预测未来 2 秒，连第 1 步都学得更好。G2「部分有差异」维持。</p>
+<h3>碰撞支线：「绕得不够大」这个解释被推翻了</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>臂（种子 0）</th><th class="n">贴墙帧比例 原 → 横向 ×2</th><th class="n">腿成功率 原 → ×2</th></tr></thead><tbody>
+<tr><td>TrajKD</td><td class="n">0.004 → 0.48（原组只有 2 次有日志）</td><td class="n">0.67 → 0.43</td></tr>
+<tr><td>JointKD·路径头</td><td class="n">0.24 → 0.65</td><td class="n">0.33 → 0.30</td></tr>
+<tr><td>BC</td><td class="n">0.34 → 0.46</td><td class="n">0.13 → 0.20</td></tr>
+</tbody></table></div>
+<p class="note">先说前提：TrajKD 也碰墙，只是碰撞后仿真器出故障的比例不同；按贴墙帧比例，JointKD·路径头（0.20）是四臂里最低的，不比 TrajKD（0.38）差。碰前 1 秒的计划 97–100% 已经穿墙，说明学生「不知道墙在哪」。部署时把横向放大 2 倍，三臂贴墙都变多 ⇒ 按事先写好的条件放弃「幅度不足」。剩下的解释（单目估不准墙距、贴墙状态训练里没见过）都要改训练数据，超出支线预算。支线到此结束，论文里写成局限。</p>
+<h3>R3 鲁棒性（4 种子定稿，12-19）：CtrlKD 在三种扰动下都稳定退化</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>臂（种子 0–3）</th><th class="n">干净</th><th class="n">高斯噪声 σ=0.08</th><th class="n">模糊 σ=4 px</th><th class="n">变暗 ×0.4</th></tr></thead><tbody>
+<tr><td>BC</td><td class="n">0.22</td><td class="n">−0.06 [−0.29, +0.22]</td><td class="n">−0.01 [−0.23, +0.25]</td><td class="n">+0.03 [−0.20, +0.26]</td></tr>
+<tr><td>CtrlKD</td><td class="n">0.36</td><td class="n"><b>−0.24 [−0.34, −0.17]</b></td><td class="n"><b>−0.34 [−0.41, −0.28]</b></td><td class="n"><b>−0.33 [−0.40, −0.26]</b></td></tr>
+<tr><td>TrajKD</td><td class="n">0.38</td><td class="n">+0.08 [−0.16, +0.29]</td><td class="n">+0.12 [−0.11, +0.33]</td><td class="n">−0.01 [−0.24, +0.21]</td></tr>
+<tr><td>JointKD·路径头</td><td class="n">0.42</td><td class="n">−0.15 [−0.43, +0.08]</td><td class="n">+0.12 [−0.02, +0.25]</td><td class="n"><b>+0.16 [+0.03, +0.28]</b></td></tr>
+</tbody></table></div>
+<p class="note">每格 4 种子 × 5 次，腿成功率相对同种子干净结果的差与 95% CI。CtrlKD 四个种子每个都掉。其他臂比 CtrlKD 少掉的量：模糊、变暗下三个臂都显著（6/6）；噪声下只有 TrajKD 显著（+0.33 [+0.07, +0.55]），JointKD·路径头 2/4 种子、BC 3/4 种子在噪声下也崩了。2 种子时的「模糊变好」在 4 种子下已不显著；变暗让 JointKD·路径头变好 +0.16，同样不读作鲁棒性。失败集中在任务的第一个障碍（CtrlKD 模糊 17/20、JointKD·路径头噪声 8/18、trajv 干净 16/16 死在同一处，撞停的飞行在那里左转）[相关]，这是外部效度上最大的限制。归因（L5 知识 vs 速度积分输出）保持开放：判别对照 trajv 干净时就是 0 分，判别失效。</p>
+<h3>压缩 × 扰动交叉点：CtrlKD 的扰动退化不随容量改变</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>臂</th><th>骨干</th><th class="n">干净</th><th class="n">噪声 σ=0.08 差 [95% CI]</th><th class="n">模糊 σ=4 px 差 [95% CI]</th></tr></thead><tbody>
+<tr><td>CtrlKD</td><td>MobileNetV2-1.0</td><td class="n">0.38</td><td class="n"><b>−0.24 [−0.34, −0.17]</b></td><td class="n"><b>−0.35 [−0.45, −0.23]</b></td></tr>
+<tr><td>CtrlKD</td><td>MobileNetV3-small</td><td class="n">0.33</td><td class="n"><b>−0.23 [−0.33, −0.05]</b></td><td class="n">−0.33（全部为 0）</td></tr>
+<tr><td>TrajKD</td><td>MobileNetV2-1.0</td><td class="n">0.37</td><td class="n">+0.01 [−0.50, +0.38]</td><td class="n">+0.22 [−0.17, +0.58]</td></tr>
+<tr><td>TrajKD</td><td>MobileNetV3-small</td><td class="n">0.33</td><td class="n">−0.17（两种子相同）</td><td class="n">−0.07 [−0.33, +0.17]</td></tr>
+</tbody></table></div>
+<p class="note">每格 2 种子 × 5 次，相对同种子干净。CtrlKD 在两个骨干上退化几乎相同（容量 × 扰动：噪声 +0.00 [−0.17, +0.21]，模糊 +0.02 [−0.10, +0.12]），但 MobileNetV3-small 在模糊下已到 0，「相同」部分由地板决定。模糊下 TrajKD 优于 CtrlKD 的方向两个骨干一致（+0.57 [+0.17, +0.92]；+0.27 [0.00, +0.50]）。种子内方差为 0 的格子 CI 会退化成一个点。<b>BC 漂移检验（12-18 13:05）</b>：BC 干净同日重飞 0.117，与原值逐种子相同 ⇒ 漂移排除；模糊 2 级 BC +0.33、JointKD·路径头 +0.23（都显著），CtrlKD −0.16（不显著），改善在 2 级已饱和。</p>
+<h3>接下来（排队中）</h3>
+<ol><li>✅ G2 判别实验：CtrlKD 只用第 1 步速度 0.35，排除接口解释</li><li>✅ 压缩第三轮：ShuffleNetV2-0.5 补到 4 种子</li><li>✅ R3 鲁棒性（03:40–09:27）：四臂 × 2 种子 × 5 次 × {高斯噪声 σ=0.08、模糊 σ=4 px}。离线矩阵显示噪声下 BC 的计划变化最大（0.34 m）、CtrlKD 最小（0.20 m）；模糊下 TrajKD 最敏感</li><li>✅ 全尺寸 TrajKD 新脚本对照：0.54</li><li>✅ BC 干净同日重飞 + 模糊 2 级剂量反应：漂移排除</li><li>✅ 第二个压缩点 MobileNetV3-small：交互不复现，G3 暂定读数撤回</li><li>✅ 压缩 × 扰动交叉点（MobileNetV3-small × 噪声 / 模糊）</li><li>第三种扰动：变暗 ×0.4，全尺寸四臂 × 2 种子 × 5 次（18:47 起），检验 CtrlKD 结论能否推广</li></ol>
+</div></section>
+
+<section id="off" class="band"><div class="wrap">
+<h2>离线：各臂按部署方式换算后，和教师实际飞过的路径比</h2>
+<p>每个臂的输出先按部署节点的同一套换算变成「接下来 2 秒的计划路径」，再和教师<strong>实际飞过</strong>的路径比较（不和任何一臂的训练标签比，所以对四臂公平）。只看需要绕障的帧（实际路径偏离「到目标直线」超过 0.3 m）。latR = 计划绕的幅度 ÷ 实际绕的幅度，直飞 = 0；方向一致 = 往同一侧绕的比例，瞎猜 = 0.5。</p>
+<div class="scroll"><table class="stack"><thead><tr><th>臂</th><th>部署的头</th><th class="n">训练集 latR</th><th class="n">训练集方向一致</th><th class="n">floorplan3 latR</th><th class="n">floorplan3 方向一致</th><th class="n">走廊 latR</th></tr></thead><tbody id="offt"></tbody></table></div>
+<p class="note" id="offnote">2 个种子取均值。floorplan3、走廊都是没训练过的地图族，只作参考。速度头在训练集上 latR 约 0.69，路径头约 0.34：L5 序列保留了更多绕障幅度。不过到了没见过的地图，各臂都只剩 0.2–0.3。BC 在走廊上 latR 最高（0.40），但方向一致只有 0.65 左右，相当于幅度大、方向不准。离线排序和闭环排序对不上：JointKD 的速度头离线不差，闭环却最差。所以离线指标不能代替闭环。</p>
+</div></section>
+
+<section id="arms" class="band"><div class="wrap">
+<h2>四臂怎么定义</h2>
+<table class="stack"><thead><tr><th>臂</th><th>教师给什么</th><th>网络输出</th><th>部署时怎么变成飞行指令</th></tr></thead><tbody>
+<tr><td><b>BC</b></td><td>L5 当前一步的速度指令</td><td>1 步 [前进速度, 横向速度, 偏航角速度]</td><td>这一步速度保持 2 s，积分成直线路点</td></tr>
+<tr><td><b>CtrlKD</b></td><td>L5 接下来 2 s 的速度指令序列</td><td>10 步（每步 0.2 s）</td><td>10 步速度积分成路点</td></tr>
+<tr><td><b>TrajKD</b></td><td>L4 局部规划的 B 样条路径</td><td>10 个机体系路点</td><td>路点直接用（就是已通过 E-a′ 的学生）</td></tr>
+<tr><td><b>JointKD</b></td><td>L4 路径 + L5 序列</td><td>两个头都有</td><td>用速度序列那个头（原设计），路径头只作辅助</td></tr>
+</tbody></table>
+<p>四臂共用：MobileNetV2（ImageNet 预训练）+ 目标向量 MLP；同一批 79 条训练 episode、14 495 帧；9000 步、AdamW、同一取样顺序。所有臂的路点都交给同一个跟踪器去飞，和教师的部署链路相同。偏航角速度只在训练时监督，部署时偏航跟路径切向走。</p>
+</div></section>
+
+<section id="status" class="band"><div class="wrap">
+<h2>进度</h2>
+<ol id="steps"></ol>
+</div></section>
+
+<section id="confirm" class="band"><div class="wrap">
+<h2>待你确认：R2 里我代为决定的事</h2>
+<p>原文在 <code>results/figures/r2_arms/decisions.md</code>。每条都能推翻，最后一列是推翻的代价。</p>
+<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>事项</th><th>我的决定</th><th>你可以怎么改</th></tr></thead><tbody id="dect"></tbody></table></div>
+</div></section>
+
+<section id="repro" class="band"><div class="wrap">
+<h2>复现与文件</h2>
+<pre>python kd_uav/datasets/build_ds1_ctrl_labels.py           # L5 序列标签（含去重时间戳修复）
+bash logs/r2_run.sh                                       # s0 三臂训练 → s0 闭环 → s1 三臂训练 → s1 闭环 → 判定 → 离线
+python kd_uav/eval/r2_report_data.py --exp r2_arms        # 本页数据</pre>
+<p class="note">代码：<code>kd_uav/models/goal_arm_policy.py</code>、<code>kd_uav/train/train_ds1_arms.py</code>、<code>kd_uav/eval/r2_arms_offline.py</code>；部署节点 <code>student_goal_traj_node.py</code> 按 run 目录的 config.yaml 自动识别臂。模型 <code>runs/r2_arms_9k/</code>；首批 NaN 失败的模型保留在 <code>runs/r2_arms_9k_nan_failed/</code>。所有改动尚未 commit。</p>
+</div></section>
+
+<script>
+const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ARM=[['traj','TrajKD','var(--red)','L4 路径'],['ctrl','CtrlKD','var(--blue)','L5 序列'],['joint','JointKD','var(--vio)','L4 + L5'],['jointT','JointKD·路径头','var(--teal)','L4 + L5（部署路径头）'],['bc','BC','var(--amb)','L5 单步'],['teacher','教师','var(--ink)','—'],['straight','直飞','var(--grey)','—']];
+const DEC=[
+['R2-D0','G1 是否算通过','按你的判断记为已见场地口径通过；原走廊 ❌ 保留','—'],
+['R2-D1','统一部署接口','所有臂都输出路点，走同一个跟踪器（和教师同链路）；速度类的臂把速度积分成路点','改成直接发速度：要写新发布模式并重飞 TrajKD（约 1 h）'],
+['R2-D2','CtrlKD 标签','L5 未来 2 s、每 0.2 s 一步；速度转到当前时刻机体系；偏航角速度由偏航角差分','改步数/步长：重建标签 1 分钟 + 重训'],
+['R2-D3','各臂定义','BC = 1 步；CtrlKD = 10 步；TrajKD = 现有学生不重训；JointKD λ=1、部署速度头','JointKD 改部署路径头：不重训，只重飞约 20 分钟'],
+['R2-D4','BC 的部署','单步速度保持 2 s 积分成直线','—'],
+['R2-D5','偏航角速度','只训练时监督，部署不用','—'],
+['R2-D6','训练设置','和 ds1_lc_full_9k 完全相同','—'],
+['R2-D7','种子数','新三臂各 2 个；TrajKD 已有 5 个','每补一个种子：训练 9 分钟 + 闭环 10 分钟'],
+['R2-D8','离线可比指标','按部署换算后和教师实际航迹比；横向相对「到目标直线」','—'],
+['R2-D9','闭环次数','每臂每种子 3 次（计划写每臂 10 次，今晚到 6 次）','补到 10 次：每臂再飞 4 次，约 12 分钟'],
+['R2-D10','压缩探针','今晚不做，排在 W18','—'],
+['R2-D11','首批训练 NaN','原始记录有重复时间戳；去重重建标签后全部重训，失败模型保留','—'],
+['R2-D12','补次数（12-16）','每臂每种子 3 → 5 次，每臂 10 次；BC s1 第 2 次之前 3 次都是仿真器故障，这次重试','再补第 3 个种子：每臂约 35 分钟'],
+['R2-D13','教师参照','仍用原来的 3 次，不补飞：G1 判据已冻结，补教师会移动所有臂的 (c) 阈值','补到 10 次约 45 分钟，但要另立判据版本'],
+['R2-D14','JointKD 部署路径头','同一模型（不重训），只把部署头换成路径头，作为独立对照组「JointKD·路径头」；原 JointKD 不替换','若正式改用路径头，只需交换主次'],
+['R2-D15','批处理脚本修正','仿真器故障留档改取下一个空闲编号，避免续跑时撞名','—'],
+['R2-D16','判定文件','每臂 10 次的判定写到新目录；12-08 每臂 6 次的判定保留','—'],
+['R2-D17','第 3 个种子先于压缩探针','timm 安装被权限拦下，先跑不依赖新环境的第 3 个种子','—'],
+['R2-D18/D20','压缩探针的臂','TrajKD + CtrlKD（计划写 BC + TrajKD；BC 在全尺寸已不过 G1）','补 BC：+2 训练 + 10 次闭环'],
+['R2-D19','压缩探针初始化（第一轮）','0.35 宽度与 1.0 宽度都从头训练','—'],
+['R2-D21','训练步数','与 R2 相同 9000 步','加步数要两组一起加'],
+['R2-D22','支线范围','只做离线诊断 + 一个干预实验（横向 ×2）','—'],
+['R2-D23','第一轮解读','记为「从头训练闭环崩溃」，不是「容量不够」','—'],
+['R2-D24','第二轮骨干','ShuffleNetV2-0.5（torchvision 自带 ImageNet 权重）','装了 timm 后可补 MobileNetV2-0.35 预训练'],
+['R2-D25','G2 判别实验','CtrlKD 只用第 1 步速度并保持（= BC 的部署接口）','—'],
+['R2-D26','G2 判定','部分有差异；写回 30_plan G2','D25 结果可能改判'],
+['R2-D28','D25 结果','CtrlKD·第 1 步 0.35 ≈ CtrlKD ≫ BC ⇒ 接口解释排除，G2 维持','—'],
+['R2-D27','压缩补种子','ShuffleNet 补 s2、s3，插在 R3 之前','—'],
+['R3-D1','扰动定义','噪声 / 模糊 / 变暗 / 变亮 / 对比度 × 3 级，离线与部署同一函数','改级别只改一个文件'],
+['R3-D2','闭环扰动条件','噪声 2 级 + 模糊 3 级，四臂 × 2 种子 × 5 次','只跑一个条件省 3 小时'],
+['R3-D3','R3 结果读法','SR 变化不直接读作鲁棒性：扰动改变飞行风格','—'],
+['R3-D4','模糊反常判别','BC 干净重飞 + 模糊 2 级剂量反应','—'],
+['R2-D30','G3 暂定读数','合并参照交互 +0.24 [+0.005, +0.45]：边缘显著','第二压缩点不复现即撤回'],
+['R2-D31','第二压缩点','MobileNetV3-small × 2 臂 × 4 种子','约 3.5 小时'],
+['R2-D32','G3 暂定读数撤回','MobileNetV3-small 上交互 −0.05 [−0.25, +0.14]，按事先条件撤回；记为「无稳定交互，ShuffleNet 差异更像架构」','装 timm 跑 MNv2-0.35 预训练可重开（约 4 h）'],
+['R3-D5','r3b 读法','漂移排除，「模糊变好」保留为真实闭环效应但不读作鲁棒性；纹理过拟合 vs 风格回退不再追','训练时模糊增强重训，约 4 h'],
+['R3-D6','压缩 × 扰动交叉点','MobileNetV3-small TrajKD / CtrlKD × 噪声 / 模糊 × 2 种子 × 5','加 BC·MNv3s 约 1.5 h'],
+['R3-D7','交叉点读法','鲁棒性主结论候选：CtrlKD 对扰动最敏感且不随容量改变；压缩改变 TrajKD 鲁棒性不写','变暗下 CtrlKD 不退化 ⇒ 缩小为「对噪声、模糊敏感」'],
+['R3-D8','第三种扰动','变暗 ×0.4，全尺寸四臂 × 2 种子 × 5（检验 R3-D7）','换对比度：同成本'],
+['R3-D11','trajv 判别结果','干净 0 分（可复现），判别失效，归因保持开放','录首段视频追查，约 1 h'],
+['R3-D12','补第 3 种子','四臂 × s2 × 三扰动 × 5','—'],
+['R3-D13','3 种子读法 + 补第 4 种子','CtrlKD 退化站住；噪声下对比收窄','—'],
+['R3-D14','鲁棒性主结论定稿（4 种子）','CtrlKD 三扰动都退化；模糊、变暗下其他三臂显著更稳，噪声下只有 TrajKD','补 s4 约 7 h，只影响噪声一行'],
+['R3-D15','第一个障碍','失败集中在一个决策点，写进局限','换场地重做对照，约 4 h+'],
+['R2-D29','压缩 4 种子解读','交互趋势边缘未确立；加全尺寸 TrajKD 新脚本对照','—']];
+const R={};
+fetch('report_data.json').then(r=>r.json()).then(d=>{Object.assign(R,d);render()}).catch(e=>{$('lede').textContent='数据加载失败：'+e});
+const ok=e=>!e.glitch;
+function sr(eps){const s=eps.filter(ok);const n=s.length*6,r=s.reduce((a,e)=>a+e.legs.reduce((x,y)=>x+y,0),0);return {r,n,v:n?r/n:NaN,k:s.length}}
+function vparse(t){if(!t)return null;const m=k=>(t.match(k)||[])[1];return {v:m(/VERDICT: (\w+)/),d:+m(/student−null = ([+-][0-9.]+)/),lo:+m(/95% CI ([+-][0-9.]+)/),hi:+m(/\.\.([+-][0-9.]+)/)}}
+const on={};ARM.forEach(([k])=>on[k]=k!=='straight');
+function render(){
+ const A=R.arms;
+ const rows=ARM.map(([k,n,c,sup])=>{const a=A[k];if(!a)return '';const all=sr(a.episodes);
+  const per=a.groups.map(g=>{const s=sr(a.episodes.filter(e=>e.group===g));return s.k?s.v.toFixed(2):'—'}).join(' / ');
+  let vd='—',df='—';
+  if(k==='traj'){vd='PASS / PASS（12-08，5 种子）';df='+0.37 [0.26, 0.48]'}
+  else if(R.verdict[k+'_exclude']){const a1=vparse(R.verdict[k+'_exclude']),a2=vparse(R.verdict[k+'_contact_fail']);vd=`${a1.v} / ${a2?a2.v:'—'}`;df=`${a1.d>=0?'+':''}${a1.d.toFixed(2)} [${a1.lo.toFixed(2)}, ${a1.hi.toFixed(2)}]`}
+  return `<tr><td><i class="sw" style="background:${c}"></i> <b>${n}</b></td><td>${sup}</td><td class="n">${all.k?`${all.r}/${all.n} = ${all.v.toFixed(2)}`:'未跑'}</td><td class="n">${a.groups.length>1?per:'—'}</td><td class="n">${df}</td><td>${vd}</td></tr>`}).join('');
+ $('clt').innerHTML=rows;
+ let h=`<tr><th>臂 ＼ 段</th>${[1,2,3,4,5,6].map(i=>`<th>${i}</th>`).join('')}<th>次数</th></tr>`;
+ for(const [k,n] of ARM){const e=(A[k]?.episodes||[]).filter(ok);if(!e.length){h+=`<tr><td>${n}</td><td colspan="7" class="note">还没跑</td></tr>`;continue}
+  h+=`<tr><td>${n}</td>${[0,1,2,3,4,5].map(i=>{const v=e.reduce((a,x)=>a+x.legs[i],0)/e.length;return `<td>${v.toFixed(2)}</td>`}).join('')}<td>${e.length}</td></tr>`}
+ $('legt').innerHTML=h;
+ const S=k=>sr(A[k]?.episodes||[]);
+ const done=['ctrl','joint','bc','jointT'].filter(k=>S(k).k>0);
+ $('kpis').innerHTML=ARM.slice(0,5).map(([k,n])=>{const s=S(k);return `<div class="kpi${k==='traj'?' red':''}"><b>${s.k?s.v.toFixed(2):'…'}</b><span>${n} 腿成功率${s.k?`（${s.k} 次）`:'（未跑）'}</span></div>`}).join('')+`<div class="kpi"><b>0.56 / 0</b><span>教师 / 直飞</span></div>`;
+ const s1done=['ctrl','joint','bc'].every(k=>(A[k].episodes||[]).some(e=>e.group.endsWith('_s1')));
+ $('lede').innerHTML=`<b>三个臂通过 G1 判定：CtrlKD 0.37、JointKD 改部署路径头 0.43、TrajKD 0.37（新臂各 3 种子 × 5 次，TrajKD 5 种子）。没通过的两个：同一个 JointKD 模型部署速度头 0.06，BC 0.19。</b>第 3 个种子没有改变排序，12-16 上午定的改判条件没有触发。<br>• <b>JointKD 换头：</b>两个头来自<strong>同一个模型</strong>，只换部署头，成功率就从 0.06 变成 0.43（p &lt; 0.001）。所以 JointKD 的失败跟着部署的速度头走，不能怪联合监督本身。部署日志里，这个速度头给出的计划横向偏移中位约 1.2 m，CtrlKD 约 0.7 m；飞机横着漂、卡住（STUCK）后被跳过。这是相关证据，不是因果。<br>• <b>BC：</b>BC 的 3 个种子差别很大（0.13 / 0.10 / 0.33），总体仍低于 CtrlKD（p = 0.01）；按碰撞算失败时只有 0.16。<br><span class="note">还<strong>不能</strong>写的：<br>① 「L5 优于 L4」：CtrlKD 和 TrajKD 打平（p = 1.0）。<br>② 「联合监督有害」：联合模型部署路径头一样通过。<br>③ 「JointKD 路径头优于 CtrlKD」：p = 0.44。<br>④ 这些都只是一张已见地图上的 6 段任务。<br>p 是逐段算的，同一次飞行里的几段不独立，所以偏乐观。</span>`;
+ $('chk').innerHTML=ARM.map(([k,n,c])=>`<label><input type="checkbox" data-k="${k}" ${on[k]?'checked':''}> <i class="sw" style="background:${c}"></i>${n}</label>`).join(' ');
+ $('chk').onchange=e=>{on[e.target.dataset.k]=e.target.checked;drawMap()};
+ drawMap();
+ const off=R.offline,lab=[['traj','traj'],['ctrl','ctrl'],['joint','ctrl'],['joint','traj'],['bc','ctrl'],['straight','-']];
+ if(off.length){$('offt').innerHTML=lab.map(([a,hd])=>{const g=sp=>off.filter(r=>r.arm===a&&r.head===hd&&r.split===sp);const m=(sp,f)=>{const x=g(sp);return x.length?(x.reduce((s,r)=>s+ +r[f],0)/x.length).toFixed(2):'—'};
+   const nm=ARM.find(z=>z[0]===a)[1];return `<tr><td>${nm}</td><td>${hd==='-'?'—':hd==='traj'?'路径头':'速度头'}${a==='joint'&&hd==='ctrl'?'（部署）':''}</td><td class="n">${m('train','latR')}</td><td class="n">${m('train','side')}</td><td class="n">${m('val','latR')}</td><td class="n">${m('val','side')}</td><td class="n">${m('test_static','latR')}</td></tr>`}).join('')}
+ else $('offt').innerHTML='<tr><td colspan="7" class="note">离线评测排在全部闭环之后，还没跑。</td></tr>';
+ $('steps').innerHTML=(R.steps||[]).map(s=>`<li>${s}</li>`).join('');
+ $('dect').innerHTML=DEC.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');}
+const OCC={x0:0,y0:0,w:1,h:1};
+function drawMap(){
+ if(!R.occ)return;const o=R.occ,P=t=>`${t[0]},${-t[1]}`;let s=`<image href="fp2_occ.png" x="${o.x0}" y="${-(o.y0+o.h)}" width="${o.w}" height="${o.h}" preserveAspectRatio="none" style="image-rendering:pixelated;opacity:.9"/>`;
+ for(const [k,,c] of ARM){if(!on[k])continue;for(const e of (R.arms[k]?.episodes||[]).filter(ok))s+=`<polyline points="${e.track.map(P).join(' ')}" fill="none" stroke="${c}" stroke-width="2" stroke-opacity=".8" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`}
+ s+=`<circle cx="0" cy="0" r=".25" fill="var(--ink)"/>`;
+ (R.tasks||[]).forEach(l=>{const[x,y]=l.goal;s+=`<circle cx="${x}" cy="${-y}" r=".42" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><text x="${x}" y="${-y+.22}" text-anchor="middle" style="font:800 .6px Archivo,sans-serif">${l.leg}</text>`});
+ const sv=$('mapsvg');sv.setAttribute('viewBox',[o.x0,-(o.y0+o.h),o.w,o.h].join(' '));sv.innerHTML=s}
+</script>
+</body>
+</html>

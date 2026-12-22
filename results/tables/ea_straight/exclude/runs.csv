@@ -1,0 +1,6 @@
+episode,role,sim_glitch,contact_glitch,task,world,policy,reached,n_goals,all_reached,path_m,optimal_m,efficiency,min_clear_m,collision,flight_wall_s,scored
+ea_fp2_static__r01,eval,0,,ea_fp2_static,floorplan2_static,straight,0,6,0,15.2,49.8,,0.3,0,142,1
+ea_fp2_static__r02.glitch1,eval,1,1,ea_fp2_static,floorplan2_static,straight,0,6,0,12.3,49.8,,0.3,0,138,0
+ea_fp2_static__r02,eval,0,,ea_fp2_static,floorplan2_static,straight,0,6,0,15.2,49.8,,0.3,0,134,1
+ea_fp2_static__r03.glitch1,eval,1,1,ea_fp2_static,floorplan2_static,straight,0,6,0,8.3,49.8,,0.3,0,115,0
+ea_fp2_static__r03,eval,0,,ea_fp2_static,floorplan2_static,straight,0,6,0,15.2,49.8,,0.3,0,133,1

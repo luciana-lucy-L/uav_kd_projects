@@ -10,6 +10,7 @@ batch_size: 64
 lr: 0.0003
 weight_decay: 0.0001
 device: cuda
+exclude_file: null
 train_episodes:
 - train__building-4f__r05
 - train__building-4f__r18

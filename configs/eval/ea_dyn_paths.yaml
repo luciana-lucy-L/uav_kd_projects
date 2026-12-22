@@ -1,0 +1,41 @@
+source: /home/l/catkin_ws/src/uav_simulator/worlds/floorplan2/floorplan2_dynamic_12.world
+velocity_mps: 0.5
+rule: one pedestrian per leg, perpendicular to optimal route, half-length 1.0 m, clearance
+  >= 0.5 m, >= 1.0 m from all 12 original paths
+paths:
+- leg: 1
+  path:
+  - - -2.93
+    - 3.07
+  - - -0.93
+    - 3.07
+- leg: 2
+  path:
+  - - -2.19
+    - 7.47
+  - - -2.06
+    - 5.48
+- leg: 3
+  path:
+  - - 5.94
+    - 5.93
+  - - 4.01
+    - 5.42
+- leg: 4
+  path:
+  - - 4.07
+    - 4.47
+  - - 4.07
+    - 6.47
+- leg: 5
+  path:
+  - - -2.53
+    - 5.47
+  - - -4.53
+    - 5.47
+- leg: 6
+  path:
+  - - -4.06
+    - -3.03
+  - - -5.79
+    - -4.03

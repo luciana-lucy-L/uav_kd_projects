@@ -1,0 +1,11 @@
+episode,role,sim_glitch,contact_glitch,task,world,policy,reached,n_goals,all_reached,path_m,optimal_m,efficiency,min_clear_m,collision,flight_wall_s,scored
+ea_fp2_static__r01.glitch1,eval,1,0,ea_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r3_perturb/traj_blur3_s1,2,6,0,16.5,49.8,,0.28,0,105,0
+ea_fp2_static__r01,eval,0,,ea_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r3_perturb/traj_blur3_s1,3,6,0,24.6,49.8,,0.1,1,110,1
+ea_fp2_static__r02,eval,0,,ea_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r3_perturb/traj_blur3_s1,3,6,0,24.5,49.8,,0.1,1,107,1
+ea_fp2_static__r03,eval,0,,ea_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r3_perturb/traj_blur3_s1,3,6,0,24.5,49.8,,0.1,1,116,1
+ea_fp2_static__r04.glitch1,eval,1,1,ea_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r3_perturb/traj_blur3_s1,3,6,0,24.2,49.8,,0.22,1,110,1
+ea_fp2_static__r04,eval,0,,ea_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r3_perturb/traj_blur3_s1,3,6,0,32.4,49.8,,0.14,1,134,0
+ea_fp2_static__r05,eval,0,,ea_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r3_perturb/traj_blur3_s1,3,6,0,24.4,49.8,,0.1,1,116,1
+ea_fp2_static__r01,ref,0,,ea_fp2_static,floorplan2_static,teacher,3,6,0,33.5,49.8,,0.4,0,91,1
+ea_fp2_static__r02,ref,0,,ea_fp2_static,floorplan2_static,teacher,4,6,0,43.9,49.8,,0.4,0,87,1
+ea_fp2_static__r03,ref,0,,ea_fp2_static,floorplan2_static,teacher,3,6,0,25.4,49.8,,0.4,0,79,1

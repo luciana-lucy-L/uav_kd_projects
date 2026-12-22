@@ -23,6 +23,16 @@ GOAL_CLIP = 20.0
 SIZE = 224
 
 
+def goal_feature(dx_b, dy_b, dist):
+    """学生的目标输入 [dx_b/d, dy_b/d, min(d, GOAL_CLIP)/GOAL_CLIP]。训练（load_episode）与部署
+    （ros_ws/src/uav_kd_eval_tools/scripts/student_goal_traj_node.py）共用这一份，避免两边口径漂移。
+    接受标量或同形状数组；返回 ((..., 3) float32, d)。"""
+    d = np.maximum(np.asarray(dist, np.float32), 1e-3)
+    g = np.stack([np.asarray(dx_b, np.float32) / d, np.asarray(dy_b, np.float32) / d,
+                  np.minimum(d, GOAL_CLIP) / GOAL_CLIP], -1).astype(np.float32)
+    return g, d
+
+
 def read_manifest(processed):
     with open(Path(processed) / 'manifest.csv') as f:
         return list(csv.DictReader(f))
@@ -40,10 +50,9 @@ def load_episode(processed, m):
                                     (SIZE, SIZE), interpolation=cv2.INTER_LINEAR) for r in rows])
         np.save(cache, imgs)
     assert len(imgs) == len(rows), cache
-    d = np.array([max(float(r['goal_dist']), 1e-3) for r in rows], np.float32)
-    goal = np.stack([np.array([float(r['goal_dx_b']) for r in rows], np.float32) / d,
-                     np.array([float(r['goal_dy_b']) for r in rows], np.float32) / d,
-                     np.minimum(d, GOAL_CLIP) / GOAL_CLIP], 1)
+    goal, d = goal_feature(np.array([float(r['goal_dx_b']) for r in rows], np.float32),
+                           np.array([float(r['goal_dy_b']) for r in rows], np.float32),
+                           np.array([float(r['goal_dist']) for r in rows], np.float32))
     traj = np.array([[[float(r[f'd{a}{j}']) for a in 'xyz'] for j in range(K)] for r in rows], np.float32)
     keys = [(m['episode'], r['frame_id']) for r in rows]
     return imgs, goal, traj, d, keys

@@ -1,0 +1,8 @@
+##### ea_fp2_static r01 (try 1) 18:12:31
+========== 闭环 ea_fp2_static__r01 @ floorplan2_static policy=runs/r2_arms_9k/bc_s0 ==========
+reached=3
+##### ea_fp2_static r02 (try 1) 18:14:56
+========== 闭环 ea_fp2_static__r02 @ floorplan2_static policy=runs/r2_arms_9k/bc_s0 ==========
+reached=0
+##### ea_fp2_static r03 (try 1) 18:17:33
+========== 闭环 ea_fp2_static__r03 @ floorplan2_static policy=runs/r2_arms_9k/bc_s0 ==========

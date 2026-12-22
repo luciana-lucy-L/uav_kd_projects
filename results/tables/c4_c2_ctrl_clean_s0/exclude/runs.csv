@@ -1,0 +1,7 @@
+episode,role,sim_glitch,contact_glitch,task,world,policy,reached,n_goals,all_reached,path_m,optimal_m,efficiency,min_clear_m,collision,flight_wall_s,scored
+c2_corridor_short__r01,eval,0,,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/c3_ds1c/ctrl_s0,1,6,0,7.9,37.3,,0.14,1,109,1
+c2_corridor_short__r02.glitch1,eval,1,1,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/c3_ds1c/ctrl_s0,0,6,0,5.0,37.3,,0.1,1,117,0
+c2_corridor_short__r02,eval,0,,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/c3_ds1c/ctrl_s0,1,6,0,7.5,37.3,,0.3,0,95,1
+c2_corridor_short__r01,ref,0,,c2_corridor_short,corridor_static,teacher,4,6,0,27.2,37.2,,0.4,0,67,1
+c2_corridor_short__r02,ref,0,,c2_corridor_short,corridor_static,teacher,5,6,0,30.0,37.2,,0.4,0,53,1
+c2_corridor_short__r03,ref,0,,c2_corridor_short,corridor_static,teacher,4,6,0,27.9,37.3,,0.4,0,66,1

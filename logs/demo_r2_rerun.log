@@ -1,0 +1,19 @@
+##### re-record straight (try 1) 16:35:22
+========== 闭环 straight @ floorplan2_static policy=straight ==========
+reached=0
+-rw-rw-r-- 1 l l 63949574 Dec 16 16:38 /home/l/uav_kd_project/results/deployment/demo_r2/straight/demo.bag
+✓ straight ok
+→ results/videos/r2_arms/straight.mp4  (1615 frames, 161.7 s sim) 
+##### re-record ctrlkd (try 1) 16:39:06
+========== 闭环 ctrlkd @ floorplan2_static policy=runs/r2_arms_9k/ctrl_s0 ==========
+reached=2
+-rw-rw-r-- 1 l l 64574526 Dec 16 16:42 /home/l/uav_kd_project/results/deployment/demo_r2/ctrlkd/demo.bag
+✓ ctrlkd ok
+→ results/videos/r2_arms/ctrlkd.mp4  (1421 frames, 142.8 s sim) 
+##### re-record jointkd_trajhead (try 1) 16:42:30
+========== 闭环 jointkd_trajhead @ floorplan2_static policy=runs/r2_arms_9k/joint_s0_trajhead ==========
+reached=2
+-rw-rw-r-- 1 l l 52040959 Dec 16 16:44 /home/l/uav_kd_project/results/deployment/demo_r2/jointkd_trajhead/demo.bag
+✓ jointkd_trajhead ok
+→ results/videos/r2_arms/jointkd_trajhead.mp4  (974 frames, 97.1 s sim) 
+===== DEMO RERUN DONE Wed 16 Dec 2026 04:45:02 PM JST =====

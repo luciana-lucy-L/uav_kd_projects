@@ -107,6 +107,7 @@ def main():
     ap.add_argument('--lr', type=float, default=3e-4)
     ap.add_argument('--weight-decay', type=float, default=1e-4)
     ap.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu')
+    ap.add_argument('--exclude-file', default=None, help='每行一个 episode 名，从训练集中剔除（E-b′ 同族留出）')
     args = ap.parse_args()
 
     out = Path(args.runs_root) / args.exp / f'v{args.per_variant}_s{args.seed}'
@@ -116,6 +117,9 @@ def main():
     device = torch.device(args.device)
 
     tr_eps = train_subset(args.processed, args.per_variant, args.batches)
+    if args.exclude_file:
+        excl = set(Path(args.exclude_file).read_text().split())
+        tr_eps = [e for e in tr_eps if e not in excl]
     tr, va = Ds1Dataset(args.processed, tr_eps), Ds1Dataset(args.processed, val_episodes(args.processed, args.batches))
     cfg = dict(vars(args), train_episodes=tr_eps, n_train_frames=len(tr), n_val_frames=len(va),
                model='GoalTrajPolicy(MobileNetV2 ImageNet + goal MLP 64 → TrajectoryHead K=10)',

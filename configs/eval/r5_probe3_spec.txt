@@ -1,0 +1,2 @@
+probe_ea2_leg1|floorplan2_static|/home/l/catkin_ws/src/uav_simulator/worlds/floorplan2/floorplan2_static.world|7.2,-2.3|0.0,0.0,-0.309
+probe_c1_l12|corridor_static|/home/l/catkin_ws/src/uav_simulator/worlds/corridor/corridor_static.world|12.7,-0.6 25.2,-0.9|0.0,0.0,0.000

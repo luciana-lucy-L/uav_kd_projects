@@ -1,0 +1,452 @@
+##### probe_ea2_leg1 r01 (try 1) 16:34:59
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r5_rec/base_rand_s0 ==========
+reached=1
+##### probe_ea2_leg1 r02 (try 1) 16:36:06
+========== 闭环 probe_ea2_leg1__r02 @ floorplan2_static policy=runs/r5_rec/base_rand_s0 ==========
+reached=0
+##### probe_ea2_leg1 r03 (try 1) 16:37:20
+========== 闭环 probe_ea2_leg1__r03 @ floorplan2_static policy=runs/r5_rec/base_rand_s0 ==========
+reached=1
+##### probe_ea2_leg1 r04 (try 1) 16:38:48
+========== 闭环 probe_ea2_leg1__r04 @ floorplan2_static policy=runs/r5_rec/base_rand_s0 ==========
+reached=1
+##### probe_ea2_leg1 r05 (try 1) 16:40:01
+========== 闭环 probe_ea2_leg1__r05 @ floorplan2_static policy=runs/r5_rec/base_rand_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r5rec_base_rand_s0/probe_ea2_leg1__r05.glitch1，重跑
+##### probe_ea2_leg1 r05 (try 2) 16:41:00
+========== 闭环 probe_ea2_leg1__r05 @ floorplan2_static policy=runs/r5_rec/base_rand_s0 ==========
+reached=0
+##### probe_ea2_leg1 r06 (try 1) 16:42:13
+========== 闭环 probe_ea2_leg1__r06 @ floorplan2_static policy=runs/r5_rec/base_rand_s0 ==========
+reached=1
+##### probe_ea2_leg1 r07 (try 1) 16:43:15
+========== 闭环 probe_ea2_leg1__r07 @ floorplan2_static policy=runs/r5_rec/base_rand_s0 ==========
+reached=1
+##### probe_ea2_leg1 r08 (try 1) 16:44:20
+========== 闭环 probe_ea2_leg1__r08 @ floorplan2_static policy=runs/r5_rec/base_rand_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r5rec_base_rand_s0/probe_ea2_leg1__r08.glitch1，重跑
+##### probe_ea2_leg1 r08 (try 2) 16:45:43
+========== 闭环 probe_ea2_leg1__r08 @ floorplan2_static policy=runs/r5_rec/base_rand_s0 ==========
+reached=1
+===== eval batch r5rec_base_rand_s0 完成 16:46:58 =====
+##### probe_ea2_leg1 r01 (try 1) 16:46:58
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r5_rec/dep_rand_s0 ==========
+reached=1
+##### probe_ea2_leg1 r02 (try 1) 16:48:02
+========== 闭环 probe_ea2_leg1__r02 @ floorplan2_static policy=runs/r5_rec/dep_rand_s0 ==========
+reached=1
+##### probe_ea2_leg1 r03 (try 1) 16:49:07
+========== 闭环 probe_ea2_leg1__r03 @ floorplan2_static policy=runs/r5_rec/dep_rand_s0 ==========
+reached=1
+##### probe_ea2_leg1 r04 (try 1) 16:50:26
+========== 闭环 probe_ea2_leg1__r04 @ floorplan2_static policy=runs/r5_rec/dep_rand_s0 ==========
+reached=0
+##### probe_ea2_leg1 r05 (try 1) 16:51:38
+========== 闭环 probe_ea2_leg1__r05 @ floorplan2_static policy=runs/r5_rec/dep_rand_s0 ==========
+reached=0
+##### probe_ea2_leg1 r06 (try 1) 16:52:51
+========== 闭环 probe_ea2_leg1__r06 @ floorplan2_static policy=runs/r5_rec/dep_rand_s0 ==========
+reached=0
+##### probe_ea2_leg1 r07 (try 1) 16:54:15
+========== 闭环 probe_ea2_leg1__r07 @ floorplan2_static policy=runs/r5_rec/dep_rand_s0 ==========
+reached=1
+##### probe_ea2_leg1 r08 (try 1) 16:55:20
+========== 闭环 probe_ea2_leg1__r08 @ floorplan2_static policy=runs/r5_rec/dep_rand_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r5rec_dep_rand_s0/probe_ea2_leg1__r08.glitch1，重跑
+##### probe_ea2_leg1 r08 (try 2) 16:56:21
+========== 闭环 probe_ea2_leg1__r08 @ floorplan2_static policy=runs/r5_rec/dep_rand_s0 ==========
+reached=1
+===== eval batch r5rec_dep_rand_s0 完成 16:57:49 =====
+##### probe_ea2_leg1 r01 (try 1) 16:57:49
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r5_rec/dep_depth_s0 ==========
+reached=1
+##### probe_ea2_leg1 r02 (try 1) 16:58:53
+========== 闭环 probe_ea2_leg1__r02 @ floorplan2_static policy=runs/r5_rec/dep_depth_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r5rec_dep_depth_s0/probe_ea2_leg1__r02.glitch1，重跑
+##### probe_ea2_leg1 r02 (try 2) 16:59:52
+========== 闭环 probe_ea2_leg1__r02 @ floorplan2_static policy=runs/r5_rec/dep_depth_s0 ==========
+reached=1
+##### probe_ea2_leg1 r03 (try 1) 17:01:02
+========== 闭环 probe_ea2_leg1__r03 @ floorplan2_static policy=runs/r5_rec/dep_depth_s0 ==========
+reached=1
+##### probe_ea2_leg1 r04 (try 1) 17:02:05
+========== 闭环 probe_ea2_leg1__r04 @ floorplan2_static policy=runs/r5_rec/dep_depth_s0 ==========
+reached=0
+##### probe_ea2_leg1 r05 (try 1) 17:03:08
+========== 闭环 probe_ea2_leg1__r05 @ floorplan2_static policy=runs/r5_rec/dep_depth_s0 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r5rec_dep_depth_s0/probe_ea2_leg1__r05.glitch1，重跑
+##### probe_ea2_leg1 r05 (try 2) 17:04:31
+========== 闭环 probe_ea2_leg1__r05 @ floorplan2_static policy=runs/r5_rec/dep_depth_s0 ==========
+reached=1
+##### probe_ea2_leg1 r06 (try 1) 17:05:36
+========== 闭环 probe_ea2_leg1__r06 @ floorplan2_static policy=runs/r5_rec/dep_depth_s0 ==========
+reached=1
+##### probe_ea2_leg1 r07 (try 1) 17:06:39
+========== 闭环 probe_ea2_leg1__r07 @ floorplan2_static policy=runs/r5_rec/dep_depth_s0 ==========
+reached=1
+##### probe_ea2_leg1 r08 (try 1) 17:07:44
+========== 闭环 probe_ea2_leg1__r08 @ floorplan2_static policy=runs/r5_rec/dep_depth_s0 ==========
+reached=1
+===== eval batch r5rec_dep_depth_s0 完成 17:08:54 =====
+##### probe_ea2_leg1 r01 (try 1) 17:08:54
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r5_rec/base_rand_s1 ==========
+reached=0
+##### probe_ea2_leg1 r02 (try 1) 17:09:57
+========== 闭环 probe_ea2_leg1__r02 @ floorplan2_static policy=runs/r5_rec/base_rand_s1 ==========
+reached=0
+##### probe_ea2_leg1 r03 (try 1) 17:11:10
+========== 闭环 probe_ea2_leg1__r03 @ floorplan2_static policy=runs/r5_rec/base_rand_s1 ==========
+reached=0
+##### probe_ea2_leg1 r04 (try 1) 17:12:22
+========== 闭环 probe_ea2_leg1__r04 @ floorplan2_static policy=runs/r5_rec/base_rand_s1 ==========
+reached=0
+##### probe_ea2_leg1 r05 (try 1) 17:13:34
+========== 闭环 probe_ea2_leg1__r05 @ floorplan2_static policy=runs/r5_rec/base_rand_s1 ==========
+reached=1
+##### probe_ea2_leg1 r06 (try 1) 17:14:53
+========== 闭环 probe_ea2_leg1__r06 @ floorplan2_static policy=runs/r5_rec/base_rand_s1 ==========
+reached=0
+##### probe_ea2_leg1 r07 (try 1) 17:16:05
+========== 闭环 probe_ea2_leg1__r07 @ floorplan2_static policy=runs/r5_rec/base_rand_s1 ==========
+reached=1
+##### probe_ea2_leg1 r08 (try 1) 17:17:10
+========== 闭环 probe_ea2_leg1__r08 @ floorplan2_static policy=runs/r5_rec/base_rand_s1 ==========
+reached=1
+===== eval batch r5rec_base_rand_s1 完成 17:18:14 =====
+##### probe_ea2_leg1 r01 (try 1) 17:18:14
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r5_rec/dep_rand_s1 ==========
+reached=1
+##### probe_ea2_leg1 r02 (try 1) 17:19:27
+========== 闭环 probe_ea2_leg1__r02 @ floorplan2_static policy=runs/r5_rec/dep_rand_s1 ==========
+reached=1
+##### probe_ea2_leg1 r03 (try 1) 17:20:29
+========== 闭环 probe_ea2_leg1__r03 @ floorplan2_static policy=runs/r5_rec/dep_rand_s1 ==========
+reached=1
+##### probe_ea2_leg1 r04 (try 1) 17:21:32
+========== 闭环 probe_ea2_leg1__r04 @ floorplan2_static policy=runs/r5_rec/dep_rand_s1 ==========
+reached=0
+##### probe_ea2_leg1 r05 (try 1) 17:22:46
+========== 闭环 probe_ea2_leg1__r05 @ floorplan2_static policy=runs/r5_rec/dep_rand_s1 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r5rec_dep_rand_s1/probe_ea2_leg1__r05.glitch1，重跑
+##### probe_ea2_leg1 r05 (try 2) 17:23:49
+========== 闭环 probe_ea2_leg1__r05 @ floorplan2_static policy=runs/r5_rec/dep_rand_s1 ==========
+reached=1
+##### probe_ea2_leg1 r06 (try 1) 17:24:52
+========== 闭环 probe_ea2_leg1__r06 @ floorplan2_static policy=runs/r5_rec/dep_rand_s1 ==========
+reached=1
+##### probe_ea2_leg1 r07 (try 1) 17:25:55
+========== 闭环 probe_ea2_leg1__r07 @ floorplan2_static policy=runs/r5_rec/dep_rand_s1 ==========
+reached=1
+##### probe_ea2_leg1 r08 (try 1) 17:27:09
+========== 闭环 probe_ea2_leg1__r08 @ floorplan2_static policy=runs/r5_rec/dep_rand_s1 ==========
+reached=0
+===== eval batch r5rec_dep_rand_s1 完成 17:28:21 =====
+##### probe_ea2_leg1 r01 (try 1) 17:28:21
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r5_rec/dep_depth_s1 ==========
+reached=1
+##### probe_ea2_leg1 r02 (try 1) 17:29:24
+========== 闭环 probe_ea2_leg1__r02 @ floorplan2_static policy=runs/r5_rec/dep_depth_s1 ==========
+reached=1
+##### probe_ea2_leg1 r03 (try 1) 17:30:28
+========== 闭环 probe_ea2_leg1__r03 @ floorplan2_static policy=runs/r5_rec/dep_depth_s1 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r5rec_dep_depth_s1/probe_ea2_leg1__r03.glitch1，重跑
+##### probe_ea2_leg1 r03 (try 2) 17:31:43
+========== 闭环 probe_ea2_leg1__r03 @ floorplan2_static policy=runs/r5_rec/dep_depth_s1 ==========
+reached=1
+##### probe_ea2_leg1 r04 (try 1) 17:32:48
+========== 闭环 probe_ea2_leg1__r04 @ floorplan2_static policy=runs/r5_rec/dep_depth_s1 ==========
+reached=1
+##### probe_ea2_leg1 r05 (try 1) 17:33:52
+========== 闭环 probe_ea2_leg1__r05 @ floorplan2_static policy=runs/r5_rec/dep_depth_s1 ==========
+reached=1
+##### probe_ea2_leg1 r06 (try 1) 17:34:55
+========== 闭环 probe_ea2_leg1__r06 @ floorplan2_static policy=runs/r5_rec/dep_depth_s1 ==========
+reached=1
+##### probe_ea2_leg1 r07 (try 1) 17:35:59
+========== 闭环 probe_ea2_leg1__r07 @ floorplan2_static policy=runs/r5_rec/dep_depth_s1 ==========
+reached=1
+##### probe_ea2_leg1 r08 (try 1) 17:37:02
+========== 闭环 probe_ea2_leg1__r08 @ floorplan2_static policy=runs/r5_rec/dep_depth_s1 ==========
+reached=1
+===== eval batch r5rec_dep_depth_s1 完成 17:38:04 =====
+##### probe_ea2_leg1 r01 (try 1) 17:38:04
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r5_rec/base_rand_s2 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r5rec_base_rand_s2/probe_ea2_leg1__r01.glitch1，重跑
+##### probe_ea2_leg1 r01 (try 2) 17:39:17
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r5_rec/base_rand_s2 ==========
+reached=1
+##### probe_ea2_leg1 r02 (try 1) 17:40:20
+========== 闭环 probe_ea2_leg1__r02 @ floorplan2_static policy=runs/r5_rec/base_rand_s2 ==========
+reached=1
+##### probe_ea2_leg1 r03 (try 1) 17:41:23
+========== 闭环 probe_ea2_leg1__r03 @ floorplan2_static policy=runs/r5_rec/base_rand_s2 ==========
+reached=0
+##### probe_ea2_leg1 r04 (try 1) 17:42:36
+========== 闭环 probe_ea2_leg1__r04 @ floorplan2_static policy=runs/r5_rec/base_rand_s2 ==========
+reached=1
+##### probe_ea2_leg1 r05 (try 1) 17:44:04
+========== 闭环 probe_ea2_leg1__r05 @ floorplan2_static policy=runs/r5_rec/base_rand_s2 ==========
+reached=1
+##### probe_ea2_leg1 r06 (try 1) 17:45:07
+========== 闭环 probe_ea2_leg1__r06 @ floorplan2_static policy=runs/r5_rec/base_rand_s2 ==========
+reached=0
+##### probe_ea2_leg1 r07 (try 1) 17:46:20
+========== 闭环 probe_ea2_leg1__r07 @ floorplan2_static policy=runs/r5_rec/base_rand_s2 ==========
+reached=0
+##### probe_ea2_leg1 r08 (try 1) 17:47:33
+========== 闭环 probe_ea2_leg1__r08 @ floorplan2_static policy=runs/r5_rec/base_rand_s2 ==========
+reached=1
+===== eval batch r5rec_base_rand_s2 完成 17:49:01 =====
+##### probe_ea2_leg1 r01 (try 1) 17:49:01
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r5_rec/dep_rand_s2 ==========
+reached=1
+##### probe_ea2_leg1 r02 (try 1) 17:50:05
+========== 闭环 probe_ea2_leg1__r02 @ floorplan2_static policy=runs/r5_rec/dep_rand_s2 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r5rec_dep_rand_s2/probe_ea2_leg1__r02.glitch1，重跑
+##### probe_ea2_leg1 r02 (try 2) 17:51:04
+========== 闭环 probe_ea2_leg1__r02 @ floorplan2_static policy=runs/r5_rec/dep_rand_s2 ==========
+reached=0
+##### probe_ea2_leg1 r03 (try 1) 17:52:17
+========== 闭环 probe_ea2_leg1__r03 @ floorplan2_static policy=runs/r5_rec/dep_rand_s2 ==========
+reached=0
+##### probe_ea2_leg1 r04 (try 1) 17:53:29
+========== 闭环 probe_ea2_leg1__r04 @ floorplan2_static policy=runs/r5_rec/dep_rand_s2 ==========
+reached=1
+##### probe_ea2_leg1 r05 (try 1) 17:54:34
+========== 闭环 probe_ea2_leg1__r05 @ floorplan2_static policy=runs/r5_rec/dep_rand_s2 ==========
+reached=0
+##### probe_ea2_leg1 r06 (try 1) 17:55:47
+========== 闭环 probe_ea2_leg1__r06 @ floorplan2_static policy=runs/r5_rec/dep_rand_s2 ==========
+reached=1
+##### probe_ea2_leg1 r07 (try 1) 17:56:51
+========== 闭环 probe_ea2_leg1__r07 @ floorplan2_static policy=runs/r5_rec/dep_rand_s2 ==========
+reached=1
+##### probe_ea2_leg1 r08 (try 1) 17:57:56
+========== 闭环 probe_ea2_leg1__r08 @ floorplan2_static policy=runs/r5_rec/dep_rand_s2 ==========
+reached=1
+===== eval batch r5rec_dep_rand_s2 完成 17:59:00 =====
+##### probe_ea2_leg1 r01 (try 1) 17:59:00
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r5_rec/dep_depth_s2 ==========
+reached=1
+##### probe_ea2_leg1 r02 (try 1) 18:00:03
+========== 闭环 probe_ea2_leg1__r02 @ floorplan2_static policy=runs/r5_rec/dep_depth_s2 ==========
+reached=1
+##### probe_ea2_leg1 r03 (try 1) 18:01:07
+========== 闭环 probe_ea2_leg1__r03 @ floorplan2_static policy=runs/r5_rec/dep_depth_s2 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r5rec_dep_depth_s2/probe_ea2_leg1__r03.glitch1，重跑
+##### probe_ea2_leg1 r03 (try 2) 18:02:11
+========== 闭环 probe_ea2_leg1__r03 @ floorplan2_static policy=runs/r5_rec/dep_depth_s2 ==========
+reached=1
+##### probe_ea2_leg1 r04 (try 1) 18:03:14
+========== 闭环 probe_ea2_leg1__r04 @ floorplan2_static policy=runs/r5_rec/dep_depth_s2 ==========
+reached=1
+##### probe_ea2_leg1 r05 (try 1) 18:04:19
+========== 闭环 probe_ea2_leg1__r05 @ floorplan2_static policy=runs/r5_rec/dep_depth_s2 ==========
+reached=1
+##### probe_ea2_leg1 r06 (try 1) 18:05:23
+========== 闭环 probe_ea2_leg1__r06 @ floorplan2_static policy=runs/r5_rec/dep_depth_s2 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r5rec_dep_depth_s2/probe_ea2_leg1__r06.glitch1，重跑
+##### probe_ea2_leg1 r06 (try 2) 18:06:27
+========== 闭环 probe_ea2_leg1__r06 @ floorplan2_static policy=runs/r5_rec/dep_depth_s2 ==========
+reached=1
+##### probe_ea2_leg1 r07 (try 1) 18:07:31
+========== 闭环 probe_ea2_leg1__r07 @ floorplan2_static policy=runs/r5_rec/dep_depth_s2 ==========
+reached=1
+##### probe_ea2_leg1 r08 (try 1) 18:08:36
+========== 闭环 probe_ea2_leg1__r08 @ floorplan2_static policy=runs/r5_rec/dep_depth_s2 ==========
+reached=1
+===== eval batch r5rec_dep_depth_s2 完成 18:09:39 =====
+##### probe_ea2_leg1 r01 (try 1) 18:09:39
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r5_rec/base_rand_s3 ==========
+reached=1
+##### probe_ea2_leg1 r02 (try 1) 18:10:43
+========== 闭环 probe_ea2_leg1__r02 @ floorplan2_static policy=runs/r5_rec/base_rand_s3 ==========
+reached=0
+##### probe_ea2_leg1 r03 (try 1) 18:11:56
+========== 闭环 probe_ea2_leg1__r03 @ floorplan2_static policy=runs/r5_rec/base_rand_s3 ==========
+reached=1
+##### probe_ea2_leg1 r04 (try 1) 18:12:59
+========== 闭环 probe_ea2_leg1__r04 @ floorplan2_static policy=runs/r5_rec/base_rand_s3 ==========
+reached=1
+##### probe_ea2_leg1 r05 (try 1) 18:14:03
+========== 闭环 probe_ea2_leg1__r05 @ floorplan2_static policy=runs/r5_rec/base_rand_s3 ==========
+reached=0
+##### probe_ea2_leg1 r06 (try 1) 18:15:32
+========== 闭环 probe_ea2_leg1__r06 @ floorplan2_static policy=runs/r5_rec/base_rand_s3 ==========
+reached=1
+##### probe_ea2_leg1 r07 (try 1) 18:16:36
+========== 闭环 probe_ea2_leg1__r07 @ floorplan2_static policy=runs/r5_rec/base_rand_s3 ==========
+reached=0
+##### probe_ea2_leg1 r08 (try 1) 18:17:49
+========== 闭环 probe_ea2_leg1__r08 @ floorplan2_static policy=runs/r5_rec/base_rand_s3 ==========
+reached=1
+===== eval batch r5rec_base_rand_s3 完成 18:18:52 =====
+##### probe_ea2_leg1 r01 (try 1) 18:18:52
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r5_rec/dep_rand_s3 ==========
+reached=1
+##### probe_ea2_leg1 r02 (try 1) 18:19:56
+========== 闭环 probe_ea2_leg1__r02 @ floorplan2_static policy=runs/r5_rec/dep_rand_s3 ==========
+reached=1
+##### probe_ea2_leg1 r03 (try 1) 18:20:53
+========== 闭环 probe_ea2_leg1__r03 @ floorplan2_static policy=runs/r5_rec/dep_rand_s3 ==========
+reached=1
+##### probe_ea2_leg1 r04 (try 1) 18:21:57
+========== 闭环 probe_ea2_leg1__r04 @ floorplan2_static policy=runs/r5_rec/dep_rand_s3 ==========
+reached=1
+##### probe_ea2_leg1 r05 (try 1) 18:23:00
+========== 闭环 probe_ea2_leg1__r05 @ floorplan2_static policy=runs/r5_rec/dep_rand_s3 ==========
+reached=1
+##### probe_ea2_leg1 r06 (try 1) 18:23:58
+========== 闭环 probe_ea2_leg1__r06 @ floorplan2_static policy=runs/r5_rec/dep_rand_s3 ==========
+reached=1
+##### probe_ea2_leg1 r07 (try 1) 18:25:12
+========== 闭环 probe_ea2_leg1__r07 @ floorplan2_static policy=runs/r5_rec/dep_rand_s3 ==========
+reached=1
+##### probe_ea2_leg1 r08 (try 1) 18:26:15
+========== 闭环 probe_ea2_leg1__r08 @ floorplan2_static policy=runs/r5_rec/dep_rand_s3 ==========
+reached=1
+===== eval batch r5rec_dep_rand_s3 完成 18:27:11 =====
+##### probe_ea2_leg1 r01 (try 1) 18:27:11
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r5_rec/dep_depth_s3 ==========
+reached=1
+##### probe_ea2_leg1 r02 (try 1) 18:28:14
+========== 闭环 probe_ea2_leg1__r02 @ floorplan2_static policy=runs/r5_rec/dep_depth_s3 ==========
+reached=1
+##### probe_ea2_leg1 r03 (try 1) 18:29:18
+========== 闭环 probe_ea2_leg1__r03 @ floorplan2_static policy=runs/r5_rec/dep_depth_s3 ==========
+reached=1
+##### probe_ea2_leg1 r04 (try 1) 18:30:22
+========== 闭环 probe_ea2_leg1__r04 @ floorplan2_static policy=runs/r5_rec/dep_depth_s3 ==========
+reached=1
+##### probe_ea2_leg1 r05 (try 1) 18:31:25
+========== 闭环 probe_ea2_leg1__r05 @ floorplan2_static policy=runs/r5_rec/dep_depth_s3 ==========
+reached=1
+##### probe_ea2_leg1 r06 (try 1) 18:32:25
+========== 闭环 probe_ea2_leg1__r06 @ floorplan2_static policy=runs/r5_rec/dep_depth_s3 ==========
+reached=1
+##### probe_ea2_leg1 r07 (try 1) 18:33:30
+========== 闭环 probe_ea2_leg1__r07 @ floorplan2_static policy=runs/r5_rec/dep_depth_s3 ==========
+reached=1
+##### probe_ea2_leg1 r08 (try 1) 18:34:34
+========== 闭环 probe_ea2_leg1__r08 @ floorplan2_static policy=runs/r5_rec/dep_depth_s3 ==========
+reached=1
+===== eval batch r5rec_dep_depth_s3 完成 18:35:41 =====
+##### probe_ea2_leg1 r01 (try 1) 18:35:41
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r5_rec/base_rand_s4 ==========
+reached=0
+##### probe_ea2_leg1 r02 (try 1) 18:36:53
+========== 闭环 probe_ea2_leg1__r02 @ floorplan2_static policy=runs/r5_rec/base_rand_s4 ==========
+reached=0
+##### probe_ea2_leg1 r03 (try 1) 18:38:05
+========== 闭环 probe_ea2_leg1__r03 @ floorplan2_static policy=runs/r5_rec/base_rand_s4 ==========
+reached=1
+##### probe_ea2_leg1 r04 (try 1) 18:39:20
+========== 闭环 probe_ea2_leg1__r04 @ floorplan2_static policy=runs/r5_rec/base_rand_s4 ==========
+reached=1
+##### probe_ea2_leg1 r05 (try 1) 18:40:34
+========== 闭环 probe_ea2_leg1__r05 @ floorplan2_static policy=runs/r5_rec/base_rand_s4 ==========
+reached=1
+##### probe_ea2_leg1 r06 (try 1) 18:41:38
+========== 闭环 probe_ea2_leg1__r06 @ floorplan2_static policy=runs/r5_rec/base_rand_s4 ==========
+reached=0
+##### probe_ea2_leg1 r07 (try 1) 18:42:51
+========== 闭环 probe_ea2_leg1__r07 @ floorplan2_static policy=runs/r5_rec/base_rand_s4 ==========
+reached=1
+##### probe_ea2_leg1 r08 (try 1) 18:44:13
+========== 闭环 probe_ea2_leg1__r08 @ floorplan2_static policy=runs/r5_rec/base_rand_s4 ==========
+reached=0
+===== eval batch r5rec_base_rand_s4 完成 18:45:25 =====
+##### probe_ea2_leg1 r01 (try 1) 18:45:25
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r5_rec/dep_rand_s4 ==========
+reached=0
+##### probe_ea2_leg1 r02 (try 1) 18:46:37
+========== 闭环 probe_ea2_leg1__r02 @ floorplan2_static policy=runs/r5_rec/dep_rand_s4 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r5rec_dep_rand_s4/probe_ea2_leg1__r02.glitch1，重跑
+##### probe_ea2_leg1 r02 (try 2) 18:47:50
+========== 闭环 probe_ea2_leg1__r02 @ floorplan2_static policy=runs/r5_rec/dep_rand_s4 ==========
+reached=0
+##### probe_ea2_leg1 r03 (try 1) 18:49:03
+========== 闭环 probe_ea2_leg1__r03 @ floorplan2_static policy=runs/r5_rec/dep_rand_s4 ==========
+reached=1
+##### probe_ea2_leg1 r04 (try 1) 18:50:07
+========== 闭环 probe_ea2_leg1__r04 @ floorplan2_static policy=runs/r5_rec/dep_rand_s4 ==========
+reached=1
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r5rec_dep_rand_s4/probe_ea2_leg1__r04.glitch1，重跑
+##### probe_ea2_leg1 r04 (try 2) 18:51:11
+========== 闭环 probe_ea2_leg1__r04 @ floorplan2_static policy=runs/r5_rec/dep_rand_s4 ==========
+reached=1
+##### probe_ea2_leg1 r05 (try 1) 18:52:14
+========== 闭环 probe_ea2_leg1__r05 @ floorplan2_static policy=runs/r5_rec/dep_rand_s4 ==========
+reached=1
+##### probe_ea2_leg1 r06 (try 1) 18:53:18
+========== 闭环 probe_ea2_leg1__r06 @ floorplan2_static policy=runs/r5_rec/dep_rand_s4 ==========
+reached=1
+##### probe_ea2_leg1 r07 (try 1) 18:54:22
+========== 闭环 probe_ea2_leg1__r07 @ floorplan2_static policy=runs/r5_rec/dep_rand_s4 ==========
+reached=1
+##### probe_ea2_leg1 r08 (try 1) 18:55:25
+========== 闭环 probe_ea2_leg1__r08 @ floorplan2_static policy=runs/r5_rec/dep_rand_s4 ==========
+reached=1
+===== eval batch r5rec_dep_rand_s4 完成 18:56:29 =====
+##### probe_ea2_leg1 r01 (try 1) 18:56:29
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r5_rec/dep_depth_s4 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r5rec_dep_depth_s4/probe_ea2_leg1__r01.glitch1，重跑
+##### probe_ea2_leg1 r01 (try 2) 18:57:27
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r5_rec/dep_depth_s4 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r5rec_dep_depth_s4/probe_ea2_leg1__r01.glitch2，重跑
+##### probe_ea2_leg1 r01 (try 3) 18:58:44
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r5_rec/dep_depth_s4 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r5rec_dep_depth_s4/probe_ea2_leg1__r01.glitch3，重跑
+##### probe_ea2_leg1 r02 (try 1) 19:00:01
+========== 闭环 probe_ea2_leg1__r02 @ floorplan2_static policy=runs/r5_rec/dep_depth_s4 ==========
+reached=1
+##### probe_ea2_leg1 r03 (try 1) 19:01:05
+========== 闭环 probe_ea2_leg1__r03 @ floorplan2_static policy=runs/r5_rec/dep_depth_s4 ==========
+reached=1
+##### probe_ea2_leg1 r04 (try 1) 19:02:09
+========== 闭环 probe_ea2_leg1__r04 @ floorplan2_static policy=runs/r5_rec/dep_depth_s4 ==========
+reached=1
+##### probe_ea2_leg1 r05 (try 1) 19:03:13
+========== 闭环 probe_ea2_leg1__r05 @ floorplan2_static policy=runs/r5_rec/dep_depth_s4 ==========
+reached=1
+##### probe_ea2_leg1 r06 (try 1) 19:04:16
+========== 闭环 probe_ea2_leg1__r06 @ floorplan2_static policy=runs/r5_rec/dep_depth_s4 ==========
+reached=1
+##### probe_ea2_leg1 r07 (try 1) 19:05:26
+========== 闭环 probe_ea2_leg1__r07 @ floorplan2_static policy=runs/r5_rec/dep_depth_s4 ==========
+reached=1
+##### probe_ea2_leg1 r08 (try 1) 19:06:31
+========== 闭环 probe_ea2_leg1__r08 @ floorplan2_static policy=runs/r5_rec/dep_depth_s4 ==========
+reached=1
+===== eval batch r5rec_dep_depth_s4 完成 19:07:34 =====
+r5rec_base_rand_s0 {'probe_ea2_leg1': '6/8'} total 6/8
+r5rec_base_rand_s1 {'probe_ea2_leg1': '3/8'} total 3/8
+r5rec_base_rand_s2 {'probe_ea2_leg1': '5/8'} total 5/8
+r5rec_base_rand_s3 {'probe_ea2_leg1': '5/8'} total 5/8
+r5rec_base_rand_s4 {'probe_ea2_leg1': '4/8'} total 4/8
+r5rec_dep_rand_s0 {'probe_ea2_leg1': '5/8'} total 5/8
+r5rec_dep_rand_s1 {'probe_ea2_leg1': '6/8'} total 6/8
+r5rec_dep_rand_s2 {'probe_ea2_leg1': '5/8'} total 5/8
+r5rec_dep_rand_s3 {'probe_ea2_leg1': '8/8'} total 8/8
+r5rec_dep_rand_s4 {'probe_ea2_leg1': '6/8'} total 6/8
+r5rec_dep_depth_s0 {'probe_ea2_leg1': '7/8'} total 7/8
+r5rec_dep_depth_s1 {'probe_ea2_leg1': '8/8'} total 8/8
+r5rec_dep_depth_s2 {'probe_ea2_leg1': '8/8'} total 8/8
+r5rec_dep_depth_s3 {'probe_ea2_leg1': '8/8'} total 8/8
+r5rec_dep_depth_s4 {'probe_ea2_leg1': '7/7'} total 7/7
+===== R5REC ALL DONE Mon 21 Dec 2026 07:07:34 PM JST =====

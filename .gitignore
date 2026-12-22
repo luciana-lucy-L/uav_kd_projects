@@ -50,3 +50,6 @@ build/
 # ── OS ────────────────────────────────────────────────────────────────────
 .DS_Store
 Thumbs.db
+
+# ── Raw closed-loop flight logs (2 GB, never tracked; summaries live in results/tables) ──
+results/deployment/

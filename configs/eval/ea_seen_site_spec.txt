@@ -1,0 +1,1 @@
+ea_fp2_static|floorplan2_static|/home/l/catkin_ws/src/uav_simulator/worlds/floorplan2/floorplan2_static.world|-3.8,6.2 3.3,7.7 6.1,2.9 -0.0,6.1 -4.9,0.5 -2.0,-4.9

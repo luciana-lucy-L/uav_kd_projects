@@ -1,0 +1,8 @@
+rule=contact_fail
+  teacher  leg_SR=0.917  g1_corridor_dyn9: n_ep=5 SR=26/30  g1_corridor_static: n_ep=5 SR=29/30
+  null     leg_SR=0.167  g1_corridor_dyn9: n_ep=3 SR=0/18  g1_corridor_static: n_ep=3 SR=6/18
+  student  leg_SR=0.125  g1_corridor_dyn9: n_ep=6 SR=4/36  g1_corridor_static: n_ep=6 SR=5/36
+  (a) null 0.167 ≤ teacher−0.30 = 0.617: True
+  (b) student−null = -0.042 (95% CI -0.111..+0.028, one-sided p=0.9174) ≥0.20 & p<0.05: False
+  (c) student 0.125 ≥ 0.5×teacher = 0.458: False
+  VERDICT: FAIL

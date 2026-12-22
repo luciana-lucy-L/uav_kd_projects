@@ -1,0 +1,10 @@
+episode,role,sim_glitch,contact_glitch,task,world,policy,reached,n_goals,all_reached,path_m,optimal_m,efficiency,min_clear_m,collision,flight_wall_s,scored
+c2_corridor_short__r01.glitch1,eval,1,1,c2_corridor_short,corridor_static,straight,3,6,0,19.2,37.3,,0.28,0,85,0
+c2_corridor_short__r01.glitch2,eval,1,1,c2_corridor_short,corridor_static,straight,3,6,0,19.2,37.3,,0.28,0,85,0
+c2_corridor_short__r01,eval,0,,c2_corridor_short,corridor_static,straight,3,6,0,19.2,37.3,,0.28,0,82,1
+c2_corridor_short__r02,eval,0,,c2_corridor_short,corridor_static,straight,3,6,0,19.2,37.3,,0.28,0,85,1
+c2_corridor_short__r03.glitch1,eval,1,1,c2_corridor_short,corridor_static,straight,3,6,0,19.2,37.3,,0.28,0,93,0
+c2_corridor_short__r03,eval,0,,c2_corridor_short,corridor_static,straight,3,6,0,19.1,37.3,,0.28,0,88,1
+c2_corridor_short__r01,ref,0,,c2_corridor_short,corridor_static,teacher,4,6,0,27.2,37.2,,0.4,0,67,1
+c2_corridor_short__r02,ref,0,,c2_corridor_short,corridor_static,teacher,5,6,0,30.0,37.2,,0.4,0,53,1
+c2_corridor_short__r03,ref,0,,c2_corridor_short,corridor_static,teacher,4,6,0,27.9,37.3,,0.4,0,66,1

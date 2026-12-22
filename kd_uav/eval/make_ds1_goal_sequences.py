@@ -52,6 +52,13 @@ PLAN_BATCH2 = [
     ('test', 'corridor-static', 'corridor/corridor_static.world', 3, 0, 4),
     ('test', 'corridor-dyn9', 'corridor/corridor_dynamic_9.world', 5, 0, 6),
 ]
+# 第三批（R4-C3，2026-12-19 用户：增加走廊地图）：走廊两变体各 12 条 train。目标离两套走廊测试任务（G1 冻结 + C2 短腿）的目标 ≥ EXCL_SEP（E-a′ 同一「新任务」规则）。
+PLAN_BATCH3 = [
+    ('train', 'corridor-static', 'corridor/corridor_static.world', 12, 300, 1),
+    ('train', 'corridor-dyn9', 'corridor/corridor_dynamic_9.world', 12, 400, 1),
+]
+EXCL_TASKS, EXCL_SEP = ('configs/eval/corridor_test_tasks.yaml', 'configs/eval/c2_corridor_short_tasks.yaml'), 0.5
+EXCL = []
 CORRIDOR_TASKS = Path('configs/eval/corridor_test_tasks.yaml')
 CORRIDOR_SHA = '9331e31e4bbca0e3cda06370e463189dee2f4fd4e383b13e36824f3443a16c69'
 GRID, PER_CELL, MIN_SEP = 4, 3, 2.0
@@ -74,6 +81,7 @@ def checked_window(tm, full, offset):
         g = tuple(round(v, 1) for v in full[(offset + k) % len(full)])
         L, _ = tm.route(cur, g)
         if not (tm.clearance(*g) >= CLEAR and L == L and L <= MAX_ROUTE
+                and all(math.dist(g, e) >= EXCL_SEP for e in EXCL)
                 and (FIRST_LOS is None or goals or line_clearance(tm, cur, g) >= FIRST_LOS)):
             dropped += 1
             continue
@@ -88,7 +96,7 @@ def main():
     ap.add_argument('--spec', default='configs/data/ds1_batch1_spec.txt')
     ap.add_argument('--detail', default='configs/data/ds1_batch1.yaml')
     ap.add_argument('--first-los', type=float, default=None, help='batch1b 起用 0.5')
-    ap.add_argument('--batch', type=int, default=1, choices=[1, 2])
+    ap.add_argument('--batch', type=int, default=1, choices=[1, 2, 3])
     args = ap.parse_args()
     global FIRST_LOS
     FIRST_LOS = args.first_los
@@ -98,7 +106,9 @@ def main():
     frozen = yaml.safe_load(CORRIDOR_TASKS.read_text())['goals_arg']
 
     lines, detail = [], []
-    for split, fam, rel, n, s0, r0 in (PLAN_BATCH2 if args.batch == 2 else PLAN):
+    if args.batch == 3:
+        EXCL.extend(tuple(g) for f in EXCL_TASKS for g in yaml.safe_load(Path(f).read_text())['goals'])
+    for split, fam, rel, n, s0, r0 in {1: PLAN, 2: PLAN_BATCH2, 3: PLAN_BATCH3}[args.batch]:
         wpath = WORLD_ROOT / rel
         tm = TruthMap(wpath)
         for r in range(r0, r0 + n):
@@ -111,7 +121,7 @@ def main():
                                               per_cell=PER_CELL, min_sep=MIN_SEP, seed=s0 + r)
                 offset = (WIN_STEP * (r - 1)) % len(full)
                 goals, legs, dropped = checked_window(tm, full, offset)
-                assert len(goals) >= 10, f'{ep}: only {len(goals)} reachable goals'
+                assert len(goals) >= (6 if args.batch == 3 else 10), f'{ep}: only {len(goals)} reachable goals'  # 走廊窄，候选点只有 ~16 个
                 gs = ' '.join(f'{x},{y}' for x, y in goals)
                 d = dict(episode=ep, seed=s0 + r, offset=offset, n_goals=len(goals), dropped=dropped,
                          route_m=legs, total_route_m=round(sum(legs), 1), goals_arg=gs)
