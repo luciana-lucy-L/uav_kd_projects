@@ -1,7 +1,7 @@
 # 文档索引与维护规则
 
 > 本文件是所有文档的地图。**新增文档必须先在这里登记。**
-> 最后更新：2026-09-07（v2 文档体系建立；按段位拆分为文件夹）
+> 最后更新：2026-12-22（登记论文草稿 `60_outputs/thesis_draft/`；项目进度见 `00_ONBOARDING.md` §3）
 
 ---
 
@@ -89,6 +89,7 @@ docs/
 
 | 文件 | 内容 | 何时更新 |
 |---|---|---|
+| `60_outputs/thesis_draft/` | 论文结果章草稿：`ch_knowledge_level_results.md` / `ch_compression_results.md` / `ch_robustness_results.md` | 结论改判后 |
 | `60_outputs/W0组会/` | W0 组会用的 5 张框架图生成说明书（喂给生成式 AI 用）：`总览图.md` / `实验臂对照.md` / `学生架构.md` / `实验设计.md` / `诊断逻辑.md` | 架构或计划变更后 |
 
 ### 项目根目录

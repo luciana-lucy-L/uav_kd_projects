@@ -9,11 +9,11 @@
 
 | 项 | 值 |
 |---|---|
-| 阶段 | **R1 末尾 —— ds1 两批采集完成**（train 14 495 / val 2 484 / 走廊 test 4 386 帧）；离线 L3、C3、Omni-View IL 全量（时序对 ω 有收益，T5 r 0.738 vs T1 0.610；E2 排除图像量解释）完成；LC-full 的 FLAT 被 E1 作废（3000 步欠训练）；**闭环评测工具建成、冒烟通过**（最后进展 2026-12-02）。⚠️ 比原计划晚约 6 周，按 `docs/30_plan/31_schedule.md`「2026-12-02 重排」执行 |
-| 诊断结论 | **根因 = 输入信息不完备**：前视图像不含决定转向的信息（目标点不可见），`图像 → yaw_rate` 是一对多映射，MSE 必然抹平转向。T1/T4/T7/T8/T9 见 `docs/40_experiments/41_diagnostics.md` §3 |
-| ⚠️ 基线被重写 | v002 的 val 有 13.6% 视觉泄露，**历史指标被抬高 ~2.3 倍**。唯一可信口径是 T-far（泄露 0.00%）：BC 幅值比 0.198、r 0.073、R² −0.402 ⇒ v1 "不具备可迁移的转向能力" |
-| 采集范围 | ⛔ **旧 v002 走廊数据全部弃用**（不删除，见 §3）。2026-12-19 起按用户指示新采走廊训练数据（13 条，`data/processed/ds1c`，R4-C1，12-20 用户认可）；v2 改为 **6 个非走廊地图族 + 五个知识层全录**。计划见 `docs/20_architecture/21_data_spec.md` §5 |
-| 下一个动作 | **2026-12-20：代为决策 R2-D0…D32、R3-D1…D17、R4-C1…C3 已由用户「全部认可」**。全项目实验报告网页 https://claude.ai/artifact/Mc5BUWxiWtXrKQui7cf5j6 （源 `results/figures/report_site/`）。12-19 夜两项任务完成：(1) 第二个任务复现「无法判读」，CtrlKD 模糊不退化 ⇒ 鲁棒性臂级结论撤回；走廊 C4 上 TrajKD 模糊 −0.55，三任务臂间排序翻转（R4-C3），鲁棒性章 v3 改为方法学发现。(2) 走廊：零样本三臂全失败；加 13 条走廊 episode 后 TrajKD 短腿走廊达教师水平 0.722，长腿仍 0.333，CtrlKD 不变。记录见 `30_plan.md` R4-C 节与 R3-D16 块。走廊训练模型 `runs/c3_ds1c`，数据 `data/processed/ds1c`。进展报告 https://claude.ai/artifact/GWFJKnJ1auFvaJSxPZoRui 。⚠️ 评测时不要并行训练 |
+| 阶段 | **R1–R4 完成，R5 进行中（2026-12-22）**。R2 四臂（G2 部分有差异：多步监督 > BC，L4 ≈ L5）；R3 压缩（无稳定知识 × 容量交互）+ 鲁棒性（方法学发现：效应由关键障碍处的左右选择决定，排序随任务翻转）；R4-C 走廊（加 13 条示范后 TrajKD 短腿 0.722 = 教师）。逐轮表见 `docs/00_ONBOARDING.md` §3 |
+| R5（进行中） | 提高 TrajKD 闭环成功率：深度辅助 / 迷你 DAgger 未过筛查（暂停）；卡住恢复规则使整趟腿 SR E-a′ 0.45 → 0.57、ea2 0.12 → 0.78。12-22 18:12 起跑：全臂加恢复、C2 未见任务、消融（`logs/r5x_run.sh`，约 14 h）。决策 `results/figures/r5/decisions.md` |
+| 数据与模型 | ds1：`data/processed/ds1`（train 14 495 / val 2 484 / test 4 386 帧）；走廊补充 `data/processed/ds1c`。四臂模型 `runs/r2_arms_9k`（BC / CtrlKD / JointKD）+ `runs/ds1_lc_full_9k/v99`（TrajKD）；走廊训练 `runs/c3_ds1c`；R5 `runs/r5_*` |
+| 报告 | 全项目实验报告网页 https://claude.ai/artifact/Mc5BUWxiWtXrKQui7cf5j6 （源 `results/figures/report_site/`，E01–E23）；论文草稿 `docs/60_outputs/thesis_draft/`。⚠️ 评测时不要并行训练 |
+| ⚠️ 旧基线作废 | v002 的 val 有 13.6% 视觉泄露，v1 指标被抬高约 2.3 倍，不再引用 |
 | 决策门 | G0 ✅（2026-10-06）。**G1 ✅ 已见场地口径通过（2026-12-08 用户改判，E-a′ 5 种子）**；原走廊口径 ❌ 不通过（2026-12-03）：走廊冻结任务上，学生腿 SR 0.153，直飞空模型 0.167，教师 0.917（`30_plan.md` §G1，`50_log.md` 12-03） |
 | 研究定位 | 系统性实证研究：知识层级 × 学生容量 × 扰动鲁棒性 |
 
