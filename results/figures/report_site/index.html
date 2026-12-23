@@ -128,15 +128,15 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <section class="view" id="v-overview">
 <div class="band"><div class="wrap grid2">
 <div>
-<h1 data-en="From ds1 collection to stuck recovery: 23 experiments, three main conclusions">从 ds1 采集到卡住恢复：23 个实验，三条主结论</h1>
+<h1 data-en="From ds1 collection to stuck recovery: 24 experiments, three main conclusions">从 ds1 采集到卡住恢复：24 个实验，三条主结论</h1>
 <p class="lead" data-en="2026-11-11 to 2026-12-22. The student uses only the front RGB image and the relative goal vector; teacher signals serve only as training labels. All closed-loop results come from multi-goal flights in the simulator, measured by leg success rate (goals reached / total goals).">2026-11-11 至 2026-12-22。学生只用前视 RGB 图像和相对目标向量，教师信号只作训练标签。所有闭环结果来自仿真器中的多目标飞行，指标是腿成功率（到达目标数 / 目标总数）。</p>
 <div data-only="zh"><ol class="lead">
 <li><b>已见场地能飞，换场地不能。</b>floorplan2 上学生腿成功率 0.369，直飞 0，教师 0.556（G1 通过）；没见过的走廊上三种学生都低于直飞。</li>
-<li><b>知识层级的差别小于预期。</b>蒸馏学生优于 BC（CtrlKD − BC +0.18 [+0.02, +0.33]）；路径监督（L4）与速度监督（L5）在干净图像上没有可测差异，压缩后也没有稳定交互。</li>
+<li><b>知识层级的差别小于预期。</b>没有卡住恢复时，蒸馏学生优于 BC（CtrlKD − BC +0.18 [+0.02, +0.33]）；四臂都加卡住恢复后这个差距消失（E24）；路径监督（L4）与速度监督（L5）在干净图像上没有可测差异，压缩后也没有稳定交互。</li>
 <li><b>鲁棒性排序随任务翻转。</b>模糊在三个任务上分别击倒 CtrlKD、救起 TrajKD、击倒 TrajKD，都通过同一个关键障碍处的转向选择起作用。</li>
 </ol></div><div data-only="en"><ol class="lead">
 <li><b>It flies on seen sites, not on new ones.</b> On floorplan2 the student's leg success rate is 0.369, straight flight 0, the teacher 0.556 (G1 passed); in the unseen corridor all three students fall below straight flight.</li>
-<li><b>Knowledge layers differ less than expected.</b> Distilled students beat BC (CtrlKD − BC +0.18 [+0.02, +0.33]); path supervision (L4) and velocity supervision (L5) show no measurable difference on clean images, and no stable interaction after compression.</li>
+<li><b>Knowledge layers differ less than expected.</b> Without stuck recovery, distilled students beat BC (CtrlKD − BC +0.18 [+0.02, +0.33]); with recovery on all four arms the gap disappears (E24); path supervision (L4) and velocity supervision (L5) show no measurable difference on clean images, and no stable interaction after compression.</li>
 <li><b>The robustness ranking flips with the task.</b> On the three tasks blur knocks down CtrlKD, rescues TrajKD, and knocks down TrajKD, each time through the turning choice at the same key obstacle.</li>
 </ol></div>
 </div>
@@ -774,7 +774,8 @@ const EXP_ZH=[
 ['E20',4,'加走廊数据 C3','12-19','12-20','part','TrajKD 短腿 0.722 = 教师；长腿 0.333；CtrlKD 不变'],
 ['E21',4,'走廊 × 模糊 C4','12-20','12-20','na','TrajKD 模糊 −0.55；CtrlKD 干净效度不过'],
 ['E22',5,'深度辅助 / 迷你 DAgger 小测试与多种子筛查','12-20','12-21','bad','越过陷阱的模型：基线 0/5、深度 1/5、DAgger 2/5，未达 3/5'],
-['E23',5,'卡住恢复：探针与整趟评测','12-21','12-22','good','E-a′ 0.447 → 0.569，ea2 0.120 → 0.778，5/5 种子更高']];
+['E23',5,'卡住恢复：探针与整趟评测','12-21','12-22','good','E-a′ 0.447 → 0.569，ea2 0.120 → 0.778，5/5 种子更高'],
+['E24',5,'恢复 × 全臂、C2 未见走廊、消融','12-22','12-23','part','四臂开恢复 0.47–0.58，BC 不再落后；C2 0.58 → 0.95；只后退就够']];
 const EXP_EN={E01:['ds1 batch 1 collection','36 of 43 flights accepted; kept train frames only 30% of the estimate'],
 E02:['Batch 1 offline L3 / C3 / learning curve LC1','LC1 verdict void: L4 labels contain almost no avoidance'],
 E03:['Omni-View IL + LSTM temporal student','temporal input helps yaw rate: r 0.738 vs 0.610'],
@@ -797,7 +798,8 @@ E19:['Corridor zero-shot C1 / C2','all three arms below straight flight on long-
 E20:['Corridor data added C3','TrajKD short legs 0.722 = teacher; long legs 0.333; CtrlKD unchanged'],
 E21:['Corridor × blur C4','TrajKD blur −0.55; CtrlKD fails clean validity'],
 E22:['Depth auxiliary / mini DAgger small tests and multi-seed screening','models past the trap: baseline 0/5, depth 1/5, DAgger 2/5; short of 3/5'],
-E23:['Stuck recovery: probe and whole-task evaluation','E-a′ 0.447 → 0.569, ea2 0.120 → 0.778, 5/5 seeds higher']};
+E23:['Stuck recovery: probe and whole-task evaluation','E-a′ 0.447 → 0.569, ea2 0.120 → 0.778, 5/5 seeds higher'],
+E24:['Recovery × all arms, C2 unseen corridor, ablation','all four arms 0.47–0.58 with recovery, BC no longer trails; C2 0.58 → 0.95; back-off alone is enough']};
 let EXP=EXP_ZH;
 const PG=Object.fromEntries((window.PAGES||[]).map(p=>[p.code,p.id]));PG.E18='e18';
 const day=s=>{const[m,d]=s.split('-').map(Number);return (m===11?d:30+d)-11}, SPAN=day('12-22')+1;
@@ -831,7 +833,7 @@ const RM_ZH=[
 ['s','R3 压缩（B 轴）+ 鲁棒（C 轴）','12-17 – 12-19','哪种知识在小模型上、扰动下退化更慢（H1）？','两个压缩点上无稳定的知识 × 容量交互；MobileNetV3-small 两臂都保住成绩。鲁棒性排序随任务翻转，都作用在关键障碍处的转向选择。',['E13','E14','E16','E17','E18']],
 ['g','G3 容量 × 知识有交互吗','12-18','压缩轴能否成为主贡献','「L5 更抗压缩」在第二个压缩点不复现，撤回 ⇒ 现读数为无稳定交互。',[],'bad','✕ 交互撤回'],
 ['s','R4 走廊：复杂地图','12-19 – 12-20','换到没见过的复杂场地能做到什么程度？','零样本三臂都低于直飞。加 13 条走廊 episode 后，TrajKD 短腿 0.722 与教师持平，长腿仍是 0.333；走廊上模糊使 TrajKD −0.55。',['E19','E20','E21']],
-['s','R5 提高 TrajKD 成功率','12-20 – 12-22','能否让学生越过关键障碍？','训练侧：深度辅助、迷你 DAgger 越过陷阱的模型数 1/5、2/5，未达 3/5。部署侧：卡住时后退并转向一侧，整趟腿成功率 E-a′ +0.13–0.17、ea2 +0.56–0.66（部分样本内），5/5 种子更高；深度选侧未证明好于随机。',['E22','E23']],
+['s','R5 提高 TrajKD 成功率','12-20 – 12-23','能否让学生越过关键障碍？','训练侧：深度辅助、迷你 DAgger 越过陷阱的模型数 1/5、2/5，未达 3/5。部署侧：卡住时后退并转向一侧，整趟腿成功率 E-a′ +0.13–0.17、ea2 +0.56–0.66（部分样本内），5/5 种子更高；深度选侧未证明好于随机。四臂都加恢复后 BC 不再落后（G2「KD > BC」限定为无恢复时）；未见走廊 C2 0.58 → 0.95；只后退就够。',['E22','E23','E24']],
 ['f','写作与补跑','12-22 – 01-17','把已有结果写成论文主体','12-02 重排中 W18 的压缩探针与鲁棒矩阵已提前做完，这段时间留给写作和补跑；12-28 – 01-03 年末不排任务。',[]],
 ['f','定稿与答辩准备','01-18 – 01-31','完整论文','不可砍。',[]]];
 const RM_EN=[
@@ -844,7 +846,7 @@ const RM_EN=[
 ['s','R3 compression (axis B) + robustness (axis C)','12-17 – 12-19','Which knowledge degrades more slowly in small models and under perturbation (H1)?','No stable knowledge × capacity interaction at two compression points; on MobileNetV3-small both arms keep their scores. The robustness ranking flips with the task, always acting through the turning choice at a key obstacle.',['E13','E14','E16','E17','E18']],
 ['g','G3 capacity × knowledge interaction','12-18','Can the compression axis become a main contribution','"L5 more robust to compression" does not reproduce at a second compression point and is withdrawn ⇒ current reading: no stable interaction.',[],'bad','✕ interaction withdrawn'],
 ['s','R4 corridor: complex maps','12-19 – 12-20','How far does it get on an unseen, complex site?','Zero-shot, all three arms fall below straight flight. With 13 corridor episodes added, TrajKD short legs reach 0.722, equal to the teacher, while long legs stay at 0.333; in the corridor blur costs TrajKD −0.55.',['E19','E20','E21']],
-['s','R5 raising TrajKD success','12-20 – 12-22','Can the student be got past the key obstacle?','Training side: depth auxiliary and mini DAgger get 1/5 and 2/5 models past the trap, short of 3/5. Deployment side: backing up and turning to one side when stuck raises whole-task leg success by +0.13–0.17 on E-a′ and +0.56–0.66 on ea2 (partly in-sample), 5/5 seeds higher; depth-based side choice not shown to beat random.',['E22','E23']],
+['s','R5 raising TrajKD success','12-20 – 12-23','Can the student be got past the key obstacle?','Training side: depth auxiliary and mini DAgger get 1/5 and 2/5 models past the trap, short of 3/5. Deployment side: backing up and turning to one side when stuck raises whole-task leg success by +0.13–0.17 on E-a′ and +0.56–0.66 on ea2 (partly in-sample), 5/5 seeds higher; depth-based side choice not shown to beat random. With recovery on all four arms BC no longer trails (G2’s “KD > BC” limited to no recovery); unseen corridor C2 0.58 → 0.95; back-off alone is enough.',['E22','E23','E24']],
 ['f','Writing and extra runs','12-22 – 01-17','Write the existing results into the thesis body','The W18 compression probe and robustness matrix from the 12-02 replan are already done, so this period is for writing and extra runs; nothing scheduled 12-28 – 01-03.',[]],
 ['f','Final thesis and defence preparation','01-18 – 01-31','Complete thesis','Cannot be cut.',[]]];
 let RM=RM_ZH;

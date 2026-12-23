@@ -564,5 +564,48 @@ window.PAGES_EN = [
   'The recovery is a hand-written deployment rule, not a distilled ability; the depth head uses RGB only, so the deployment-input rule is unchanged. base_A and dep_B use different models and are not compared directly.'],
  pub:['When the student failed, it was almost always standing still in front of an obstacle. We gave it a simple rule: if stuck for a few seconds, back up a little, swerve out to one side, then hand control back to the student.','With this rule, every one of the 5 students completed more of the route on both tasks, and on one task they came close to the teacher. Choosing which side to swerve using the student\'s own image-based estimate of obstacle distance was not clearly better than choosing at random.'],
  role:['The first R5 improvement to meet its pre-registered criterion: deployment-side stuck recovery (R5-D19, D23).','Shows that the "single key obstacle" failure found in E17, E18 and E21 can be eased at deployment without changing training.','Can go into the thesis as an engineering improvement, noting that ea2 is partly in-sample and the rule is hand-written.'],
- future:[['Validate on new tasks not seen during design, removing the in-sample issue','no'],['Find a narrow leg that only the right side passes, to separate depth-based choice from a left bias','no'],['Recovery × perturbation: does stuck recovery work as well under blur','no'],['E-a′ legs 4 and 5 (the teacher also depends on maps from earlier legs)','no']]}
+ future:[['Validate on new tasks not seen during design, removing the in-sample issue','no'],['Find a narrow leg that only the right side passes, to separate depth-based choice from a left bias','no'],['Recovery × perturbation: does stuck recovery work as well under blur','no'],['E-a′ legs 4 and 5 (the teacher also depends on maps from earlier legs)','no']]},
+{id:'e24',code:'E24',ref:'R5 wrap-up / recovery × all arms, C2, ablation',date:'2026-12-22 – 12-23',v:'part',
+ title:'With stuck recovery on all four arms, E-a′ leg success is 0.47–0.58 and BC no longer trails; on the unseen corridor C2 recovery lifts 0.58 → 0.95; backing up is what works',
+ kf:[['0.246 → 0.579','BC, recovery off → on (E-a′, teacher 0.556)'],['0.583 → 0.953','C2 unseen corridor, TrajKD, 5/5 seeds higher'],['4/5 vs 1/5','back-off only / turn only: models past the trap']],
+ fig:{type:'bars',title:'E-a′ whole-task leg success: four arms × recovery A off / on (4 seeds × 5 flights, interleaved in one session)',max:1,fmt:3,rows:[
+  {l:'BC · off',v:.246,c:'ref'},{l:'BC · on',v:.579,c:'bc'},
+  {l:'CtrlKD · off',v:.367,c:'ref'},{l:'CtrlKD · on',v:.500,c:'ctrl'},
+  {l:'JointKD (velocity head) · off',v:.137,c:'ref'},{l:'JointKD (velocity head) · on',v:.474,c:'joint'},
+  {l:'TrajKD · off',v:.392,c:'ref'},{l:'TrajKD · on',v:.550,c:'traj'}],
+  refs:[{v:.556,l:'teacher 0.556'}]},
+ goal:'E23 added recovery to TrajKD only. This tests three things: (1) whether the arm ranking and the G2 conclusions change when all four official arms get recovery; (2) whether recovery still helps, and does no harm, on a task never seen while designing it (C2 corridor); (3) which of its two steps (back off, turn and push) does the work.',
+ design:[['① All arms','R2 official arms BC / CtrlKD / JointKD (velocity head) / TrajKD (v99), s0–s3, whole E-a′, each model 5 flights with recovery A off and on, interleaved in one session; old R2 scores not reused'],
+  ['② C2','c2_corridor_short (6 legs), c3_ds1c TrajKD s0–s4, no recovery vs A, 5 flights each'],
+  ['③ Ablation','ea2 leg-1 trap, c3_ds1c TrajKD s0–s4 × 8: back-off only (turn 0, push 0) and turn-and-push only (back-off 0)'],
+  ['Criteria (pre-registered, R5-D25, D26)','① recovery effective ⇔ Δ ≥ +0.10 and ≥ 3/4 seeds higher; ranking change ⇔ a pair ≥ 0.10 apart when off reverses by ≥ 0.10 when on; both G2 claims re-checked off and on. ② improvement ⇔ Δ ≥ +0.10 and ≥ 4/5 seeds; harm ⇔ a leg ≥ 0.7 without recovery drops ≥ 0.2, or the collision-leg share rises ≥ 0.1. ③ sufficient alone ⇔ ≥ 3/5 models past (≥ 3/8)']],
+ expect:'If KD’s edge comes from better avoidance decisions, KD should still lead with recovery on; if it comes from getting stuck less, recovery should close the gap.',
+ time:'2026-12-22 18:12 – 12-23 09:00 (logs/r5x_run.sh). All Q0 glitch flights archived and re-flown (all-arms: 37 off, 40 on); 3 groups ended with 4 valid flights.',
+ data:[{h:'E-a′: leg success per seed',type:'table',head:['Arm · condition','s0','s1','s2','s3','on − off','seeds higher'],rows:[
+  ['BC · off','0.233','0.100','0.333','0.333','',''],['BC · on','0.625','0.600','0.533','0.567','+0.33 [+0.20, +0.47]','4/4'],
+  ['CtrlKD · off','0.400','0.400','0.333','0.333','',''],['CtrlKD · on','0.500','0.500','0.467','0.533','+0.13 [+0.07, +0.19]','4/4'],
+  ['JointKD · off','0.133','0.042','0.100','0.333','',''],['JointKD · on','0.500','0.400','0.500','0.500','+0.34 [+0.20, +0.44]','4/4'],
+  ['TrajKD · off','0.667','0.000','0.567','0.333','',''],['TrajKD · on','0.633','0.433','0.567','0.567','+0.16 [−0.09, +0.43]','2/4']]},
+  {h:'Both G2 claims re-checked with recovery off / on',type:'table',head:['Comparison','recovery off','recovery on'],rows:[
+  ['CtrlKD − BC','+0.12 [−0.01, +0.25]','−0.08 [−0.15, −0.01]'],['TrajKD − BC','+0.15 [−0.15, +0.41]','−0.03 [−0.14, +0.06]'],
+  ['JointKD − BC','−0.11 [−0.27, +0.06]','−0.11 [−0.19, −0.03]'],['TrajKD − CtrlKD (L4 vs L5)','+0.03 [−0.23, +0.26]','+0.05 [−0.05, +0.13]']]},
+  {h:'E-a′ leg success per leg (4 seeds pooled)',type:'table',head:['Arm · condition','leg 1','leg 2','leg 3','leg 4','leg 5','leg 6'],rows:[
+  ['BC · off','0.53','0.53','0.32','0','0','0.11'],['BC · on','0.89','1.00','0.89','0','0','0.68'],
+  ['CtrlKD · off','1.00','1.00','0','0','0','0.20'],['CtrlKD · on','1.00','1.00','0.33','0.06','0','0.61'],
+  ['JointKD · off','0.24','0.24','0','0','0','0.35'],['JointKD · on','0.95','0.95','0.37','0','0','0.58'],
+  ['TrajKD · off','0.75','0.75','0.45','0','0','0.40'],['TrajKD · on','0.95','0.95','0.70','0.05','0','0.65']]},
+  {h:'C2 unseen corridor (TrajKD c3_ds1c, leg success)',type:'table',head:['Condition','s0','s1','s2','s3','s4','pooled','collision-leg share'],rows:[
+  ['no recovery','0.87','0.60','0.58','0.30','0.57','0.583','0.45'],['recovery A','0.93','0.97','0.97','0.90','1.00','0.953','0.19']]},
+  {h:'Ablation (ea2 leg 1, 8 flights per model, ≥ 3/8 = past)',type:'table',head:['Condition','models past','reached'],rows:[
+  ['no recovery (E22)','0/5','1/48'],['back-off only','4/5','25/39'],['turn-and-push only','1/5','5/40'],['full A (E23)','5/5','23/40']]}],
+ src:['results/figures/r5/decisions.md (R5-D24…D29)','logs/r5x_run.sh, logs/r5x_run.log','kd_uav/eval/r5x_summary.py','results/tables/r5x/ (arms.json, arms_legs.csv, c2.json, c2_legs.csv, abl.csv)'],
+ detail:['<b>① Recovery works for BC, CtrlKD and JointKD</b> (4/4 seeds). TrajKD gains +0.16 but only 2/4 seeds are higher, so it fails the rule; its s1 got stuck on leg 1 in all 5 flights without recovery, and that 0.000 widens the spread. In E23 the c3_ds1c TrajKD was 5/5 higher on E-a′.',
+  '<b>Ranking change: no pair qualifies</b>, but G2’s “KD > BC” <b>does not hold with recovery on</b>: no KD arm beats BC, and CtrlKD is slightly lower (CI excludes 0). “L4 ≈ L5” holds in both conditions.',
+  '<b>Where the gap came from</b> [correlational]: without recovery BC’s deficit is almost all early sticking on legs 1–2 (0.53 vs CtrlKD 1.00); recovery fills it. After that the ranking rests on one decision point, leg 3 (BC 0.89 / TrajKD 0.70 / JointKD 0.37 / CtrlKD 0.33). Legs 4–5 are ≈ 0 for every arm.',
+  '<b>Failure types</b>: stuck legs 73–86 → 38–47 per group; timeouts 0–2 → 7–17 (recovery fires repeatedly until 45 s run out); 7.7–9.9 triggers per flight.',
+  '<b>② C2 improves with no harm</b>: +0.37, 5/5; legs 1, 3, 4 (≥ 0.7 without recovery) are all 1.00 with it; collision-leg share 0.45 → 0.19. This baseline (0.583) is below E20’s 0.722: s0 and s1 match E20, the newly added s2–s4 are lower. Student + recovery (0.953) beats the teacher (0.722), which has no recovery layer; this does not mean the student plans better.',
+  '<b>③ Back-off alone is enough</b> (4/5, on a par with full A); <b>turning alone is not</b> (1/5), with 36/41 failures closer than 0.25 m to an obstacle: turning in place against the wall and pushing forward drives into it. Reading [correlational]: what works is opening distance and handing the decision back to the student; consistent with E23’s finding that depth-based side choice was not shown to beat random.'],
+ pub:['Last round we gave the student a rule: when stuck, back up, turn, and try again. This round we gave it to all four kinds of student. All four improved, and the plain-imitation student, previously the worst, caught up.','On a corridor whose settings were never tuned, the rule raised completion from about 60% to 95%. Taken apart, the step that matters is backing up.'],
+ role:['Narrows thesis G2: “multi-step supervision > single-step BC” holds only without a system-level recovery layer (R5-D27).','The recovery rule is validated on an unseen task (R5-D28) and can be written up as a deployment-side engineering improvement.','The ablation supports simplifying the rule to “back up when stuck” (R5-D29).'],
+ future:[['Run the back-off-only version on whole E-a′ + C2 and compare with full A (about 4 h)','no'],['All four arms with recovery on C2, to test whether “KD no better than BC with recovery” holds across tasks (about 6 h)','no'],['JointKD path head × recovery (about 2.5 h)','no']]}
 ];
