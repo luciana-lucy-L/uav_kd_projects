@@ -1952,3 +1952,11 @@ M1、M2 作为"训练集拟合瓶颈"被排除；M3 迹象微弱（TrajKD best 0
 - 离线：深度头在真值右更空的 val 帧上 83–94% 选右，无左偏。
 - C1-2（右侧段）：dep_rand 37/39、dep_depth 39/40；首选右 9/11 vs 首选左 7/7 ⇒ 该段两侧都能过，不能判正确侧；深度头 28 次中 21 次选右。
 - 整趟腿 SR：E-a′ base 0.447→0.569、dep 0.433→0.597（教师 0.556）；ea2 base 0.120→0.778、dep 0.257→0.820（教师 0.944）；四对全部 5/5 种子更高；逐腿贴墙比例下降。ea2 部分样本内（设计时看过）。Q0 129 次留档重飞。
+
+### 2026-12-23 09:00 R5 恢复：全臂 / C2 / 消融（R5-D24…D29）
+- 改动：学生节点恢复参数可由 run 的 `config.yaml` 覆盖（`rec_back` / `rec_turn_deg` / `rec_commit` 等，缺省不变），`student_meta.yaml` 记 `rec_params`。运行目录 `runs/r5_arms/*_A_s*`、`runs/r5_abl/{backonly,turnonly}_s*`。
+- 命令：`bash logs/r5x_run.sh`（12-22 18:12 – 12-23 09:00）；汇总 `python kd_uav/eval/r5x_summary.py arms|c2|abl` → `results/tables/r5x/`。
+- 全臂（E-a′，s0–s3 × 关/开 × 5）：关 BC 0.246 / Ctrl 0.367 / Joint 0.137 / Traj 0.392（复现 R2）；开 0.579 / 0.500 / 0.474 / 0.550。恢复有效 BC、Ctrl、Joint（4/4）；Traj +0.16 仅 2/4 不过。开恢复后 KD > BC 不成立（Ctrl−BC −0.08 [−0.15,−0.01]）；L4≈L5 两条件均成立。Q0 故障 关 37 / 开 40。
+- C2（c3_ds1c Traj s0–s4 × 5）：0.583 → 0.953，5/5，无害（碰撞腿 0.45 → 0.19）。
+- 消融（ea2-1 × 8）：只后退 4/5 模型越过（25/39），只转向 1/5（5/40，36/41 次贴墙 < 0.25 m）。
+- 报告：https://claude.ai/artifact/9uB6rfpfmG55iVQzzfUpxW

@@ -1,0 +1,11 @@
+grp,seed,n,reached,escape
+backonly,0,8,7,1
+backonly,1,8,2,0
+backonly,2,7,7,1
+backonly,3,8,6,1
+backonly,4,8,3,1
+turnonly,0,8,0,0
+turnonly,1,8,4,1
+turnonly,2,8,0,0
+turnonly,3,8,0,0
+turnonly,4,8,1,0

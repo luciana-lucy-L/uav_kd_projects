@@ -1,0 +1,11 @@
+episode,role,sim_glitch,contact_glitch,task,world,policy,reached,n_goals,all_reached,path_m,optimal_m,efficiency,min_clear_m,collision,flight_wall_s,scored
+probe_ea2_leg1__r01.glitch1,eval,1,0,probe_ea2_leg1,floorplan2_static,/home/l/uav_kd_project/runs/r5_abl/backonly_s4,0,1,0,7.2,8.8,,0.22,1,34,0
+probe_ea2_leg1__r01,eval,0,,probe_ea2_leg1,floorplan2_static,/home/l/uav_kd_project/runs/r5_abl/backonly_s4,1,1,1,10.5,8.8,1.19,0.3,0,23,1
+probe_ea2_leg1__r02,eval,0,,probe_ea2_leg1,floorplan2_static,/home/l/uav_kd_project/runs/r5_abl/backonly_s4,0,1,0,6.8,8.8,,0.3,0,23,1
+probe_ea2_leg1__r03,eval,0,,probe_ea2_leg1,floorplan2_static,/home/l/uav_kd_project/runs/r5_abl/backonly_s4,0,1,0,6.9,8.8,,0.22,1,23,1
+probe_ea2_leg1__r04,eval,0,,probe_ea2_leg1,floorplan2_static,/home/l/uav_kd_project/runs/r5_abl/backonly_s4,1,1,1,12.3,8.8,1.397,0.28,0,28,1
+probe_ea2_leg1__r05,eval,0,,probe_ea2_leg1,floorplan2_static,/home/l/uav_kd_project/runs/r5_abl/backonly_s4,0,1,0,6.8,8.8,,0.28,0,22,1
+probe_ea2_leg1__r06.glitch1,eval,1,1,probe_ea2_leg1,floorplan2_static,/home/l/uav_kd_project/runs/r5_abl/backonly_s4,0,1,0,5.1,8.8,,0.28,0,31,0
+probe_ea2_leg1__r06,eval,0,,probe_ea2_leg1,floorplan2_static,/home/l/uav_kd_project/runs/r5_abl/backonly_s4,1,1,1,10.3,8.8,1.169,0.22,1,22,1
+probe_ea2_leg1__r07,eval,0,,probe_ea2_leg1,floorplan2_static,/home/l/uav_kd_project/runs/r5_abl/backonly_s4,0,1,0,6.7,8.8,,0.3,0,22,1
+probe_ea2_leg1__r08,eval,0,,probe_ea2_leg1,floorplan2_static,/home/l/uav_kd_project/runs/r5_abl/backonly_s4,0,1,0,6.8,8.8,,0.22,1,22,1
