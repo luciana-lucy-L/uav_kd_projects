@@ -9,10 +9,11 @@
 
 | 项 | 值 |
 |---|---|
-| 阶段 | **R1–R4 完成，R5 实验完成（2026-12-23）**。R2 四臂（G2 部分有差异：无恢复层时多步监督 > BC，加恢复后消失；L4 ≈ L5）；R3 压缩（无稳定知识 × 容量交互）+ 鲁棒性（方法学发现：效应由关键障碍处的左右选择决定，排序随任务翻转）；R4-C 走廊（加 13 条示范后 TrajKD 短腿 0.722 = 教师）。逐轮表见 `docs/00_ONBOARDING.md` §3 |
+| 阶段 | **R1–R5 完成，R6 实验完成（2026-12-26）**。R2 四臂（G2 部分有差异：无恢复层时多步监督 > BC，加恢复后消失；L4 ≈ L5）；R3 压缩（无稳定知识 × 容量交互）+ 鲁棒性（方法学发现：效应由关键障碍处的左右选择决定，排序随任务翻转）；R4-C 走廊（加 13 条示范后 TrajKD 短腿 0.722 = 教师）。逐轮表见 `docs/00_ONBOARDING.md` §3 |
 | R5（实验完成） | 提高 TrajKD 闭环成功率：深度辅助 / 迷你 DAgger 未过筛查（暂停）；卡住恢复规则：E-a′ 0.45 → 0.57、ea2 0.12 → 0.78、C2 0.58 → 0.95，无害；四臂全加恢复后 BC 不再落后；消融只后退就够。下一步待用户定。决策 `results/figures/r5/decisions.md`（D24–D29） |
+| R6（实验完成） | 用户 12-25 两个计划，代为决策（`results/figures/r6/decisions.md` R6-D1–D13）。计划一：只后退 = 完整恢复；C2 四臂加恢复都有效，开恢复 KD 不优于 BC（两任务）；L4 ≈ L5 开恢复时任务依赖；新指标自主到达率 / 恢复次数（`kd_uav/eval/r6_metrics.py`）。计划二：卡住 89% 在墙端；M2 墙端示范、M1 几何安全损失（`--safe-aux`）都没把接触降一半；**RL 未开始，待用户定**。报告 https://claude.ai/artifact/CuAxrTai3bkdMMDr67SEWF |
 | 数据与模型 | ds1：`data/processed/ds1`（train 14 495 / val 2 484 / test 4 386 帧）；走廊补充 `data/processed/ds1c`。四臂模型 `runs/r2_arms_9k`（BC / CtrlKD / JointKD）+ `runs/ds1_lc_full_9k/v99`（TrajKD）；走廊训练 `runs/c3_ds1c`；R5 `runs/r5_*` |
-| 报告 | 全项目实验报告网页 https://claude.ai/artifact/Mc5BUWxiWtXrKQui7cf5j6 （源 `results/figures/report_site/`，E01–E23）；论文草稿 `docs/60_outputs/thesis_draft/`。⚠️ 评测时不要并行训练 |
+| 报告 | 全项目实验报告网页 https://claude.ai/artifact/Mc5BUWxiWtXrKQui7cf5j6 （源 `results/figures/report_site/`，E01–E27）；论文草稿 `docs/60_outputs/thesis_draft/`。⚠️ 评测时不要并行训练 |
 | ⚠️ 旧基线作废 | v002 的 val 有 13.6% 视觉泄露，v1 指标被抬高约 2.3 倍，不再引用 |
 | 决策门 | G0 ✅（2026-10-06）。**G1 ✅ 已见场地口径通过（2026-12-08 用户改判，E-a′ 5 种子）**；原走廊口径 ❌ 不通过（2026-12-03）：走廊冻结任务上，学生腿 SR 0.153，直飞空模型 0.167，教师 0.917（`30_plan.md` §G1，`50_log.md` 12-03） |
 | 研究定位 | 系统性实证研究：知识层级 × 学生容量 × 扰动鲁棒性 |

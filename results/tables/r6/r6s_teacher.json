@@ -1,0 +1,44 @@
+{
+ "pooled": {
+  "teacher": {
+   "sr": 1.0,
+   "auton": 1.0,
+   "coll": 0.0,
+   "n_leg": 4,
+   "n_reached": 4,
+   "n_rec": 0,
+   "rec_per_reached": 0.0,
+   "rec_eff": NaN,
+   "contacts_per_run": 0.0,
+   "runs": 4
+  }
+ },
+ "per_seed_sr": {
+  "teacher": {
+   "-1": 1.0
+  }
+ },
+ "per_seed_auton": {
+  "teacher": {
+   "-1": 1.0
+  }
+ },
+ "per_leg": {
+  "teacher": {
+   "1": 1.0
+  }
+ },
+ "per_seed_contacts": {
+  "teacher": {
+   "-1": 0.0
+  }
+ },
+ "per_probe": {
+  "teacher|probe_ea2_leg1": 1.0,
+  "teacher|probe_ea_leg3": 1.0
+ },
+ "per_probe_contacts": {
+  "teacher|probe_ea2_leg1": 0.0,
+  "teacher|probe_ea_leg3": 0.0
+ }
+}

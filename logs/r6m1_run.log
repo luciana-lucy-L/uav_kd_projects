@@ -1,0 +1,746 @@
+kd_uav/train/train_ds1_arms.py:110: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=device.type == 'cuda')
+runs/r6_m1/traj_safe100_s0: train 92 eps / 17869 frames
+{'step': 100, 'loss': 0.19167, 'L_traj': 0.18261, 'L_safe': 0.00906, 'sec': 5.1}
+{'step': 200, 'loss': 0.14979, 'L_traj': 0.14611, 'L_safe': 0.00369, 'sec': 10.0}
+{'step': 300, 'loss': 0.09227, 'L_traj': 0.08606, 'L_safe': 0.00621, 'sec': 14.8}
+{'step': 400, 'loss': 0.05832, 'L_traj': 0.05523, 'L_safe': 0.00309, 'sec': 19.7}
+{'step': 500, 'loss': 0.07121, 'L_traj': 0.07101, 'L_safe': 0.0002, 'sec': 24.6}
+{'step': 600, 'loss': 0.06142, 'L_traj': 0.0597, 'L_safe': 0.00172, 'sec': 29.4}
+{'step': 700, 'loss': 0.04649, 'L_traj': 0.04633, 'L_safe': 0.00016, 'sec': 34.3}
+{'step': 800, 'loss': 0.05425, 'L_traj': 0.04524, 'L_safe': 0.009, 'sec': 39.1}
+{'step': 900, 'loss': 0.06693, 'L_traj': 0.06568, 'L_safe': 0.00126, 'sec': 44.1}
+{'step': 1000, 'loss': 0.05161, 'L_traj': 0.03911, 'L_safe': 0.0125, 'sec': 49.0}
+{'step': 1100, 'loss': 0.07002, 'L_traj': 0.06773, 'L_safe': 0.00229, 'sec': 53.8}
+{'step': 1200, 'loss': 0.06991, 'L_traj': 0.06653, 'L_safe': 0.00338, 'sec': 58.7}
+{'step': 1300, 'loss': 0.04558, 'L_traj': 0.04105, 'L_safe': 0.00453, 'sec': 63.5}
+{'step': 1400, 'loss': 0.04362, 'L_traj': 0.04192, 'L_safe': 0.0017, 'sec': 68.4}
+{'step': 1500, 'loss': 0.06411, 'L_traj': 0.05646, 'L_safe': 0.00766, 'sec': 73.3}
+{'step': 1600, 'loss': 0.02448, 'L_traj': 0.02448, 'L_safe': 0.0, 'sec': 78.1}
+{'step': 1700, 'loss': 0.09479, 'L_traj': 0.09319, 'L_safe': 0.0016, 'sec': 83.1}
+{'step': 1800, 'loss': 0.05046, 'L_traj': 0.04567, 'L_safe': 0.00479, 'sec': 88.0}
+{'step': 1900, 'loss': 0.08952, 'L_traj': 0.08638, 'L_safe': 0.00314, 'sec': 92.9}
+{'step': 2000, 'loss': 0.02764, 'L_traj': 0.02685, 'L_safe': 0.00079, 'sec': 99.3}
+{'step': 2100, 'loss': 0.13345, 'L_traj': 0.12948, 'L_safe': 0.00397, 'sec': 106.4}
+{'step': 2200, 'loss': 0.03307, 'L_traj': 0.0325, 'L_safe': 0.00057, 'sec': 113.2}
+{'step': 2300, 'loss': 0.05687, 'L_traj': 0.05494, 'L_safe': 0.00194, 'sec': 120.0}
+{'step': 2400, 'loss': 0.06985, 'L_traj': 0.06974, 'L_safe': 0.00011, 'sec': 126.2}
+{'step': 2500, 'loss': 0.06196, 'L_traj': 0.05948, 'L_safe': 0.00247, 'sec': 132.8}
+{'step': 2600, 'loss': 0.03315, 'L_traj': 0.03288, 'L_safe': 0.00027, 'sec': 139.7}
+{'step': 2700, 'loss': 0.04192, 'L_traj': 0.04192, 'L_safe': 0.0, 'sec': 146.1}
+{'step': 2800, 'loss': 0.02862, 'L_traj': 0.02807, 'L_safe': 0.00055, 'sec': 152.2}
+{'step': 2900, 'loss': 0.05564, 'L_traj': 0.05183, 'L_safe': 0.00381, 'sec': 157.4}
+{'step': 3000, 'loss': 0.02664, 'L_traj': 0.02664, 'L_safe': 0.0, 'sec': 162.6}
+{'step': 3100, 'loss': 0.03808, 'L_traj': 0.03499, 'L_safe': 0.00309, 'sec': 167.7}
+{'step': 3200, 'loss': 0.05398, 'L_traj': 0.05368, 'L_safe': 0.0003, 'sec': 172.8}
+{'step': 3300, 'loss': 0.01909, 'L_traj': 0.01883, 'L_safe': 0.00026, 'sec': 177.9}
+{'step': 3400, 'loss': 0.05031, 'L_traj': 0.04546, 'L_safe': 0.00485, 'sec': 183.0}
+{'step': 3500, 'loss': 0.04884, 'L_traj': 0.04858, 'L_safe': 0.00026, 'sec': 188.1}
+{'step': 3600, 'loss': 0.02977, 'L_traj': 0.02977, 'L_safe': 0.0, 'sec': 193.2}
+{'step': 3700, 'loss': 0.01453, 'L_traj': 0.01448, 'L_safe': 4e-05, 'sec': 198.2}
+{'step': 3800, 'loss': 0.03371, 'L_traj': 0.03366, 'L_safe': 4e-05, 'sec': 203.3}
+{'step': 3900, 'loss': 0.03841, 'L_traj': 0.03378, 'L_safe': 0.00463, 'sec': 208.5}
+{'step': 4000, 'loss': 0.01681, 'L_traj': 0.01681, 'L_safe': 0.0, 'sec': 213.5}
+{'step': 4100, 'loss': 0.02024, 'L_traj': 0.02024, 'L_safe': 0.0, 'sec': 218.6}
+{'step': 4200, 'loss': 0.03076, 'L_traj': 0.03076, 'L_safe': 0.0, 'sec': 223.8}
+{'step': 4300, 'loss': 0.02076, 'L_traj': 0.02064, 'L_safe': 0.00012, 'sec': 228.9}
+{'step': 4400, 'loss': 0.03218, 'L_traj': 0.02957, 'L_safe': 0.00261, 'sec': 234.0}
+{'step': 4500, 'loss': 0.0337, 'L_traj': 0.03362, 'L_safe': 8e-05, 'sec': 239.1}
+{'step': 4600, 'loss': 0.04613, 'L_traj': 0.04606, 'L_safe': 7e-05, 'sec': 244.2}
+{'step': 4700, 'loss': 0.03701, 'L_traj': 0.03289, 'L_safe': 0.00412, 'sec': 249.3}
+{'step': 4800, 'loss': 0.0275, 'L_traj': 0.02049, 'L_safe': 0.00701, 'sec': 254.3}
+{'step': 4900, 'loss': 0.02237, 'L_traj': 0.02233, 'L_safe': 3e-05, 'sec': 259.4}
+{'step': 5000, 'loss': 0.01599, 'L_traj': 0.01597, 'L_safe': 1e-05, 'sec': 264.5}
+{'step': 5100, 'loss': 0.01441, 'L_traj': 0.01378, 'L_safe': 0.00063, 'sec': 269.6}
+{'step': 5200, 'loss': 0.0185, 'L_traj': 0.01801, 'L_safe': 0.00049, 'sec': 274.7}
+{'step': 5300, 'loss': 0.01401, 'L_traj': 0.01401, 'L_safe': 0.0, 'sec': 279.8}
+{'step': 5400, 'loss': 0.02022, 'L_traj': 0.02022, 'L_safe': 0.0, 'sec': 285.0}
+{'step': 5500, 'loss': 0.01441, 'L_traj': 0.01441, 'L_safe': 0.0, 'sec': 290.1}
+{'step': 5600, 'loss': 0.01116, 'L_traj': 0.01116, 'L_safe': 0.0, 'sec': 295.2}
+{'step': 5700, 'loss': 0.01333, 'L_traj': 0.01333, 'L_safe': 0.0, 'sec': 300.2}
+{'step': 5800, 'loss': 0.03603, 'L_traj': 0.03602, 'L_safe': 0.0, 'sec': 305.3}
+{'step': 5900, 'loss': 0.01587, 'L_traj': 0.01385, 'L_safe': 0.00201, 'sec': 310.4}
+{'step': 6000, 'loss': 0.02453, 'L_traj': 0.02121, 'L_safe': 0.00332, 'sec': 315.4}
+{'step': 6100, 'loss': 0.01593, 'L_traj': 0.01589, 'L_safe': 4e-05, 'sec': 320.5}
+{'step': 6200, 'loss': 0.01117, 'L_traj': 0.01117, 'L_safe': 0.0, 'sec': 325.6}
+{'step': 6300, 'loss': 0.0148, 'L_traj': 0.0148, 'L_safe': 0.0, 'sec': 330.7}
+{'step': 6400, 'loss': 0.01232, 'L_traj': 0.01213, 'L_safe': 0.00019, 'sec': 335.8}
+{'step': 6500, 'loss': 0.02015, 'L_traj': 0.02015, 'L_safe': 0.0, 'sec': 340.9}
+{'step': 6600, 'loss': 0.01433, 'L_traj': 0.01433, 'L_safe': 0.0, 'sec': 346.1}
+{'step': 6700, 'loss': 0.01162, 'L_traj': 0.01148, 'L_safe': 0.00014, 'sec': 351.2}
+{'step': 6800, 'loss': 0.01231, 'L_traj': 0.01231, 'L_safe': 0.0, 'sec': 356.3}
+{'step': 6900, 'loss': 0.0138, 'L_traj': 0.0138, 'L_safe': 0.0, 'sec': 361.4}
+{'step': 7000, 'loss': 0.01648, 'L_traj': 0.01645, 'L_safe': 3e-05, 'sec': 366.6}
+{'step': 7100, 'loss': 0.01394, 'L_traj': 0.01392, 'L_safe': 2e-05, 'sec': 371.6}
+{'step': 7200, 'loss': 0.0091, 'L_traj': 0.00901, 'L_safe': 9e-05, 'sec': 376.8}
+{'step': 7300, 'loss': 0.01039, 'L_traj': 0.01038, 'L_safe': 1e-05, 'sec': 381.9}
+{'step': 7400, 'loss': 0.0171, 'L_traj': 0.0171, 'L_safe': 0.0, 'sec': 387.0}
+{'step': 7500, 'loss': 0.01767, 'L_traj': 0.01206, 'L_safe': 0.00561, 'sec': 392.2}
+{'step': 7600, 'loss': 0.01841, 'L_traj': 0.01841, 'L_safe': 0.0, 'sec': 397.3}
+{'step': 7700, 'loss': 0.01345, 'L_traj': 0.01337, 'L_safe': 8e-05, 'sec': 402.4}
+{'step': 7800, 'loss': 0.0096, 'L_traj': 0.00863, 'L_safe': 0.00097, 'sec': 407.5}
+{'step': 7900, 'loss': 0.01535, 'L_traj': 0.01535, 'L_safe': 0.0, 'sec': 412.6}
+{'step': 8000, 'loss': 0.01683, 'L_traj': 0.01021, 'L_safe': 0.00663, 'sec': 417.8}
+{'step': 8100, 'loss': 0.0191, 'L_traj': 0.0191, 'L_safe': 0.0, 'sec': 422.8}
+{'step': 8200, 'loss': 0.0105, 'L_traj': 0.01048, 'L_safe': 3e-05, 'sec': 427.9}
+{'step': 8300, 'loss': 0.01195, 'L_traj': 0.01195, 'L_safe': 0.0, 'sec': 433.1}
+{'step': 8400, 'loss': 0.01139, 'L_traj': 0.01139, 'L_safe': 0.0, 'sec': 438.2}
+{'step': 8500, 'loss': 0.01197, 'L_traj': 0.01197, 'L_safe': 0.0, 'sec': 443.3}
+{'step': 8600, 'loss': 0.02135, 'L_traj': 0.02119, 'L_safe': 0.00016, 'sec': 448.4}
+{'step': 8700, 'loss': 0.01272, 'L_traj': 0.01272, 'L_safe': 0.0, 'sec': 453.5}
+{'step': 8800, 'loss': 0.02051, 'L_traj': 0.01344, 'L_safe': 0.00708, 'sec': 458.6}
+{'step': 8900, 'loss': 0.01231, 'L_traj': 0.0121, 'L_safe': 0.00021, 'sec': 463.7}
+{'step': 9000, 'loss': 0.01629, 'L_traj': 0.01384, 'L_safe': 0.00245, 'sec': 468.8}
+done runs/r6_m1/traj_safe100_s0 468.9 s
+kd_uav/train/train_ds1_arms.py:110: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=device.type == 'cuda')
+runs/r6_m1/traj_safe100_s1: train 92 eps / 17869 frames
+{'step': 100, 'loss': 0.1625, 'L_traj': 0.1616, 'L_safe': 0.0009, 'sec': 5.4}
+{'step': 200, 'loss': 0.0958, 'L_traj': 0.08989, 'L_safe': 0.00591, 'sec': 10.5}
+{'step': 300, 'loss': 0.09807, 'L_traj': 0.08912, 'L_safe': 0.00894, 'sec': 15.6}
+{'step': 400, 'loss': 0.10112, 'L_traj': 0.09459, 'L_safe': 0.00652, 'sec': 20.7}
+{'step': 500, 'loss': 0.05899, 'L_traj': 0.05801, 'L_safe': 0.00098, 'sec': 25.8}
+{'step': 600, 'loss': 0.13017, 'L_traj': 0.11819, 'L_safe': 0.01198, 'sec': 30.9}
+{'step': 700, 'loss': 0.09891, 'L_traj': 0.094, 'L_safe': 0.00491, 'sec': 36.0}
+{'step': 800, 'loss': 0.08511, 'L_traj': 0.07333, 'L_safe': 0.01178, 'sec': 41.2}
+{'step': 900, 'loss': 0.09789, 'L_traj': 0.09585, 'L_safe': 0.00204, 'sec': 46.3}
+{'step': 1000, 'loss': 0.04286, 'L_traj': 0.04193, 'L_safe': 0.00093, 'sec': 51.5}
+{'step': 1100, 'loss': 0.05244, 'L_traj': 0.04953, 'L_safe': 0.00291, 'sec': 56.6}
+{'step': 1200, 'loss': 0.05945, 'L_traj': 0.05945, 'L_safe': 0.0, 'sec': 61.8}
+{'step': 1300, 'loss': 0.09876, 'L_traj': 0.09351, 'L_safe': 0.00525, 'sec': 66.8}
+{'step': 1400, 'loss': 0.03507, 'L_traj': 0.03507, 'L_safe': 0.0, 'sec': 71.9}
+{'step': 1500, 'loss': 0.04523, 'L_traj': 0.03841, 'L_safe': 0.00682, 'sec': 77.1}
+{'step': 1600, 'loss': 0.04911, 'L_traj': 0.04911, 'L_safe': 0.0, 'sec': 82.2}
+{'step': 1700, 'loss': 0.07467, 'L_traj': 0.07451, 'L_safe': 0.00016, 'sec': 87.3}
+{'step': 1800, 'loss': 0.02429, 'L_traj': 0.02389, 'L_safe': 0.0004, 'sec': 92.4}
+{'step': 1900, 'loss': 0.07733, 'L_traj': 0.07732, 'L_safe': 1e-05, 'sec': 97.5}
+{'step': 2000, 'loss': 0.11535, 'L_traj': 0.11389, 'L_safe': 0.00146, 'sec': 102.6}
+{'step': 2100, 'loss': 0.03862, 'L_traj': 0.03222, 'L_safe': 0.0064, 'sec': 107.8}
+{'step': 2200, 'loss': 0.05246, 'L_traj': 0.04037, 'L_safe': 0.01209, 'sec': 112.9}
+{'step': 2300, 'loss': 0.03446, 'L_traj': 0.0309, 'L_safe': 0.00357, 'sec': 118.0}
+{'step': 2400, 'loss': 0.06075, 'L_traj': 0.06001, 'L_safe': 0.00073, 'sec': 123.2}
+{'step': 2500, 'loss': 0.04985, 'L_traj': 0.04985, 'L_safe': 0.0, 'sec': 128.2}
+{'step': 2600, 'loss': 0.0376, 'L_traj': 0.03738, 'L_safe': 0.00021, 'sec': 133.3}
+{'step': 2700, 'loss': 0.02621, 'L_traj': 0.02606, 'L_safe': 0.00015, 'sec': 138.4}
+{'step': 2800, 'loss': 0.04325, 'L_traj': 0.04325, 'L_safe': 0.0, 'sec': 143.6}
+{'step': 2900, 'loss': 0.08342, 'L_traj': 0.08182, 'L_safe': 0.0016, 'sec': 148.7}
+{'step': 3000, 'loss': 0.07071, 'L_traj': 0.07071, 'L_safe': 0.0, 'sec': 153.8}
+{'step': 3100, 'loss': 0.04155, 'L_traj': 0.04134, 'L_safe': 0.0002, 'sec': 158.9}
+{'step': 3200, 'loss': 0.03117, 'L_traj': 0.03117, 'L_safe': 0.0, 'sec': 164.0}
+{'step': 3300, 'loss': 0.04642, 'L_traj': 0.04163, 'L_safe': 0.00479, 'sec': 169.1}
+{'step': 3400, 'loss': 0.02704, 'L_traj': 0.02704, 'L_safe': 0.0, 'sec': 174.2}
+{'step': 3500, 'loss': 0.02324, 'L_traj': 0.02227, 'L_safe': 0.00097, 'sec': 179.3}
+{'step': 3600, 'loss': 0.02246, 'L_traj': 0.0223, 'L_safe': 0.00016, 'sec': 184.4}
+{'step': 3700, 'loss': 0.01737, 'L_traj': 0.01736, 'L_safe': 0.0, 'sec': 189.5}
+{'step': 3800, 'loss': 0.02919, 'L_traj': 0.02776, 'L_safe': 0.00143, 'sec': 194.7}
+{'step': 3900, 'loss': 0.01736, 'L_traj': 0.01687, 'L_safe': 0.00049, 'sec': 199.8}
+{'step': 4000, 'loss': 0.02933, 'L_traj': 0.0288, 'L_safe': 0.00053, 'sec': 204.9}
+{'step': 4100, 'loss': 0.03337, 'L_traj': 0.03099, 'L_safe': 0.00238, 'sec': 210.1}
+{'step': 4200, 'loss': 0.01216, 'L_traj': 0.01216, 'L_safe': 0.0, 'sec': 215.2}
+{'step': 4300, 'loss': 0.02446, 'L_traj': 0.02446, 'L_safe': 0.0, 'sec': 220.3}
+{'step': 4400, 'loss': 0.04425, 'L_traj': 0.03102, 'L_safe': 0.01323, 'sec': 225.4}
+{'step': 4500, 'loss': 0.03569, 'L_traj': 0.03207, 'L_safe': 0.00362, 'sec': 230.5}
+{'step': 4600, 'loss': 0.01673, 'L_traj': 0.01673, 'L_safe': 0.0, 'sec': 235.6}
+{'step': 4700, 'loss': 0.06258, 'L_traj': 0.05518, 'L_safe': 0.0074, 'sec': 240.7}
+{'step': 4800, 'loss': 0.02432, 'L_traj': 0.02432, 'L_safe': 0.0, 'sec': 245.8}
+{'step': 4900, 'loss': 0.01705, 'L_traj': 0.01573, 'L_safe': 0.00132, 'sec': 250.9}
+{'step': 5000, 'loss': 0.01819, 'L_traj': 0.01819, 'L_safe': 0.0, 'sec': 256.1}
+{'step': 5100, 'loss': 0.02036, 'L_traj': 0.01992, 'L_safe': 0.00044, 'sec': 261.1}
+{'step': 5200, 'loss': 0.01953, 'L_traj': 0.01679, 'L_safe': 0.00274, 'sec': 266.2}
+{'step': 5300, 'loss': 0.03716, 'L_traj': 0.03472, 'L_safe': 0.00244, 'sec': 271.2}
+{'step': 5400, 'loss': 0.02107, 'L_traj': 0.0208, 'L_safe': 0.00027, 'sec': 276.4}
+{'step': 5500, 'loss': 0.01752, 'L_traj': 0.01752, 'L_safe': 0.0, 'sec': 281.5}
+{'step': 5600, 'loss': 0.01539, 'L_traj': 0.01539, 'L_safe': 0.0, 'sec': 286.6}
+{'step': 5700, 'loss': 0.05299, 'L_traj': 0.04794, 'L_safe': 0.00505, 'sec': 291.8}
+{'step': 5800, 'loss': 0.02239, 'L_traj': 0.01954, 'L_safe': 0.00284, 'sec': 297.0}
+{'step': 5900, 'loss': 0.01164, 'L_traj': 0.01164, 'L_safe': 0.0, 'sec': 302.1}
+{'step': 6000, 'loss': 0.02635, 'L_traj': 0.02439, 'L_safe': 0.00196, 'sec': 307.2}
+{'step': 6100, 'loss': 0.01364, 'L_traj': 0.01287, 'L_safe': 0.00077, 'sec': 312.2}
+{'step': 6200, 'loss': 0.01575, 'L_traj': 0.01529, 'L_safe': 0.00046, 'sec': 317.3}
+{'step': 6300, 'loss': 0.0131, 'L_traj': 0.0131, 'L_safe': 0.0, 'sec': 322.4}
+{'step': 6400, 'loss': 0.01126, 'L_traj': 0.01126, 'L_safe': 0.0, 'sec': 327.5}
+{'step': 6500, 'loss': 0.01383, 'L_traj': 0.01383, 'L_safe': 0.0, 'sec': 332.6}
+{'step': 6600, 'loss': 0.01099, 'L_traj': 0.01099, 'L_safe': 0.0, 'sec': 337.7}
+{'step': 6700, 'loss': 0.0192, 'L_traj': 0.01408, 'L_safe': 0.00512, 'sec': 342.8}
+{'step': 6800, 'loss': 0.01822, 'L_traj': 0.01654, 'L_safe': 0.00168, 'sec': 348.0}
+{'step': 6900, 'loss': 0.02323, 'L_traj': 0.02199, 'L_safe': 0.00124, 'sec': 353.1}
+{'step': 7000, 'loss': 0.01968, 'L_traj': 0.01726, 'L_safe': 0.00242, 'sec': 358.2}
+{'step': 7100, 'loss': 0.01106, 'L_traj': 0.01106, 'L_safe': 0.0, 'sec': 363.2}
+{'step': 7200, 'loss': 0.02863, 'L_traj': 0.02863, 'L_safe': 0.0, 'sec': 368.3}
+{'step': 7300, 'loss': 0.01133, 'L_traj': 0.01133, 'L_safe': 0.0, 'sec': 373.4}
+{'step': 7400, 'loss': 0.01858, 'L_traj': 0.0184, 'L_safe': 0.00018, 'sec': 378.5}
+{'step': 7500, 'loss': 0.01835, 'L_traj': 0.01132, 'L_safe': 0.00703, 'sec': 383.6}
+{'step': 7600, 'loss': 0.01455, 'L_traj': 0.01455, 'L_safe': 0.0, 'sec': 388.7}
+{'step': 7700, 'loss': 0.02468, 'L_traj': 0.01811, 'L_safe': 0.00656, 'sec': 393.8}
+{'step': 7800, 'loss': 0.0106, 'L_traj': 0.0106, 'L_safe': 0.0, 'sec': 398.8}
+{'step': 7900, 'loss': 0.01129, 'L_traj': 0.01129, 'L_safe': 0.0, 'sec': 403.9}
+{'step': 8000, 'loss': 0.01634, 'L_traj': 0.01634, 'L_safe': 0.0, 'sec': 409.1}
+{'step': 8100, 'loss': 0.02138, 'L_traj': 0.02138, 'L_safe': 0.0, 'sec': 414.1}
+{'step': 8200, 'loss': 0.0115, 'L_traj': 0.0115, 'L_safe': 0.0, 'sec': 419.2}
+{'step': 8300, 'loss': 0.0079, 'L_traj': 0.0079, 'L_safe': 0.0, 'sec': 424.3}
+{'step': 8400, 'loss': 0.01138, 'L_traj': 0.01137, 'L_safe': 1e-05, 'sec': 429.4}
+{'step': 8500, 'loss': 0.01632, 'L_traj': 0.01408, 'L_safe': 0.00224, 'sec': 434.5}
+{'step': 8600, 'loss': 0.0097, 'L_traj': 0.00947, 'L_safe': 0.00022, 'sec': 439.5}
+{'step': 8700, 'loss': 0.01886, 'L_traj': 0.01766, 'L_safe': 0.00119, 'sec': 444.6}
+{'step': 8800, 'loss': 0.01134, 'L_traj': 0.01068, 'L_safe': 0.00066, 'sec': 449.7}
+{'step': 8900, 'loss': 0.01794, 'L_traj': 0.01242, 'L_safe': 0.00552, 'sec': 454.8}
+{'step': 9000, 'loss': 0.01005, 'L_traj': 0.01004, 'L_safe': 0.0, 'sec': 459.9}
+done runs/r6_m1/traj_safe100_s1 459.9 s
+kd_uav/train/train_ds1_arms.py:110: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=device.type == 'cuda')
+runs/r6_m1/traj_safe100_s2: train 92 eps / 17869 frames
+{'step': 100, 'loss': 0.12266, 'L_traj': 0.11869, 'L_safe': 0.00397, 'sec': 5.4}
+{'step': 200, 'loss': 0.05415, 'L_traj': 0.05002, 'L_safe': 0.00413, 'sec': 10.5}
+{'step': 300, 'loss': 0.12593, 'L_traj': 0.11756, 'L_safe': 0.00837, 'sec': 15.6}
+{'step': 400, 'loss': 0.05336, 'L_traj': 0.05065, 'L_safe': 0.00271, 'sec': 20.7}
+{'step': 500, 'loss': 0.07842, 'L_traj': 0.07444, 'L_safe': 0.00398, 'sec': 25.8}
+{'step': 600, 'loss': 0.07905, 'L_traj': 0.06987, 'L_safe': 0.00918, 'sec': 30.9}
+{'step': 700, 'loss': 0.10044, 'L_traj': 0.08596, 'L_safe': 0.01448, 'sec': 36.0}
+{'step': 800, 'loss': 0.04276, 'L_traj': 0.04073, 'L_safe': 0.00203, 'sec': 41.0}
+{'step': 900, 'loss': 0.09117, 'L_traj': 0.09113, 'L_safe': 4e-05, 'sec': 46.1}
+{'step': 1000, 'loss': 0.07619, 'L_traj': 0.07167, 'L_safe': 0.00453, 'sec': 51.1}
+{'step': 1100, 'loss': 0.03988, 'L_traj': 0.03515, 'L_safe': 0.00473, 'sec': 56.2}
+{'step': 1200, 'loss': 0.06765, 'L_traj': 0.0669, 'L_safe': 0.00075, 'sec': 61.3}
+{'step': 1300, 'loss': 0.02308, 'L_traj': 0.02308, 'L_safe': 0.0, 'sec': 66.5}
+{'step': 1400, 'loss': 0.08028, 'L_traj': 0.07794, 'L_safe': 0.00234, 'sec': 71.5}
+{'step': 1500, 'loss': 0.05867, 'L_traj': 0.05798, 'L_safe': 0.00069, 'sec': 76.6}
+{'step': 1600, 'loss': 0.04067, 'L_traj': 0.03937, 'L_safe': 0.0013, 'sec': 81.7}
+{'step': 1700, 'loss': 0.04418, 'L_traj': 0.04328, 'L_safe': 0.0009, 'sec': 86.8}
+{'step': 1800, 'loss': 0.03241, 'L_traj': 0.0324, 'L_safe': 1e-05, 'sec': 91.9}
+{'step': 1900, 'loss': 0.10495, 'L_traj': 0.09637, 'L_safe': 0.00858, 'sec': 96.9}
+{'step': 2000, 'loss': 0.02967, 'L_traj': 0.02967, 'L_safe': 0.0, 'sec': 102.0}
+{'step': 2100, 'loss': 0.14665, 'L_traj': 0.13079, 'L_safe': 0.01586, 'sec': 107.1}
+{'step': 2200, 'loss': 0.04171, 'L_traj': 0.04168, 'L_safe': 2e-05, 'sec': 112.3}
+{'step': 2300, 'loss': 0.06845, 'L_traj': 0.06193, 'L_safe': 0.00652, 'sec': 117.4}
+{'step': 2400, 'loss': 0.04516, 'L_traj': 0.04515, 'L_safe': 1e-05, 'sec': 122.6}
+{'step': 2500, 'loss': 0.04376, 'L_traj': 0.03846, 'L_safe': 0.0053, 'sec': 127.6}
+{'step': 2600, 'loss': 0.05791, 'L_traj': 0.05424, 'L_safe': 0.00366, 'sec': 132.6}
+{'step': 2700, 'loss': 0.03421, 'L_traj': 0.03073, 'L_safe': 0.00349, 'sec': 137.5}
+{'step': 2800, 'loss': 0.04951, 'L_traj': 0.04951, 'L_safe': 0.0, 'sec': 142.5}
+{'step': 2900, 'loss': 0.04663, 'L_traj': 0.04421, 'L_safe': 0.00242, 'sec': 147.6}
+{'step': 3000, 'loss': 0.05356, 'L_traj': 0.05081, 'L_safe': 0.00275, 'sec': 152.5}
+{'step': 3100, 'loss': 0.02405, 'L_traj': 0.02405, 'L_safe': 0.0, 'sec': 157.4}
+{'step': 3200, 'loss': 0.03307, 'L_traj': 0.02419, 'L_safe': 0.00888, 'sec': 162.3}
+{'step': 3300, 'loss': 0.03289, 'L_traj': 0.0318, 'L_safe': 0.00109, 'sec': 167.2}
+{'step': 3400, 'loss': 0.04612, 'L_traj': 0.04468, 'L_safe': 0.00144, 'sec': 172.1}
+{'step': 3500, 'loss': 0.05008, 'L_traj': 0.04979, 'L_safe': 0.00029, 'sec': 177.1}
+{'step': 3600, 'loss': 0.04192, 'L_traj': 0.04181, 'L_safe': 0.00011, 'sec': 182.0}
+{'step': 3700, 'loss': 0.04081, 'L_traj': 0.03487, 'L_safe': 0.00593, 'sec': 186.9}
+{'step': 3800, 'loss': 0.03878, 'L_traj': 0.03868, 'L_safe': 9e-05, 'sec': 191.8}
+{'step': 3900, 'loss': 0.06404, 'L_traj': 0.06091, 'L_safe': 0.00314, 'sec': 196.7}
+{'step': 4000, 'loss': 0.02996, 'L_traj': 0.02722, 'L_safe': 0.00273, 'sec': 201.6}
+{'step': 4100, 'loss': 0.03922, 'L_traj': 0.03922, 'L_safe': 0.0, 'sec': 206.5}
+{'step': 4200, 'loss': 0.03925, 'L_traj': 0.03477, 'L_safe': 0.00448, 'sec': 211.4}
+{'step': 4300, 'loss': 0.02131, 'L_traj': 0.0213, 'L_safe': 1e-05, 'sec': 216.4}
+{'step': 4400, 'loss': 0.05568, 'L_traj': 0.05294, 'L_safe': 0.00274, 'sec': 221.3}
+{'step': 4500, 'loss': 0.03769, 'L_traj': 0.03769, 'L_safe': 0.0, 'sec': 226.2}
+{'step': 4600, 'loss': 0.03055, 'L_traj': 0.02961, 'L_safe': 0.00094, 'sec': 231.1}
+{'step': 4700, 'loss': 0.04949, 'L_traj': 0.04234, 'L_safe': 0.00715, 'sec': 236.0}
+{'step': 4800, 'loss': 0.04469, 'L_traj': 0.04469, 'L_safe': 0.0, 'sec': 240.9}
+{'step': 4900, 'loss': 0.01749, 'L_traj': 0.01749, 'L_safe': 0.0, 'sec': 245.9}
+{'step': 5000, 'loss': 0.0114, 'L_traj': 0.01132, 'L_safe': 8e-05, 'sec': 250.8}
+{'step': 5100, 'loss': 0.03106, 'L_traj': 0.03106, 'L_safe': 0.0, 'sec': 255.7}
+{'step': 5200, 'loss': 0.01471, 'L_traj': 0.01471, 'L_safe': 0.0, 'sec': 260.7}
+{'step': 5300, 'loss': 0.03571, 'L_traj': 0.02838, 'L_safe': 0.00733, 'sec': 265.5}
+{'step': 5400, 'loss': 0.01253, 'L_traj': 0.0125, 'L_safe': 3e-05, 'sec': 270.5}
+{'step': 5500, 'loss': 0.02535, 'L_traj': 0.02535, 'L_safe': 0.0, 'sec': 275.4}
+{'step': 5600, 'loss': 0.02498, 'L_traj': 0.02492, 'L_safe': 7e-05, 'sec': 280.3}
+{'step': 5700, 'loss': 0.03349, 'L_traj': 0.03202, 'L_safe': 0.00147, 'sec': 285.2}
+{'step': 5800, 'loss': 0.02, 'L_traj': 0.01936, 'L_safe': 0.00064, 'sec': 290.1}
+{'step': 5900, 'loss': 0.02531, 'L_traj': 0.0196, 'L_safe': 0.00571, 'sec': 295.1}
+{'step': 6000, 'loss': 0.00938, 'L_traj': 0.00827, 'L_safe': 0.0011, 'sec': 300.0}
+{'step': 6100, 'loss': 0.06512, 'L_traj': 0.06481, 'L_safe': 0.00031, 'sec': 305.0}
+{'step': 6200, 'loss': 0.01181, 'L_traj': 0.01156, 'L_safe': 0.00025, 'sec': 309.9}
+{'step': 6300, 'loss': 0.01351, 'L_traj': 0.01321, 'L_safe': 0.00029, 'sec': 314.8}
+{'step': 6400, 'loss': 0.01404, 'L_traj': 0.01383, 'L_safe': 0.00021, 'sec': 319.7}
+{'step': 6500, 'loss': 0.01726, 'L_traj': 0.01723, 'L_safe': 3e-05, 'sec': 324.6}
+{'step': 6600, 'loss': 0.01524, 'L_traj': 0.01524, 'L_safe': 0.0, 'sec': 329.6}
+{'step': 6700, 'loss': 0.02471, 'L_traj': 0.0247, 'L_safe': 1e-05, 'sec': 334.5}
+{'step': 6800, 'loss': 0.02783, 'L_traj': 0.02151, 'L_safe': 0.00632, 'sec': 339.4}
+{'step': 6900, 'loss': 0.0259, 'L_traj': 0.02172, 'L_safe': 0.00418, 'sec': 344.3}
+{'step': 7000, 'loss': 0.01784, 'L_traj': 0.01765, 'L_safe': 0.00019, 'sec': 349.2}
+{'step': 7100, 'loss': 0.01164, 'L_traj': 0.01164, 'L_safe': 0.0, 'sec': 354.1}
+{'step': 7200, 'loss': 0.01794, 'L_traj': 0.01794, 'L_safe': 0.0, 'sec': 359.1}
+{'step': 7300, 'loss': 0.02432, 'L_traj': 0.01907, 'L_safe': 0.00525, 'sec': 364.0}
+{'step': 7400, 'loss': 0.01509, 'L_traj': 0.0147, 'L_safe': 0.00039, 'sec': 369.0}
+{'step': 7500, 'loss': 0.0284, 'L_traj': 0.01848, 'L_safe': 0.00992, 'sec': 373.8}
+{'step': 7600, 'loss': 0.02931, 'L_traj': 0.02931, 'L_safe': 0.0, 'sec': 378.7}
+{'step': 7700, 'loss': 0.01434, 'L_traj': 0.01342, 'L_safe': 0.00092, 'sec': 383.6}
+{'step': 7800, 'loss': 0.01828, 'L_traj': 0.01828, 'L_safe': 0.0, 'sec': 388.6}
+{'step': 7900, 'loss': 0.02064, 'L_traj': 0.02018, 'L_safe': 0.00046, 'sec': 393.5}
+{'step': 8000, 'loss': 0.0149, 'L_traj': 0.0149, 'L_safe': 0.0, 'sec': 398.4}
+{'step': 8100, 'loss': 0.01419, 'L_traj': 0.01419, 'L_safe': 0.0, 'sec': 403.4}
+{'step': 8200, 'loss': 0.01775, 'L_traj': 0.01072, 'L_safe': 0.00703, 'sec': 408.3}
+{'step': 8300, 'loss': 0.01986, 'L_traj': 0.01986, 'L_safe': 0.0, 'sec': 413.3}
+{'step': 8400, 'loss': 0.01257, 'L_traj': 0.01257, 'L_safe': 0.0, 'sec': 418.2}
+{'step': 8500, 'loss': 0.01674, 'L_traj': 0.01674, 'L_safe': 0.0, 'sec': 423.1}
+{'step': 8600, 'loss': 0.02555, 'L_traj': 0.02555, 'L_safe': 0.0, 'sec': 428.1}
+{'step': 8700, 'loss': 0.01308, 'L_traj': 0.01308, 'L_safe': 0.0, 'sec': 433.0}
+{'step': 8800, 'loss': 0.01195, 'L_traj': 0.0117, 'L_safe': 0.00025, 'sec': 437.9}
+{'step': 8900, 'loss': 0.01069, 'L_traj': 0.01069, 'L_safe': 0.0, 'sec': 442.8}
+{'step': 9000, 'loss': 0.02143, 'L_traj': 0.02143, 'L_safe': 0.0, 'sec': 447.7}
+done runs/r6_m1/traj_safe100_s2 447.8 s
+kd_uav/train/train_ds1_arms.py:110: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=device.type == 'cuda')
+runs/r6_m1/traj_safe100_s3: train 92 eps / 17869 frames
+{'step': 100, 'loss': 0.11875, 'L_traj': 0.11164, 'L_safe': 0.00711, 'sec': 5.2}
+{'step': 200, 'loss': 0.10214, 'L_traj': 0.0908, 'L_safe': 0.01135, 'sec': 10.1}
+{'step': 300, 'loss': 0.04871, 'L_traj': 0.04342, 'L_safe': 0.00529, 'sec': 15.0}
+{'step': 400, 'loss': 0.04124, 'L_traj': 0.03813, 'L_safe': 0.00311, 'sec': 19.9}
+{'step': 500, 'loss': 0.10935, 'L_traj': 0.10643, 'L_safe': 0.00292, 'sec': 24.9}
+{'step': 600, 'loss': 0.061, 'L_traj': 0.05401, 'L_safe': 0.00699, 'sec': 29.9}
+{'step': 700, 'loss': 0.12088, 'L_traj': 0.10072, 'L_safe': 0.02016, 'sec': 34.8}
+{'step': 800, 'loss': 0.09115, 'L_traj': 0.0872, 'L_safe': 0.00395, 'sec': 39.7}
+{'step': 900, 'loss': 0.04918, 'L_traj': 0.04912, 'L_safe': 6e-05, 'sec': 44.7}
+{'step': 1000, 'loss': 0.14607, 'L_traj': 0.13006, 'L_safe': 0.01601, 'sec': 49.6}
+{'step': 1100, 'loss': 0.10071, 'L_traj': 0.09162, 'L_safe': 0.00909, 'sec': 54.5}
+{'step': 1200, 'loss': 0.07136, 'L_traj': 0.06319, 'L_safe': 0.00816, 'sec': 59.4}
+{'step': 1300, 'loss': 0.06924, 'L_traj': 0.0676, 'L_safe': 0.00164, 'sec': 64.4}
+{'step': 1400, 'loss': 0.05782, 'L_traj': 0.05042, 'L_safe': 0.0074, 'sec': 69.3}
+{'step': 1500, 'loss': 0.06272, 'L_traj': 0.05419, 'L_safe': 0.00853, 'sec': 74.2}
+{'step': 1600, 'loss': 0.10794, 'L_traj': 0.10781, 'L_safe': 0.00013, 'sec': 79.1}
+{'step': 1700, 'loss': 0.0855, 'L_traj': 0.07932, 'L_safe': 0.00617, 'sec': 84.0}
+{'step': 1800, 'loss': 0.05899, 'L_traj': 0.05876, 'L_safe': 0.00023, 'sec': 89.0}
+{'step': 1900, 'loss': 0.05931, 'L_traj': 0.04891, 'L_safe': 0.0104, 'sec': 93.9}
+{'step': 2000, 'loss': 0.09083, 'L_traj': 0.08424, 'L_safe': 0.00659, 'sec': 98.9}
+{'step': 2100, 'loss': 0.06283, 'L_traj': 0.05835, 'L_safe': 0.00448, 'sec': 103.8}
+{'step': 2200, 'loss': 0.02399, 'L_traj': 0.02397, 'L_safe': 3e-05, 'sec': 108.7}
+{'step': 2300, 'loss': 0.04809, 'L_traj': 0.04803, 'L_safe': 7e-05, 'sec': 113.6}
+{'step': 2400, 'loss': 0.04876, 'L_traj': 0.04839, 'L_safe': 0.00037, 'sec': 118.5}
+{'step': 2500, 'loss': 0.03232, 'L_traj': 0.03148, 'L_safe': 0.00084, 'sec': 123.5}
+{'step': 2600, 'loss': 0.07805, 'L_traj': 0.07796, 'L_safe': 8e-05, 'sec': 128.4}
+{'step': 2700, 'loss': 0.03451, 'L_traj': 0.03351, 'L_safe': 0.001, 'sec': 133.3}
+{'step': 2800, 'loss': 0.06057, 'L_traj': 0.05356, 'L_safe': 0.00701, 'sec': 138.2}
+{'step': 2900, 'loss': 0.04025, 'L_traj': 0.03926, 'L_safe': 0.00099, 'sec': 143.1}
+{'step': 3000, 'loss': 0.05084, 'L_traj': 0.04319, 'L_safe': 0.00765, 'sec': 148.0}
+{'step': 3100, 'loss': 0.04976, 'L_traj': 0.04583, 'L_safe': 0.00393, 'sec': 153.0}
+{'step': 3200, 'loss': 0.05598, 'L_traj': 0.05582, 'L_safe': 0.00016, 'sec': 157.9}
+{'step': 3300, 'loss': 0.05, 'L_traj': 0.04342, 'L_safe': 0.00658, 'sec': 162.8}
+{'step': 3400, 'loss': 0.02148, 'L_traj': 0.02148, 'L_safe': 0.0, 'sec': 167.7}
+{'step': 3500, 'loss': 0.02969, 'L_traj': 0.02819, 'L_safe': 0.00151, 'sec': 172.6}
+{'step': 3600, 'loss': 0.03531, 'L_traj': 0.0327, 'L_safe': 0.00262, 'sec': 177.5}
+{'step': 3700, 'loss': 0.01759, 'L_traj': 0.01759, 'L_safe': 0.0, 'sec': 182.4}
+{'step': 3800, 'loss': 0.03425, 'L_traj': 0.03083, 'L_safe': 0.00342, 'sec': 187.4}
+{'step': 3900, 'loss': 0.03611, 'L_traj': 0.03383, 'L_safe': 0.00228, 'sec': 192.3}
+{'step': 4000, 'loss': 0.02296, 'L_traj': 0.02226, 'L_safe': 0.0007, 'sec': 197.2}
+{'step': 4100, 'loss': 0.01701, 'L_traj': 0.0165, 'L_safe': 0.00051, 'sec': 202.1}
+{'step': 4200, 'loss': 0.02936, 'L_traj': 0.02895, 'L_safe': 0.00041, 'sec': 207.1}
+{'step': 4300, 'loss': 0.01908, 'L_traj': 0.0184, 'L_safe': 0.00068, 'sec': 212.0}
+{'step': 4400, 'loss': 0.06112, 'L_traj': 0.05363, 'L_safe': 0.00749, 'sec': 217.0}
+{'step': 4500, 'loss': 0.04545, 'L_traj': 0.03851, 'L_safe': 0.00694, 'sec': 221.9}
+{'step': 4600, 'loss': 0.01763, 'L_traj': 0.01763, 'L_safe': 0.0, 'sec': 226.8}
+{'step': 4700, 'loss': 0.03158, 'L_traj': 0.03158, 'L_safe': 0.0, 'sec': 231.8}
+{'step': 4800, 'loss': 0.03432, 'L_traj': 0.03432, 'L_safe': 0.0, 'sec': 236.7}
+{'step': 4900, 'loss': 0.01749, 'L_traj': 0.01749, 'L_safe': 0.0, 'sec': 241.6}
+{'step': 5000, 'loss': 0.01718, 'L_traj': 0.01716, 'L_safe': 2e-05, 'sec': 246.5}
+{'step': 5100, 'loss': 0.02081, 'L_traj': 0.02064, 'L_safe': 0.00017, 'sec': 251.4}
+{'step': 5200, 'loss': 0.02045, 'L_traj': 0.02045, 'L_safe': 0.0, 'sec': 256.4}
+{'step': 5300, 'loss': 0.01996, 'L_traj': 0.0198, 'L_safe': 0.00016, 'sec': 261.3}
+{'step': 5400, 'loss': 0.02981, 'L_traj': 0.02981, 'L_safe': 0.0, 'sec': 266.3}
+{'step': 5500, 'loss': 0.01836, 'L_traj': 0.01836, 'L_safe': 0.0, 'sec': 271.3}
+{'step': 5600, 'loss': 0.01899, 'L_traj': 0.01303, 'L_safe': 0.00596, 'sec': 276.2}
+{'step': 5700, 'loss': 0.0303, 'L_traj': 0.02881, 'L_safe': 0.00149, 'sec': 281.1}
+{'step': 5800, 'loss': 0.0227, 'L_traj': 0.0222, 'L_safe': 0.0005, 'sec': 286.1}
+{'step': 5900, 'loss': 0.0184, 'L_traj': 0.01839, 'L_safe': 1e-05, 'sec': 291.0}
+{'step': 6000, 'loss': 0.01833, 'L_traj': 0.01833, 'L_safe': 0.0, 'sec': 295.9}
+{'step': 6100, 'loss': 0.01888, 'L_traj': 0.01888, 'L_safe': 0.0, 'sec': 300.8}
+{'step': 6200, 'loss': 0.01725, 'L_traj': 0.0172, 'L_safe': 4e-05, 'sec': 305.8}
+{'step': 6300, 'loss': 0.01665, 'L_traj': 0.01645, 'L_safe': 0.0002, 'sec': 310.8}
+{'step': 6400, 'loss': 0.01695, 'L_traj': 0.01695, 'L_safe': 0.0, 'sec': 315.7}
+{'step': 6500, 'loss': 0.03853, 'L_traj': 0.02963, 'L_safe': 0.0089, 'sec': 320.6}
+{'step': 6600, 'loss': 0.01403, 'L_traj': 0.01352, 'L_safe': 0.00051, 'sec': 325.6}
+{'step': 6700, 'loss': 0.01047, 'L_traj': 0.01044, 'L_safe': 3e-05, 'sec': 330.5}
+{'step': 6800, 'loss': 0.03399, 'L_traj': 0.02903, 'L_safe': 0.00496, 'sec': 335.5}
+{'step': 6900, 'loss': 0.01601, 'L_traj': 0.01601, 'L_safe': 0.0, 'sec': 340.4}
+{'step': 7000, 'loss': 0.02257, 'L_traj': 0.01554, 'L_safe': 0.00703, 'sec': 345.3}
+{'step': 7100, 'loss': 0.01239, 'L_traj': 0.01237, 'L_safe': 2e-05, 'sec': 350.2}
+{'step': 7200, 'loss': 0.01197, 'L_traj': 0.01197, 'L_safe': 0.0, 'sec': 355.1}
+{'step': 7300, 'loss': 0.00976, 'L_traj': 0.00976, 'L_safe': 0.0, 'sec': 360.0}
+{'step': 7400, 'loss': 0.01407, 'L_traj': 0.01377, 'L_safe': 0.0003, 'sec': 364.9}
+{'step': 7500, 'loss': 0.0163, 'L_traj': 0.01422, 'L_safe': 0.00208, 'sec': 369.8}
+{'step': 7600, 'loss': 0.02504, 'L_traj': 0.0239, 'L_safe': 0.00114, 'sec': 374.8}
+{'step': 7700, 'loss': 0.01319, 'L_traj': 0.01319, 'L_safe': 0.0, 'sec': 379.7}
+{'step': 7800, 'loss': 0.02668, 'L_traj': 0.02418, 'L_safe': 0.0025, 'sec': 384.6}
+{'step': 7900, 'loss': 0.01646, 'L_traj': 0.01637, 'L_safe': 9e-05, 'sec': 389.7}
+{'step': 8000, 'loss': 0.01819, 'L_traj': 0.01811, 'L_safe': 7e-05, 'sec': 394.6}
+{'step': 8100, 'loss': 0.00785, 'L_traj': 0.00785, 'L_safe': 0.0, 'sec': 399.5}
+{'step': 8200, 'loss': 0.01183, 'L_traj': 0.01159, 'L_safe': 0.00024, 'sec': 404.5}
+{'step': 8300, 'loss': 0.01089, 'L_traj': 0.01084, 'L_safe': 5e-05, 'sec': 409.4}
+{'step': 8400, 'loss': 0.01243, 'L_traj': 0.01243, 'L_safe': 0.0, 'sec': 414.3}
+{'step': 8500, 'loss': 0.01696, 'L_traj': 0.01696, 'L_safe': 0.0, 'sec': 419.3}
+{'step': 8600, 'loss': 0.02229, 'L_traj': 0.0149, 'L_safe': 0.00739, 'sec': 424.2}
+{'step': 8700, 'loss': 0.01402, 'L_traj': 0.01389, 'L_safe': 0.00013, 'sec': 429.1}
+{'step': 8800, 'loss': 0.02306, 'L_traj': 0.02208, 'L_safe': 0.00098, 'sec': 434.1}
+{'step': 8900, 'loss': 0.01659, 'L_traj': 0.01659, 'L_safe': 0.0, 'sec': 439.0}
+{'step': 9000, 'loss': 0.02823, 'L_traj': 0.02547, 'L_safe': 0.00276, 'sec': 443.9}
+done runs/r6_m1/traj_safe100_s3 444.0 s
+kd_uav/train/train_ds1_arms.py:110: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=device.type == 'cuda')
+runs/r6_m1/traj_safe100_s4: train 92 eps / 17869 frames
+{'step': 100, 'loss': 0.11953, 'L_traj': 0.11073, 'L_safe': 0.00881, 'sec': 5.2}
+{'step': 200, 'loss': 0.10747, 'L_traj': 0.10266, 'L_safe': 0.00481, 'sec': 10.1}
+{'step': 300, 'loss': 0.06788, 'L_traj': 0.06014, 'L_safe': 0.00775, 'sec': 15.0}
+{'step': 400, 'loss': 0.0857, 'L_traj': 0.07922, 'L_safe': 0.00648, 'sec': 19.9}
+{'step': 500, 'loss': 0.15098, 'L_traj': 0.13742, 'L_safe': 0.01356, 'sec': 24.8}
+{'step': 600, 'loss': 0.10504, 'L_traj': 0.10314, 'L_safe': 0.0019, 'sec': 29.7}
+{'step': 700, 'loss': 0.08852, 'L_traj': 0.08741, 'L_safe': 0.0011, 'sec': 34.8}
+{'step': 800, 'loss': 0.07931, 'L_traj': 0.06692, 'L_safe': 0.01239, 'sec': 39.7}
+{'step': 900, 'loss': 0.07395, 'L_traj': 0.06959, 'L_safe': 0.00436, 'sec': 44.6}
+{'step': 1000, 'loss': 0.07362, 'L_traj': 0.06845, 'L_safe': 0.00516, 'sec': 49.6}
+{'step': 1100, 'loss': 0.07954, 'L_traj': 0.07155, 'L_safe': 0.00799, 'sec': 54.5}
+{'step': 1200, 'loss': 0.04139, 'L_traj': 0.03673, 'L_safe': 0.00466, 'sec': 59.4}
+{'step': 1300, 'loss': 0.06889, 'L_traj': 0.06747, 'L_safe': 0.00143, 'sec': 64.3}
+{'step': 1400, 'loss': 0.08892, 'L_traj': 0.08628, 'L_safe': 0.00264, 'sec': 69.3}
+{'step': 1500, 'loss': 0.04444, 'L_traj': 0.04005, 'L_safe': 0.00439, 'sec': 74.2}
+{'step': 1600, 'loss': 0.07835, 'L_traj': 0.06644, 'L_safe': 0.01192, 'sec': 79.2}
+{'step': 1700, 'loss': 0.0748, 'L_traj': 0.07447, 'L_safe': 0.00033, 'sec': 84.1}
+{'step': 1800, 'loss': 0.1445, 'L_traj': 0.14194, 'L_safe': 0.00257, 'sec': 89.0}
+{'step': 1900, 'loss': 0.07233, 'L_traj': 0.06886, 'L_safe': 0.00347, 'sec': 93.9}
+{'step': 2000, 'loss': 0.11626, 'L_traj': 0.10827, 'L_safe': 0.00798, 'sec': 98.8}
+{'step': 2100, 'loss': 0.05722, 'L_traj': 0.05163, 'L_safe': 0.00558, 'sec': 103.7}
+{'step': 2200, 'loss': 0.0454, 'L_traj': 0.04417, 'L_safe': 0.00123, 'sec': 108.7}
+{'step': 2300, 'loss': 0.05697, 'L_traj': 0.05408, 'L_safe': 0.00289, 'sec': 113.6}
+{'step': 2400, 'loss': 0.04872, 'L_traj': 0.03552, 'L_safe': 0.01319, 'sec': 118.5}
+{'step': 2500, 'loss': 0.02595, 'L_traj': 0.02595, 'L_safe': 0.0, 'sec': 123.5}
+{'step': 2600, 'loss': 0.04751, 'L_traj': 0.04415, 'L_safe': 0.00336, 'sec': 128.4}
+{'step': 2700, 'loss': 0.03883, 'L_traj': 0.03883, 'L_safe': 0.0, 'sec': 133.3}
+{'step': 2800, 'loss': 0.05267, 'L_traj': 0.05132, 'L_safe': 0.00135, 'sec': 138.2}
+{'step': 2900, 'loss': 0.02317, 'L_traj': 0.02317, 'L_safe': 0.0, 'sec': 143.1}
+{'step': 3000, 'loss': 0.04556, 'L_traj': 0.03887, 'L_safe': 0.0067, 'sec': 148.1}
+{'step': 3100, 'loss': 0.03235, 'L_traj': 0.03235, 'L_safe': 0.0, 'sec': 153.0}
+{'step': 3200, 'loss': 0.07996, 'L_traj': 0.06963, 'L_safe': 0.01033, 'sec': 157.9}
+{'step': 3300, 'loss': 0.03985, 'L_traj': 0.0394, 'L_safe': 0.00045, 'sec': 162.8}
+{'step': 3400, 'loss': 0.03105, 'L_traj': 0.02692, 'L_safe': 0.00413, 'sec': 167.8}
+{'step': 3500, 'loss': 0.06621, 'L_traj': 0.06495, 'L_safe': 0.00126, 'sec': 172.7}
+{'step': 3600, 'loss': 0.05589, 'L_traj': 0.04795, 'L_safe': 0.00795, 'sec': 177.6}
+{'step': 3700, 'loss': 0.01862, 'L_traj': 0.01737, 'L_safe': 0.00126, 'sec': 182.6}
+{'step': 3800, 'loss': 0.01697, 'L_traj': 0.01697, 'L_safe': 0.0, 'sec': 187.5}
+{'step': 3900, 'loss': 0.01244, 'L_traj': 0.01219, 'L_safe': 0.00025, 'sec': 192.4}
+{'step': 4000, 'loss': 0.02364, 'L_traj': 0.02364, 'L_safe': 0.0, 'sec': 197.3}
+{'step': 4100, 'loss': 0.0269, 'L_traj': 0.0206, 'L_safe': 0.0063, 'sec': 202.2}
+{'step': 4200, 'loss': 0.05725, 'L_traj': 0.0543, 'L_safe': 0.00295, 'sec': 207.1}
+{'step': 4300, 'loss': 0.02803, 'L_traj': 0.02801, 'L_safe': 2e-05, 'sec': 212.0}
+{'step': 4400, 'loss': 0.02786, 'L_traj': 0.02754, 'L_safe': 0.00032, 'sec': 216.9}
+{'step': 4500, 'loss': 0.0276, 'L_traj': 0.02753, 'L_safe': 7e-05, 'sec': 221.8}
+{'step': 4600, 'loss': 0.02213, 'L_traj': 0.02195, 'L_safe': 0.00018, 'sec': 226.7}
+{'step': 4700, 'loss': 0.02043, 'L_traj': 0.02026, 'L_safe': 0.00017, 'sec': 231.6}
+{'step': 4800, 'loss': 0.02442, 'L_traj': 0.01699, 'L_safe': 0.00743, 'sec': 236.5}
+{'step': 4900, 'loss': 0.01231, 'L_traj': 0.01231, 'L_safe': 0.0, 'sec': 241.5}
+{'step': 5000, 'loss': 0.03697, 'L_traj': 0.03009, 'L_safe': 0.00689, 'sec': 247.5}
+{'step': 5100, 'loss': 0.03594, 'L_traj': 0.03438, 'L_safe': 0.00157, 'sec': 254.2}
+{'step': 5200, 'loss': 0.00944, 'L_traj': 0.00944, 'L_safe': 0.0, 'sec': 260.8}
+{'step': 5300, 'loss': 0.01608, 'L_traj': 0.01608, 'L_safe': 0.0, 'sec': 267.6}
+{'step': 5400, 'loss': 0.01774, 'L_traj': 0.0176, 'L_safe': 0.00014, 'sec': 274.3}
+{'step': 5500, 'loss': 0.0122, 'L_traj': 0.0122, 'L_safe': 0.0, 'sec': 280.9}
+{'step': 5600, 'loss': 0.01325, 'L_traj': 0.01096, 'L_safe': 0.00229, 'sec': 287.5}
+{'step': 5700, 'loss': 0.01334, 'L_traj': 0.01291, 'L_safe': 0.00043, 'sec': 294.1}
+{'step': 5800, 'loss': 0.03092, 'L_traj': 0.02174, 'L_safe': 0.00918, 'sec': 300.7}
+{'step': 5900, 'loss': 0.03117, 'L_traj': 0.03045, 'L_safe': 0.00072, 'sec': 307.3}
+{'step': 6000, 'loss': 0.0095, 'L_traj': 0.00931, 'L_safe': 0.00019, 'sec': 314.0}
+{'step': 6100, 'loss': 0.02947, 'L_traj': 0.0262, 'L_safe': 0.00328, 'sec': 320.4}
+{'step': 6200, 'loss': 0.03562, 'L_traj': 0.03562, 'L_safe': 0.0, 'sec': 327.0}
+{'step': 6300, 'loss': 0.03867, 'L_traj': 0.03155, 'L_safe': 0.00712, 'sec': 333.6}
+{'step': 6400, 'loss': 0.01381, 'L_traj': 0.01372, 'L_safe': 9e-05, 'sec': 340.2}
+{'step': 6500, 'loss': 0.02081, 'L_traj': 0.02015, 'L_safe': 0.00066, 'sec': 347.0}
+{'step': 6600, 'loss': 0.01257, 'L_traj': 0.01249, 'L_safe': 8e-05, 'sec': 353.7}
+{'step': 6700, 'loss': 0.0148, 'L_traj': 0.01476, 'L_safe': 4e-05, 'sec': 360.4}
+{'step': 6800, 'loss': 0.02174, 'L_traj': 0.01748, 'L_safe': 0.00427, 'sec': 367.0}
+{'step': 6900, 'loss': 0.01402, 'L_traj': 0.01402, 'L_safe': 0.0, 'sec': 373.7}
+{'step': 7000, 'loss': 0.03337, 'L_traj': 0.03333, 'L_safe': 4e-05, 'sec': 380.4}
+{'step': 7100, 'loss': 0.01736, 'L_traj': 0.01599, 'L_safe': 0.00137, 'sec': 386.9}
+{'step': 7200, 'loss': 0.02011, 'L_traj': 0.02011, 'L_safe': 0.0, 'sec': 393.4}
+{'step': 7300, 'loss': 0.01016, 'L_traj': 0.01015, 'L_safe': 1e-05, 'sec': 399.9}
+{'step': 7400, 'loss': 0.014, 'L_traj': 0.01307, 'L_safe': 0.00094, 'sec': 406.5}
+{'step': 7500, 'loss': 0.01365, 'L_traj': 0.01356, 'L_safe': 9e-05, 'sec': 413.2}
+{'step': 7600, 'loss': 0.01226, 'L_traj': 0.01221, 'L_safe': 5e-05, 'sec': 419.8}
+{'step': 7700, 'loss': 0.01467, 'L_traj': 0.01467, 'L_safe': 0.0, 'sec': 426.5}
+{'step': 7800, 'loss': 0.00989, 'L_traj': 0.00989, 'L_safe': 0.0, 'sec': 433.0}
+{'step': 7900, 'loss': 0.00933, 'L_traj': 0.00933, 'L_safe': 0.0, 'sec': 439.6}
+{'step': 8000, 'loss': 0.01638, 'L_traj': 0.01209, 'L_safe': 0.0043, 'sec': 446.1}
+{'step': 8100, 'loss': 0.01976, 'L_traj': 0.01905, 'L_safe': 0.00071, 'sec': 452.8}
+{'step': 8200, 'loss': 0.02081, 'L_traj': 0.02081, 'L_safe': 0.0, 'sec': 459.4}
+{'step': 8300, 'loss': 0.02399, 'L_traj': 0.02399, 'L_safe': 0.0, 'sec': 465.7}
+{'step': 8400, 'loss': 0.01456, 'L_traj': 0.00871, 'L_safe': 0.00585, 'sec': 472.4}
+{'step': 8500, 'loss': 0.00899, 'L_traj': 0.00899, 'L_safe': 0.0, 'sec': 479.0}
+{'step': 8600, 'loss': 0.01133, 'L_traj': 0.01133, 'L_safe': 0.0, 'sec': 485.7}
+{'step': 8700, 'loss': 0.00886, 'L_traj': 0.00886, 'L_safe': 0.0, 'sec': 492.3}
+{'step': 8800, 'loss': 0.01389, 'L_traj': 0.01389, 'L_safe': 0.0, 'sec': 498.8}
+{'step': 8900, 'loss': 0.01107, 'L_traj': 0.01098, 'L_safe': 0.0001, 'sec': 505.3}
+{'step': 9000, 'loss': 0.01086, 'L_traj': 0.01086, 'L_safe': 0.0, 'sec': 512.0}
+done runs/r6_m1/traj_safe100_s4 512.0 s
+===== M1 TRAIN DONE Sat 26 Dec 2026 08:26:18 PM JST =====
+##### probe_ea2_leg1 r01 (try 1) 20:26:19
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s0 ==========
+reached=0
+##### probe_ea2_leg1 r02 (try 1) 20:27:25
+========== 闭环 probe_ea2_leg1__r02 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s0 ==========
+reached=0
+##### probe_ea2_leg1 r03 (try 1) 20:28:34
+========== 闭环 probe_ea2_leg1__r03 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s0 ==========
+reached=0
+##### probe_ea2_leg1 r04 (try 1) 20:29:48
+========== 闭环 probe_ea2_leg1__r04 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s0 ==========
+reached=0
+##### probe_ea2_leg1 r05 (try 1) 20:30:52
+========== 闭环 probe_ea2_leg1__r05 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s0 ==========
+reached=0
+##### probe_ea2_leg1 r06 (try 1) 20:31:55
+========== 闭环 probe_ea2_leg1__r06 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s0 ==========
+reached=0
+##### probe_ea2_leg1 r07 (try 1) 20:32:59
+========== 闭环 probe_ea2_leg1__r07 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s0 ==========
+reached=0
+##### probe_ea2_leg1 r08 (try 1) 20:34:06
+========== 闭环 probe_ea2_leg1__r08 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s0 ==========
+reached=0
+##### probe_ea_leg3 r01 (try 1) 20:35:09
+========== 闭环 probe_ea_leg3__r01 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s0 ==========
+reached=0
+##### probe_ea_leg3 r02 (try 1) 20:36:29
+========== 闭环 probe_ea_leg3__r02 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s0 ==========
+reached=0
+##### probe_ea_leg3 r03 (try 1) 20:37:34
+========== 闭环 probe_ea_leg3__r03 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s0 ==========
+reached=0
+##### probe_ea_leg3 r04 (try 1) 20:38:44
+========== 闭环 probe_ea_leg3__r04 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s0 ==========
+reached=0
+##### probe_ea_leg3 r05 (try 1) 20:39:49
+========== 闭环 probe_ea_leg3__r05 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s0 ==========
+reached=0
+##### probe_ea_leg3 r06 (try 1) 20:41:02
+========== 闭环 probe_ea_leg3__r06 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s0 ==========
+reached=0
+##### probe_ea_leg3 r07 (try 1) 20:42:12
+========== 闭环 probe_ea_leg3__r07 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s0 ==========
+reached=0
+##### probe_ea_leg3 r08 (try 1) 20:43:28
+========== 闭环 probe_ea_leg3__r08 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s0 ==========
+reached=0
+===== eval batch r6s_m1_s0 完成 20:44:35 =====
+===== R6S-M1 seed 0 DONE Sat 26 Dec 2026 08:44:35 PM JST =====
+##### probe_ea2_leg1 r01 (try 1) 20:44:35
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s1 ==========
+reached=1
+##### probe_ea2_leg1 r02 (try 1) 20:45:45
+========== 闭环 probe_ea2_leg1__r02 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s1 ==========
+reached=1
+##### probe_ea2_leg1 r03 (try 1) 20:46:47
+========== 闭环 probe_ea2_leg1__r03 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s1 ==========
+reached=1
+##### probe_ea2_leg1 r04 (try 1) 20:47:46
+========== 闭环 probe_ea2_leg1__r04 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s1 ==========
+reached=1
+##### probe_ea2_leg1 r05 (try 1) 20:48:47
+========== 闭环 probe_ea2_leg1__r05 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s1 ==========
+reached=1
+##### probe_ea2_leg1 r06 (try 1) 20:49:45
+========== 闭环 probe_ea2_leg1__r06 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s1 ==========
+reached=1
+##### probe_ea2_leg1 r07 (try 1) 20:50:43
+========== 闭环 probe_ea2_leg1__r07 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s1 ==========
+reached=1
+##### probe_ea2_leg1 r08 (try 1) 20:51:40
+========== 闭环 probe_ea2_leg1__r08 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s1 ==========
+reached=1
+##### probe_ea_leg3 r01 (try 1) 20:52:40
+========== 闭环 probe_ea_leg3__r01 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s1 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r6s_m1_s1/probe_ea_leg3__r01.glitch1，重跑
+##### probe_ea_leg3 r01 (try 2) 20:53:56
+========== 闭环 probe_ea_leg3__r01 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s1 ==========
+reached=0
+##### probe_ea_leg3 r02 (try 1) 20:55:05
+========== 闭环 probe_ea_leg3__r02 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s1 ==========
+reached=0
+##### probe_ea_leg3 r03 (try 1) 20:56:16
+========== 闭环 probe_ea_leg3__r03 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s1 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r6s_m1_s1/probe_ea_leg3__r03.glitch1，重跑
+##### probe_ea_leg3 r03 (try 2) 20:57:26
+========== 闭环 probe_ea_leg3__r03 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s1 ==========
+reached=0
+##### probe_ea_leg3 r04 (try 1) 20:58:35
+========== 闭环 probe_ea_leg3__r04 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s1 ==========
+reached=0
+##### probe_ea_leg3 r05 (try 1) 20:59:44
+========== 闭环 probe_ea_leg3__r05 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s1 ==========
+reached=0
+##### probe_ea_leg3 r06 (try 1) 21:00:53
+========== 闭环 probe_ea_leg3__r06 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s1 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r6s_m1_s1/probe_ea_leg3__r06.glitch1，重跑
+##### probe_ea_leg3 r06 (try 2) 21:01:55
+========== 闭环 probe_ea_leg3__r06 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s1 ==========
+reached=0
+##### probe_ea_leg3 r07 (try 1) 21:03:05
+========== 闭环 probe_ea_leg3__r07 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s1 ==========
+reached=0
+##### probe_ea_leg3 r08 (try 1) 21:04:14
+========== 闭环 probe_ea_leg3__r08 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s1 ==========
+reached=0
+===== eval batch r6s_m1_s1 完成 21:05:21 =====
+===== R6S-M1 seed 1 DONE Sat 26 Dec 2026 09:05:21 PM JST =====
+##### probe_ea2_leg1 r01 (try 1) 21:05:21
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s2 ==========
+reached=0
+##### probe_ea2_leg1 r02 (try 1) 21:06:31
+========== 闭环 probe_ea2_leg1__r02 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s2 ==========
+reached=0
+##### probe_ea2_leg1 r03 (try 1) 21:07:41
+========== 闭环 probe_ea2_leg1__r03 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s2 ==========
+reached=0
+##### probe_ea2_leg1 r04 (try 1) 21:08:49
+========== 闭环 probe_ea2_leg1__r04 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s2 ==========
+reached=0
+##### probe_ea2_leg1 r05 (try 1) 21:10:00
+========== 闭环 probe_ea2_leg1__r05 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s2 ==========
+reached=1
+##### probe_ea2_leg1 r06 (try 1) 21:11:03
+========== 闭环 probe_ea2_leg1__r06 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s2 ==========
+reached=0
+##### probe_ea2_leg1 r07 (try 1) 21:12:06
+========== 闭环 probe_ea2_leg1__r07 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s2 ==========
+reached=0
+##### probe_ea2_leg1 r08 (try 1) 21:13:16
+========== 闭环 probe_ea2_leg1__r08 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s2 ==========
+reached=0
+##### probe_ea_leg3 r01 (try 1) 21:14:22
+========== 闭环 probe_ea_leg3__r01 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s2 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r6s_m1_s2/probe_ea_leg3__r01.glitch1，重跑
+##### probe_ea_leg3 r01 (try 2) 21:15:21
+========== 闭环 probe_ea_leg3__r01 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s2 ==========
+reached=1
+##### probe_ea_leg3 r02 (try 1) 21:16:13
+========== 闭环 probe_ea_leg3__r02 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s2 ==========
+reached=1
+##### probe_ea_leg3 r03 (try 1) 21:17:05
+========== 闭环 probe_ea_leg3__r03 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s2 ==========
+reached=1
+##### probe_ea_leg3 r04 (try 1) 21:17:59
+========== 闭环 probe_ea_leg3__r04 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s2 ==========
+reached=1
+##### probe_ea_leg3 r05 (try 1) 21:18:51
+========== 闭环 probe_ea_leg3__r05 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s2 ==========
+reached=1
+##### probe_ea_leg3 r06 (try 1) 21:19:45
+========== 闭环 probe_ea_leg3__r06 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s2 ==========
+reached=1
+##### probe_ea_leg3 r07 (try 1) 21:20:38
+========== 闭环 probe_ea_leg3__r07 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s2 ==========
+reached=1
+##### probe_ea_leg3 r08 (try 1) 21:21:30
+========== 闭环 probe_ea_leg3__r08 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s2 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r6s_m1_s2/probe_ea_leg3__r08.glitch1，重跑
+##### probe_ea_leg3 r08 (try 2) 21:22:34
+========== 闭环 probe_ea_leg3__r08 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s2 ==========
+reached=1
+===== eval batch r6s_m1_s2 完成 21:23:26 =====
+===== R6S-M1 seed 2 DONE Sat 26 Dec 2026 09:23:26 PM JST =====
+##### probe_ea2_leg1 r01 (try 1) 21:23:26
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s3 ==========
+reached=0
+##### probe_ea2_leg1 r02 (try 1) 21:24:29
+========== 闭环 probe_ea2_leg1__r02 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s3 ==========
+reached=0
+##### probe_ea2_leg1 r03 (try 1) 21:25:40
+========== 闭环 probe_ea2_leg1__r03 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s3 ==========
+reached=0
+##### probe_ea2_leg1 r04 (try 1) 21:26:50
+========== 闭环 probe_ea2_leg1__r04 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s3 ==========
+reached=0
+##### probe_ea2_leg1 r05 (try 1) 21:27:53
+========== 闭环 probe_ea2_leg1__r05 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s3 ==========
+reached=0
+##### probe_ea2_leg1 r06 (try 1) 21:28:56
+========== 闭环 probe_ea2_leg1__r06 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s3 ==========
+reached=0
+##### probe_ea2_leg1 r07 (try 1) 21:30:00
+========== 闭环 probe_ea2_leg1__r07 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s3 ==========
+reached=0
+##### probe_ea2_leg1 r08 (try 1) 21:31:06
+========== 闭环 probe_ea2_leg1__r08 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s3 ==========
+reached=0
+##### probe_ea_leg3 r01 (try 1) 21:32:19
+========== 闭环 probe_ea_leg3__r01 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s3 ==========
+reached=1
+##### probe_ea_leg3 r02 (try 1) 21:33:10
+========== 闭环 probe_ea_leg3__r02 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s3 ==========
+reached=1
+##### probe_ea_leg3 r03 (try 1) 21:34:02
+========== 闭环 probe_ea_leg3__r03 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s3 ==========
+reached=0
+  ⚠️ 仿真器 Q0 故障 → /home/l/uav_kd_project/results/deployment/r6s_m1_s3/probe_ea_leg3__r03.glitch1，重跑
+##### probe_ea_leg3 r03 (try 2) 21:35:04
+========== 闭环 probe_ea_leg3__r03 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s3 ==========
+reached=1
+##### probe_ea_leg3 r04 (try 1) 21:35:56
+========== 闭环 probe_ea_leg3__r04 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s3 ==========
+reached=1
+##### probe_ea_leg3 r05 (try 1) 21:36:46
+========== 闭环 probe_ea_leg3__r05 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s3 ==========
+reached=1
+##### probe_ea_leg3 r06 (try 1) 21:37:38
+========== 闭环 probe_ea_leg3__r06 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s3 ==========
+reached=1
+##### probe_ea_leg3 r07 (try 1) 21:38:29
+========== 闭环 probe_ea_leg3__r07 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s3 ==========
+reached=1
+##### probe_ea_leg3 r08 (try 1) 21:39:22
+========== 闭环 probe_ea_leg3__r08 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s3 ==========
+reached=1
+===== eval batch r6s_m1_s3 完成 21:40:14 =====
+===== R6S-M1 seed 3 DONE Sat 26 Dec 2026 09:40:14 PM JST =====
+##### probe_ea2_leg1 r01 (try 1) 21:40:14
+========== 闭环 probe_ea2_leg1__r01 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s4 ==========
+reached=1
+##### probe_ea2_leg1 r02 (try 1) 21:41:22
+========== 闭环 probe_ea2_leg1__r02 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s4 ==========
+reached=0
+##### probe_ea2_leg1 r03 (try 1) 21:42:30
+========== 闭环 probe_ea2_leg1__r03 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s4 ==========
+reached=0
+##### probe_ea2_leg1 r04 (try 1) 21:43:33
+========== 闭环 probe_ea2_leg1__r04 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s4 ==========
+reached=1
+##### probe_ea2_leg1 r05 (try 1) 21:44:39
+========== 闭环 probe_ea2_leg1__r05 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s4 ==========
+reached=0
+##### probe_ea2_leg1 r06 (try 1) 21:45:53
+========== 闭环 probe_ea2_leg1__r06 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s4 ==========
+reached=0
+##### probe_ea2_leg1 r07 (try 1) 21:47:07
+========== 闭环 probe_ea2_leg1__r07 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s4 ==========
+reached=0
+##### probe_ea2_leg1 r08 (try 1) 21:48:18
+========== 闭环 probe_ea2_leg1__r08 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s4 ==========
+reached=1
+##### probe_ea_leg3 r01 (try 1) 21:49:28
+========== 闭环 probe_ea_leg3__r01 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s4 ==========
+reached=1
+##### probe_ea_leg3 r02 (try 1) 21:50:21
+========== 闭环 probe_ea_leg3__r02 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s4 ==========
+reached=1
+##### probe_ea_leg3 r03 (try 1) 21:51:15
+========== 闭环 probe_ea_leg3__r03 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s4 ==========
+reached=1
+##### probe_ea_leg3 r04 (try 1) 21:52:08
+========== 闭环 probe_ea_leg3__r04 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s4 ==========
+reached=1
+##### probe_ea_leg3 r05 (try 1) 21:53:01
+========== 闭环 probe_ea_leg3__r05 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s4 ==========
+reached=1
+##### probe_ea_leg3 r06 (try 1) 21:53:53
+========== 闭环 probe_ea_leg3__r06 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s4 ==========
+reached=1
+##### probe_ea_leg3 r07 (try 1) 21:54:46
+========== 闭环 probe_ea_leg3__r07 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s4 ==========
+reached=1
+##### probe_ea_leg3 r08 (try 1) 21:55:39
+========== 闭环 probe_ea_leg3__r08 @ floorplan2_static policy=runs/r6_m1/traj_safe100_s4 ==========
+reached=1
+===== eval batch r6s_m1_s4 完成 21:56:32 =====
+===== R6S-M1 seed 4 DONE Sat 26 Dec 2026 09:56:32 PM JST =====
+===== R6 M1 SCREEN DONE Sat 26 Dec 2026 09:56:32 PM JST =====

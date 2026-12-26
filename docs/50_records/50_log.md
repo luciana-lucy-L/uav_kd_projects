@@ -1960,3 +1960,17 @@ M1、M2 作为"训练集拟合瓶颈"被排除；M3 迹象微弱（TrajKD best 0
 - C2（c3_ds1c Traj s0–s4 × 5）：0.583 → 0.953，5/5，无害（碰撞腿 0.45 → 0.19）。
 - 消融（ea2-1 × 8）：只后退 4/5 模型越过（25/39），只转向 1/5（5/40，36/41 次贴墙 < 0.25 m）。
 - 报告：https://claude.ai/artifact/9uB6rfpfmG55iVQzzfUpxW
+
+## 2026-12-26 — R6 计划一：恢复次数指标 + 只后退 vs 完整 + 四臂 × 恢复 @ C2；计划二 M2 采集
+
+- 计划页：https://claude.ai/artifact/UE1imFEoDVgX7B1srGYVXH（用户 12-25「按默认执行」）；决策 `results/figures/r6/decisions.md`（R6-D1–D11）。
+- 指标脚本：`python kd_uav/eval/r6_metrics.py e23 e24arms e24c2 r6a r6b r6s r6s_teacher` → `results/tables/r6/<set>{.json,_legs.csv,_rec.csv,_runs.csv}`。新指标：恢复次数 / 到达腿、自主到达率（到达且 0 次恢复）、恢复见效率、接触次数 / 趟。
+- 回算 E24 开恢复（E-a′）：自主到达率 BC 0.456 / Ctrl 0.380 / Joint 0.254 / Traj 0.467；恢复次数 / 到达腿 2.42 / 3.00 / 3.44 / 2.33。E24 C2：自主 0.660（SR 0.953）。
+- **P1-A**（`bash logs/r6p1_run.sh`，12-25 22:10 – 12-26 04:33；c3_ds1c Traj s0–s4 × 5）：E-a′ 只后退 0.632 / 完整 0.587；C2 0.978 / 0.942 ⇒ 等价（R6-D9）。接触次数 / 趟只后退更少（1.88 vs 2.39；1.26 vs 1.91）。
+- **P1-B**（04:33 – 15:02；R2 四臂 s0–s3 × 关/开 × 5 @ C2）：关 → 开 BC 0.237 → 0.870、Ctrl 0.351 → 0.810、Joint 0.241 → 0.878、Traj 0.259 → 0.933，四臂 4/4 种子有效。开恢复 KD − BC 都 < 0.10 ⇒「开恢复后 KD 不优于 BC」两任务成立；L4 ≈ L5 开恢复时 C2 不成立（Traj − Ctrl +0.124 [0.069, 0.176]）⇒ 任务依赖（R6-D10）。Q0 故障重飞 111 次，每组计分 14–20 / 20 趟。
+- **M2 采集**（`bash logs/r6m2_run.sh`，15:03 – 15:45）：16 条墙端示范，验收 12 条通过（r63、r68 到达过少；4f r65、r67 Q0 故障）。ds1e 20 133 帧；近边缘帧 62 → 74（0.35% → 0.37%）⇒ 操纵检查不通过（R6-D11），M2 只按「多 13% 数据」解读。训练 TrajKD s0–s4 → `runs/r6_m2`（16:23）。
+- 筛查：教师 probe_ea2_leg1 2/2、probe_ea_leg3 2/2、probe_c2_leg2 0/2（起点附近卡住）⇒ c2 段剔除（spec 原版留档 `configs/eval/r6_probe_spec_with_c2.txt`）。
+- M1 已实现：`kd_uav/datasets/build_ds1_clear_patch.py`（ds1c 已建 clear64.npy）+ `train_ds1_arms.py --safe-aux`；排队 `logs/r6m1_run.sh`（等 M2 筛查结束后训练 + 筛查）。
+- **M2 筛查**（16:23 – 19:45，恢复关闭，ea2-1 + E-a′ 第 3 段 × 5 种子 × 8）：接触次数 / 趟 0.875 → 0.700（−20%，4/5 种子降），段 SR 0.375 → 0.412 ⇒ 不过（R6-D12）。
+- **M1**（`bash logs/r6m1_run.sh`，19:45 – 21:56；λ_s = 1、d = 0.45 m）：接触 1.088（+24%，0/5 种子降），段 SR 0.450 ⇒ 不过（R6-D13）。安全损失均值 0.0023 ≈ 路点损失的 6%。
+- 计划二暂停，RL 未开始（R6-D6）；选项与代价见报告。报告网页更新到 E27（E25 只后退、E26 四臂 @ C2、E27 计划二；E23/E24 加恢复次数表）；R6 文档报告 https://claude.ai/artifact/CuAxrTai3bkdMMDr67SEWF 。

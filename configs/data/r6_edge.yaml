@@ -1,0 +1,270 @@
+train__building-4f__r61:
+  corners:
+  - - -4.36
+    - -5.35
+  - - -11.27
+    - -12.18
+  - - -11.27
+    - -15.93
+  - - -11.27
+    - -15.93
+  - - -11.12
+    - -12.18
+  - - -11.12
+    - -15.93
+  n_corner_pairs_available: 23
+  n_goals: 11
+  world: building_4f_static
+train__building-4f__r62:
+  corners:
+  - - 10.05
+    - 11.44
+  - - 17.62
+    - 3.79
+  - - 17.62
+    - 3.64
+  - - 9.9
+    - 11.44
+  - - 2.87
+    - 3.79
+  - - 2.87
+    - 3.64
+  n_corner_pairs_available: 23
+  n_goals: 11
+  world: building_4f_static
+train__building-4f__r63:
+  corners:
+  - - -4.36
+    - -5.2
+  - - -4.36
+    - -5.35
+  - - 2.87
+    - 3.79
+  - - 9.9
+    - 11.44
+  - - 10.05
+    - 11.44
+  - - 17.62
+    - 3.79
+  n_corner_pairs_available: 23
+  n_goals: 12
+  world: building_4f_static
+train__building-4f__r64:
+  corners:
+  - - -11.12
+    - -15.93
+  - - -11.27
+    - -12.18
+  - - -4.36
+    - -5.35
+  - - 2.87
+    - 3.79
+  - - 2.87
+    - 3.64
+  - - 17.62
+    - 3.64
+  n_corner_pairs_available: 23
+  n_goals: 12
+  world: building_4f_static
+train__building-4f__r65:
+  corners:
+  - - -11.12
+    - -12.18
+  - - -11.27
+    - -15.93
+  - - -11.27
+    - -15.93
+  - - -11.27
+    - -12.18
+  - - -4.36
+    - -5.35
+  - - -4.36
+    - -5.2
+  n_corner_pairs_available: 23
+  n_goals: 11
+  world: building_4f_static
+train__building-4f__r66:
+  corners:
+  - - -4.36
+    - -5.35
+  - - -11.27
+    - -12.18
+  - - -11.27
+    - -15.93
+  - - -11.27
+    - -15.93
+  - - -11.12
+    - -12.18
+  - - -11.12
+    - -15.93
+  n_corner_pairs_available: 23
+  n_goals: 11
+  world: building_4f_static
+train__building-4f__r67:
+  corners:
+  - - 17.62
+    - 3.64
+  - - 17.62
+    - 3.79
+  - - 10.05
+    - 11.44
+  - - 9.9
+    - 11.44
+  - - 2.87
+    - 3.79
+  - - -4.36
+    - -5.35
+  n_corner_pairs_available: 23
+  n_goals: 12
+  world: building_4f_static
+train__building-4f__r68:
+  corners:
+  - - 2.87
+    - 3.64
+  - - 2.87
+    - 3.79
+  - - -4.36
+    - -5.35
+  - - -11.27
+    - -12.18
+  - - -11.27
+    - -15.93
+  n_corner_pairs_available: 23
+  n_goals: 10
+  world: building_4f_static
+train__floorplan2-static__r61:
+  corners:
+  - - -3.58
+    - -5.55
+  - - -6.45
+    - -0.62
+  - - -3.58
+    - 4.95
+  - - 1.39
+    - 6.57
+  - - 1.58
+    - 1.92
+  - - 2.42
+    - -3.86
+  n_corner_pairs_available: 28
+  n_goals: 11
+  world: floorplan2_static
+train__floorplan2-static__r62:
+  corners:
+  - - 2.42
+    - 0.39
+  - - 4.93
+    - 5.04
+  - - 1.39
+    - 4.07
+  - - -3.42
+    - 4.95
+  - - -1.36
+    - 4.07
+  - - -1.58
+    - 1.92
+  n_corner_pairs_available: 29
+  n_goals: 12
+  world: floorplan2_static
+train__floorplan2-static__r63:
+  corners:
+  - - 2.58
+    - -3.86
+  - - 2.58
+    - 0.39
+  - - -3.42
+    - 4.95
+  - - -1.58
+    - 1.92
+  - - 2.42
+    - -3.86
+  - - -0.14
+    - -6.41
+  n_corner_pairs_available: 25
+  n_goals: 11
+  world: floorplan2_static
+train__floorplan2-static__r64:
+  corners:
+  - - 2.58
+    - -3.86
+  - - 2.58
+    - 0.39
+  - - -3.42
+    - 4.95
+  - - -1.36
+    - 4.07
+  - - -1.36
+    - 4.07
+  - - -1.58
+    - 1.92
+  n_corner_pairs_available: 27
+  n_goals: 12
+  world: floorplan2_static
+train__floorplan2-static__r65:
+  corners:
+  - - -1.58
+    - 1.92
+  - - -3.58
+    - 4.95
+  - - 1.39
+    - 6.57
+  - - 4.93
+    - 1.79
+  - - 2.58
+    - -3.86
+  - - -0.14
+    - -6.41
+  n_corner_pairs_available: 25
+  n_goals: 11
+  world: floorplan2_static
+train__floorplan2-static__r66:
+  corners:
+  - - -3.42
+    - -5.55
+  - - -0.14
+    - -6.41
+  - - 2.58
+    - -3.86
+  - - 2.58
+    - 0.39
+  - - -3.42
+    - 4.95
+  - - -1.21
+    - 6.82
+  n_corner_pairs_available: 27
+  n_goals: 11
+  world: floorplan2_static
+train__floorplan2-static__r67:
+  corners:
+  - - 2.58
+    - -3.86
+  - - 2.58
+    - 0.39
+  - - 1.39
+    - 4.07
+  - - 5.08
+    - 5.04
+  - - 4.93
+    - 1.79
+  - - 1.58
+    - 1.92
+  n_corner_pairs_available: 28
+  n_goals: 12
+  world: floorplan2_static
+train__floorplan2-static__r68:
+  corners:
+  - - -3.58
+    - -5.55
+  - - -6.45
+    - -0.62
+  - - -3.58
+    - 4.95
+  - - 1.39
+    - 6.57
+  - - 1.58
+    - 1.92
+  - - 2.42
+    - -3.86
+  n_corner_pairs_available: 26
+  n_goals: 12
+  world: floorplan2_static

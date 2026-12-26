@@ -56,6 +56,9 @@ def main():
     ap.add_argument('--scratch', action='store_true', help='不加载 ImageNet 权重（α≠1 时必须）')
     ap.add_argument('--depth-aux', type=float, default=0.0,
                     help='深度辅助损失权重 λ_d（2026-12-20，R5-T2）；>0 时读 <processed>/<ep>/depth7.npy（build_ds1_depth_targets.py）')
+    ap.add_argument('--safe-aux', type=float, default=0.0,
+                    help='R6-D11 M1 几何安全损失权重 λ_s（2026-12-26）；>0 时读 <processed>/<ep>/clear64.npy（build_ds1_clear_patch.py）')
+    ap.add_argument('--safe-d', type=float, default=0.45, help='M1 安全距离（m），R6-D7：教师在卡住点附近离障中位 0.42 m')
     ap.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu')
     args = ap.parse_args()
 
@@ -64,6 +67,8 @@ def main():
         tag = f"_{args.backbone}{'_scratch' if args.scratch else ''}"
     if args.depth_aux > 0:
         tag += f"_dep{int(round(args.depth_aux * 100)):03d}"
+    if args.safe_aux > 0:
+        tag += f"_safe{int(round(args.safe_aux * 100)):03d}"
     out = Path(args.runs_root) / args.exp / f'{args.arm}{tag}_s{args.seed}'
     out.mkdir(parents=True, exist_ok=True)
     torch.manual_seed(args.seed)
@@ -90,6 +95,11 @@ def main():
     if args.depth_aux > 0:
         DEP = torch.from_numpy(np.concatenate([np.load(Path(args.processed) / e / 'depth7.npy') for e in tr_eps]).astype(np.float32))
         assert len(DEP) == len(tr) and torch.isfinite(DEP).all(), 'depth7.npy 与保留帧不对齐'
+    CLR = None
+    if args.safe_aux > 0:   # R6-D11：机体系 64×64 @ 0.1 m 真值离障距离（训练期查表，部署不用）
+        assert 'traj' in ARMS[args.arm] and ARMS[args.arm]['traj'], 'safe-aux 只用于有路点头的臂'
+        CLR = torch.from_numpy(np.concatenate([np.load(Path(args.processed) / e / 'clear64.npy') for e in tr_eps]))
+        assert len(CLR) == len(tr) and torch.isfinite(CLR.float()).all(), 'clear64.npy 与保留帧不对齐'
     model = make_arm_model(args.arm, pretrained=not args.scratch, width=args.width, arch=args.backbone,
                            depth_aux=args.depth_aux > 0).to(device)
     n_par = sum(p.numel() for p in model.parameters())
@@ -121,7 +131,12 @@ def main():
             parts['ctrl'] = (e * m).sum() / m.sum().clamp(min=1)
         if 'depth' in o:   # R5-T2：深度辅助，SmoothL1，目标已归一化到 [0,1]（÷5 m）
             parts['depth'] = Fnn.smooth_l1_loss(o['depth'].float(), DEP[b].to(device))
-        loss = parts.get('traj', 0) + (args.lam if 'traj' in parts else 1.0) * parts.get('ctrl', 0) + args.depth_aux * parts.get('depth', 0)
+        if CLR is not None:   # 路点 (x_b, y_b) → grid_sample 坐标：W 轴 = y_b/3.2，H 轴 = x_b/3.2
+            p = o['traj'].float()[..., :2]
+            gr = torch.stack([p[..., 1], p[..., 0]], -1)[:, :, None, :] / 3.2
+            dd = Fnn.grid_sample(CLR[b].to(device).float()[:, None], gr, align_corners=False, padding_mode='border')[:, 0, :, 0]
+            parts['safe'] = torch.relu(args.safe_d - dd).mean()
+        loss = args.safe_aux * parts.get('safe', 0) + parts.get('traj', 0) + (args.lam if 'traj' in parts else 1.0) * parts.get('ctrl', 0) + args.depth_aux * parts.get('depth', 0)
         opt.zero_grad(set_to_none=True)
         scaler.scale(loss).backward()
         scaler.step(opt)

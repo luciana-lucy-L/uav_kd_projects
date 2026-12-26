@@ -1,0 +1,9 @@
+episode,role,sim_glitch,contact_glitch,task,world,policy,reached,n_goals,all_reached,path_m,optimal_m,efficiency,min_clear_m,collision,flight_wall_s,scored
+c2_corridor_short__r01.glitch1,eval,1,1,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/r2_arms_9k/ctrl_s3,1,6,0,7.2,37.3,,0.14,1,104,0
+c2_corridor_short__r01,eval,0,,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/r2_arms_9k/ctrl_s3,3,6,0,19.4,37.3,,0.3,0,86,1
+c2_corridor_short__r02,eval,0,,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/r2_arms_9k/ctrl_s3,3,6,0,19.3,37.3,,0.3,0,84,1
+c2_corridor_short__r03,eval,0,,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/r2_arms_9k/ctrl_s3,1,6,0,7.9,37.3,,0.14,1,117,1
+c2_corridor_short__r04,eval,0,,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/r2_arms_9k/ctrl_s3,3,6,0,19.3,37.3,,0.3,0,84,1
+c2_corridor_short__r05.glitch1,eval,1,1,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/r2_arms_9k/ctrl_s3,1,6,0,7.4,37.3,,0.14,1,103,0
+c2_corridor_short__r05.glitch2,eval,1,0,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/r2_arms_9k/ctrl_s3,0,6,0,2.8,37.3,,0.4,0,102,0
+c2_corridor_short__r05.glitch3,eval,1,0,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/r2_arms_9k/ctrl_s3,0,6,0,4.9,37.3,,0.3,0,107,0

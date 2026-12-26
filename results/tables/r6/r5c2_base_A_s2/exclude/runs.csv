@@ -1,0 +1,9 @@
+episode,role,sim_glitch,contact_glitch,task,world,policy,reached,n_goals,all_reached,path_m,optimal_m,efficiency,min_clear_m,collision,flight_wall_s,scored
+c2_corridor_short__r01.glitch1,eval,1,1,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/r5_rec/base_rand_s2,4,6,0,29.2,37.3,,0.22,1,99,0
+c2_corridor_short__r01,eval,0,,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/r5_rec/base_rand_s2,6,6,1,39.0,37.3,1.046,0.3,0,81,1
+c2_corridor_short__r02,eval,0,,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/r5_rec/base_rand_s2,5,6,0,43.0,37.3,,0.14,1,90,1
+c2_corridor_short__r03.glitch1,eval,1,0,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/r5_rec/base_rand_s2,4,6,0,28.5,37.3,,0.22,1,89,0
+c2_corridor_short__r03,eval,0,,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/r5_rec/base_rand_s2,6,6,1,39.1,37.3,1.048,0.14,1,85,1
+c2_corridor_short__r04.glitch1,eval,1,0,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/r5_rec/base_rand_s2,0,6,0,4.1,37.3,,0.4,0,103,0
+c2_corridor_short__r04,eval,0,,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/r5_rec/base_rand_s2,6,6,1,38.6,37.3,1.036,0.2,1,82,1
+c2_corridor_short__r05,eval,0,,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/r5_rec/base_rand_s2,6,6,1,42.9,37.3,1.15,0.14,1,92,1

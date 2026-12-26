@@ -1,0 +1,17 @@
+episode,frames,kept,rgb_hz,save_fps,cov_min,reached,flown_min_clear_m,max_tilt_run,save_gaps,q0_glitch_frames,pass,fail
+train__floorplan2-static__r61,1555,137,30.01,30.02,1.0,8/11,0.5,0,1,108,1,
+train__floorplan2-static__r62,2067,160,30.05,30.07,1.0,9/12,0.5,0,2,496,1,
+train__floorplan2-static__r63,1398,100,30.04,30.18,1.0,6/11,0.566,0,5,0,0,reach<2/3
+train__floorplan2-static__r64,1881,121,30.01,29.99,1.0,8/12,0.4,0,0,509,1,
+train__floorplan2-static__r65,1559,131,30.02,30.09,1.0,8/11,0.5,0,3,0,1,
+train__floorplan2-static__r66,1647,154,30.01,30.05,1.0,8/11,0.5,0,3,0,1,
+train__floorplan2-static__r67,2214,187,30.02,30.06,1.0,9/12,0.5,0,3,0,1,
+train__floorplan2-static__r68,1035,92,30.02,30.05,1.0,5/12,0.566,0,0,163,0,q0_kept<100
+train__building-4f__r61,1658,172,30.03,30.05,1.0,10/11,0.5,0,1,0,1,
+train__building-4f__r62,2481,288,30.0,30.0,1.0,11/11,0.5,0,0,0,1,
+train__building-4f__r63,2408,244,30.02,30.01,1.0,11/12,0.5,0,0,236,1,
+train__building-4f__r64,3085,299,30.05,30.05,1.0,11/12,0.4,0,0,0,1,
+train__building-4f__r65,538,0,30.02,30.03,1.0,0/11,nan,0,0,498,0,q0_kept<100
+train__building-4f__r66,1577,177,30.06,30.04,1.0,11/11,0.412,0,0,0,1,
+train__building-4f__r67,612,0,30.01,30.0,1.0,0/12,nan,0,0,241,0,q0_kept<100
+train__building-4f__r68,1727,194,30.06,30.03,1.0,10/10,0.412,0,0,0,1,

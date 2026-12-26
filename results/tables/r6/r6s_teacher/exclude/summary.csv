@@ -1,0 +1,4 @@
+task,role,n,leg_SR,episode_SR,collision_rate,efficiency_median,frechet_vs_ref_median,frechet_n
+probe_c2_leg2,eval,2,0.0,0.0,0.0,,,0
+probe_ea2_leg1,eval,2,1.0,1.0,0.0,0.969,,0
+probe_ea_leg3,eval,2,1.0,1.0,0.0,0.989,,0

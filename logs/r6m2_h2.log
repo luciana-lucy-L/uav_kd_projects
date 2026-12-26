@@ -1,0 +1,14 @@
+h2 {
+ "n_frames": 20133,
+ "n_episodes": 104,
+ "frac_clear_lt_045": 0.002731833308498485,
+ "frac_clear_lt_060": 0.015844633189291215,
+ "frac_near_edge_lt_060": 0.003675557542343416,
+ "n_near_edge_lt_060": 74,
+ "frac_edge_ahead_any": 0.027119654298912235,
+ "clear_pct": {
+  "p5": 0.7,
+  "p25": 1.3,
+  "p50": 2.0
+ }
+}

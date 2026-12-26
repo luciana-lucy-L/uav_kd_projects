@@ -1,0 +1,7 @@
+episode,role,sim_glitch,contact_glitch,task,world,policy,reached,n_goals,all_reached,path_m,optimal_m,efficiency,min_clear_m,collision,flight_wall_s,scored
+ea_fp2_static__r01,eval,0,,ea_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/ds1_lc_full_9k/v99_s0,4,6,0,36.2,49.8,,0.22,1,103,1
+ea_fp2_static__r02.glitch1,eval,1,0,ea_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/ds1_lc_full_9k/v99_s0,3,6,0,23.5,49.8,,0.22,1,92,0
+ea_fp2_static__r02,eval,0,,ea_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/ds1_lc_full_9k/v99_s0,4,6,0,36.1,49.8,,0.22,1,96,1
+ea_fp2_static__r03,eval,0,,ea_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/ds1_lc_full_9k/v99_s0,4,6,0,35.9,49.8,,0.22,1,96,1
+ea_fp2_static__r04,eval,0,,ea_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/ds1_lc_full_9k/v99_s0,4,6,0,36.1,49.8,,0.22,1,97,1
+ea_fp2_static__r05,eval,0,,ea_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/ds1_lc_full_9k/v99_s0,4,6,0,36.1,49.8,,0.22,1,96,1

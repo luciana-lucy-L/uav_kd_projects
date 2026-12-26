@@ -1,0 +1,8 @@
+episode,role,sim_glitch,contact_glitch,task,world,policy,reached,n_goals,all_reached,path_m,optimal_m,efficiency,min_clear_m,collision,flight_wall_s,scored
+ea2_fp2_static__r01.glitch1,eval,1,0,ea2_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r5_rec/base_rand_s3,0,6,0,5.4,46.8,,0.22,1,110,0
+ea2_fp2_static__r01,eval,0,,ea2_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r5_rec/base_rand_s3,5,6,0,45.4,46.8,,0.22,1,106,1
+ea2_fp2_static__r02,eval,0,,ea2_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r5_rec/base_rand_s3,5,6,0,43.9,46.8,,0.22,1,98,1
+ea2_fp2_static__r03.glitch1,eval,1,0,ea2_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r5_rec/base_rand_s3,0,6,0,2.6,46.8,,0.3,0,101,0
+ea2_fp2_static__r03,eval,0,,ea2_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r5_rec/base_rand_s3,5,6,0,47.0,46.8,,0.14,1,105,1
+ea2_fp2_static__r04,eval,0,,ea2_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r5_rec/base_rand_s3,4,6,0,40.7,46.8,,0.14,1,103,1
+ea2_fp2_static__r05,eval,0,,ea2_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r5_rec/base_rand_s3,5,6,0,49.2,46.8,,0.14,1,100,1

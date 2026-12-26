@@ -1,0 +1,14 @@
+episode,role,sim_glitch,contact_glitch,task,world,policy,reached,n_goals,all_reached,path_m,optimal_m,efficiency,min_clear_m,collision,flight_wall_s,scored
+c2_corridor_short__r01,eval,0,,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/r5_arms/ctrl_A_s1,5,6,0,37.2,37.3,,0.14,1,105,1
+c2_corridor_short__r02.glitch1,eval,1,0,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/r5_arms/ctrl_A_s1,1,6,0,11.2,37.3,,0.2,1,108,0
+c2_corridor_short__r02.glitch2,eval,1,0,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/r5_arms/ctrl_A_s1,1,6,0,13.7,37.3,,0.2,1,119,0
+c2_corridor_short__r02.glitch3,eval,1,0,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/r5_arms/ctrl_A_s1,0,6,0,4.2,37.3,,0.4,0,106,0
+c2_corridor_short__r03.glitch1,eval,1,0,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/r5_arms/ctrl_A_s1,0,6,0,6.3,37.3,,0.3,0,107,0
+c2_corridor_short__r03.glitch2,eval,1,0,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/r5_arms/ctrl_A_s1,2,6,0,16.9,37.3,,0.14,1,109,0
+c2_corridor_short__r03.glitch3,eval,1,0,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/r5_arms/ctrl_A_s1,1,6,0,12.2,37.3,,0.2,1,115,0
+c2_corridor_short__r04.glitch1,eval,1,1,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/r5_arms/ctrl_A_s1,0,6,0,4.5,37.3,,0.3,0,107,0
+c2_corridor_short__r04.glitch2,eval,1,0,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/r5_arms/ctrl_A_s1,0,6,0,2.6,37.3,,0.4,0,102,0
+c2_corridor_short__r04.glitch3,eval,1,1,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/r5_arms/ctrl_A_s1,4,6,0,29.7,37.3,,0.2,1,99,0
+c2_corridor_short__r05.glitch1,eval,1,0,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/r5_arms/ctrl_A_s1,0,6,0,4.1,37.3,,0.4,0,105,0
+c2_corridor_short__r05.glitch2,eval,1,0,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/r5_arms/ctrl_A_s1,0,6,0,3.0,37.3,,0.4,0,103,0
+c2_corridor_short__r05.glitch3,eval,1,0,c2_corridor_short,corridor_static,/home/l/uav_kd_project/runs/r5_arms/ctrl_A_s1,2,6,0,22.0,37.3,,0.28,0,120,0

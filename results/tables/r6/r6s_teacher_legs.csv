@@ -1,0 +1,5 @@
+grp,seed,exp,ep,leg,reached,out,coll,n_rec,auton
+teacher,-1,r6s_teacher,probe_ea2_leg1__r01,1,1,reached,0,0,1
+teacher,-1,r6s_teacher,probe_ea2_leg1__r02,1,1,reached,0,0,1
+teacher,-1,r6s_teacher,probe_ea_leg3__r01,1,1,reached,0,0,1
+teacher,-1,r6s_teacher,probe_ea_leg3__r02,1,1,reached,0,0,1

@@ -2,7 +2,7 @@
 
 **从可分解的经典自主飞行系统向轻量单目视觉导航策略的知识蒸馏**
 
-> 状态更新：2026-12-23（R1–R4 完成，R5 实验完成，待定论文写法） · 详细文档见 [`docs/00_INDEX.md`](docs/00_INDEX.md)
+> 状态更新：2026-12-26（R1–R5 完成，R6 实验完成：恢复次数比较 + 不撞墙尝试未成，待定是否继续） · 详细文档见 [`docs/00_INDEX.md`](docs/00_INDEX.md)
 
 ---
 
@@ -79,12 +79,14 @@ CERLAB 教师                        对应的臂
 | **R3b** | 鲁棒性（扰动轴） | ✅ 完成（12-19，4 种子） | E-a′ 上 CtrlKD 在噪声 / 模糊 / 变暗下稳定退化，路径输出的臂更稳；但第二个任务与走廊上排序翻转 ⇒ 章节写成方法学发现：扰动效应由少数关键障碍处的左右选择决定 |
 | **R4-C** | 走廊地图 | ✅ 完成（12-20） | 零样本全部失败；加 13 条走廊示范后 TrajKD 短腿走廊 0.722（= 教师），长腿 0.333，CtrlKD 不变 |
 | **R5** | 提高 TrajKD 闭环成功率 | ✅ 实验完成（12-23） | 深度辅助损失、迷你 DAgger 未过多种子筛查（暂停）。**卡住恢复规则**（后退 → 转向 60° → 前推）：E-a′ 0.45 → 0.57、ea2 0.12 → 0.78、未见走廊 C2 0.58 → 0.95，均 5/5 种子、无害。四臂全加恢复后 E-a′ 0.47–0.58，**BC 不再落后**（G2「KD > BC」须限定为无恢复层时）；L4 ≈ L5 不变。消融：只后退就够，只转向不够。是系统层改进，不是蒸馏方法 |
+| **R6** | 恢复次数比较 + 不撞墙尝试 | ✅ 实验完成（12-26） | 新指标：自主到达率、恢复次数 / 到达段。只后退 = 完整恢复（E-a′ 0.63 / 0.59，C2 0.98 / 0.94）。C2 上四臂加恢复 0.24–0.35 → 0.81–0.93，开恢复 KD 仍不优于 BC（两任务一致）；L4 ≈ L5 开恢复时任务依赖（C2 TrajKD − CtrlKD +0.12）。卡住 89% 在墙端、训练集墙端帧 0.35%；墙端示范（M2 −20%）与几何安全损失（M1 +24%）都没把接触降一半，RL 未开始，待用户定 |
 
 决策记录 `results/figures/r5/decisions.md` R5-D24–D29；报告 https://claude.ai/artifact/9uB6rfpfmG55iVQzzfUpxW 。
+决策记录 `results/figures/r6/decisions.md` R6-D1–D13；报告 https://claude.ai/artifact/CuAxrTai3bkdMMDr67SEWF 。
 
 **下一个动作（待用户定）**：(1) 只后退版跑 E-a′ 整趟 + C2，与完整恢复比（约 4 h）；(2) 四臂在 C2 上开恢复，检验「开恢复后 KD 不优于 BC」是否跨任务（约 6 h）；(3) 改写论文 G2 章；随后写作（W19 补跑 + 论文主体，W20–21 定稿）。
 
-全部实验的图文报告：`results/figures/report_site/`（E01–E23，中英双语）。论文草稿：`docs/60_outputs/thesis_draft/`。代为决策的记录：`results/figures/r2_arms/decisions.md`（R2-D0…D32、R3-D1…D17，用户 12-20 全部认可）、`results/figures/r5/decisions.md`（R5）。
+全部实验的图文报告：`results/figures/report_site/`（E01–E27，中英双语）。论文草稿：`docs/60_outputs/thesis_draft/`。代为决策的记录：`results/figures/r2_arms/decisions.md`（R2-D0…D32、R3-D1…D17，用户 12-20 全部认可）、`results/figures/r5/decisions.md`（R5）。
 
 ---
 

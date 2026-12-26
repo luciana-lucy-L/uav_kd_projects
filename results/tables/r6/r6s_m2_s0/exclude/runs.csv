@@ -1,0 +1,17 @@
+episode,role,sim_glitch,contact_glitch,task,world,policy,reached,n_goals,all_reached,path_m,optimal_m,efficiency,min_clear_m,collision,flight_wall_s,scored
+probe_ea2_leg1__r01,eval,0,,probe_ea2_leg1,floorplan2_static,/home/l/uav_kd_project/runs/r6_m2/traj_s0,0,1,0,2.5,8.8,,0.22,1,24,1
+probe_ea2_leg1__r02,eval,0,,probe_ea2_leg1,floorplan2_static,/home/l/uav_kd_project/runs/r6_m2/traj_s0,1,1,1,8.3,8.8,0.939,0.28,0,19,1
+probe_ea2_leg1__r03,eval,0,,probe_ea2_leg1,floorplan2_static,/home/l/uav_kd_project/runs/r6_m2/traj_s0,0,1,0,2.2,8.8,,0.3,0,22,1
+probe_ea2_leg1__r04,eval,0,,probe_ea2_leg1,floorplan2_static,/home/l/uav_kd_project/runs/r6_m2/traj_s0,1,1,1,8.5,8.8,0.965,0.2,1,25,1
+probe_ea2_leg1__r05,eval,0,,probe_ea2_leg1,floorplan2_static,/home/l/uav_kd_project/runs/r6_m2/traj_s0,0,1,0,2.2,8.8,,0.3,0,22,1
+probe_ea2_leg1__r06,eval,0,,probe_ea2_leg1,floorplan2_static,/home/l/uav_kd_project/runs/r6_m2/traj_s0,0,1,0,2.4,8.8,,0.22,1,23,1
+probe_ea2_leg1__r07,eval,0,,probe_ea2_leg1,floorplan2_static,/home/l/uav_kd_project/runs/r6_m2/traj_s0,0,1,0,2.4,8.8,,0.22,1,23,1
+probe_ea2_leg1__r08,eval,0,,probe_ea2_leg1,floorplan2_static,/home/l/uav_kd_project/runs/r6_m2/traj_s0,0,1,0,2.3,8.8,,0.3,0,22,1
+probe_ea_leg3__r01,eval,0,,probe_ea_leg3,floorplan2_static,/home/l/uav_kd_project/runs/r6_m2/traj_s0,1,1,1,5.5,6.0,0.92,0.22,1,11,1
+probe_ea_leg3__r02,eval,0,,probe_ea_leg3,floorplan2_static,/home/l/uav_kd_project/runs/r6_m2/traj_s0,1,1,1,5.6,6.0,0.938,0.22,1,12,1
+probe_ea_leg3__r03,eval,0,,probe_ea_leg3,floorplan2_static,/home/l/uav_kd_project/runs/r6_m2/traj_s0,1,1,1,5.5,6.0,0.929,0.22,1,13,1
+probe_ea_leg3__r04,eval,0,,probe_ea_leg3,floorplan2_static,/home/l/uav_kd_project/runs/r6_m2/traj_s0,1,1,1,5.4,6.0,0.913,0.22,1,11,1
+probe_ea_leg3__r05,eval,0,,probe_ea_leg3,floorplan2_static,/home/l/uav_kd_project/runs/r6_m2/traj_s0,1,1,1,5.6,6.0,0.938,0.22,1,14,1
+probe_ea_leg3__r06,eval,0,,probe_ea_leg3,floorplan2_static,/home/l/uav_kd_project/runs/r6_m2/traj_s0,1,1,1,5.5,6.0,0.929,0.22,1,14,1
+probe_ea_leg3__r07,eval,0,,probe_ea_leg3,floorplan2_static,/home/l/uav_kd_project/runs/r6_m2/traj_s0,1,1,1,5.5,6.0,0.929,0.22,1,14,1
+probe_ea_leg3__r08,eval,0,,probe_ea_leg3,floorplan2_static,/home/l/uav_kd_project/runs/r6_m2/traj_s0,1,1,1,5.5,6.0,0.921,0.28,0,12,1

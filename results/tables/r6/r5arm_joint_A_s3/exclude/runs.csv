@@ -1,0 +1,8 @@
+episode,role,sim_glitch,contact_glitch,task,world,policy,reached,n_goals,all_reached,path_m,optimal_m,efficiency,min_clear_m,collision,flight_wall_s,scored
+ea_fp2_static__r01,eval,0,,ea_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r5_arms/joint_A_s3,3,6,0,57.4,49.8,,0.22,1,163,1
+ea_fp2_static__r02,eval,0,,ea_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r5_arms/joint_A_s3,3,6,0,50.2,49.8,,0.2,1,138,1
+ea_fp2_static__r03,eval,0,,ea_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r5_arms/joint_A_s3,3,6,0,51.7,49.8,,0.14,1,153,1
+ea_fp2_static__r04.glitch1,eval,1,0,ea_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r5_arms/joint_A_s3,0,6,0,2.6,49.8,,0.32,0,104,0
+ea_fp2_static__r04.glitch2,eval,1,0,ea_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r5_arms/joint_A_s3,3,6,0,25.9,49.8,,0.2,1,105,0
+ea_fp2_static__r04.glitch3,eval,1,0,ea_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r5_arms/joint_A_s3,2,6,0,20.8,49.8,,0.2,1,107,0
+ea_fp2_static__r05,eval,0,,ea_fp2_static,floorplan2_static,/home/l/uav_kd_project/runs/r5_arms/joint_A_s3,3,6,0,52.7,49.8,,0.2,1,151,1

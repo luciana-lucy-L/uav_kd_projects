@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R6 两个计划</title>
+<meta name="claude:search" content="无人机视觉导航蒸馏项目的两份后续计划，待确认后执行。计划一：补完卡住恢复的测试，把每个臂的恢复次数加入比较指标并更新全部实验报告。计划二：不用恢复，从训练侧减少学生在墙角边缘的碰撞，比较几何安全损失、近边缘示范数据、强化学习残差微调和更大网络的代价。页面有卡住位置的统计条形图、步骤表和成本对比。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#5b6170,#9aa1ad);
+--line:light-dark(#dde0e6,#2a2f38);--panel:light-dark(#f4f5f7,#161a21);--acc:light-dark(#0b4f8a,#7fb6e8);
+--edge:light-dark(#c1121f,#ff6b6b);--flat:light-dark(#8a8f99,#7d838e);--free:light-dark(#d7dae0,#3a404b);
+--good:light-dark(#0f7b2a,#3cc463);--part:light-dark(#b26b00,#e0a030);--bad:light-dark(#c1121f,#ff6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans SC","PingFang SC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,"Noto Serif SC",Georgia,serif;font-weight:600;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(30px,4.2vw,46px)}h2{font-size:clamp(23px,2.8vw,30px);margin-top:1.4em}h3{font-size:19px;margin-top:1.4em}
+p,li{max-width:72ch}p{margin:.4em 0 .9em}
+a{color:var(--acc)}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.alt{background:var(--panel)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:6px max(5vw,16px)}
+nav a{flex:none;padding:11px 14px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--panel);color:var(--acc)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+.lead{font-size:17.5px;max-width:68ch}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
+.ask{border-left:4px solid var(--acc);padding:10px 16px;background:var(--panel);margin:18px 0;max-width:68ch}
+.ask b{color:var(--acc)}
+.fig h3{margin-top:0;font-size:18px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;margin:10px 0}
+.bar .t{font-size:15px}.bar .n{font-size:14px;color:var(--mute);text-align:end}
+.seg{display:flex;height:28px;border-radius:5px;overflow:hidden;gap:2px}
+.seg i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:10px}
+.leg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.note{font-size:14px;color:var(--mute)}
+.big{display:flex;flex-wrap:wrap;gap:14px 40px;margin:16px 0 6px}
+.big div{max-width:15em}.big b{display:block;font-family:Literata,Georgia,serif;font-size:clamp(28px,3.4vw,40px);line-height:1.1}
+.big span{font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 18px}
+th,td{text-align:start;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td:first-child{font-weight:600}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.g{color:var(--good)}.p{color:var(--part)}.r{color:var(--bad)}
+.hrs .bar{grid-template-columns:7em minmax(0,1fr) 4.2em}
+.hrs i{background:var(--acc)}
+.hrs .ref i{background:var(--flat)}
+ol.steps{padding-left:1.3em}ol.steps li{margin:.5em 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--bg)}
+.card h3{margin-top:0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font-weight:400}.stack td:empty{display:none}.bar{grid-template-columns:6.5em minmax(0,1fr) 3em}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav><div class="scroll">
+<a href="#decide">要你确认的</a><a href="#plan1">计划一：补完恢复测试</a><a href="#metric">恢复次数指标</a><a href="#plan2">计划二：不撞墙</a><a href="#options">四种办法与代价</a><a href="#rl">RL 的代价</a><a href="#order">执行顺序</a>
+</div></nav>
+
+<header class="band">
+<div class="wrap top">
+<div>
+<p class="note">R6 计划 · 2026-12-25 · 草案，未开始执行</p>
+<h1>两个计划：先补完恢复的测试，再从训练侧解决「撞墙角」</h1>
+<p class="lead">计划一约 14 h 模拟器时间，不改模型，只补测试和指标，然后更新全部实验的报告。计划二不用恢复，目标是让学生自己不去撞墙角。你的观察和数据一致：不开恢复时，每趟第一次卡住有 89% 发生在墙的边缘。不过还没和随机位置比过，所以先做一步离线诊断，确认问题是出在「边缘」，还是出在「计划总往目标直线切」。我建议先试最便宜的「训练时的几何安全损失」，RL 放在最后，只作为有上限的试点。</p>
+<div class="ask"><b>需要你确认：</b>计划一的范围；计划二是否接受我推荐的顺序（先诊断，按结果选 M1 或 M2，最后视情况 M3）；RL 是否值得花掉写作时间。详见 <a href="#decide">要你确认的</a>。</div>
+</div>
+<div class="fig card">
+<h3>不开恢复时，学生每趟第一次卡住的位置</h3>
+<div id="stuck"></div>
+<div class="leg"><span style="--c:var(--edge)">墙的边缘：障碍只挡住机身宽度的一部分</span><span style="--c:var(--flat)">正对一整面墙</span></div>
+<p class="note">每趟只算第一次卡住（之后的目标常卡在同一点）。判法：沿机头方向 1.2 m 内，机身中线和左右各 0.35 m 三条射线，只有一部分被挡算「边缘」，三条全挡且 ±0.7 m 也挡算「整面墙」。卡住点离障碍的中位距离是 0.22 m，已在 0.25 m 碰撞线以内，所以「卡住」其实是贴在墙角上推不动。⚠️ 这是 [相关]：还没算基线（随便一个离障 0.22 m 的点，有多大比例会被判成「边缘」），所以 89% 不能直接说明「边缘」比别处更危险。数据：E24 与 R5-D23 的飞行记录；临时脚本，未入库。</p>
+</div>
+</div>
+</header>
+
+<section class="band alt" id="decide">
+<div class="wrap">
+<h2>要你确认的几件事</h2>
+<p>每一项我都给了默认做法。你说「按默认」，我就按下表执行，中间的决定照旧代你做，结束后写报告。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>问题</th><th>我的默认</th><th>另一种选择</th></tr></thead>
+<tbody id="qs"></tbody>
+</table></div>
+</div>
+</section>
+
+<section class="band" id="plan1">
+<div class="wrap">
+<h2>计划一：补完恢复的测试，把恢复次数加入比较，然后更新全部报告</h2>
+<p>E24 留下两个没回答的问题。第一，只后退是否在整趟任务上也够用，因为它只在一个陷阱上测过。第二，「开恢复后 KD 不比 BC 好」是不是只在 E-a′ 上成立，因为 C2 只测了 TrajKD。另外，现在比较各臂只看成功率：一个臂靠触发 9 次恢复才到达，和一个自己飞到的臂，在现有指标下得分一样。这不公平，所以要加恢复次数。</p>
+<div class="big">
+<div><b>≈ 14 h</b><span>模拟器时间（两批，可连夜跑）</span></div>
+<div><b>260</b><span>次计分飞行</span></div>
+<div><b>0</b><span>次训练，不改任何模型</span></div>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>步骤</th><th>做什么</th><th>规模</th><th>时间</th><th>事先写定的判据</th></tr></thead>
+<tbody id="p1"></tbody>
+</table></div>
+<p class="note">时间按 E24 实测速度估算：E-a′ 每次计分飞行 3.9 min，C2 3.0 min，都已含 Q0 故障重飞。故障的规则不变：留档重飞，最多 3 次。</p>
+</div>
+</section>
+
+<section class="band alt" id="metric">
+<div class="wrap">
+<h2>恢复次数怎么进入比较</h2>
+<p>三个新指标，都从现有日志算（学生日志里有每次恢复的时间戳），不需要新飞行。E23、E24、消融和计划一的新飞行全部回算一遍。</p>
+<div class="two" id="mets"></div>
+<p><b>怎么用来排序（事先写定）：</b>主排序仍是腿成功率。若两臂成功率差 < 0.10，就看「自主到达率」：差 ≥ 0.10 的那一臂算更好。每张比较表同时列「恢复次数 / 到达腿」，让读者看到靠恢复换来的成功有多少。</p>
+</div>
+</section>
+
+<section class="band" id="plan2">
+<div class="wrap">
+<h2>计划二：不用恢复，让学生自己不撞墙角</h2>
+<p>先把已经知道的摆出来，因为有两条便宜的路已经试过、没过筛查。新计划必须针对没试过的原因。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>已知</th><th>结果</th><th>说明什么</th></tr></thead>
+<tbody id="known"></tbody>
+</table></div>
+<h3>还剩下的四种解释</h3>
+<p>下面四条现有数据都区分不了，所以第一步先做不用模拟器的离线诊断（约 2 h，可以和计划一的飞行同时进行，不算训练）。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>解释</th><th>如果是它，应看到</th><th>离线怎么查</th></tr></thead>
+<tbody id="hyp"></tbody>
+</table></div>
+<p><b>诊断结果怎么决定先做哪个（事先写定）：</b>训练集里离边缘 &lt; 0.6 m 的帧不到 2%（H2 成立）⇒ 先做 M2，不做 M1。近边缘帧多、但学生在这些帧上的计划误差是远处帧的 ≥ 2 倍（H1 或 H4）⇒ 先做 M1。教师在卡住点附近的离障距离中位 &lt; 0.45 m（H3）⇒ M1 的安全距离取 0.45 m，并考虑用加大膨胀的教师重新标注。四条都不成立 ⇒ 不训练，回来跟你重新讨论。</p>
+<h3>计划二的成功标准（恢复全程关闭）</h3>
+<p>「完全不撞」不现实：教师自己也要贴着 0.35 m 的膨胀边界飞。所以事先写定：<b>边缘接触次数 / 趟下降 ≥ 50%，同时腿成功率不降（≥ −0.05），5 个种子中 ≥ 4 个方向一致</b>，才算有效。筛查阶段用 ea2 第 1 段陷阱，加上从卡住点统计里挑出的 2 个边缘段，每模型 8 次。过了筛查，再跑 E-a′ 和 C2 整趟，与基线交错重飞。</p>
+</div>
+</section>
+
+<section class="band alt" id="options">
+<div class="wrap">
+<h2>四种办法，按代价从小到大</h2>
+<p>四种办法部署时都仍只用前视 RGB + 目标向量。真值地图、教师这些特权信息只在训练时用，符合项目规则。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>办法</th><th>做法</th><th>针对哪条解释</th><th>代价</th><th>主要风险</th><th>建议</th></tr></thead>
+<tbody id="opts"></tbody>
+</table></div>
+</div>
+</section>
+
+<section class="band" id="rl">
+<div class="wrap">
+<h2>加 RL 的代价：主要是模拟器时间和写作时间</h2>
+<div class="two">
+<div>
+<p>本项目只有一个 Gazebo 实例。学生控制频率 10 Hz，实际飞行只占墙钟时间的 67%，其余是复位和故障。按实测算，RL 每 10 万步交互约 4 h，而且只能串行，评测时也不能同时训练。</p>
+<p>按项目规则每个配置 ≥ 2 个种子，下面的时间要再乘 2。论文 1 月 31 日截稿，W19–21 是写作时间。一个 30 万步、2 种子的试点约 24 h 模拟器时间，加上 3–5 天搭环境（复位、奖励、故障处理）。这基本吃掉一周。</p>
+<p><b>能换来什么：</b>RL 是唯一直接优化「闭环里撞没撞」的办法，模仿学习做不到这一点。<b>要付出什么：</b>论文从「知识蒸馏」变成「蒸馏 + RL 微调」，多了一个方法族要解释和比较；它不直接服务压缩轴或鲁棒性轴；还可能学会「离墙远远的、宁可超时」这种钻空子的策略。</p>
+</div>
+<div class="card hrs">
+<h3>RL 交互步数对应的单种子墙钟时间</h3>
+<div id="rlbars"></div>
+<p class="note">按 10 Hz、飞行占 67% 推算。500 万步是 Li &amp; Zhao 2026（arXiv:2603.20679）训练其 RL 教师（SAC）所用的量，取自本项目文献笔记 11_related_work.md，只用来说明量级。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="order">
+<div class="wrap">
+<h2>执行顺序</h2>
+<ol class="steps" id="seq"></ol>
+<p class="note">项目规则：评测时不并行训练。所以计划一的飞行和计划二的训练错开；计划二的离线诊断只读数据，可以和计划一的飞行同时进行。</p>
+</div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stuck=[['E-a′ 四臂',63,13,76],['ea2',25,0,25],['C2 走廊',21,1,22]];
+document.getElementById('stuck').innerHTML=stuck.map(([t,e,f,n])=>`<div class="bar"><span class="t">${t}</span><div class="seg" role="img" aria-label="${t}：边缘 ${e}，整面墙 ${f}，共 ${n}"><i style="width:${e/n*100}%;background:var(--edge)" title="边缘 ${e}/${n}"></i>${f?`<i style="width:${f/n*100}%;background:var(--flat)" title="整面墙 ${f}/${n}"></i>`:''}</div><span class="n">${Math.round(e/n*100)}%</span></div>`).join('')+`<p class="note" style="margin-top:6px">合计 109/123 = 89% 在边缘。数字是边缘占比。</p>`;
+
+const qs=[
+['计划一用哪些模型','只后退对比用 c3_ds1c TrajKD s0–s4（与消融同一批）；C2 四臂用 R2 官方四臂 s0–s3（与 E24 同一批）','C2 四臂改用加过走廊数据的模型：现在只有 TrajKD、CtrlKD 有，BC 要新训'],
+['C2 四臂每模型飞几次','5 次（与 E24 一致），约 8 h','3 次，约 5 h，但种子级判断更粗'],
+['恢复次数怎么进排序','成功率差 < 0.10 时看自主到达率（见上）','只报告，不进排序'],
+['「全部实验报告」的范围','报告网站加 E25、E26 两页，E23、E24 补恢复次数列，总览结论随之更新；另写一份 Claude Doc 总报告','只更新报告网站'],
+['计划二先试哪个','先离线诊断，按事先写定的规则选 M1 几何安全损失或 M2 近边缘示范；没过再试另一个','直接上 M2；或直接做 RL 试点'],
+['RL 做不做','只在 M1、M2 都没过时，作为有上限的试点：30 万步、2 种子，过不了就停','完全不做，写成局限；或现在就开始'],
+['两个计划的先后','计划一先飞（连夜），计划二的离线诊断同时做','先做计划二']];
+document.getElementById('qs').innerHTML=qs.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+const p1=[
+['A 只后退 vs 完整恢复','E-a′ 整趟 + C2，同一批模型交错重飞，比较两种恢复','TrajKD c3_ds1c s0–s4 × 2 种恢复 × 2 任务 × 5 次 = 100 次','≈ 5.7 h','两任务上都有 |只后退 − 完整| < 0.10 ⇒ 等价，论文写成「卡住就后退」；完整 − 只后退 ≥ 0.10 且 ≥ 4/5 种子 ⇒ 保留完整版'],
+['B 四臂 × 恢复 @ C2','检验「开恢复后 KD 不优于 BC」是否跨任务','四臂 s0–s3 × 关/开 × 5 次 = 160 次','≈ 7.9 h','各 KD 臂 − BC 在开恢复时都 < 0.10 ⇒ 结论跨任务成立；任一 KD 臂 ≥ +0.10 ⇒ 改写为「任务依赖」。恢复有效的判据同 R5-D25'],
+['C 恢复次数指标','三个新指标，回算 E23、E24、消融和 A、B 的全部飞行','只读日志','≈ 1 h','见下一节的排序规则（事先写定）'],
+['D 全部实验报告','报告网站加 E25（A）、E26（B），E23、E24 补恢复次数列，更新总览结论与 G2 写法；README / ONBOARDING / CLAUDE.md 同步并推送 GitHub；另写一份 Claude Doc 总报告','—','≈ 3 h','—']];
+document.getElementById('p1').innerHTML=p1.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+const mets=[
+['恢复次数 / 到达腿','一共触发几次恢复，除以到达的腿数。代表「每成功一段要被救几次」。现在 E-a′ 上每趟 7.7–9.9 次，C2 2.4 次。'],
+['自主到达率','到达、且这一段内一次恢复都没触发的腿占全部腿的比例。代表学生自己的能力，不受恢复帮忙的影响。'],
+['恢复见效率','恢复后 10 s 内离目标缩短 ≥ 0.5 m 或到达的比例。代表恢复本身管不管用，可以区分「恢复没用」和「学生又撞回去了」。'],
+['仍保留','腿成功率（主指标）、近碰撞腿比例（离障 < 0.25 m）、超时腿数。']];
+document.getElementById('mets').innerHTML=mets.map(([h,t])=>`<div class="card"><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('');
+
+const known=[
+['碰前 1 s 的计划','96–100% 已经穿过障碍；教师标签同一指标只有 0.3%','问题在学生的计划本身，不是跟踪控制器切角 [相关，强]'],
+['横向放大 ×2（R2 支线）','三臂贴墙都更多','不是「绕得不够远」，放大只会把路径推进侧墙 [因果，单种子]'],
+['深度辅助头（R5，针对「看不清距离」）','5 个模型只有 1 个越过陷阱，未过 3/5','只让网络多预测深度不够'],
+['迷你 DAgger 一轮（R5，针对「没见过贴墙状态」）','2/5，未过；教师在学生贴墙时 136/148 次无解','标注时机太晚：已经贴墙才问教师，教师也规划不出来'],
+['本页统计','89% 的首次卡住在墙的边缘，离障中位 0.22 m','失败集中在「障碍只挡住机身一部分」的几何形状上']];
+document.getElementById('known').innerHTML=known.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+const hyp=[
+['H1 看不清近处边缘','单目 RGB 在近距离判断不出墙角的位置，计划在近边缘帧上误差特别大','在 val 集按真值地图挑「前方部分遮挡」的帧，比较学生计划与教师标签的误差，和远离障碍的帧比'],
+['H2 训练数据里几乎没有近边缘的样子','教师飞得规矩，离边缘 < 0.6 m 的帧极少，学生一靠近就进了没见过的状态','统计 ds1 / ds1c 全部训练帧离最近边缘的距离分布'],
+['H4 计划被拉向目标直线','学生的计划偏向「当前位置 → 目标」的直线，目标在障碍后面时就切过障碍的边缘。「边缘多」只是切角的结果，不是边缘特别难看清。已有一条反证：横向 ×2 反而更糟','在目标被障碍挡住的 val 帧上，比较学生计划和教师标签相对目标直线的偏角；同时算「边缘」判法在随机近障点上的基线比例'],
+['H3 教师本身贴边缘飞','教师在这些边缘只留了很小的余量，学生的模仿误差（几十厘米）刚好不够','查教师在同一批卡住点附近经过时的最小离障距离']];
+document.getElementById('hyp').innerHTML=hyp.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+const opts=[
+['M1 几何安全损失','训练时用真值地图的距离场，惩罚落在障碍 0.4 m 以内的预测路点，并给近边缘帧加权。模型结构不变','H1、H3、H4','改代码约半天；训 5 种子约 40 min；筛查约 1 h；整趟约 6 h。参数量、推理时间不变，不影响压缩轴','只在训练见过的状态上起作用；如果主因是 H2（没见过），单靠它不够','<span class="tag g">先做</span>'],
+['M2 近边缘示范数据','让教师从靠近边缘的位置起飞，或在教师飞行中加横向扰动，在贴墙之前（离障 0.3–0.8 m）记录教师怎么绕。和上次 DAgger 的区别是标注时机提前','H2','采集约 4–6 h 模拟器时间 + 清洗 + 重训；评测同上。合计约 1.5 天','教师从扰动后的位置能否规划出来要先试；数据量小时可能被原数据淹没','<span class="tag p">M1 不过再做</span>'],
+['M3 RL 残差微调','在学生输出上加一个小的残差策略，只修正横向和前向几十厘米；奖励 = 前进 − 碰撞 − 近边缘惩罚；评价网络可以用特权信息，执行网络仍只看 RGB + 目标','直接优化闭环结果，不依赖哪条解释','30 万步 × 2 种子约 24 h 模拟器时间；搭环境 3–5 天；论文多一个方法族','样本效率低；钻奖励空子（远离墙、宁可超时）；Q0 故障污染回合；只在这个模拟器里有效','<span class="tag p">最后，有上限的试点</span>'],
+['M4 更大的视觉网络','换更大或预训练更强的骨干、提高输入分辨率或叠帧，让近处边缘更容易被看清','H1','ResNet18 全模型 11.7M 参数，约为现在学生 2.58M 的 4.5 倍，推理更慢，和压缩轴的结论相冲；训练、评测各约半天','R3a 显示容量不是瓶颈（MNv3-small 保住全尺寸成绩）；深度辅助没用也说明「看得更清」不一定转化为不撞','<span class="tag r">不推荐</span>']];
+document.getElementById('opts').innerHTML=opts.map(r=>`<tr>${r.map((c,i)=>`<td>${i===5?c:esc(c)}</td>`).join('')}</tr>`).join('');
+
+const rl=[['10 万步',4,''],['30 万步',12,''],['100 万步',41,''],['500 万步',207,'ref']];
+document.getElementById('rlbars').innerHTML=rl.map(([t,h,c])=>`<div class="bar ${c}"><span class="t">${t}</span><div class="seg"><i style="width:${Math.max(h/207*100,1.5)}%"></i></div><span class="n">${h} h</span></div>`).join('');
+
+const seq=[
+'<b>你确认后当晚：</b>计划一 A + B 连夜飞（约 14 h）。同时做计划二的离线诊断（H1–H3，约 2 h），以及恢复次数指标（约 1 h）。',
+'<b>第二天：</b>计划一出结果，写 E25、E26 并更新全部报告。按诊断结果选 M1 或 M2 并定细节（安全距离、加权范围），写成决策记录后再训练。',
+'<b>第三天：</b>诊断选出的办法（M1 或 M2）训 5 种子 → 筛查 → 过了就跑整趟，没过就转另一个。',
+'<b>第四至五天：</b>另一个办法（如需要）。M1、M2 都没过时，停下来把 RL 试点的代价再报给你，由你决定做不做，不自动开始。'];
+document.getElementById('seq').innerHTML=seq.map(s=>`<li>${s}</li>`).join('');
+}
+</script>
+</body>
+</html>
